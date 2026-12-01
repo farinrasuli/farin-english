@@ -50,7 +50,7 @@ nav1:['Kurslar','Courses','دوره‌ها'],nav2:['Uygulama','App','اپلیک�
 openApp:['Uygulamayı aç','Open the app','باز کردن اپ'],
 skip:['İçeriğe geç','Skip to content','رفتن به محتوا'],
 menu:['Menü','Menu','منو'],langLabel:['Dil','Language','زبان'],
-heroEb:['FE School · Ücretsiz İngilizce ve İspanyolca uygulaması, oyunlar ve kurslar','FE School · A free English and Spanish app, games and courses','FE School · اپ رایگان انگلیسی و اسپانیایی، بازی‌ها و دوره‌ها'],
+heroEb:['FE School · Ücretsiz İngilizce ve İspanyolca uygulaması, oyunlar ve kurslar','FE School · A free English and Spanish app, games and courses','FE School · آموزش زبان انگلیسی و اسپانیایی: اپ رایگان، بازی‌ها و دوره‌ها'],
 h1:['Neden İngilizce öğrenmek istiyorsun'+dot('?'),'Why do you want to learn English'+dot('?'),'چرا می‌خواهی انگلیسی یاد بگیری'+dot('؟')],
 heroSub:['Cevabını seç. <b>Senin kursun hazır.</b>','Pick your answer. <b>Your course is ready.</b>','جوابت را انتخاب کن. <b>دوره‌ی تو آماده است.</b>'],
 note:['birini seç','pick one','یکی را انتخاب کن'],
@@ -73,6 +73,8 @@ liveS:['Farin\'le online · İngilizce, İspanyolca, Almanca','Online with Farin
 freebar:['Kurslar <a href="/uygulama.html">FE App</a>\'in içinde ve Plus ile açılır. Uygulamanın kendisi her zaman ücretsiz.','The courses live inside <a href="/en/app.html">FE App</a> and open with Plus. The app itself is always free.','دوره‌ها داخل <a href="/fa/app.html">اپ FE</a> هستند و با Plus باز می‌شوند. خود اپ همیشه رایگان است.'],
 seeApp:['Uygulamayı gör →','See the app →','اپ را ببین ←'],
 appEb:['FE App','FE App','اپ FE'],
+/* app page hero eyebrow only (farin-seo WP4): the head term in visible text above the H1 */
+apEb:['FE App · ücretsiz İngilizce öğrenme uygulaması','FE App','اپ FE · اپلیکیشن رایگان آموزش زبان انگلیسی'],
 appH:['Sana göre kurulan bir uygulama'+dot('.'),'An app built around you'+dot('.'),'اپی که برای تو ساخته می‌شود'+dot('.')],
 t1:['Sana özel yol haritası','A roadmap made for you','نقشه‌ی راه مخصوص خودت'],
 t2:['15 oyun, A1\'den C1\'e','15 games, A1 to C1','۱۵ بازی، از A1 تا C1'],
@@ -664,15 +666,20 @@ const ALT = {
 const META = {
   /* TR title, farin-seo 2026-11-15 (Loop 6, Trello 00woqQiS): targets 'online ingilizce kursu' (#1 completion of "online ingilizce");
      GSC 08-01..11-14 shows no non-brand impression for the old app phrase. Keep "Ücretsiz" + "Uygulama" (IG calls to action promise free). */
-  home: { t: ['Online İngilizce Kursu ve Ücretsiz Uygulama | FE School', 'English Courses and a Free English App | FE School', 'دوره‌ی آنلاین زبان انگلیسی + اپ رایگان با بازی | FE School'],
+  home: { t: ['Online İngilizce Kursu ve Ücretsiz Uygulama | FE School', 'English Courses and a Free English App | FE School', 'آموزش زبان انگلیسی آنلاین با اپ رایگان و بازی | FE School'],
+    /* 2026-12-01 farin-seo WP4 (head terms): FA home -> «آموزش زبان انگلیسی (آنلاین)», the #1 completion of «آموزش زبان»; it was
+       «دوره‌ی آنلاین زبان انگلیسی …», the phrase the FA course hub /fa/dore-haye-zaban-englisi.html owns. GSC 09-01..11-30: every
+       query on /fa/ is brand, so nothing measurable is given up. TR home keeps "online İngilizce kursu" (watch date 12-13, §2x). */
     /* 2026-12-01: TR adds the 1-to-1 lessons (English, Spanish, German); the FA title drops «کلاس» (no live classes on the FA site) */
     d: ['Hedefini seç: İş İngilizcesi, IELTS, mülakat ya da konuşma. Oyunlu ücretsiz uygulama, Plus ile kurslar ve İngilizce, İspanyolca, Almanca birebir dersler.',
         'Pick your goal: Business English, IELTS, interviews or speaking. A free English app full of games, Thursday speaking clubs and every course with Plus.',
-        'هدفت را انتخاب کن: انگلیسی تجاری، آیلتس، مصاحبه یا مکالمه. اپ رایگان انگلیسی پر از بازی، باشگاه مکالمه‌ی پنجشنبه و همه‌ی دوره‌ها با Plus.'] },
-  app: { t: ['FE App: Oyunla İngilizce, Sana Özel Yol Haritası | FE School', 'FE App: a Free English App with Games | FE School', 'اپ FE: انگلیسی با بازی و نقشه‌ی راه شخصی | FE School'],
-    d: ['Hedefini seç, sana özel yol haritan kurulsun, 15 oyunla A1\'den C1\'e ilerle. Ücretsiz İngilizce öğrenme uygulaması: başlamak için kart gerekmez.',
+        'آموزش زبان انگلیسی با هدف خودت: انگلیسی تجاری، آیلتس، مصاحبه یا مکالمه. اپ رایگان پر از بازی، باشگاه مکالمه‌ی پنجشنبه و همه‌ی دوره‌ها با Plus.'] },
+  /* 2026-12-01 farin-seo WP4: app pages own the app head terms: TR "İngilizce öğrenme uygulaması" (home left it on 11-15, §2x),
+     FA «اپلیکیشن آموزش زبان انگلیسی» (+ «رایگان»). The guide /blog/ingilizce-ogrenmek-icin-hangi-uygulama.html keeps the question query. */
+  app: { t: ['İngilizce Öğrenme Uygulaması: Oyunlu ve Ücretsiz | FE School', 'FE App: a Free English App with Games | FE School', 'اپلیکیشن آموزش زبان انگلیسی رایگان با بازی | FE School'],
+    d: ['Ücretsiz İngilizce öğrenme uygulaması: hedefini seç, sana özel yol haritan kurulsun, 15 oyunla A1\'den C1\'e ilerle. İspanyolca da var, kart gerekmez.',
         'Pick your goal, get a roadmap made for you and move from A1 to C1 with 15 games. A free English learning app: no card needed to start.',
-        'هدفت را انتخاب کن، نقشه‌ی راه مخصوص خودت ساخته شود و با ۱۵ بازی از A1 تا C1 جلو برو. اپ رایگان یادگیری انگلیسی؛ برای شروع کارت لازم نیست.'] },
+        'اپلیکیشن رایگان آموزش زبان انگلیسی: هدفت را انتخاب کن، نقشه‌ی راه شخصی بگیر و با ۱۵ بازی از A1 تا C1 جلو برو. اسپانیایی هم دارد؛ کارت بانکی لازم نیست.'] },
   sys: { t: ['Sistemimiz: Hikaye ve Oyunla İngilizce | FE School', 'Our System: Learn English Through Stories | FE School', 'روش ما: یادگیری انگلیسی با داستان و بازی | FE School'],
     d: ['Ezber listesi yok. Hikaye, rol, oyun ve sana göre kurulan bir yol: FE School\'un SELIF yöntemi, seviye testinden sonraki seviyeye.',
         'No lists to memorise. Stories, roles, games and a path built around you: how the FE School SELIF method works, from level test to next level.',
@@ -854,13 +861,15 @@ function footer(l) {
       <a href="/fa/dore-haye-zaban-englisi.html">همه‌ی دوره‌ها</a>
       <a href="/fa/dore-zaban-englisi-tejari.html">انگلیسی تجاری</a>
       <a href="/fa/dore-ielts-online.html">دوره‌ی آیلتس</a>
+      <a href="/fa/mohasebe-nomre-ielts.html">محاسبه نمره آیلتس</a>
+      <a href="/fa/amozesh-zaban-espaniyayi.html">آموزش زبان اسپانیایی</a>
       <a href="/fa/#paketler">عضویت Plus و Guided</a>
       <a href="/fa/#topluluk">باشگاه مکالمه‌ی پنجشنبه</a>
       <a href="/fa/blog/">وبلاگ فارسی</a></div>` : `<div><h4>${S.fcCourses[i]}</h4>
       <a href="/is-ingilizcesi.html"${tr}>${S.fBiz[i]}</a>
-      <a href="/ielts-hazirlik.html"${tr}>${S.fIelts[i]}</a>
+      <a href="/ielts-hazirlik.html"${tr}>${S.fIelts[i]}</a>${l === 'tr' ? '\n      <a href="/ielts-puan-hesaplama.html">IELTS puan hesaplama</a>' : ''}
       <a href="/english.html"${tr}>${S.fEn[i]}</a>
-      <a href="/spanish.html"${tr}>${S.fEs[i]}</a>
+      <a href="/spanish.html"${tr}>${S.fEs[i]}</a>${l === 'tr' ? '\n      <a href="/ispanyolca-ogren.html">İspanyolca öğren</a>' : ''}
       <a href="/german.html"${tr}>${S.fDe[i]}</a>${l === 'tr' ? '' : `\n      <a href="/blog/"${tr}>${S.blog[i]}</a>`}</div>`}
     <div><h4>${S.fcSchool[i]}</h4>
       <a href="${url(l, 'home')}">${S.nav1[i]}</a>
@@ -1098,7 +1107,7 @@ function appPage(l) {
   const fc = (src, alt, col, k, b) => `<figure class="fcard" style="--c:var(${col})"><div class="scr"><img src="${src}" alt="${esc(alt)}" width="600" height="1298" loading="lazy" decoding="async"></div><figcaption><span class="k">${k}</span><b>${b}</b></figcaption></figure>`;
   return `
 <section class="phero"><div class="wrap">
-  <p class="eyebrow">${S.appEb[i]}</p>
+  <p class="eyebrow">${S.apEb[i]}</p>
   <h1>${S.apH[i]}</h1>
   <p class="lead">${S.apL[i]}</p>
 </div></section>
