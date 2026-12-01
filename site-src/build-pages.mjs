@@ -778,6 +778,11 @@ function schema(l, page) {
         { '@type': 'ListItem', position: 2, url: ORIGIN + '/spanish.html', name: 'İspanyolca özel ders' },
         { '@type': 'ListItem', position: 3, url: ORIGIN + '/german.html', name: 'Almanca özel ders' }] });
   }
+  /* 2026-12-01 (farin-seo): the EN and FA home pages name the organisation too (same @id, logo and sameAs as the TR home), so each
+     home page carries the entity on its own; sameAs = FEschool's own profiles only (Instagram in every footer, the LinkedIn company page). */
+  if (page === 'home' && l !== 'tr') graph.push({ '@type': 'EducationalOrganization', '@id': ORIGIN + '/#fe-school', name: 'FE School', alternateName: 'FEschool', url: ORIGIN + '/',
+    logo: { '@type': 'ImageObject', url: ORIGIN + '/icon-512.png', width: 512, height: 512 },
+    sameAs: ['https://www.instagram.com/the_feschool/', 'https://www.linkedin.com/company/thefeschool/'] });
   if (page === 'app') webpage.mainEntity = { '@id': ORIGIN + '/#uygulama' };
   if (page !== 'home') graph.push({ '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: strip(S.nav1[i]), item: ORIGIN + url(l, 'home') },
