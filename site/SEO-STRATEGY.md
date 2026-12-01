@@ -419,6 +419,8 @@ Evidence: Türkiye autocomplete pulled 2026-12-01 (`keyword-research/ozel-ders-k
 
 Cannibalisation calls: `/blog/ingilizce-kac-ayda-ogrenilir.html` (crawled, not indexed since 11-18) gives up "ingilizce özel ders haftada kaç saat olmalı" and "kurs mu özel ders mi": its two H2s and two FAQ entries became one short pointer section ("Özel ders mi, kurs mu? Haftada kaç ders?") that links the new guide, and its description and keywords no longer name them. It keeps the timeframe cluster and the total-hours table. The price guide keeps every price phrase ("kaç TL", "1 saat … ücreti", "fiyatları 2026") and only the price side of group vs 1-to-1. `/english.html` keeps "online İngilizce özel ders" and "birebir …".
 
+**Update 2026-12-01 (farin-website, Farin chose A = a free level talk):** "Deneme dersi yok" is gone from the site. Before paying, a Turkish learner gets a free 15–20 minute level talk on WhatsApp video (level, goal, 2 or 3 lessons a week suggested); the analysis session after payment stays ("İlk Adım", now "ayrıntılı analiz seansı"). `/english.html` description = READY variant A ("… Ders başı ₺950, haftada 2 ya da 3 ders. Ücretsiz seviye görüşmesiyle başla.", 147); `/spanish.html` (148) and `/german.html` (148, "iş, göç ya da günlük hayat için") use the same pattern, og/twitter equal to the meta. Titles unchanged. FAQ "Ücretsiz deneme dersi var mı?" kept as the question (it is the searched phrase) and answered "Deneme dersi yerine ücretsiz bir seviye görüşmesi var …" in the visible text and FAQPage. The new guide joined `/english.html`'s "İlgili yazılar" (2 × 2 grid). TR contact description trimmed to 153.
+
 ## 3. Page architecture decision
 
 Per the "don't build thin pages" principle — only building what earns its keep:

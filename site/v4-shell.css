@@ -23,3 +23,15 @@ body.v4 main [id]{scroll-margin-top:84px}
 .pricing-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:980px){.pricing-grid.three{grid-template-columns:1fr;max-width:520px;margin-inline:auto}}
 .v-goal img{border-radius:50%;background:var(--purple-soft,#EEE9FF)}
+
+/* 2026-12-01: the free 15–20 min level talk before paying (english/spanish/german #paketler); step 1 of "nasıl işler" is the highlighted one now */
+.v-talk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center;max-width:880px;margin:0 auto 34px;padding:22px 26px;border-radius:24px;background:var(--card,#fff);box-shadow:inset 0 0 0 2px var(--orange,#FFA53D),0 6px 0 var(--orange-soft,#FFF0DA)}
+.v-talk .pill{margin-bottom:10px}
+body.v4 main .v-talk h3{margin:0 0 6px;font-size:1.3rem}
+body.v4 main .v-talk p{margin:0;color:var(--ink-soft,#6B5F55);font-weight:600;line-height:1.5}
+@media (max-width:760px){.v-talk{grid-template-columns:1fr;padding:20px}.v-talk .v-btn{justify-self:stretch;text-align:center}}
+#nasil-isler .v-club>div:nth-child(1){box-shadow:inset 0 0 0 2px var(--v-coral,#FF6B4A),0 6px 0 var(--surface-border)}
+#nasil-isler .v-club>div:nth-child(2){box-shadow:inset 0 0 0 2px var(--surface-border),0 6px 0 var(--surface-border)}
+/* four related guides = a 2 x 2 grid, not 3 + 1 */
+.v-related:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:860px){.v-related:has(>:nth-child(4)){grid-template-columns:1fr}}

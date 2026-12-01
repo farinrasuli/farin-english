@@ -179,7 +179,7 @@ fa_4:['Her perşembe Türkiye saatiyle 12:30, 13:30, 14:30, 15:30, 16:30 ve 17:3
 /* 2026-12-01 (Farin): 1-to-1 lessons for Turkish speakers in English, Spanish and German, 2 or 3 a week at ₺950 a lesson, no 1-a-week pack;
    3 months paid at once = -20% (08-final-prices.md top block). The FA site offers no live classes, so FA answers about Guided instead. */
 fq3:['Birebir ders nasıl işliyor?','How do 1-to-1 lessons work?','عضویت Guided چه چیزهایی دارد؟'],
-fa_3:['Online, sadece sen ve Farin: İngilizce, İspanyolca ya da Almanca, her ders 50 dakika. Haftada 2 ya da 3 ders seçersin: ayda 8 ders ₺7.600, ayda 12 ders ₺11.400 (ders başı ₺950). 3 ayı tek seferde ödersen %20 indirim: 8 derslik paket 3 ay ₺18.240, 12 derslik paket 3 ay ₺27.360. Ödemeden sonra ücretsiz bir analiz seansı: seviye tespiti, hedef belirleme ve sana özel yol haritası. Paketinin dışında, ek olarak.','Online, just you and Farin: English, Spanish or German, 50 minutes a lesson. Choose 2 or 3 lessons a week: 8 lessons a month ₺7,600 or 12 lessons ₺11,400 (₺950 a lesson). Pay 3 months at once and get 20% off: ₺18,240 for 3 months of 8 lessons, ₺27,360 for 3 months of 12. Free analysis session after you pay: level test, goal setting and your personal roadmap. Extra to your pack.','Guided همه‌ی امکانات Plus را دارد، به‌اضافه‌ی ماهی ۲ جلسه‌ی کوچینگ خصوصی با فرین بر اساس مسیر یادگیری‌ات، تکلیف‌هایی که مخصوص تو طراحی می‌شوند و فرین بررسی‌شان می‌کند، باشگاه‌های مکالمه‌ی پنجشنبه به‌صورت رایگان و پیام مستقیم در واتس‌اپ. Guided ماهی ۲٬۴۹۰٬۰۰۰ تومان یا سالی ۲۲٬۴۹۰٬۰۰۰ تومان است و داخل اپ، از کادر عضویت در صفحه‌ی اصلی، انتخابش می‌کنی.'],
+fa_3:['Online, sadece sen ve Farin: İngilizce, İspanyolca ya da Almanca, her ders 50 dakika. Haftada 2 ya da 3 ders seçersin: ayda 8 ders ₺7.600, ayda 12 ders ₺11.400 (ders başı ₺950). 3 ayı tek seferde ödersen %20 indirim: 8 derslik paket 3 ay ₺18.240, 12 derslik paket 3 ay ₺27.360. Ödemeden önce WhatsApp\'ta 15–20 dakikalık ücretsiz bir seviye görüşmesi yaparız: tanışırız ve sana haftada 2 ders mi 3 ders mi uygun, önerimi söylerim. Katılınca ayrıca ücretsiz, ayrıntılı bir analiz seansı: seviye tespiti, hedef belirleme ve sana özel yol haritası. Paketinin dışında, ek olarak.','Online, just you and Farin: English, Spanish or German, 50 minutes a lesson. Choose 2 or 3 lessons a week: 8 lessons a month ₺7,600 or 12 lessons ₺11,400 (₺950 a lesson). Pay 3 months at once and get 20% off: ₺18,240 for 3 months of 8 lessons, ₺27,360 for 3 months of 12. Before you pay, we have a free 15–20 minute level talk on WhatsApp video: we get to know each other and I suggest 2 or 3 lessons a week. Once you join, an in-depth analysis session is free too: level test, goal setting and your personal roadmap. Extra to your pack.','Guided همه‌ی امکانات Plus را دارد، به‌اضافه‌ی ماهی ۲ جلسه‌ی کوچینگ خصوصی با فرین بر اساس مسیر یادگیری‌ات، تکلیف‌هایی که مخصوص تو طراحی می‌شوند و فرین بررسی‌شان می‌کند، باشگاه‌های مکالمه‌ی پنجشنبه به‌صورت رایگان و پیام مستقیم در واتس‌اپ. Guided ماهی ۲٬۴۹۰٬۰۰۰ تومان یا سالی ۲۲٬۴۹۰٬۰۰۰ تومان است و داخل اپ، از کادر عضویت در صفحه‌ی اصلی، انتخابش می‌کنی.'],
 tag:['Öğrenmen gerektiği için değil, gidecek bir yerin olduğu için.','Not because you have to learn, but because you have somewhere to go.','نه چون باید یاد بگیری؛ چون جایی برای رفتن داری.'],
 blog:['Blog','Blog (Turkish)','وبلاگ (ترکی)'],
 coQ:['Şirketin için profesyonel kurslar mı istiyorsun','Want professional courses for your company','برای شرکتت دوره‌ی حرفه‌ای می‌خواهی'],
@@ -435,8 +435,14 @@ const L1S = {
     ['/german.html', ['Online Almanca özel ders', 'Online German lessons'], ['Günlük hayat, iş ve yeni bir şehir', 'Everyday life, work and a new city (page in Turkish)']]],
   more: ['Paketler, fiyatlar ve sorular', 'Packs, prices and questions'],
   reply: ['Genelde aynı gün cevap veriyorum.', 'I usually reply the same day.'],
+  /* 2026-12-01, Farin (08-final-prices.md top block): a free 15–20 min level talk on WhatsApp video BEFORE paying (replaces "Deneme dersi yok");
+     the analysis session AFTER paying stays (İlk Adım). Worded apart: a short talk to get to know each other, then the in-depth analysis. */
+  steps: [[['Ücretsiz seviye görüşmesi', 'A free level talk'], ['Ödemeden önce, WhatsApp\'ta 15–20 dakikalık görüntülü bir sohbet. Tanışırız, seviyene ve hedefine bakarım, sana haftada 2 ders mi 3 ders mi uygun, önerimi söylerim.', 'Before you pay: a 15–20 minute video chat on WhatsApp. We get to know each other, I look at your level and goal and suggest 2 or 3 lessons a week.']],
+    [['Paketini seç', 'Choose your pack'], ['Haftada 2 ya da 3 ders. Saatleri birlikte ayarlarız.', '2 or 3 lessons a week. We set the times together.']],
+    [['Analiz seansı, sonra dersler', 'Analysis session, then lessons'], ['Katılınca hediye: ayrıntılı seviye tespiti, hedef belirleme ve sana özel yol haritası. Sonra dersler başlar.', 'Free once you join: an in-depth level test, goal setting and your personal roadmap. Then the lessons start.']]],
+  stepsL: ['Nasıl başlar?', 'How it starts'],
   giftN: ['İlk Adım', 'First step'], giftB: ['Ödemeden sonra, her pakete ek', 'After you pay, with every pack'], giftP: ['Hediye', 'Free'],
-  giftF: [['Analiz seansı: seviye tespiti', 'Analysis session: level test'], ['Hedef belirleme', 'Goal setting'], ['Sana özel yol haritası', 'Your personal roadmap'], ['Paketinin dışında, ek olarak', 'Extra to your pack']],
+  giftF: [['Ayrıntılı analiz seansı: seviye tespiti', 'In-depth analysis session: level test'], ['Hedef belirleme', 'Goal setting'], ['Sana özel yol haritası', 'Your personal roadmap'], ['Paketinin dışında, ek olarak', 'Extra to your pack']],
   pN: [['Haftada 2 ders', '2 lessons a week'], ['Haftada 3 ders', '3 lessons a week']],
   pB: [['Macera · ayda 8 ders', '8 lessons a month'], ['Kahraman Yolculuğu · ayda 12 ders', '12 lessons a month']],
   pF: [[['Haftada iki konuşma: donmadan cevap vermeye alışırsın', 'Speaking twice a week: you get used to answering without freezing'], ['Mülakat, seyahat ya da sunum: bir hedefe baştan sona hazırlık', 'An interview, a trip or a talk: one goal, prepared from start to finish']],
@@ -444,8 +450,8 @@ const L1S = {
   month: ['/ ay', '/ month'],
   note: [`Tek indirim: 3 ayı tek seferde ödersen %20, yani ders başı ${lira('tr', l1Cut)}. Fiyat İngilizce, İspanyolca ve Almanca için aynı. Ödeme ve saatler WhatsApp'ta netleşir; otomatik yenileme yok.`,
     `The only discount: pay 3 months at once and get 20% off, ${lira('en', l1Cut)} a lesson. The price is the same for English, Spanish and German. Payment and times are agreed on WhatsApp; nothing renews automatically.`],
-  cta: ['WhatsApp\'tan dersini ayarla', 'Book your lessons on WhatsApp'],
-  wa: ['Merhaba Farin! Birebir ders hakkında bilgi almak istiyorum (İngilizce / İspanyolca / Almanca).', 'Hi Farin! I\'d like to know about 1-to-1 lessons (English / Spanish / German).'],
+  cta: ['Ücretsiz seviye görüşmesi ayarla', 'Book a free level talk'],
+  wa: ['Merhaba Farin! Birebir ders için ücretsiz seviye görüşmesi ayarlamak istiyorum (İngilizce / İspanyolca / Almanca).', 'Hi Farin! I\'d like to book a free level talk for 1-to-1 lessons (English / Spanish / German).'],
 };
 function liveBand(l) {
   if (l === 'fa') return '';
@@ -464,6 +470,7 @@ function liveBand(l) {
     <div class="l1-who"><img src="/assets/farin-portrait.webp" alt="${esc(L1S.pic[i])}" width="88" height="88" loading="lazy" decoding="async"><div><span class="pill dark">${L1S.pill[i]}</span><p>${L1S.who[i]}</p></div></div>
     <ul class="l1-langs">${L1S.langs.map(([href, n, s]) => `<li><h3><a href="${href}"${tr}>${n[i]}</a></h3><span>${s[i]}</span><i aria-hidden="true">${L1S.more[i]} →</i></li>`).join('')}</ul>
   </div>
+  <ol class="l1-steps" aria-label="${L1S.stepsL[i]}">${L1S.steps.map(([h, p], k) => `<li${k ? '' : ' class="on"'}><b aria-hidden="true">${k + 1}</b><div><h3>${h[i]}</h3><p>${p[i]}</p></div></li>`).join('')}</ol>
   <div class="pk-grid l1-grid">
     <article class="pk-card l1-gift">
       <p class="pk-name">${L1S.giftN[i]}</p><p class="pk-blurb">${L1S.giftB[i]}</p>
@@ -529,7 +536,7 @@ function packagesBand(l) {
 
 const WAMSG = [n => `Merhaba Farin! "${n}" ile ilgileniyorum.`, n => `Hi Farin! I'm interested in "${n}".`, n => `سلام فرین! به «${n}» علاقه دارم.`];
 const LIVE_PRICE = [`₺${grp(L1.lesson, '.')}<small> / ders</small>`, `₺${grp(L1.lesson, ',')}<small> / lesson</small>`, null];
-const FREE1 = ['İlk analiz seansı hediye', 'Free analysis session', ''];
+const FREE1 = ['Ücretsiz seviye görüşmesi', 'Free level talk', ''];
 const BOOK = ['Dersini ayarla', 'Book your lessons', 'رزرو کلاس'];
 const OWN = ['Kendi hızında, uygulamada', 'At your own pace, in the app', 'با سرعت خودت، داخل اپ'];
 /* Farin 2026-11-07 (P8): only Lesson 1.1 of each premium course is free; every other lesson is paid. */
@@ -652,7 +659,7 @@ const META = {
         'No lists to memorise. Stories, roles, games and a path built around you: how the FE School SELIF method works, from level test to next level.',
         'خبری از لیست حفظ‌کردنی نیست. داستان، نقش، بازی و مسیری که برای تو ساخته می‌شود: روش SELIF در FE School از تعیین سطح تا سطح بعدی.'] },
   contact: { t: ['İletişim: Farin\'e WhatsApp\'tan Yaz | FE School', 'Contact: Message Farin on WhatsApp | FE School', 'تماس: در واتس‌اپ به فرین پیام بده | FE School'],
-    d: ['Kurs, birebir ders ya da sadece bir soru: Farin\'e WhatsApp\'tan yaz, aynı gün dönüyor. Uygulama, Plus üyeliği, konuşma kulüpleri ve birebir ders hakkında sık sorulanlar.',
+    d: ['Kurs, birebir ders ya da bir soru: Farin\'e WhatsApp\'tan yaz, aynı gün dönüyor. Uygulama, Plus, konuşma kulüpleri ve birebir ders hakkında sık sorulanlar.',
         'A course, live lessons or just a question: message Farin on WhatsApp and get a reply the same day. Plus answers to the most common questions.',
         'دوره، عضویت یا فقط یک سؤال: در واتس‌اپ به فرین پیام بده، همان روز جواب می‌دهد. جواب سؤال‌های رایج درباره‌ی اپ، عضویت Plus و Guided و باشگاه مکالمه.'] },
 };
@@ -864,7 +871,7 @@ function card(l, c, live, also) {
   const PACK = [`50 dk · haftada 2 ders: ayda ${lr(l1Month(8))} · haftada 3 ders: ayda ${lr(l1Month(12))}`, `50 min · 2 a week: ${lr(l1Month(8))} a month · 3 a week: ${lr(l1Month(12))} a month`];
   const OFF3 = [`3 ayı tek seferde öde, %20 indirim: ${lr(l1Three(8))} ya da ${lr(l1Three(12))} (ders başı ${lr(l1Cut)})`, `Pay 3 months at once, 20% off: ${lr(l1Three(8))} or ${lr(l1Three(12))} (${lr(l1Cut)} a lesson)`];
   const note = (icon, html, cls = '') => `<li${cls ? ` class="${cls}"` : ''}>${ic(icon)}<span>${html}</span></li>`;
-  const liveNotes = !live ? '' : `<ul class="lnotes">${note('cal', esc(PACK[i]))}${note('star', esc(OFF3[i]))}${note('gift', ['<b>Hediye:</b> ödemeden sonra ücretsiz bir analiz seansı (seviye tespiti, hedef belirleme, sana özel yol haritası). Paketinin dışında, ek olarak.', '<b>Free:</b> after you pay, an analysis session (level test, goal setting, your personal roadmap). Extra to your pack.'][i], 'g')}</ul>`;
+  const liveNotes = !live ? '' : `<ul class="lnotes">${note('cal', esc(PACK[i]))}${note('star', esc(OFF3[i]))}${note('chat', ['<b>Ödemeden önce:</b> WhatsApp\'ta 15–20 dakikalık ücretsiz seviye görüşmesi. Tanışırız, sana haftada 2 ders mi 3 ders mi uygun, önerimi söylerim.', '<b>Before you pay:</b> a free 15–20 minute level talk on WhatsApp video. We get to know each other and I suggest 2 or 3 lessons a week.'][i])}${note('gift', ['<b>Katılınca hediye:</b> ayrıntılı bir analiz seansı (seviye tespiti, hedef belirleme, sana özel yol haritası). Paketinin dışında, ek olarak.', '<b>Free once you join:</b> an in-depth analysis session (level test, goal setting, your personal roadmap). Extra to your pack.'][i], 'g')}</ul>`;
   const more = l === 'tr' && c.more ? `<a class="tlink more" href="${c.more[0]}">${esc(c.more[1])}</a>`
     : l === 'fa' && c.moreFa ? `<a class="tlink more" href="${c.moreFa[0]}">${esc(c.moreFa[1])}</a>` : '';
   /* 2026-11-07 (farin-seo): indexable FA course pages (/fa/<slug>.html), linked above the guide */

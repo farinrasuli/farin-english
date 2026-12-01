@@ -319,7 +319,17 @@ html[lang="fa"] .gcard3 .gk{letter-spacing:0;font-size:.8rem}
 .l1-gift .pk-price b{color:var(--green-ink)}
 .l1 .cta-row{margin-top:22px}
 .l1-reply{text-align:center;color:var(--muted);font-weight:700;font-size:.9rem;margin-top:10px}
+/* 2026-12-01: how it starts — 1 the free level talk (before paying), 2 the pack, 3 the analysis session (after paying) */
+.l1-steps{list-style:none;margin:0 0 18px;padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
+.l1-steps li{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:18px}
+.l1-steps li>b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--purple-soft);color:var(--purple-ink);font-family:var(--display);font-weight:600;font-size:1.05rem;line-height:1}
+.l1-steps li.on{background:var(--orange-soft)}
+.l1-steps li.on>b{background:var(--orange);color:var(--ink)}
+.l1-steps h3{font-size:1.12rem;line-height:1.25;margin:4px 0 4px}
+.l1-steps p{color:var(--muted);font-weight:700;font-size:.9rem;line-height:1.5}
+.l1-steps li.on p{color:var(--ink)}
 @media (max-width:960px){.l1-top{grid-template-columns:1fr}}
+@media (max-width:860px){.l1-steps{grid-template-columns:1fr;gap:4px}}
 @media (max-width:560px){.l1-langs{grid-template-columns:1fr}.l1-who{align-items:flex-start}.l1-who img{width:64px;height:64px}}
 @media (max-width:640px){nav.main a.nav-l1{display:none}}
 /* the app's two sides, English + Spanish (home app band + app page, 2026-12-01) */
