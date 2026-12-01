@@ -423,3 +423,13 @@ SERP look (WebSearch, US-located, directional only): «ایمیل یادآوری
 - Weekly rhythm: "ingilizce özel ders haftada kaç saat olmalı" (4 stems), "haftada kaç saat özel ders alınmalı", "ingilizce kursu haftada kaç gün / saat". → same guide; `/blog/ingilizce-kac-ayda-ogrenilir.html` gave these up.
 - Price: "1 saat ingilizce özel ders ücreti ne kadar (2025 / 2026)", "ingilizce özel ders saati kaç tl", "… ücreti 2026", "… saatlik ne kadar", "… fiyatları 2026 / ekşi / online / saatlik" and city variants. → stays with `/blog/online-ingilizce-ozel-ders-fiyatlari.html` (refreshed with a sourced 2026 table and a "1 saat … ücreti" FAQ). City and "ekşi" variants are not targeted.
 - No completions: "ingilizce özel ders kaç gün / kaç dakika / faydalı mı / işe yarar mı", "online ingilizce mi yüz yüze mi", "ingilizce grup dersi mi".
+
+## 2026-12-01 (farin-seo): merge of two never-indexed TR posts + two new guides
+
+Method: same Google suggest endpoint, bare stems only (Google's own completion order; `(nothing)` = no completion). Türkiye `hl=tr gl=tr`: **`loop-1201-tr-stems-2026-12.csv`**. Iran `hl=fa gl=ir`: **`loop-1201-fa-stems-2026-12.csv`**. Demand signal only, no volumes, no Keyword Planner.
+
+| Question | What autocomplete said | Decision |
+|---|---|---|
+| Refresh or merge "İngilizce öğrenirken yapılan hatalar" and "Hedefe göre İngilizce öğrenmek"? | "ingilizce öğrenirken yapılan hatalar" returns only itself; "hedefe göre ingilizce" and "ingilizce öğrenme hedefi" return nothing. "ingilizce çalışma programı" returns 10 (nasıl olmalı, haftalık, günlük, evde, sıfırdan, b1, pdf, ücretsiz); "ingilizce öğrenirken" lists "… dikkat edilmesi gerekenler" and "… ilk nereden başlanır". | Merged both into `/blog/ingilizce-ogrenme-plani-nasil-olusturulur.html` (indexed, GSC queries "ingilizce çalışma programı", "eğitim programı", "ders programı nasıl yazılır"), retitled toward "İngilizce çalışma programı". |
+| New TR guide toward a 1-to-1 page | "almanca seviye tespit sınavı" 10 (ücretsiz, goethe, online, pdf, a1, telc, b1, a2), "almanca seviye testi" 10, "almanca seviyeleri" 10 (nelerdir, …), "goethe seviye" 10 (tespit sınavı online, nasıl oluyor). Also strong: "almanca kaç ayda öğrenilir" 10. | Built `/blog/almanca-seviye-tespit-sinavi.html` → `/german.html`. "almanca kaç ayda öğrenilir" is the next German candidate. |
+| New FA guide toward the app / Plus | «تعیین سطح زبان انگلیسی» 10 (رایگان، انلاین، رایگان آنلاین، چگونه است، مبتدی, institute names). «قرارداد به انگلیسی» 10 but word-translation intent; «توصیه نامه به انگلیسی» 6 (apply/academic, not our product); «نامه استعفا به انگلیسی» only itself. | Built `/fa/blog/taeen-sath-zaban-englisi.html` → `/fa/app.html`, hreflang twin of `/blog/ingilizce-seviyemi-nasil-anlarim.html`. |
