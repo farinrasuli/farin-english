@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Puan Hesaplama: Overall Band Hesaplayıcı | FE School</title>
+<meta name="description" content="Listening, Reading, Writing ve Speaking puanını seç, IELTS overall band'ini resmî yuvarlama kuralıyla hesapla. Doğru sayısı için resmî tablo da var.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Farin">
+<meta name="fe-offer" content="ielts">
+<link rel="canonical" href="https://thefeschool.com/ielts-puan-hesaplama.html">
+<link rel="alternate" hreflang="tr" href="https://thefeschool.com/ielts-puan-hesaplama.html">
+<link rel="alternate" hreflang="fa" href="https://thefeschool.com/fa/mohasebe-nomre-ielts.html">
+<link rel="alternate" hreflang="x-default" href="https://thefeschool.com/ielts-puan-hesaplama.html">
+
+<meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1915" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon-512.png" type="image/png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FE School">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://thefeschool.com/ielts-puan-hesaplama.html">
+<meta property="og:title" content="IELTS puan hesaplama: overall band'ini hesapla">
+<meta property="og:description" content="Listening, Reading, Writing ve Speaking puanını seç, IELTS overall band'ini resmî yuvarlama kuralıyla hesapla. Doğru sayısı için resmî tablo da var.">
+<meta property="og:image" content="https://thefeschool.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IELTS puan hesaplama: overall band'ini hesapla">
+<meta name="twitter:description" content="Listening, Reading, Writing ve Speaking puanını seç, IELTS overall band'ini resmî yuvarlama kuralıyla hesapla. Doğru sayısı için resmî tablo da var.">
+<meta name="twitter:image" content="https://thefeschool.com/og-image.jpg">
+
+<!-- shell:head -->
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fredoka-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/atom+xml" title="FE School Rehber (Türkçe)" href="/blog/feed.xml">
+<link rel="stylesheet" href="/fonts/tr.css">
+<link rel="stylesheet" href="/feschool.css">
+<link rel="stylesheet" href="/article.css">
+<!-- /shell:head -->
+<style>
+  .lp h1{font-size:clamp(1.9rem,2.8vw + .9rem,3rem);line-height:1.12}
+  .lp h2{font-size:clamp(1.45rem,1.6vw + .9rem,2.1rem);line-height:1.2}
+  .lp h3{line-height:1.3}
+  .lp section{padding:clamp(36px,6vw,72px) 0}
+  .lp section.tight{padding-top:clamp(20px,3vw,36px)}
+  .narrow{max-width:820px}
+  .en{direction:ltr;unicode-bidi:isolate}
+  .crumbs{font-size:.88rem;color:var(--ink-soft);margin:0 0 14px}
+  .crumbs a{color:var(--ink-soft)}
+  .lp .lead{max-width:760px}
+  .calc{background:var(--card);border:2px solid var(--purple);border-radius:24px;padding:22px 24px;box-shadow:var(--shadow);margin:8px 0 10px}
+  .calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:640px){.calc-grid{grid-template-columns:repeat(2,1fr)}}
+  .calc label{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:.95rem}
+  .calc select,.calc input{font:inherit;font-weight:700;font-size:1.05rem;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);min-height:48px;width:100%}
+  .calc select:focus,.calc input:focus{outline:3px solid var(--purple-soft);border-color:var(--purple)}
+  .calc-out{display:block;margin-top:18px;padding:16px 18px;border-radius:18px;background:var(--sunk);font-weight:700;line-height:1.6}
+  .calc-out.done{background:var(--purple-soft)}
+  .calc-k{display:block;font-size:.9rem;color:var(--purple-ink)}
+  .calc-b{display:block;font-size:clamp(2.2rem,4vw + 1rem,3rem);line-height:1.2;color:var(--purple-ink)}
+  .calc-w{display:block;font-weight:600;color:var(--muted);font-size:.95rem}
+  .calc-raw{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+  @media (max-width:640px){.calc-raw{grid-template-columns:1fr}}
+  .calc-note{font-size:.9rem;color:var(--muted);margin:10px 0 0}
+  .lp-faq h3{font-size:1.1rem;margin:22px 0 6px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://thefeschool.com/ielts-puan-hesaplama.html#hesap",
+      "name": "IELTS puan hesaplama",
+      "url": "https://thefeschool.com/ielts-puan-hesaplama.html",
+      "description": "Listening, Reading, Writing ve Speaking puanını seç, IELTS overall band'ini resmî yuvarlama kuralıyla hesapla. Doğru sayısı için resmî tablo da var.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "tr",
+      "isAccessibleForFree": true,
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "@id": "https://thefeschool.com/#fe-school",
+        "name": "FE School",
+        "url": "https://thefeschool.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana sayfa",
+          "item": "https://thefeschool.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "IELTS hazırlık",
+          "item": "https://thefeschool.com/ielts-hazirlik.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "IELTS puan hesaplama",
+          "item": "https://thefeschool.com/ielts-puan-hesaplama.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thefeschool.com/ielts-puan-hesaplama.html#sss",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "IELTS overall puanı nasıl hesaplanır?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Listening, Reading, Writing ve Speaking puanları toplanır, 4'e bölünür ve ortalama en yakın yarım banda yuvarlanır. Ortalama .25 ile bitiyorsa bir üst yarım banda, .75 ile bitiyorsa bir üst tam banda çıkar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "IELTS ortalamam 6.25 çıkarsa puanım kaç olur?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "6.5. .25 ile biten ortalama her zaman yukarı yuvarlanır. 6.125 ise 6.0 olur, çünkü 6.0'a 6.5'ten daha yakındır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "IELTS Listening'de 30 doğru kaç band?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "IELTS'in resmî tablosuna göre Listening'de band 7 alan adaylar ortalama 40'ta 30 doğru yapıyor. Tam sayı sınav sürümünden sınav sürümüne biraz değişir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bu hesaplama resmî sonucun yerine geçer mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Resmî puanını yalnızca sınav sonuç belgen (Test Report Form) gösterir. Hesaplayıcı, bildiğin ya da tahmin ettiğin dört puandan overall'ı resmî kuralla hesaplar; deneme sınavlarında hedefini takip etmek için işine yarar."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/consent.js" defer></script>
+</head>
+<body>
+<!-- shell:header -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="13" height="12" rx="2.5"/><path d="M15.5 10l6-3.5v10l-6-3.5"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S10 8 12 8c2 0 6 1 6-1.5S14 4 12 8z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M40 6C30 12 18 20 10 38"/><path d="M8 28l2 11 10-5"/></symbol>
+  <symbol id="i-story" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></symbol>
+  <symbol id="i-mask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v6a8 8 0 0 1-16 0z"/><path d="M8.5 10h.01M15.5 10h.01M9 14.5c1.8 1.4 4.2 1.4 6 0"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a5 5 0 0 1 4.6 7l-1 2.4a2.4 2.4 0 0 1-4 .6L15 15H9l-1.6 2a2.4 2.4 0 0 1-4-.6l-1-2.4A5 5 0 0 1 7 7z"/><path d="M8 10v3M6.5 11.5h3M15.5 11h.01M17.5 12.5h.01"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M3 3l18 18"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8l8.5-4.5L20.5 8v8.5L12 21l-8.5-4.5z"/><path d="M3.5 8L12 12.5 20.5 8M12 12.5V21"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.8 6 3.8 9.5s-1.2 6.9-3.8 9.5c-2.6-2.6-3.8-6-3.8-9.5S9.4 5.1 12 2.5z"/></symbol>
+  <symbol id="i-report" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><path d="M8.5 16.5v-3M12 16.5v-6M15.5 16.5v-4.5M8.5 6.5h7"/></symbol>
+</svg>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/app-icon-128.png" alt="" width="38" height="38"><span class="wm" dir="ltr">FE<i>School</i></span></a>
+  <nav class="main" aria-label="Menü">
+    <a href="/">Kurslar</a>
+    <a href="/uygulama.html">Uygulama</a>
+    <a href="/sistem.html">Sistemimiz</a>
+    <a href="/iletisim.html">İletişim</a>
+    <a class="nav-l1" href="/#birebir">Birebir dersler</a>
+  </nav>
+  <nav class="langs" aria-label="Dil"><a href="/" hreflang="tr" lang="tr" aria-current="true">TR</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/fa/" hreflang="fa" lang="fa">فا</a></nav>
+  <a class="btn btn-orange btn-sm" data-loc="nav" href="https://farinrasuli.github.io/farin-english-app/farin-english-app.html?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=ielts-puan-hesaplama&amp;utm_content=nav" target="_blank" rel="noopener">Uygulamayı aç</a>
+</div></header>
+<!-- /shell:header -->
+<main id="main" class="article lp">
+
+  <section>
+    <div class="wrap narrow">
+      <nav class="crumbs" aria-label="Sayfa yolu"><a href="/">Ana sayfa</a> › <a href="/ielts-hazirlik.html">IELTS hazırlık</a> › <span>IELTS puan hesaplama</span></nav>
+      <p class="eyebrow">Ücretsiz araç · IELTS</p>
+      <h1>IELTS puan hesaplama: overall band'ini hesapla</h1>
+      <p class="lead">IELTS puan hesaplama kuralı kısa: dört bölümün puanı toplanır, 4'e bölünür ve ortalama en yakın yarım banda yuvarlanır. Ortalama .25 ile bitiyorsa bir üst yarım banda, .75 ile bitiyorsa bir üst tam banda çıkar. Puanlarını seç, hesabı burada gör.</p>
+      <form class="calc" id="calc" novalidate>
+        <div class="calc-grid">
+          <label><span lang="en">Listening</span><select name="l"><option value="">Seç</option><option value="9.0">9.0</option><option value="8.5">8.5</option><option value="8.0">8.0</option><option value="7.5">7.5</option><option value="7.0">7.0</option><option value="6.5">6.5</option><option value="6.0">6.0</option><option value="5.5">5.5</option><option value="5.0">5.0</option><option value="4.5">4.5</option><option value="4.0">4.0</option><option value="3.5">3.5</option><option value="3.0">3.0</option><option value="2.5">2.5</option><option value="2.0">2.0</option><option value="1.5">1.5</option><option value="1.0">1.0</option><option value="0.5">0.5</option><option value="0.0">0.0</option></select></label>
+          <label><span lang="en">Reading</span><select name="r"><option value="">Seç</option><option value="9.0">9.0</option><option value="8.5">8.5</option><option value="8.0">8.0</option><option value="7.5">7.5</option><option value="7.0">7.0</option><option value="6.5">6.5</option><option value="6.0">6.0</option><option value="5.5">5.5</option><option value="5.0">5.0</option><option value="4.5">4.5</option><option value="4.0">4.0</option><option value="3.5">3.5</option><option value="3.0">3.0</option><option value="2.5">2.5</option><option value="2.0">2.0</option><option value="1.5">1.5</option><option value="1.0">1.0</option><option value="0.5">0.5</option><option value="0.0">0.0</option></select></label>
+          <label><span lang="en">Writing</span><select name="w"><option value="">Seç</option><option value="9.0">9.0</option><option value="8.5">8.5</option><option value="8.0">8.0</option><option value="7.5">7.5</option><option value="7.0">7.0</option><option value="6.5">6.5</option><option value="6.0">6.0</option><option value="5.5">5.5</option><option value="5.0">5.0</option><option value="4.5">4.5</option><option value="4.0">4.0</option><option value="3.5">3.5</option><option value="3.0">3.0</option><option value="2.5">2.5</option><option value="2.0">2.0</option><option value="1.5">1.5</option><option value="1.0">1.0</option><option value="0.5">0.5</option><option value="0.0">0.0</option></select></label>
+          <label><span lang="en">Speaking</span><select name="s"><option value="">Seç</option><option value="9.0">9.0</option><option value="8.5">8.5</option><option value="8.0">8.0</option><option value="7.5">7.5</option><option value="7.0">7.0</option><option value="6.5">6.5</option><option value="6.0">6.0</option><option value="5.5">5.5</option><option value="5.0">5.0</option><option value="4.5">4.5</option><option value="4.0">4.0</option><option value="3.5">3.5</option><option value="3.0">3.0</option><option value="2.5">2.5</option><option value="2.0">2.0</option><option value="1.5">1.5</option><option value="1.0">1.0</option><option value="0.5">0.5</option><option value="0.0">0.0</option></select></label>
+        </div>
+        <output class="calc-out" id="calc-out" for="calc" aria-live="polite">Dört bölümün puanını seç, overall band burada görünsün.</output>
+        <noscript><p class="calc-note">Hesaplayıcı JavaScript ister. Aşağıdaki kural ve tablolar onsuz da işe yarar.</p></noscript>
+      </form>
+      <p class="calc-note">Kural <a href="https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail" target="_blank" rel="noopener">IELTS'in resmî puanlama sayfasından</a>. Bu sayfa girdiğin puanları hiçbir yere göndermez.</p>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap narrow">
+      <h2>IELTS overall puanı nasıl hesaplanır?</h2>
+      <p>Dört bölüm (Listening, Reading, Writing, Speaking) 0 ile 9 arasında, yarım puanlık adımlarla puanlanır. Overall band bu dört puanın ortalamasıdır ve en yakın yarım banda yuvarlanır. IELTS'in kendi verdiği üç örnek:</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Listening · Reading · Writing · Speaking</th><th>Ortalama</th><th>Overall</th></tr></thead>
+        <tbody>
+          <tr><td>6.5 · 6.5 · 5.0 · 7.0</td><td>6.25</td><td><strong>6.5</strong></td></tr>
+          <tr><td>4.0 · 3.5 · 4.0 · 4.0</td><td>3.875</td><td><strong>4.0</strong></td></tr>
+          <tr><td>6.5 · 6.5 · 5.5 · 6.0</td><td>6.125</td><td><strong>6.0</strong></td></tr>
+        </tbody>
+      </table></div>
+      <h3>Hangi ortalama nereye yuvarlanır?</h3>
+      <p>Her bölüm yarım puanlık olduğu için ortalama yalnızca sekiz farklı şekilde bitebilir. Aşağıdaki tablo aynı resmî kuralın bütün durumlar için yazılmış hâli (örnekler 6 ile):</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Ortalama</th><th>Overall</th><th>Neden</th></tr></thead>
+        <tbody>
+          <tr><td>6.0</td><td><strong>6.0</strong></td><td>Zaten yarım banda denk</td></tr>
+          <tr><td>6.125</td><td><strong>6.0</strong></td><td>6.0'a daha yakın</td></tr>
+          <tr><td>6.25</td><td><strong>6.5</strong></td><td>.25 her zaman yukarı</td></tr>
+          <tr><td>6.375</td><td><strong>6.5</strong></td><td>6.5'e daha yakın</td></tr>
+          <tr><td>6.5</td><td><strong>6.5</strong></td><td>Zaten yarım banda denk</td></tr>
+          <tr><td>6.625</td><td><strong>6.5</strong></td><td>6.5'e daha yakın</td></tr>
+          <tr><td>6.75</td><td><strong>7.0</strong></td><td>.75 her zaman yukarı</td></tr>
+          <tr><td>6.875</td><td><strong>7.0</strong></td><td>7.0'a daha yakın</td></tr>
+        </tbody>
+      </table></div>
+      <p>Yani tek bir bölümde yarım puan bazen overall'ı değiştirir, bazen değiştirmez. Başvurduğun yer ayrıca her bölüm için en düşük puan istiyorsa yüksek bir overall yetmez; hangi puanın neye yettiğini <a href="/blog/ielts-kac-puan-yeterli.html">IELTS puan tablosu</a> yazısında anlattım.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <h2>Listening ve Reading puan hesaplama: kaç doğru kaç band?</h2>
+      <p>Listening ve Reading'de 40'ar soru var, her doğru 1 puan. Doğru sayın bir tabloyla 0–9 bandına çevrilir. IELTS yalnızca birkaç bantta ortalama doğru sayısını yayımlıyor ve tam sayının sınav sürümüne göre biraz değiştiğini söylüyor:</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Band</th><th>Listening</th><th>Academic Reading</th><th>General Training Reading</th></tr></thead>
+        <tbody>
+          <tr><td>4</td><td>–</td><td>–</td><td>15/40</td></tr>
+          <tr><td>5</td><td>16/40</td><td>15/40</td><td>23/40</td></tr>
+          <tr><td>6</td><td>23/40</td><td>23/40</td><td>30/40</td></tr>
+          <tr><td>7</td><td>30/40</td><td>30/40</td><td>35/40</td></tr>
+          <tr><td>8</td><td>35/40</td><td>35/40</td><td>–</td></tr>
+        </tbody>
+      </table></div>
+      <form class="calc" id="raw" novalidate>
+        <div class="calc-raw">
+          <label>Bölüm<select name="sec"><option value="l">Listening</option><option value="ar">Academic Reading</option><option value="gt">General Training Reading</option></select></label>
+          <label>Doğru sayısı (40'ta)<input name="n" type="number" inputmode="numeric" min="0" max="40" step="1" placeholder="0–40"></label>
+        </div>
+        <output class="calc-out" id="raw-out" for="raw" aria-live="polite">Doğru sayını yaz, resmî tablonun neresinde olduğunu gör.</output>
+      </form>
+      <p class="calc-note">Bu, kesin bandını değil, resmî ortalamalara göre nerede durduğunu gösterir; bu noktaların arası için resmî bir tablo yayımlanmadı. General Training'de aynı band için daha çok doğru gerekir.</p>
+    </div>
+  </section>
+  <!-- offer -->
+  <section class="offer" data-loc="blog-offer-ielts"><div class="wrap">
+<div class="offer-panel">
+    <div class="r-head">
+      <div class="r-who"><span class="r-badge" style="--c:var(--g-exam)"><img src="/assets/fe/fe-books.webp" alt="" width="56" height="56" loading="lazy"></span>
+        <div><p class="eyebrow">Senin için</p><h2>IELTS ve yurt dışı<span class="dot">.</span></h2></div></div>
+      <p>Bu hedef için hazır bir kurs var.</p>
+    </div>
+    <div class="paths one">
+      <article class="path self">
+        <div class="p-top"><span class="p-ico"><svg aria-hidden="true"><use href="#i-play"/></svg></span><div><strong>Kendi hızında kurs</strong><span>Uygulamada · Plus üyeliğiyle</span></div></div>
+        <div class="course"><h3>IELTS: 10 tam sınav</h3><p class="for">Gerçek sınava yakın 10 deneme, bölüm bölüm teknik.</p>
+        <ul class="outs"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Listening, Reading, Writing, Speaking</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Her sınav 10 ders</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Kendi hızında, uygulamada</li></ul>
+        <div class="pricebox"><span class="price"><span class="inplus"><svg aria-hidden="true"><use href="#i-star"/></svg>Tam kurs Plus ile</span></span><span class="pills"><span class="pill free"><i></i>Ders 1.1 ücretsiz</span></span></div>
+        <div class="ctas"><a class="btn btn-orange" data-loc="course-ielts" href="https://farinrasuli.github.io/farin-english-app/farin-english-app.html?course=ielts&amp;lang=tr&amp;utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=ielts-puan-hesaplama&amp;utm_content=offer-panel" target="_blank" rel="noopener">Ücretsiz Ders 1.1'e başla</a><a class="tlink" data-loc="course-plus" href="/#paketler">Plus'ı gör <span aria-hidden="true">→</span></a></div><a class="tlink more" href="/ielts-hazirlik.html#ielts-kursu">IELTS kursunun detayları →</a></div>
+      </article>
+    </div>
+  </div>
+  </div></section>
+  <!-- /offer -->
+
+  <section class="tint">
+    <div class="wrap narrow">
+      <h2>Writing ve Speaking puanı nasıl verilir?</h2>
+      <p>Bu iki bölümde doğru sayısı yok: examiner dört eşit ağırlıklı kritere göre puan verir. Writing: <span lang="en">Task Achievement / Task Response</span>, <span lang="en">Coherence and Cohesion</span>, <span lang="en">Lexical Resource</span>, <span lang="en">Grammatical Range and Accuracy</span>. Speaking: <span lang="en">Fluency and Coherence</span>, <span lang="en">Lexical Resource</span>, <span lang="en">Grammatical Range and Accuracy</span>, <span lang="en">Pronunciation</span>.</p>
+      <p>Writing'de Task 2, Task 1'in iki katı ağırlık taşır. Kriterleri ve band 6 ile 7 arasındaki farkı <a href="/blog/ielts-writing-task-2-puanlama.html">IELTS Writing Task 2 puanlama</a> yazısında ayrıntılı anlattım.</p>
+      <h3>Puanını nasıl yükseltirsin?</h3>
+      <p>Overall hedefinin altındaysa önce hangi bölümün onu aşağı çektiğine bak. Zamanlı, tam bir deneme sınavı zayıf bölümü en hızlı gösterir. <a href="/ielts-hazirlik.html">IELTS hazırlık</a> kursu FE uygulamasında 10 tam sınavı bölüm bölüm çalıştırır; Ders 1.1 ücretsiz.</p>
+    </div>
+  </section>
+
+  <section class="lp-faq">
+    <div class="wrap narrow">
+      <h2>Sık sorulan sorular</h2>
+      <h3>IELTS overall puanı nasıl hesaplanır?</h3>
+      <p>Listening, Reading, Writing ve Speaking puanları toplanır, 4'e bölünür ve ortalama en yakın yarım banda yuvarlanır. Ortalama .25 ile bitiyorsa bir üst yarım banda, .75 ile bitiyorsa bir üst tam banda çıkar.</p>
+      <h3>IELTS ortalamam 6.25 çıkarsa puanım kaç olur?</h3>
+      <p>6.5. .25 ile biten ortalama her zaman yukarı yuvarlanır. 6.125 ise 6.0 olur, çünkü 6.0'a 6.5'ten daha yakındır.</p>
+      <h3>IELTS Listening'de 30 doğru kaç band?</h3>
+      <p>IELTS'in resmî tablosuna göre Listening'de band 7 alan adaylar ortalama 40'ta 30 doğru yapıyor. Tam sayı sınav sürümünden sınav sürümüne biraz değişir.</p>
+      <h3>Bu hesaplama resmî sonucun yerine geçer mi?</h3>
+      <p>Hayır. Resmî puanını yalnızca sınav sonuç belgen (Test Report Form) gösterir. Hesaplayıcı, bildiğin ya da tahmin ettiğin dört puandan overall'ı resmî kuralla hesaplar; deneme sınavlarında hedefini takip etmek için işine yarar.</p>
+      <p class="calc-note">Kaynak: <a href="https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail" target="_blank" rel="noopener">IELTS scoring in detail</a> (ielts.org, 1 Aralık 2026'da okundu).</p>
+    </div>
+  </section>
+</main>
+
+<!-- shell:footer -->
+<footer class="site"><div class="wrap">
+  <div class="f-top"><a class="logo" href="/"><img src="/assets/app-icon-128.png" alt="" width="38" height="38" loading="lazy"><span class="wm" dir="ltr">FE<i>School</i></span></a><span class="tag">Öğrenmen gerektiği için değil, gidecek bir yerin olduğu için.</span></div>
+  <div class="f-cols">
+    <div><h4>Kurslar ve dersler</h4>
+      <a href="/is-ingilizcesi.html">İş İngilizcesi</a>
+      <a href="/ielts-hazirlik.html">IELTS hazırlık</a>
+      <a href="/ielts-puan-hesaplama.html">IELTS puan hesaplama</a>
+      <a href="/english.html">Online İngilizce özel ders</a>
+      <a href="/spanish.html">İspanyolca özel ders</a>
+      <a href="/ispanyolca-ogren.html">İspanyolca öğren</a>
+      <a href="/german.html">Almanca özel ders</a></div>
+    <div><h4>FE School</h4>
+      <a href="/">Kurslar</a>
+      <a href="/uygulama.html">Uygulama</a>
+      <a href="/sistem.html">Sistemimiz</a>
+      <a href="/iletisim.html">İletişim</a>
+      <a href="/#kurs-sirket">Şirketler için</a>
+      <a href="/studio.html">Stüdyo</a></div>
+    <div><h4>Rehber</h4>
+      <a href="/blog/almanca-kac-ayda-ogrenilir.html">Almanca Kaç Ayda Öğrenilir?</a>
+      <a href="/blog/almanca-seviye-tespit-sinavi.html">Almanca Seviye Tespit Sınavı</a>
+      <a href="/blog/ingilizce-ozel-ders-mi-kurs-mu.html">İngilizce Özel Ders mi, Kurs mu?</a>
+      <a href="/blog/ingilizce-hatirlatma-maili.html">İngilizce Hatırlatma Maili Nasıl Yazılır?</a>
+      <a href="/blog/ingilizce-fiyat-teklifi.html">İngilizce Fiyat Teklifi Nasıl Yazılır?</a>
+      <a href="/blog/">Tüm rehberler</a></div>
+    <div><h4>İletişim</h4>
+      <a data-lead="contact" href="https://wa.me/905467615951?text=Merhaba%20Farin!%20%5Bielts-puan-hesaplama%20%C2%B7%20footer%5D" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.instagram.com/the_feschool/" target="_blank" rel="noopener">Instagram</a>
+      <!--email_off--><a href="mailto:farinrasuli@gmail.com">E-posta</a><!--/email_off-->
+      <a href="/gizlilik-politikasi.html">Gizlilik Politikası</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 FE School. Tüm hakları saklıdır.</span></div>
+</div></footer>
+<!-- /shell:footer -->
+<script>
+(function () {
+  var FA = false;
+  function num(x) { var s = String(x); return FA ? s.replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }).replace(/\./g, '٫') : s; }
+  function band(x) { return num(x.toFixed(1)); }
+  // official rule: nearest half band, .25 and .75 go up (= floor(avg*2 + .5) / 2)
+  function overall(avg) { return Math.floor(avg * 2 + 0.5) / 2; }
+  var f = document.getElementById('calc'), out = document.getElementById('calc-out');
+  function run() {
+    var v = ['l', 'r', 'w', 's'].map(function (k) { return f.elements[k].value; });
+    if (v.some(function (x) { return x === ''; })) { out.innerHTML = 'Dört bölümün puanını seç, overall band burada görünsün.'; out.className = 'calc-out'; return; }
+    var n = v.map(Number), sum = n[0] + n[1] + n[2] + n[3], avg = sum / 4, o = overall(avg), frac = avg - Math.floor(avg), why;
+    if (frac === 0 || frac === 0.5) why = 'Ortalama zaten yarım banda denk geliyor, yuvarlama yok.';
+    else if (frac === 0.25) why = 'Ortalama .25 ile bitiyor: bir üst yarım banda çıkar.';
+    else if (frac === 0.75) why = 'Ortalama .75 ile bitiyor: bir üst tam banda çıkar.';
+    else why = 'Ortalama en yakın yarım banda yuvarlanır.';
+    out.className = 'calc-out done';
+    out.innerHTML = '<span class="calc-k">' + 'Overall band' + '</span><b class="calc-b">' + band(o) + '</b>' +
+      '<span class="calc-w">(' + n.map(band).join(' + ') + ') ÷ ' + num(4) + ' = ' + num(avg) + '. ' + why + '</span>';
+  }
+  f.addEventListener('change', run); f.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  // raw score -> where it sits against the official average marks (indicative only)
+  var A = { l: [[5, 16], [6, 23], [7, 30], [8, 35]], ar: [[5, 15], [6, 23], [7, 30], [8, 35]], gt: [[4, 15], [5, 23], [6, 30], [7, 35]] };
+  var g = document.getElementById('raw'), rout = document.getElementById('raw-out');
+  function raw() {
+    var k = g.elements.sec.value, x = g.elements.n.value, t = A[k];
+    if (x === '' || isNaN(+x) || +x < 0 || +x > 40) { rout.innerHTML = '0 ile 40 arasında doğru sayını yaz.'; return; }
+    x = Math.round(+x); var lo = null, hi = null, eq = null;
+    for (var i = 0; i < t.length; i++) { if (t[i][1] === x) eq = t[i][0]; if (t[i][1] <= x) lo = t[i]; if (t[i][1] > x && !hi) hi = t[i]; }
+    var s;
+    if (eq !== null) s = 'Resmî tabloya göre band ' + band(eq) + ' alanlar ortalama ' + x + ' doğru yapıyor.';
+    else if (!lo) s = 'Band ' + band(hi[0]) + ' ortalamasının (' + hi[1] + ' doğru) altında.';
+    else if (!hi) s = 'Band ' + band(lo[0]) + ' ortalamasının (' + lo[1] + ' doğru) üstünde.';
+    else s = 'Band ' + band(lo[0]) + ' (' + lo[1] + ' doğru) ile band ' + band(hi[0]) + ' (' + hi[1] + ' doğru) ortalamaları arasında.';
+    rout.innerHTML = s + ' <span class="calc-w">' + 'Tam karşılığı sınav sürümüne göre biraz değişir.' + '</span>';
+  }
+  g.addEventListener('input', raw); g.addEventListener('change', raw); g.addEventListener('submit', function (e) { e.preventDefault(); raw(); });
+})();
+</script>
+</body>
+</html>

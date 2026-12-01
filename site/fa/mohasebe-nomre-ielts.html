@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاسبه نمره آیلتس: ماشین‌حساب نمره کل Overall | FE School</title>
+<meta name="description" content="نمره‌ی لیسنینگ، ریدینگ، رایتینگ و اسپیکینگ را وارد کن و نمره‌ی کل آیلتس را با قانون رسمی گرد کردن ببین. جدول رسمی جواب درست به نمره هم هست.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Farin">
+<meta name="fe-offer" content="ielts">
+<link rel="canonical" href="https://thefeschool.com/fa/mohasebe-nomre-ielts.html">
+<link rel="alternate" hreflang="fa" href="https://thefeschool.com/fa/mohasebe-nomre-ielts.html">
+<link rel="alternate" hreflang="tr" href="https://thefeschool.com/ielts-puan-hesaplama.html">
+<link rel="alternate" hreflang="x-default" href="https://thefeschool.com/ielts-puan-hesaplama.html">
+
+<meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1915" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon-512.png" type="image/png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FE School">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:url" content="https://thefeschool.com/fa/mohasebe-nomre-ielts.html">
+<meta property="og:title" content="محاسبه نمره آیلتس: نمره‌ی کل (Overall) را خودت حساب کن">
+<meta property="og:description" content="نمره‌ی لیسنینگ، ریدینگ، رایتینگ و اسپیکینگ را وارد کن و نمره‌ی کل آیلتس را با قانون رسمی گرد کردن ببین. جدول رسمی جواب درست به نمره هم هست.">
+<meta property="og:image" content="https://thefeschool.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="محاسبه نمره آیلتس: نمره‌ی کل (Overall) را خودت حساب کن">
+<meta name="twitter:description" content="نمره‌ی لیسنینگ، ریدینگ، رایتینگ و اسپیکینگ را وارد کن و نمره‌ی کل آیلتس را با قانون رسمی گرد کردن ببین. جدول رسمی جواب درست به نمره هم هست.">
+<meta name="twitter:image" content="https://thefeschool.com/og-image.jpg">
+
+<!-- shell:head -->
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/vazirmatn-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/atom+xml" title="راهنماهای FE School (فارسی)" href="/fa/blog/feed.xml">
+<link rel="stylesheet" href="/fonts/fa.css">
+<link rel="stylesheet" href="/feschool.css">
+<link rel="stylesheet" href="/article.css">
+<!-- /shell:head -->
+<style>
+  body{font-family:'Vazirmatn',system-ui,sans-serif}
+  h1,h2,h3{font-family:'Vazirmatn',system-ui,sans-serif;letter-spacing:0}
+  .lp h1{font-size:clamp(1.75rem,2.6vw + .9rem,2.9rem);line-height:1.45;font-weight:800}
+  .lp h2{font-size:clamp(1.4rem,1.6vw + .9rem,2.1rem);line-height:1.5;font-weight:800}
+  .lp h3{font-weight:700;line-height:1.6}
+  .lp section{padding:clamp(36px,6vw,72px) 0}
+  .lp section.tight{padding-top:clamp(20px,3vw,36px)}
+  .narrow{max-width:820px}
+  .en{direction:ltr;unicode-bidi:isolate}
+  .crumbs{font-size:.88rem;color:var(--ink-soft);margin:0 0 14px}
+  .crumbs a{color:var(--ink-soft)}
+  .lp .lead{max-width:760px}
+  .calc{background:var(--card);border:2px solid var(--purple);border-radius:24px;padding:22px 24px;box-shadow:var(--shadow);margin:8px 0 10px}
+  .calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:640px){.calc-grid{grid-template-columns:repeat(2,1fr)}}
+  .calc label{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:.95rem}
+  .calc select,.calc input{font:inherit;font-weight:700;font-size:1.05rem;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);min-height:48px;width:100%}
+  .calc select:focus,.calc input:focus{outline:3px solid var(--purple-soft);border-color:var(--purple)}
+  .calc-out{display:block;margin-top:18px;padding:16px 18px;border-radius:18px;background:var(--sunk);font-weight:700;line-height:1.6}
+  .calc-out.done{background:var(--purple-soft)}
+  .calc-k{display:block;font-size:.9rem;color:var(--purple-ink)}
+  .calc-b{display:block;font-size:clamp(2.2rem,4vw + 1rem,3rem);line-height:1.2;color:var(--purple-ink)}
+  .calc-w{display:block;font-weight:600;color:var(--muted);font-size:.95rem}
+  .calc-raw{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+  @media (max-width:640px){.calc-raw{grid-template-columns:1fr}}
+  .calc-note{font-size:.9rem;color:var(--muted);margin:10px 0 0}
+  .lp-faq h3{font-size:1.1rem;margin:22px 0 6px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://thefeschool.com/fa/mohasebe-nomre-ielts.html#hesap",
+      "name": "محاسبه نمره آیلتس",
+      "url": "https://thefeschool.com/fa/mohasebe-nomre-ielts.html",
+      "description": "نمره‌ی لیسنینگ، ریدینگ، رایتینگ و اسپیکینگ را وارد کن و نمره‌ی کل آیلتس را با قانون رسمی گرد کردن ببین. جدول رسمی جواب درست به نمره هم هست.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "fa",
+      "isAccessibleForFree": true,
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "@id": "https://thefeschool.com/#fe-school",
+        "name": "FE School",
+        "url": "https://thefeschool.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://thefeschool.com/fa/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "دوره‌ی آیلتس آنلاین",
+          "item": "https://thefeschool.com/fa/dore-ielts-online.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "محاسبه نمره آیلتس",
+          "item": "https://thefeschool.com/fa/mohasebe-nomre-ielts.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thefeschool.com/fa/mohasebe-nomre-ielts.html#sss",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "نمره‌ی کل آیلتس چطور محاسبه می‌شود؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نمره‌ی لیسنینگ، ریدینگ، رایتینگ و اسپیکینگ با هم جمع و بر ۴ تقسیم می‌شود و میانگین به نزدیک‌ترین نیم‌نمره گرد می‌شود. اگر میانگین به ۰٫۲۵ ختم شود به نیم‌نمره‌ی بالاتر می‌رود و اگر به ۰٫۷۵ ختم شود به نمره‌ی کامل بالاتر."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "اگر میانگینم ۶٫۲۵ شود، نمره‌ی کلم چند است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "۶٫۵. میانگینی که به ۰٫۲۵ ختم می‌شود همیشه بالا گرد می‌شود. اما ۶٫۱۲۵ می‌شود ۶، چون به ۶ نزدیک‌تر است تا به ۶٫۵."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "در لیسنینگ با ۳۰ جواب درست چه نمره‌ای می‌گیرم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "طبق جدول رسمی IELTS، داوطلبانی که در لیسنینگ نمره‌ی ۷ گرفته‌اند به‌طور میانگین ۳۰ جواب درست از ۴۰ داشته‌اند. عدد دقیق در هر نسخه‌ی آزمون کمی فرق می‌کند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "این محاسبه جای نتیجه‌ی رسمی را می‌گیرد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نه. نمره‌ی رسمی را فقط کارنامه‌ی آزمونت (Test Report Form) نشان می‌دهد. این ماشین‌حساب از چهار نمره‌ای که داری یا تخمین می‌زنی، نمره‌ی کل را با همان قانون رسمی حساب می‌کند و برای دنبال کردن پیشرفتت در آزمون‌های آزمایشی به کار می‌آید."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/consent.js" defer></script>
+</head>
+<body>
+<!-- shell:header -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="13" height="12" rx="2.5"/><path d="M15.5 10l6-3.5v10l-6-3.5"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S10 8 12 8c2 0 6 1 6-1.5S14 4 12 8z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M40 6C30 12 18 20 10 38"/><path d="M8 28l2 11 10-5"/></symbol>
+  <symbol id="i-story" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></symbol>
+  <symbol id="i-mask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v6a8 8 0 0 1-16 0z"/><path d="M8.5 10h.01M15.5 10h.01M9 14.5c1.8 1.4 4.2 1.4 6 0"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a5 5 0 0 1 4.6 7l-1 2.4a2.4 2.4 0 0 1-4 .6L15 15H9l-1.6 2a2.4 2.4 0 0 1-4-.6l-1-2.4A5 5 0 0 1 7 7z"/><path d="M8 10v3M6.5 11.5h3M15.5 11h.01M17.5 12.5h.01"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M3 3l18 18"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8l8.5-4.5L20.5 8v8.5L12 21l-8.5-4.5z"/><path d="M3.5 8L12 12.5 20.5 8M12 12.5V21"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.8 6 3.8 9.5s-1.2 6.9-3.8 9.5c-2.6-2.6-3.8-6-3.8-9.5S9.4 5.1 12 2.5z"/></symbol>
+  <symbol id="i-report" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><path d="M8.5 16.5v-3M12 16.5v-6M15.5 16.5v-4.5M8.5 6.5h7"/></symbol>
+</svg>
+<a class="skip" href="#main">رفتن به محتوا</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/fa/"><img src="/assets/app-icon-128.png" alt="" width="38" height="38"><span class="wm" dir="ltr">FE<i>School</i></span></a>
+  <nav class="main" aria-label="منو">
+    <a href="/fa/">دوره‌ها</a>
+    <a href="/fa/app.html">اپلیکیشن</a>
+    <a href="/fa/system.html">روش ما</a>
+    <a href="/fa/contact.html">تماس</a>
+  </nav>
+  <nav class="langs" aria-label="زبان"><a href="/" hreflang="tr" lang="tr">TR</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/fa/" hreflang="fa" lang="fa" aria-current="true">فا</a></nav>
+  <a class="btn btn-orange btn-sm" data-loc="nav" href="https://farinrasuli.github.io/farin-english-app/farin-english-app.html?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=fa-mohasebe-nomre-ielts&amp;utm_content=nav" target="_blank" rel="noopener">باز کردن اپ</a>
+</div></header>
+<!-- /shell:header -->
+<main id="main" class="article lp">
+
+  <section>
+    <div class="wrap narrow">
+      <nav class="crumbs" aria-label="مسیر صفحه"><a href="/fa/">خانه</a> › <a href="/fa/dore-ielts-online.html">دوره‌ی آیلتس آنلاین</a> › <span>محاسبه نمره آیلتس</span></nav>
+      <p class="eyebrow">ابزار رایگان · آیلتس</p>
+      <h1>محاسبه نمره آیلتس: نمره‌ی کل (Overall) را خودت حساب کن</h1>
+      <p class="lead">برای محاسبه نمره آیلتس، نمره‌ی چهار بخش را جمع کن و بر ۴ تقسیم کن؛ میانگین به نزدیک‌ترین نیم‌نمره گرد می‌شود. اگر به ۰٫۲۵ ختم شود به نیم‌نمره‌ی بالاتر می‌رود و اگر به ۰٫۷۵ ختم شود به نمره‌ی کامل بالاتر. نمره‌هایت را انتخاب کن تا حسابش را همین‌جا ببینی.</p>
+      <form class="calc" id="calc" novalidate>
+        <div class="calc-grid">
+          <label><span class="en">Listening</span><select name="l"><option value="">انتخاب کن</option><option value="9.0">۹٫۰</option><option value="8.5">۸٫۵</option><option value="8.0">۸٫۰</option><option value="7.5">۷٫۵</option><option value="7.0">۷٫۰</option><option value="6.5">۶٫۵</option><option value="6.0">۶٫۰</option><option value="5.5">۵٫۵</option><option value="5.0">۵٫۰</option><option value="4.5">۴٫۵</option><option value="4.0">۴٫۰</option><option value="3.5">۳٫۵</option><option value="3.0">۳٫۰</option><option value="2.5">۲٫۵</option><option value="2.0">۲٫۰</option><option value="1.5">۱٫۵</option><option value="1.0">۱٫۰</option><option value="0.5">۰٫۵</option><option value="0.0">۰٫۰</option></select></label>
+          <label><span class="en">Reading</span><select name="r"><option value="">انتخاب کن</option><option value="9.0">۹٫۰</option><option value="8.5">۸٫۵</option><option value="8.0">۸٫۰</option><option value="7.5">۷٫۵</option><option value="7.0">۷٫۰</option><option value="6.5">۶٫۵</option><option value="6.0">۶٫۰</option><option value="5.5">۵٫۵</option><option value="5.0">۵٫۰</option><option value="4.5">۴٫۵</option><option value="4.0">۴٫۰</option><option value="3.5">۳٫۵</option><option value="3.0">۳٫۰</option><option value="2.5">۲٫۵</option><option value="2.0">۲٫۰</option><option value="1.5">۱٫۵</option><option value="1.0">۱٫۰</option><option value="0.5">۰٫۵</option><option value="0.0">۰٫۰</option></select></label>
+          <label><span class="en">Writing</span><select name="w"><option value="">انتخاب کن</option><option value="9.0">۹٫۰</option><option value="8.5">۸٫۵</option><option value="8.0">۸٫۰</option><option value="7.5">۷٫۵</option><option value="7.0">۷٫۰</option><option value="6.5">۶٫۵</option><option value="6.0">۶٫۰</option><option value="5.5">۵٫۵</option><option value="5.0">۵٫۰</option><option value="4.5">۴٫۵</option><option value="4.0">۴٫۰</option><option value="3.5">۳٫۵</option><option value="3.0">۳٫۰</option><option value="2.5">۲٫۵</option><option value="2.0">۲٫۰</option><option value="1.5">۱٫۵</option><option value="1.0">۱٫۰</option><option value="0.5">۰٫۵</option><option value="0.0">۰٫۰</option></select></label>
+          <label><span class="en">Speaking</span><select name="s"><option value="">انتخاب کن</option><option value="9.0">۹٫۰</option><option value="8.5">۸٫۵</option><option value="8.0">۸٫۰</option><option value="7.5">۷٫۵</option><option value="7.0">۷٫۰</option><option value="6.5">۶٫۵</option><option value="6.0">۶٫۰</option><option value="5.5">۵٫۵</option><option value="5.0">۵٫۰</option><option value="4.5">۴٫۵</option><option value="4.0">۴٫۰</option><option value="3.5">۳٫۵</option><option value="3.0">۳٫۰</option><option value="2.5">۲٫۵</option><option value="2.0">۲٫۰</option><option value="1.5">۱٫۵</option><option value="1.0">۱٫۰</option><option value="0.5">۰٫۵</option><option value="0.0">۰٫۰</option></select></label>
+        </div>
+        <output class="calc-out" id="calc-out" for="calc" aria-live="polite">نمره‌ی هر چهار بخش را انتخاب کن تا نمره‌ی کل را ببینی.</output>
+        <noscript><p class="calc-note">ماشین‌حساب به جاوااسکریپت نیاز دارد. قانون و جدول‌های پایین بدون آن هم کار می‌کنند.</p></noscript>
+      </form>
+      <p class="calc-note">قانون محاسبه از <a href="https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail" target="_blank" rel="noopener">صفحه‌ی رسمی نمره‌دهی IELTS</a> است. هیچ داده‌ای از این صفحه جایی فرستاده نمی‌شود.</p>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap narrow">
+      <h2>نمره‌ی کل آیلتس چطور محاسبه می‌شود؟</h2>
+      <p>هر چهار بخش (لیسنینگ، ریدینگ، رایتینگ و اسپیکینگ) از ۰ تا ۹ و با فاصله‌ی نیم‌نمره نمره می‌گیرند. نمره‌ی کل (<span class="en">Overall Band Score</span>) میانگین این چهار عدد است که به نزدیک‌ترین نیم‌نمره گرد می‌شود. سه مثالی که خود IELTS آورده:</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th><span class="en">Listening · Reading · Writing · Speaking</span></th><th>میانگین</th><th>نمره‌ی کل</th></tr></thead>
+        <tbody>
+          <tr><td>۶٫۵ · ۶٫۵ · ۵ · ۷</td><td>۶٫۲۵</td><td><strong>۶٫۵</strong></td></tr>
+          <tr><td>۴ · ۳٫۵ · ۴ · ۴</td><td>۳٫۸۷۵</td><td><strong>۴</strong></td></tr>
+          <tr><td>۶٫۵ · ۶٫۵ · ۵٫۵ · ۶</td><td>۶٫۱۲۵</td><td><strong>۶</strong></td></tr>
+        </tbody>
+      </table></div>
+      <h3>هر میانگین به کجا گرد می‌شود؟</h3>
+      <p>چون هر بخش نیم‌نمره‌ای است، میانگین فقط می‌تواند به یکی از این هشت حالت ختم شود. جدول زیر همان قانون رسمی است که برای همه‌ی حالت‌ها نوشته شده (مثال‌ها با عدد ۶):</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>میانگین</th><th>نمره‌ی کل</th><th>چرا</th></tr></thead>
+        <tbody>
+          <tr><td>۶</td><td><strong>۶</strong></td><td>خودش نیم‌نمره است</td></tr>
+          <tr><td>۶٫۱۲۵</td><td><strong>۶</strong></td><td>به ۶ نزدیک‌تر است</td></tr>
+          <tr><td>۶٫۲۵</td><td><strong>۶٫۵</strong></td><td>۰٫۲۵ همیشه بالا می‌رود</td></tr>
+          <tr><td>۶٫۳۷۵</td><td><strong>۶٫۵</strong></td><td>به ۶٫۵ نزدیک‌تر است</td></tr>
+          <tr><td>۶٫۵</td><td><strong>۶٫۵</strong></td><td>خودش نیم‌نمره است</td></tr>
+          <tr><td>۶٫۶۲۵</td><td><strong>۶٫۵</strong></td><td>به ۶٫۵ نزدیک‌تر است</td></tr>
+          <tr><td>۶٫۷۵</td><td><strong>۷</strong></td><td>۰٫۷۵ همیشه بالا می‌رود</td></tr>
+          <tr><td>۶٫۸۷۵</td><td><strong>۷</strong></td><td>به ۷ نزدیک‌تر است</td></tr>
+        </tbody>
+      </table></div>
+      <p>یعنی نیم‌نمره‌ی یک بخش گاهی نمره‌ی کل را جابه‌جا می‌کند و گاهی نه. اگر مثلاً برای مهاجرت حداقل نمره در هر بخش هم شرط باشد، نمره‌ی کل بالا کافی نیست؛ <a href="/fa/blog/nomre-ielts-mohajerat.html">نمره آیلتس برای مهاجرت</a> این شرط‌ها را از منبع رسمی آورده است.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <h2>لیسنینگ و ریدینگ: چند جواب درست، چه نمره‌ای؟</h2>
+      <p>لیسنینگ و ریدینگ هر کدام ۴۰ سؤال دارند و هر جواب درست یک امتیاز است. تعداد جواب درست با یک جدول به نمره‌ی ۰ تا ۹ تبدیل می‌شود. IELTS فقط میانگین جواب‌های درست را در چند نمره منتشر کرده و می‌گوید عدد دقیق در هر نسخه‌ی آزمون کمی فرق می‌کند:</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>نمره</th><th><span class="en">Listening</span></th><th><span class="en">Academic Reading</span></th><th><span class="en">General Training Reading</span></th></tr></thead>
+        <tbody>
+          <tr><td>۴</td><td>–</td><td>–</td><td>۱۵ از ۴۰</td></tr>
+          <tr><td>۵</td><td>۱۶ از ۴۰</td><td>۱۵ از ۴۰</td><td>۲۳ از ۴۰</td></tr>
+          <tr><td>۶</td><td>۲۳ از ۴۰</td><td>۲۳ از ۴۰</td><td>۳۰ از ۴۰</td></tr>
+          <tr><td>۷</td><td>۳۰ از ۴۰</td><td>۳۰ از ۴۰</td><td>۳۵ از ۴۰</td></tr>
+          <tr><td>۸</td><td>۳۵ از ۴۰</td><td>۳۵ از ۴۰</td><td>–</td></tr>
+        </tbody>
+      </table></div>
+      <form class="calc" id="raw" novalidate>
+        <div class="calc-raw">
+          <label>بخش<select name="sec"><option value="l">Listening</option><option value="ar">Academic Reading</option><option value="gt">General Training Reading</option></select></label>
+          <label>جواب درست (از ۴۰)<input name="n" type="number" inputmode="numeric" min="0" max="40" step="1" placeholder="۰ تا ۴۰"></label>
+        </div>
+        <output class="calc-out" id="raw-out" for="raw" aria-live="polite">تعداد جواب درستت را وارد کن تا ببینی کجای جدول رسمی است.</output>
+      </form>
+      <p class="calc-note">این فقط جای تو را نسبت به میانگین‌های رسمی نشان می‌دهد، نه نمره‌ی قطعی. بین این نقطه‌ها جدولی رسمی منتشر نشده است. در جنرال برای همان نمره جواب درست بیشتری لازم است؛ فرقش را در <a href="/fa/blog/ielts-general-ya-academic.html">آیلتس جنرال یا آکادمیک</a> ببین.</p>
+    </div>
+  </section>
+  <!-- offer -->
+  <section class="offer" data-loc="blog-offer-ielts"><div class="wrap">
+<div class="offer-panel">
+    <div class="r-head">
+      <div class="r-who"><span class="r-badge" style="--c:var(--g-exam)"><img src="/assets/fe/fe-books.webp" alt="" width="56" height="56" loading="lazy"></span>
+        <div><p class="eyebrow">برای تو</p><h2>آیلتس و مهاجرت<span class="dot">.</span></h2></div></div>
+      <p>برای این هدف یک دوره‌ی آماده هست.</p>
+    </div>
+    <div class="paths one">
+      <article class="path self">
+        <div class="p-top"><span class="p-ico"><svg aria-hidden="true"><use href="#i-play"/></svg></span><div><strong>دوره با سرعت خودت</strong><span>داخل اپ · با عضویت Plus</span></div></div>
+        <div class="course"><h3>آیلتس: ۱۰ آزمون کامل</h3><p class="for">۱۰ آزمون نزدیک به آزمون واقعی، با تکنیک بخش به بخش.</p>
+        <ul class="outs"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Listening، Reading، Writing، Speaking</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>۱۰ درس برای هر آزمون</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>با سرعت خودت، داخل اپ</li></ul>
+        <div class="pricebox"><span class="price"><span class="inplus"><svg aria-hidden="true"><use href="#i-star"/></svg>دوره‌ی کامل با Plus</span></span><span class="pills"><span class="pill free"><i></i>درس ۱.۱ رایگان</span></span></div>
+        <div class="ctas"><a class="btn btn-orange" data-loc="course-ielts" href="https://farinrasuli.github.io/farin-english-app/farin-english-app.html?course=ielts&amp;lang=fa&amp;utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=fa-mohasebe-nomre-ielts&amp;utm_content=offer-panel" target="_blank" rel="noopener">شروع درس ۱.۱ رایگان</a><a class="tlink" data-loc="course-plus" href="/fa/#paketler">Plus را ببین <span aria-hidden="true">←</span></a></div><a class="tlink more" href="/fa/dore-ielts-online.html">جزئیات دوره: فصل‌ها و درس‌ها ←</a><a class="tlink more" href="/fa/blog/nameh-nevisi-ielts-general.html">راهنما: نامه‌نویسی آیلتس جنرال ←</a></div>
+      </article>
+    </div>
+  </div>
+  </div></section>
+  <!-- /offer -->
+
+  <section class="tint">
+    <div class="wrap narrow">
+      <h2>رایتینگ و اسپیکینگ چطور نمره می‌گیرند؟</h2>
+      <p>در این دو بخش جواب درست و غلط نداریم. ممتحن با چهار معیار هم‌وزن نمره می‌دهد. رایتینگ: <span class="en">Task Achievement / Task Response</span>، <span class="en">Coherence and Cohesion</span>، <span class="en">Lexical Resource</span> و <span class="en">Grammatical Range and Accuracy</span>. اسپیکینگ: <span class="en">Fluency and Coherence</span>، <span class="en">Lexical Resource</span>، <span class="en">Grammatical Range and Accuracy</span> و <span class="en">Pronunciation</span>.</p>
+      <p>در رایتینگ، تسک ۲ دو برابر تسک ۱ وزن دارد. معیارها و فرق نمره‌ی ۶ با ۷ را در <a href="/fa/blog/nomre-dehi-writing-task-2-ielts.html">نمره‌دهی رایتینگ تسک ۲ آیلتس</a> توضیح داده‌ام.</p>
+      <h3>نمره‌ات را چطور بالا ببری؟</h3>
+      <p>اگر نمره‌ی کل با نمره‌ی هدفت فاصله دارد، اول ببین کدام بخش آن را پایین کشیده. معمولاً تمرین با آزمون کامل و زمان‌دار، بخش ضعیف را زودتر نشان می‌دهد. <a href="/fa/dore-ielts-online.html">دوره آیلتس آنلاین</a> در اپ FE ده آزمون کامل دارد، بخش به بخش، و درس ۱.۱ آن رایگان است.</p>
+    </div>
+  </section>
+
+  <section class="lp-faq">
+    <div class="wrap narrow">
+      <h2>سؤال‌های رایج</h2>
+      <h3>نمره‌ی کل آیلتس چطور محاسبه می‌شود؟</h3>
+      <p>نمره‌ی لیسنینگ، ریدینگ، رایتینگ و اسپیکینگ با هم جمع و بر ۴ تقسیم می‌شود و میانگین به نزدیک‌ترین نیم‌نمره گرد می‌شود. اگر میانگین به ۰٫۲۵ ختم شود به نیم‌نمره‌ی بالاتر می‌رود و اگر به ۰٫۷۵ ختم شود به نمره‌ی کامل بالاتر.</p>
+      <h3>اگر میانگینم ۶٫۲۵ شود، نمره‌ی کلم چند است؟</h3>
+      <p>۶٫۵. میانگینی که به ۰٫۲۵ ختم می‌شود همیشه بالا گرد می‌شود. اما ۶٫۱۲۵ می‌شود ۶، چون به ۶ نزدیک‌تر است تا به ۶٫۵.</p>
+      <h3>در لیسنینگ با ۳۰ جواب درست چه نمره‌ای می‌گیرم؟</h3>
+      <p>طبق جدول رسمی IELTS، داوطلبانی که در لیسنینگ نمره‌ی ۷ گرفته‌اند به‌طور میانگین ۳۰ جواب درست از ۴۰ داشته‌اند. عدد دقیق در هر نسخه‌ی آزمون کمی فرق می‌کند.</p>
+      <h3>این محاسبه جای نتیجه‌ی رسمی را می‌گیرد؟</h3>
+      <p>نه. نمره‌ی رسمی را فقط کارنامه‌ی آزمونت (Test Report Form) نشان می‌دهد. این ماشین‌حساب از چهار نمره‌ای که داری یا تخمین می‌زنی، نمره‌ی کل را با همان قانون رسمی حساب می‌کند و برای دنبال کردن پیشرفتت در آزمون‌های آزمایشی به کار می‌آید.</p>
+      <p class="calc-note">منبع: <a href="https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail" target="_blank" rel="noopener">IELTS scoring in detail</a> (ielts.org، خوانده‌شده در ۱۰ آذر ۱۴۰۵).</p>
+    </div>
+  </section>
+</main>
+
+<!-- shell:footer -->
+<footer class="site"><div class="wrap">
+  <div class="f-top"><a class="logo" href="/fa/"><img src="/assets/app-icon-128.png" alt="" width="38" height="38" loading="lazy"><span class="wm" dir="ltr">FE<i>School</i></span></a><span class="tag">نه چون باید یاد بگیری؛ چون جایی برای رفتن داری.</span></div>
+  <div class="f-cols">
+    <div><h4>دوره‌ها و عضویت</h4>
+      <a href="/fa/dore-haye-zaban-englisi.html">همه‌ی دوره‌ها</a>
+      <a href="/fa/dore-zaban-englisi-tejari.html">انگلیسی تجاری</a>
+      <a href="/fa/dore-ielts-online.html">دوره‌ی آیلتس</a>
+      <a href="/fa/mohasebe-nomre-ielts.html">محاسبه نمره آیلتس</a>
+      <a href="/fa/amozesh-zaban-espaniyayi.html">آموزش زبان اسپانیایی</a>
+      <a href="/fa/#paketler">عضویت Plus و Guided</a>
+      <a href="/fa/#topluluk">باشگاه مکالمه‌ی پنجشنبه</a>
+      <a href="/fa/blog/">وبلاگ فارسی</a></div>
+    <div><h4>FE School</h4>
+      <a href="/fa/">دوره‌ها</a>
+      <a href="/fa/app.html">اپلیکیشن</a>
+      <a href="/fa/system.html">روش ما</a>
+      <a href="/fa/contact.html">تماس</a>
+      <a href="/fa/#kurs-sirket">برای شرکت‌ها</a>
+      <a href="/studio.html" hreflang="tr">استودیو</a></div>
+    <div><h4>راهنما</h4>
+      <a href="/fa/blog/taeen-sath-zaban-englisi.html">تعیین سطح زبان انگلیسی</a>
+      <a href="/fa/blog/tamrin-mokaleme-englisi.html">تمرین مکالمه انگلیسی در خانه</a>
+      <a href="/fa/blog/email-yadavari-peygiri-englisi.html">ایمیل یادآوری و پیگیری به انگلیسی</a>
+      <a href="/fa/blog/nameh-edari-tejari-englisi.html">نمونه نامه اداری و تجاری انگلیسی با ترجمه فارسی</a>
+      <a href="/fa/blog/pish-factor-englisi.html">پیش‌فاکتور به انگلیسی</a>
+      <a href="/fa/blog/">همه‌ی راهنماها</a></div>
+    <div><h4>تماس</h4>
+      <a data-lead="contact" href="https://wa.me/905467615951?text=%D8%B3%D9%84%D8%A7%D9%85%20%D9%81%D8%B1%DB%8C%D9%86!%20%5Bfa-mohasebe-nomre-ielts%20%C2%B7%20footer%5D" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.instagram.com/the_feschool/" target="_blank" rel="noopener">Instagram</a>
+      <!--email_off--><a href="mailto:farinrasuli@gmail.com">ایمیل</a><!--/email_off-->
+      <a href="/fa/privacy.html">سیاست حریم خصوصی</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 FE School. همه‌ی حقوق محفوظ است.</span></div>
+</div></footer>
+<!-- /shell:footer -->
+<script>
+(function () {
+  var FA = true;
+  function num(x) { var s = String(x); return FA ? s.replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }).replace(/\./g, '٫') : s; }
+  function band(x) { return num(x.toFixed(1)); }
+  // official rule: nearest half band, .25 and .75 go up (= floor(avg*2 + .5) / 2)
+  function overall(avg) { return Math.floor(avg * 2 + 0.5) / 2; }
+  var f = document.getElementById('calc'), out = document.getElementById('calc-out');
+  function run() {
+    var v = ['l', 'r', 'w', 's'].map(function (k) { return f.elements[k].value; });
+    if (v.some(function (x) { return x === ''; })) { out.innerHTML = 'نمره‌ی هر چهار بخش را انتخاب کن تا نمره‌ی کل را ببینی.'; out.className = 'calc-out'; return; }
+    var n = v.map(Number), sum = n[0] + n[1] + n[2] + n[3], avg = sum / 4, o = overall(avg), frac = avg - Math.floor(avg), why;
+    if (frac === 0 || frac === 0.5) why = 'میانگین خودش روی نیم‌نمره است، پس گرد کردن لازم نیست.';
+    else if (frac === 0.25) why = 'میانگین به ۲۵ صدم ختم می‌شود، پس به نیم‌نمره‌ی بالاتر می‌رود.';
+    else if (frac === 0.75) why = 'میانگین به ۷۵ صدم ختم می‌شود، پس به نمره‌ی کامل بالاتر می‌رود.';
+    else why = 'میانگین به نزدیک‌ترین نیم‌نمره گرد می‌شود.';
+    out.className = 'calc-out done';
+    out.innerHTML = '<span class="calc-k">' + 'نمره‌ی کل (Overall)' + '</span><b class="calc-b">' + band(o) + '</b>' +
+      '<span class="calc-w">(' + n.map(band).join(' + ') + ') ÷ ' + num(4) + ' = ' + num(avg) + '. ' + why + '</span>';
+  }
+  f.addEventListener('change', run); f.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  // raw score -> where it sits against the official average marks (indicative only)
+  var A = { l: [[5, 16], [6, 23], [7, 30], [8, 35]], ar: [[5, 15], [6, 23], [7, 30], [8, 35]], gt: [[4, 15], [5, 23], [6, 30], [7, 35]] };
+  var g = document.getElementById('raw'), rout = document.getElementById('raw-out');
+  function raw() {
+    var k = g.elements.sec.value, x = g.elements.n.value, t = A[k];
+    if (x === '' || isNaN(+x) || +x < 0 || +x > 40) { rout.innerHTML = 'تعداد جواب درست را بین ۰ تا ۴۰ وارد کن.'; return; }
+    x = Math.round(+x); var lo = null, hi = null, eq = null;
+    for (var i = 0; i < t.length; i++) { if (t[i][1] === x) eq = t[i][0]; if (t[i][1] <= x) lo = t[i]; if (t[i][1] > x && !hi) hi = t[i]; }
+    var s;
+    if (eq !== null) s = 'طبق جدول رسمی، داوطلبانی که نمره‌ی ' + band(eq) + ' گرفته‌اند به‌طور میانگین ' + num(x) + ' جواب درست داشته‌اند.';
+    else if (!lo) s = 'کمتر از میانگین نمره‌ی ' + band(hi[0]) + ' (' + num(hi[1]) + ' جواب درست).';
+    else if (!hi) s = 'بالاتر از میانگین نمره‌ی ' + band(lo[0]) + ' (' + num(lo[1]) + ' جواب درست).';
+    else s = 'بین میانگین نمره‌ی ' + band(lo[0]) + ' (' + num(lo[1]) + ') و نمره‌ی ' + band(hi[0]) + ' (' + num(hi[1]) + ').';
+    rout.innerHTML = s + ' <span class="calc-w">' + 'نمره‌ی دقیق در هر نسخه‌ی آزمون کمی فرق می‌کند.' + '</span>';
+  }
+  g.addEventListener('input', raw); g.addEventListener('change', raw); g.addEventListener('submit', function (e) { e.preventDefault(); raw(); });
+})();
+</script>
+</body>
+</html>
