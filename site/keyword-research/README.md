@@ -414,3 +414,12 @@ Method: same Google suggest endpoint (`client=firefox`, `hl=fa gl=ir`). 83 bare 
 Facts come only from official pages opened on 2026-11-13: GOV.UK "Late commercial payments: charging interest and debt recovery" (B2B payment late 30 days after the customer gets the invoice or after delivery, if later, when no date was agreed) and "Interest on late commercial payments" (8% plus the Bank of England base rate; send a new invoice if you decide to add interest); Your Europe "B2B late payments" (last checked 05/08/2026 on the page: interest automatically payable 30 calendar days after the client receives the invoice when the contract sets no period; flat EUR 40 or equivalent per late invoice). Grammar notes match the app's bus-27 / bus-2 grammar points.
 
 SERP look (WebSearch, US-located, directional only): «ایمیل یادآوری به انگلیسی نمونه» and «ایمیل پیگیری به انگلیسی» returned only English-language pages (Benchmark Email, Pipedrive, ClickUp, Yesware, Moosend, Grammarly, Talaera, Break Into English, Mailsuite, Prospeo), no Persian page with Persian translations and Persian-speaker mistakes. Not confirmed on a real Google IR SERP, where Persian blogs may compete.
+
+## TR price guide refresh + "özel ders mi kurs mu" guide, Türkiye autocomplete (2026-12-01, farin-seo)
+
+`ozel-ders-kurs-2026-12.csv` (29 stems, hl=tr gl=tr, columns stem / position / suggestion). Demand signal only, no volumes.
+
+- Format decision: "ingilizce özel ders mi kurs mu", "ingilizce kurs mu özel ders mi", "ingilizce öğrenmek için kurs mu özel ders mi" and "özel ders mi kurs mu" each come back from 2–5 stems; "online ingilizce kursu mu yüz yüze mi" and "ingilizce kursu işe yarıyor mu" from "ingilizce kursu mu". → new guide `/blog/ingilizce-ozel-ders-mi-kurs-mu.html` (SEO-STRATEGY §2y).
+- Weekly rhythm: "ingilizce özel ders haftada kaç saat olmalı" (4 stems), "haftada kaç saat özel ders alınmalı", "ingilizce kursu haftada kaç gün / saat". → same guide; `/blog/ingilizce-kac-ayda-ogrenilir.html` gave these up.
+- Price: "1 saat ingilizce özel ders ücreti ne kadar (2025 / 2026)", "ingilizce özel ders saati kaç tl", "… ücreti 2026", "… saatlik ne kadar", "… fiyatları 2026 / ekşi / online / saatlik" and city variants. → stays with `/blog/online-ingilizce-ozel-ders-fiyatlari.html` (refreshed with a sourced 2026 table and a "1 saat … ücreti" FAQ). City and "ekşi" variants are not targeted.
+- No completions: "ingilizce özel ders kaç gün / kaç dakika / faydalı mı / işe yarar mı", "online ingilizce mi yüz yüze mi", "ingilizce grup dersi mi".
