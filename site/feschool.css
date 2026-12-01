@@ -716,3 +716,17 @@ html[lang="fa"] .gcard3 .gk{letter-spacing:0;font-size:.8rem}
 .sides-note{color:var(--muted);font-weight:600;font-size:.86rem;line-height:1.55}
 #nasil~.sides,.wrap>.sides{max-width:760px;margin:22px auto 0}
 @media (max-width:420px){.sides-btns{grid-template-columns:1fr}}
+
+/* desktop QR beside the main 1-to-1 WhatsApp button (farin-seo 2026-12-01, PLAN §4.4; drawn by site-src/wa-qr.mjs).
+   About half of Turkish visits are desktop, where wa.me opens WhatsApp Web; the QR opens the same chat on the phone.
+   Hidden on touch screens and narrow windows: there the button already opens WhatsApp. */
+.wa-qr{display:none}
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
+  .wa-qr{display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:10px 10px 8px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);color:var(--muted)}
+  .wa-qr-code{display:block;width:128px;height:128px}
+  .wa-qr span{max-width:132px;font-size:.74rem;font-weight:800;line-height:1.25;text-align:center}
+  .l1-cta{display:flex;align-items:center;justify-content:center;gap:24px}
+  .v-talk.has-qr{grid-template-columns:minmax(0,1fr) auto auto}
+}
+/* "Bir ders nasıl geçer?" on the language pages: six equal steps, none highlighted */
+#bir-ders .v-club>div:nth-child(2){box-shadow:inset 0 0 0 2px var(--surface-border),0 6px 0 var(--surface-border)}

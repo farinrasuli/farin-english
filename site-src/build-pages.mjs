@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tagAppLinks } from './utm-links.mjs';   /* 2026-12-01: UTM tags on every app link (page slug + button location) */
+import { waQr } from './wa-qr.mjs';   /* 2026-12-01 (farin-seo): desktop QR beside the 1-to-1 level-talk button, same text tagged [home-tr · qr] */
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(HERE, '../site');
@@ -453,6 +454,8 @@ const L1S = {
   note: [`Fiyat İngilizce, İspanyolca ve Almanca için aynı. Ödeme ve saatler WhatsApp'ta netleşir; otomatik yenileme yok.`,
     `The price is the same for English, Spanish and German. Payment and times are agreed on WhatsApp; nothing renews automatically.`],
   cta: ['Ücretsiz seviye görüşmesi ayarla', 'Book a free level talk'],
+  /* the desktop QR beside the button (wa-qr.mjs): a shorter text keeps the code coarse enough to scan off a laptop screen */
+  qr: ['Merhaba Farin! Ücretsiz seviye görüşmesi istiyorum.', "Hi Farin! I'd like a free level talk."],
   wa: ['Merhaba Farin! Birebir ders için ücretsiz seviye görüşmesi ayarlamak istiyorum (İngilizce / İspanyolca / Almanca).', 'Hi Farin! I\'d like to book a free level talk for 1-to-1 lessons (English / Spanish / German).'],
 };
 function liveBand(l) {
@@ -484,7 +487,7 @@ function liveBand(l) {
   </div>
   ${off3Box(l, true)}
   <p class="pk-note">${L1S.note[i]}</p>
-  <div class="cta-row"><a class="btn btn-orange" data-lead="private" data-loc="home-1to1" href="${WA(L1S.wa[i])}" ${ext}>${L1S.cta[i]} <span aria-hidden="true">→</span></a></div>
+  <div class="cta-row l1-cta"><a class="btn btn-orange" data-lead="private" data-loc="home-1to1" href="${WA(L1S.wa[i])}" ${ext}>${L1S.cta[i]} <span aria-hidden="true">→</span></a>${waQr(L1S.qr[i], l === 'tr' ? 'home-tr' : 'home-en', l)}</div>
   <p class="l1-reply">${L1S.reply[i]}</p>
 </div></section>
 `;

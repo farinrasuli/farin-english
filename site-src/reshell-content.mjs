@@ -108,6 +108,16 @@ for (const rel of files) {
     // the homepage panel links to its sibling panels with in-page anchors (#kurs-mulakat); on a post those must point at the homepage
     panel = panel.replace(/href="#(kurs-[a-z]+)"/g, `href="${lang === 'fa' ? '/fa/' : '/'}#$1"`);
     panel = panel.replace(new RegExp(`<a class="tlink more" href="${pagePath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}">[^<]*</a>`), ''); // no self-link
+    // 2026-12-01 (farin-seo, PLAN §4.4): Turkish business guides are read by working professionals at work, so their
+    // "İş ve kariyer" panel leads with the 1-to-1 card (Birebir İş İngilizcesi) and a line about their own mail or meeting;
+    // the self-paced course with the free Ders 1.1 stays as the second, low-commitment path. Still one panel at the end.
+    if (g === 'is' && lang === 'tr' && /^\/blog\//.test(pagePath)) {
+      const self = panel.match(/<article class="path self">[\s\S]*?<\/article>/), live = panel.match(/<article class="path live">[\s\S]*?<\/article>/);
+      if (self && live && self.index < live.index) {
+        const liveLed = live[0].replace(/(<p class="for">)[^<]*(<\/p>)/, '$1Önemli bir maili ya da toplantıyı birlikte hazırlayalım.$2');
+        panel = panel.slice(0, self.index) + liveLed + panel.slice(self.index + self[0].length, live.index) + self[0] + panel.slice(live.index + live[0].length);
+      }
+    }
     const offer = `\n  <!-- offer -->\n  <section class="offer" data-loc="blog-offer-${g}"><div class="wrap">\n${panel}\n  </div></section>\n  <!-- /offer -->`;
     const mainEnd = h.indexOf('</main>');
     const tint = h.lastIndexOf('<section class="tint">', mainEnd);
