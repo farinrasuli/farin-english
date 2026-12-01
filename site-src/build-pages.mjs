@@ -684,6 +684,13 @@ const META = {
 const ICONS = fs.readFileSync(path.join(HERE, 'icons.svg'), 'utf8').trim();
 const ic = (id, cls = '') => `<svg${cls ? ` class="${cls}"` : ''} aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
+/* 2026-12-01 (farin-seo, Trello xsjbUJay): Atom feed autodiscovery for the guides (built by Claude/tools/seo-audit/build-feeds.mjs,
+   pinged to the WebSub hub by indexnow.mjs). It sits inside the block reshell-content.mjs copies, so every TR / FA content page
+   (guides, /blog/, course pages) carries its language's feed too. EN has no guides, so no feed. */
+const FEED = {
+  tr: '<link rel="alternate" type="application/atom+xml" title="FE School Rehber (Türkçe)" href="/blog/feed.xml">\n',
+  fa: '<link rel="alternate" type="application/atom+xml" title="راهنماهای FE School (فارسی)" href="/fa/blog/feed.xml">\n',
+};
 function head(l, page) {
   const L = LANGS[l], i = L.i, m = META[page];
   const canon = ORIGIN + url(l, page);
@@ -729,7 +736,7 @@ ${ogAlt}
 <meta name="twitter:image" content="${ORIGIN}/og-image.jpg">
 <script>document.documentElement.classList.add('js')</script>
 ${fontPreload}
-<link rel="stylesheet" href="${fonts}">
+${FEED[l] || ''}<link rel="stylesheet" href="${fonts}">
 <link rel="stylesheet" href="/feschool.css">
 <script type="application/ld+json">
 ${JSON.stringify(schema(l, page), null, 1)}

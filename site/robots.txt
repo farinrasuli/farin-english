@@ -10,3 +10,6 @@ Disallow: /site-src/
 Disallow: /cdn-cgi/l/
 
 Sitemap: https://thefeschool.com/sitemap.xml
+# Atom feeds of the Turkish and Persian guides (2026-12-01): Google reads Atom feeds as sitemaps; new guides are announced to the WebSub hub they declare.
+Sitemap: https://thefeschool.com/blog/feed.xml
+Sitemap: https://thefeschool.com/fa/blog/feed.xml
