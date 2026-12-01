@@ -501,7 +501,9 @@ Pillar anchors (one per guide, in the body, mostly by renaming an existing link)
 
 **Measure on 2027-01-05** with the same pull (28 days 12-08..01-04): per term, impressions and position on its target page. First movement, if any, is expected on the two calculators and the FA Spanish page (their page 1 is articles); for the marketplace / app-store terms expect little in five weeks.
 
-**Next:** FA pillar guide «یادگیری زبان انگلیسی در خانه از صفر» → `/fa/app.html`; an answer-first "İş İngilizcesi nedir?" block on `/is-ingilizcesi.html`; the level test once Farin decides.
+`/is-ingilizcesi.html` also got an answer-first FAQ "İş İngilizcesi nedir, genel İngilizceden farkı ne?" (visible + FAQPage; the commit after 398874c3), since page 1 for "iş ingilizcesi" is mostly "nedir" articles.
+
+**Next:** FA pillar guide «یادگیری زبان انگلیسی در خانه از صفر» → `/fa/app.html`; the level test once Farin decides.
 
 ## 3. Page architecture decision
 
