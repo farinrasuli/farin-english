@@ -187,6 +187,17 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;text-wrap:b
 .sticky .btn{box-shadow:0 12px 30px -8px rgba(18,140,64,.7)}
 @media (max-width:759px){.sticky{display:block}}
 @media (max-width:360px){.paths{grid-template-columns:1fr}.perks{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}}
+/* 2026-12-01: the 3-months-at-once offer as an orange callout (copy of feschool.css .off3 / .off3.sm) */
+.off3{display:flex;gap:12px;align-items:center;background:var(--orange-soft);border:1.5px solid #FFD8A3;border-radius:16px;padding:10px 12px;color:var(--ink);margin:0 0 14px}
+.off3-badge{flex:none;width:50px;height:50px;border-radius:50%;background:var(--orange);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--display);line-height:1;box-shadow:0 3px 0 #E8790A}
+.off3-badge b{font-weight:600;font-size:.98rem}
+.off3-badge small{font-weight:600;font-size:.62rem;margin-top:3px}
+.off3-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.off3-h{display:block;font-family:var(--display);font-weight:600;font-size:.95rem;line-height:1.2}
+.off3-sum{display:flex;flex-wrap:wrap;gap:6px}
+.off3-sum span{display:inline-flex;align-items:baseline;gap:7px;background:var(--card);border-radius:12px;padding:5px 10px;font-size:.78rem;font-weight:800;line-height:1.3;color:var(--muted)}
+.off3-sum b{font-family:var(--display);font-weight:600;font-size:1.15rem;color:var(--ink)}
+.off3-per{display:block;font-size:.84rem;font-weight:800;line-height:1.35;color:var(--orange-ink)}
 </style>
 </head>
 <body>
@@ -233,7 +244,8 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;text-wrap:b
         <header><div><h3>Macera</h3><p>8 ders / ay · haftada iki</p></div><span class="badge">En popüler</span></header>
         <div class="pk-body">
           <span class="tag">“Konuşmaktan çekinme devri bitti.”</span>
-          <div class="price"><b>₺7.600</b><span>/ ay · 8 ders (ders başı ₺950)</span><em>3 ay tek ödeme: ₺18.240 (%20 indirim)</em></div>
+          <div class="price"><b>₺7.600</b><span>/ ay · 8 ders (ders başı ₺950)</span></div>
+          <div class="off3 sm"><span class="off3-badge"><b>%20</b><small>indirim</small></span><div class="off3-txt"><span class="off3-h">3 ayı tek seferde öde</span><span class="off3-sum"><span>3 ay <b>₺18.240</b></span></span><span class="off3-per">Ders başı ₺760'a düşer.</span></div></div>
           <p class="lh">Bu pakette</p>
           <ul class="ticks"><li>Haftada 2 konuşma: donmadan cevap vermeye alışırsın</li><li>Mülakat, seyahat ya da sunum: bir hedefe baştan sona hazırlık</li><li>10 derslik program bitince kişisel Kurs Raporun</li></ul>
           <a class="btn wa" data-msg="Merhaba Farin! Macera paketi (ayda 8 ders) ile başlamak istiyorum. [dersler · online]" href="https://wa.me/905467615951">Macera'yı seçiyorum →</a>
@@ -243,7 +255,8 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;text-wrap:b
         <header><div><h3>Kahraman Yolculuğu</h3><p>12 ders / ay · haftada üç</p></div><span class="badge">En hızlı yol</span></header>
         <div class="pk-body">
           <span class="tag">“Hedefin büyükse, temponu büyüt.”</span>
-          <div class="price"><b>₺11.400</b><span>/ ay · 12 ders (ders başı ₺950)</span><em>3 ay tek ödeme: ₺27.360 (%20 indirim)</em></div>
+          <div class="price"><b>₺11.400</b><span>/ ay · 12 ders (ders başı ₺950)</span></div>
+          <div class="off3 sm"><span class="off3-badge"><b>%20</b><small>indirim</small></span><div class="off3-txt"><span class="off3-h">3 ayı tek seferde öde</span><span class="off3-sum"><span>3 ay <b>₺27.360</b></span></span><span class="off3-per">Ders başı ₺760'a düşer.</span></div></div>
           <p class="lh">Bu pakette</p>
           <ul class="ticks"><li>Taşınma, vize ya da iş başvurusu tarihine en kısa yol</li><li>Haftada 3 ders: konu soğumadan sonrakine geçersin</li><li>En hızlı tempo + seviye sınavı</li></ul>
           <a class="btn soft" data-msg="Merhaba Farin! Kahraman Yolculuğu paketi (ayda 12 ders) hakkında bilgi almak istiyorum. [dersler · online]" href="https://wa.me/905467615951">Kahraman'ı seçiyorum →</a>

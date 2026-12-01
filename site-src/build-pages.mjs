@@ -448,8 +448,9 @@ const L1S = {
   pF: [[['Haftada iki konuşma: donmadan cevap vermeye alışırsın', 'Speaking twice a week: you get used to answering without freezing'], ['Mülakat, seyahat ya da sunum: bir hedefe baştan sona hazırlık', 'An interview, a trip or a talk: one goal, prepared from start to finish']],
     [['Taşınma, yeni iş ya da önemli bir toplantı: tarihi yakın hedefler için', 'For a goal with a close date: a move, a new job, a big meeting'], ['Konu soğumadan bir sonrakine geçersin', 'You move on before the last topic goes cold']]],
   month: ['/ ay', '/ month'],
-  note: [`Tek indirim: 3 ayı tek seferde ödersen %20, yani ders başı ${lira('tr', l1Cut)}. Fiyat İngilizce, İspanyolca ve Almanca için aynı. Ödeme ve saatler WhatsApp'ta netleşir; otomatik yenileme yok.`,
-    `The only discount: pay 3 months at once and get 20% off, ${lira('en', l1Cut)} a lesson. The price is the same for English, Spanish and German. Payment and times are agreed on WhatsApp; nothing renews automatically.`],
+  /* the 3-months-at-once offer itself sits in the orange off3Box() above this note (Farin 2026-12-01: "should be more viewable in an orange or golden part") */
+  note: [`Fiyat İngilizce, İspanyolca ve Almanca için aynı. Ödeme ve saatler WhatsApp'ta netleşir; otomatik yenileme yok.`,
+    `The price is the same for English, Spanish and German. Payment and times are agreed on WhatsApp; nothing renews automatically.`],
   cta: ['Ücretsiz seviye görüşmesi ayarla', 'Book a free level talk'],
   wa: ['Merhaba Farin! Birebir ders için ücretsiz seviye görüşmesi ayarlamak istiyorum (İngilizce / İspanyolca / Almanca).', 'Hi Farin! I\'d like to book a free level talk for 1-to-1 lessons (English / Spanish / German).'],
 };
@@ -480,11 +481,25 @@ function liveBand(l) {
     ${pack(8, 0)}
     ${pack(12, 1)}
   </div>
+  ${off3Box(l, true)}
   <p class="pk-note">${L1S.note[i]}</p>
   <div class="cta-row"><a class="btn btn-orange" data-lead="private" data-loc="home-1to1" href="${WA(L1S.wa[i])}" ${ext}>${L1S.cta[i]} <span aria-hidden="true">→</span></a></div>
   <p class="l1-reply">${L1S.reply[i]}</p>
 </div></section>
 `;
+}
+
+/* The one discount, 3 months paid at once (-20%), as an orange callout: an orange "%20 indirim" disc, the line, both 3-month totals in bold
+   and the per-lesson price (Farin 2026-12-01: "this part should be more viewable in an orange or golden part"). Same look as the WhatsApp
+   class cards (business/farin-monetization/whatsapp-cards-2026-12-01). wide = the home #birebir band; otherwise the 1-to-1 course cards
+   (home goal panels + every guide's end panel via reshell). The hand pages (english/spanish/german, is-ingilizcesi, /dersler/) use the same markup. */
+function off3Box(l, wide) {
+  const i = LANGS[l].i, lr = n => lira(l, n);
+  const badge = [['%20', 'indirim'], ['20%', 'off']][i];
+  const h = wide ? ['3 ayı tek seferde öde, %20 indirim al.', 'Pay 3 months at once, get 20% off.'][i] : ['3 ayı tek seferde öde', 'Pay 3 months at once'][i];
+  const sums = [[`Haftada 2 · 3 ay`, `2 a week · 3 months`], [`Haftada 3 · 3 ay`, `3 a week · 3 months`]].map((t, k) => `<span>${t[i]} <b>${lr(l1Three(k ? 12 : 8))}</b></span>`).join('');
+  const per = [`Ders başı ${lr(l1Cut)}'a düşer.`, `That is ${lr(l1Cut)} a lesson.`][i];
+  return `<div class="off3${wide ? ' wide' : ''}"><span class="off3-badge"><b>${badge[0]}</b><small>${badge[1]}</small></span><div class="off3-txt"><span class="off3-h">${h}</span><span class="off3-sum">${sums}</span><span class="off3-per">${per}</span></div></div>`;
 }
 
 /* the app's features grid (home: 8, app page: all) */
@@ -869,9 +884,9 @@ function card(l, c, live, also) {
   const price = live ? LIVE_PRICE[i] : (c.price ? c.price[i] : `<span class="inplus">${ic('star')}${esc(S2.fullPlus[i])}</span>`);
   const lr = n => lira(l, n);
   const PACK = [`50 dk · haftada 2 ders: ayda ${lr(l1Month(8))} · haftada 3 ders: ayda ${lr(l1Month(12))}`, `50 min · 2 a week: ${lr(l1Month(8))} a month · 3 a week: ${lr(l1Month(12))} a month`];
-  const OFF3 = [`3 ayı tek seferde öde, %20 indirim: ${lr(l1Three(8))} ya da ${lr(l1Three(12))} (ders başı ${lr(l1Cut)})`, `Pay 3 months at once, 20% off: ${lr(l1Three(8))} or ${lr(l1Three(12))} (${lr(l1Cut)} a lesson)`];
   const note = (icon, html, cls = '') => `<li${cls ? ` class="${cls}"` : ''}>${ic(icon)}<span>${html}</span></li>`;
-  const liveNotes = !live ? '' : `<ul class="lnotes">${note('cal', esc(PACK[i]))}${note('star', esc(OFF3[i]))}${note('chat', ['<b>Ödemeden önce:</b> WhatsApp\'ta 15–20 dakikalık ücretsiz seviye görüşmesi. Tanışırız, sana haftada 2 ders mi 3 ders mi uygun, önerimi söylerim.', '<b>Before you pay:</b> a free 15–20 minute level talk on WhatsApp video. We get to know each other and I suggest 2 or 3 lessons a week.'][i])}${note('gift', ['<b>Katılınca hediye:</b> ayrıntılı bir analiz seansı (seviye tespiti, hedef belirleme, sana özel yol haritası). Paketinin dışında, ek olarak.', '<b>Free once you join:</b> an in-depth analysis session (level test, goal setting, your personal roadmap). Extra to your pack.'][i], 'g')}</ul>`;
+  /* 2026-12-01: the 3-month offer left the notes list for the orange off3Box() callout */
+  const liveNotes = !live ? '' : `<ul class="lnotes">${note('cal', esc(PACK[i]))}</ul>${off3Box(l)}<ul class="lnotes">${note('chat', ['<b>Ödemeden önce:</b> WhatsApp\'ta 15–20 dakikalık ücretsiz seviye görüşmesi. Tanışırız, sana haftada 2 ders mi 3 ders mi uygun, önerimi söylerim.', '<b>Before you pay:</b> a free 15–20 minute level talk on WhatsApp video. We get to know each other and I suggest 2 or 3 lessons a week.'][i])}${note('gift', ['<b>Katılınca hediye:</b> ayrıntılı bir analiz seansı (seviye tespiti, hedef belirleme, sana özel yol haritası). Paketinin dışında, ek olarak.', '<b>Free once you join:</b> an in-depth analysis session (level test, goal setting, your personal roadmap). Extra to your pack.'][i], 'g')}</ul>`;
   const more = l === 'tr' && c.more ? `<a class="tlink more" href="${c.more[0]}">${esc(c.more[1])}</a>`
     : l === 'fa' && c.moreFa ? `<a class="tlink more" href="${c.moreFa[0]}">${esc(c.moreFa[1])}</a>` : '';
   /* 2026-11-07 (farin-seo): indexable FA course pages (/fa/<slug>.html), linked above the guide */
