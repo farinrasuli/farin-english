@@ -21,14 +21,20 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 
 export const waUrl = (text, tag) => `https://wa.me/${WAN}?text=${encodeURIComponent(`${text} [${tag} · qr]`)}`;
 
-/* one <path> of dark modules, 4-module quiet zone, crisp edges */
+/* one <path> of dark modules (a rectangle per horizontal run), 4-module quiet zone, crisp edges */
 export function qrSvg(data, { px = 128, label = 'WhatsApp QR' } = {}) {
   const q = qrcode(0, 'L');
   q.addData(data, 'Byte');
   q.make();
   const n = q.getModuleCount(), m = 4, size = n + 2 * m;
   let d = '';
-  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c + m} ${r + m}h1v1h-1z`;
+  // 2026-12-01 (speed pass): one rectangle per horizontal run of dark modules instead of one per module; same pixels,
+  // about half the bytes (the QR was ~14 KB of every page that carries one).
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    if (!q.isDark(r, c)) continue;
+    let k = c; while (k + 1 < n && q.isDark(r, k + 1)) k++;
+    const w = k - c + 1; d += `M${c + m} ${r + m}h${w}v1h-${w}z`; c = k;
+  }
   return `<svg class="wa-qr-code" width="${px}" height="${px}" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" role="img" aria-label="${esc(label)}"><rect width="${size}" height="${size}" fill="#fff"/><path fill="#1f1a2e" d="${d}"/></svg>`;
 }
 

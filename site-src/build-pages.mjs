@@ -798,7 +798,7 @@ function header(l, page) {
 ${ICONS}
 <a class="skip" href="#main">${S.skip[i]}</a>
 <header class="site"><div class="wrap">
-  <a class="logo" href="${url(l, 'home')}" aria-label="FE School"><img src="/assets/app-icon-128.png" alt="" width="38" height="38"><span class="wm" dir="ltr">FE<i>School</i></span></a>
+  <a class="logo" href="${url(l, 'home')}"><img src="/assets/app-icon-128.png" alt="" width="38" height="38"><span class="wm" dir="ltr">FE<i>School</i></span></a>
   <nav class="main" aria-label="${S.menu[i]}">
     ${nav}
   </nav>
@@ -843,7 +843,7 @@ function footer(l) {
       <a href="/${l === 'fa' ? 'fa/' : ''}blog/">${S.gAll[i]}</a></div>` : '';
   return `</main>
 <footer class="site"><div class="wrap">
-  <div class="f-top"><a class="logo" href="${url(l, 'home')}" aria-label="FE School"><img src="/assets/app-icon-128.png" alt="" width="38" height="38" loading="lazy"><span class="wm" dir="ltr">FE<i>School</i></span></a><span class="tag">${S.tag[i]}</span></div>
+  <div class="f-top"><a class="logo" href="${url(l, 'home')}"><img src="/assets/app-icon-128.png" alt="" width="38" height="38" loading="lazy"><span class="wm" dir="ltr">FE<i>School</i></span></a><span class="tag">${S.tag[i]}</span></div>
   <div class="f-cols">
     ${l === 'fa' ? `<div><h4>${S.fcCourses[i]}</h4>
       <a href="/fa/dore-haye-zaban-englisi.html">همه‌ی دوره‌ها</a>
