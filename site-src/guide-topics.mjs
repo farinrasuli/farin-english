@@ -20,7 +20,7 @@ export const HUBS = {
         slugs: ['ingilizce-konusma-pratigi-nasil-yapilir', 'ingilizce-konusma-korkusu', 'ingilizce-dusunmek-nasil-olur', 'ingilizce-ogrenme-plani-nasil-olusturulur', 'ingilizce-kac-ayda-ogrenilir', 'ingilizce-seviyemi-nasil-anlarim', 'ingilizce-ogrenmek-icin-hangi-uygulama', 'ingilizce-ozel-ders-mi-kurs-mu', 'online-ingilizce-ozel-ders-fiyatlari'] },
       { id: 'almanca-ve-ispanyolca', pose: 'explorer', title: 'Almanca ve İspanyolca',
         intro: 'Almanca öğrenenler için seviye ve süre rehberleri. Birebir dersler: <a href="/german.html">online Almanca özel ders</a> ve <a href="/spanish.html">online İspanyolca özel ders</a>.',
-        slugs: ['almanca-seviye-tespit-sinavi'] },
+        slugs: ['almanca-seviye-tespit-sinavi', 'almanca-kac-ayda-ogrenilir'] },
     ],
   },
   fa: {
@@ -34,7 +34,7 @@ export const HUBS = {
         slugs: ['ielts-general-ya-academic', 'nomre-ielts-mohajerat', 'nomre-dehi-writing-task-2-ielts', 'nameh-nevisi-ielts-general', 'soalat-speaking-ielts'] },
       { id: 'yadgiri', pose: 'cheer', title: 'یادگیری',
         intro: 'سطحت را پیدا کن، ببین یادگیری چقدر طول می‌کشد و هر روز مکالمه تمرین کن. نقشه‌ی راه رایگانت در <a href="/fa/app.html">اپ FE</a> ساخته می‌شود.',
-        slugs: ['taeen-sath-zaban-englisi', 'zaman-yadgiri-zaban-englisi'] },
+        slugs: ['taeen-sath-zaban-englisi', 'zaman-yadgiri-zaban-englisi', 'tamrin-mokaleme-englisi'] },
     ],
   },
 };
