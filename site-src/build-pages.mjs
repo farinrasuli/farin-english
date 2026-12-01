@@ -67,6 +67,7 @@ selfT:['Kendi hızında kurs','Self-paced course','دوره با سرعت خود
 selfS:['Uygulamada · Plus üyeliğiyle','In the app · with Plus','داخل اپ · با عضویت Plus'],
 liveT:['Birebir canlı ders','Live 1-to-1 lessons','کلاس آنلاین با فرین'],
 liveS:['Farin\'le online · İngilizce, İspanyolca, Almanca','Online with Farin · English, Spanish, German',''],  /* 2026-12-01: the FA site has no live classes (Farin: "in persian just the app and premium courses and the rest") */
+/* 2026-12-01 (farin-seo): cmpL (app page, "Made for you") links the system page of its language too: /en/system.html was still "unknown to Google" on 12-01 with one in-body link. */
 /* 2026-11-10 (farin-seo, Loop 5): freebar + fP carry in-body text links to the app / system page of their own language (crawl help: /en/app.html + /en/system.html were nav/tlink-only) */
 freebar:['Kurslar <a href="/uygulama.html">FE App</a>\'in içinde ve Plus ile açılır. Uygulamanın kendisi her zaman ücretsiz.','The courses live inside <a href="/en/app.html">FE App</a> and open with Plus. The app itself is always free.','دوره‌ها داخل <a href="/fa/app.html">اپ FE</a> هستند و با Plus باز می‌شوند. خود اپ همیشه رایگان است.'],
 seeApp:['Uygulamayı gör →','See the app →','اپ را ببین ←'],
@@ -139,7 +140,7 @@ vB:['Bella · Amerikan İngilizcesi','Bella · American English','بلا · ان
 vM:['Hangi aksanı duyduğun ekranda yazar.','The screen shows which accent you are hearing.','روی صفحه نوشته می‌شود کدام لهجه را می‌شنوی.'],
 cmpEb:['Sana göre','Made for you','مخصوص تو'],
 cmpH:['Aynı seviye. Başka hedef. Başka yol'+dot('.'),'Same level. Different goal. Different path'+dot('.'),'همان سطح. هدف دیگر. مسیر دیگر'+dot('.')],
-cmpL:['Hedeflerin, seviyen ve sevdiğin konular yolunu çizer. Hedefin değişirse yolun da değişir. Bir uygulama seçerken neden önce hedef sorusuna bakman gerektiğini <a href="/blog/ingilizce-ogrenmek-icin-hangi-uygulama.html">İngilizce öğrenmek için hangi uygulama daha iyi</a> yazısında anlattım.','Your goals, your level and the topics you enjoy draw your path. Change your goal and your path changes too.','هدف‌ها، سطح و موضوع‌های مورد علاقه‌ات مسیرت را می‌سازند. اگر هدفت عوض شود، مسیرت هم عوض می‌شود.'],
+cmpL:['Hedeflerin, seviyen ve sevdiğin konular yolunu çizer. Hedefin değişirse yolun da değişir. Bir uygulama seçerken neden önce hedef sorusuna bakman gerektiğini <a href="/blog/ingilizce-ogrenmek-icin-hangi-uygulama.html">İngilizce öğrenmek için hangi uygulama daha iyi</a> yazısında anlattım.','Your goals, your level and the topics you enjoy draw your path. Change your goal and your path changes too. <a href="/en/system.html">Our system</a> explains the method behind it, from the level check to the next level.','هدف‌ها، سطح و موضوع‌های مورد علاقه‌ات مسیرت را می‌سازند. اگر هدفت عوض شود، مسیرت هم عوض می‌شود. روشی که این مسیر را می‌سازد در صفحه‌ی <a href="/fa/system.html">روش ما</a> آمده است.'],
 cap1:['B1 · Seyahat','B1 · Travel','B1 · سفر'],cap2:['B1 · Kariyer ve İş','B1 · Career &amp; work','B1 · کار و شغل'],
 syH:['Diğer dil okullarına benzemiyoruz'+dot('.'),'We\'re not like other language schools'+dot('.'),'ما شبیه بقیه‌ی آموزشگاه‌های زبان نیستیم'+dot('.')],
 syL:['Ezber listesi yok. Yaşadığını daha kolay hatırlarsın.','No lists to memorise. You remember what you live through.','خبری از لیست حفظ‌کردنی نیست. چیزی را که تجربه کنی راحت‌تر یادت می‌ماند.'],
