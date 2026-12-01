@@ -125,6 +125,54 @@ for (const rel of files) {
     h = h.slice(0, ins).replace(/\s*$/, '') + offer + '\n\n  ' + h.slice(ins);
   }
 
+  // 4b. guides only (2026-12-01, farin-seo): a visible byline with the last-update date, and an optional table of contents.
+  //     The date is read from the Article JSON-LD dateModified, so the visible date and the structured data can't disagree;
+  //     dateModified is only moved for a real content change. Marked blocks, so re-running replaces them.
+  const isGuide = /^\/(fa\/)?blog\/[^/]+\.html$/.test(pagePath) && /"@type": ?"(Article|BlogPosting)"/.test(h);
+  h = h.replace(/\n?\s*<!-- byline -->[\s\S]*?<!-- \/byline -->/, '');
+  if (isGuide) {
+    const dm = (h.match(/"dateModified": ?"(\d{4}-\d{2}-\d{2})/) || h.match(/"datePublished": ?"(\d{4}-\d{2}-\d{2})/) || [])[1];
+    if (dm) {
+      const d = new Date(dm + 'T12:00:00Z');
+      const shown = lang === 'fa'
+        ? new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d)
+        : new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d);
+      const line = lang === 'fa' ? `فرین · آخرین به‌روزرسانی: <time datetime="${dm}">${shown}</time>` : `Farin · Son güncelleme: <time datetime="${dm}">${shown}</time>`;
+      h = h.replace(/<\/h1>/, `</h1>\n      <!-- byline --><p class="post-meta">${line}</p><!-- /byline -->`);
+    }
+  }
+  // table of contents: opt in with <meta name="fe-toc" content="on"> (long guides). Built from the article's H2s (up to the
+  // offer panel / related band); an H2 without an id gets a stable one written into the page.
+  h = h.replace(/\n?\s*<!-- toc -->[\s\S]*?<!-- \/toc -->/, '');
+  if (isGuide && /<meta name="fe-toc" content="on">/.test(h)) {
+    const start = h.indexOf('<p class="lead"'), leadEnd = h.indexOf('</p>', start) + 4;
+    const stops = [h.indexOf('<!-- offer -->'), h.indexOf('<section class="tint">'), h.indexOf('</main>')].filter((i) => i > leadEnd);
+    const end = Math.min(...stops);
+    if (start > 0 && end > leadEnd) {
+      const trMap = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'â': 'a', 'î': 'i', 'û': 'u' };
+      const slug = (t) => t.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, (c) => trMap[c] || c).normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').split('-').slice(0, 6).join('-');
+      const used = new Set([...h.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+      let n = 0; const items = [];
+      const body = h.slice(leadEnd, end).replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (m, attrs, inner) => {
+        n++;
+        const text = inner.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+        let id = (attrs.match(/\bid="([^"]+)"/) || [])[1];
+        if (!id) {
+          const base = lang === 'fa' ? `bakhsh-${n}` : (slug(text) || `bolum-${n}`); let k = base, j = 2;
+          while (used.has(k)) k = `${base}-${j++}`;
+          id = k; used.add(id); attrs = ` id="${id}"` + attrs;
+        }
+        items.push(`<li><a href="#${id}">${text}</a></li>`);
+        return `<h2${attrs}>${inner}</h2>`;
+      });
+      if (items.length >= 4) {
+        const label = lang === 'fa' ? 'فهرست مطالب' : 'İçindekiler';
+        const toc = `\n      <!-- toc --><details class="toc"><summary>${label}</summary><ol>\n        ${items.join('\n        ')}\n      </ol></details><!-- /toc -->`;
+        h = h.slice(0, leadEnd) + toc + body + h.slice(end);
+      }
+    }
+  }
+
   // 5. footer
   const shellFooter = `<!-- shell:footer -->\n${T.footer}\n<!-- /shell:footer -->`;
   if (/<!-- shell:footer -->/.test(h)) h = h.replace(/<!-- shell:footer -->[\s\S]*?<!-- \/shell:footer -->/, shellFooter);

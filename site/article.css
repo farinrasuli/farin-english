@@ -84,3 +84,21 @@ main.article .offer .path li::marker{content:none}
 .fab-whatsapp svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}
 [dir="rtl"] .fab-whatsapp{right:auto;left:18px}
 @media print{.fab-whatsapp,header.site,footer.site,.offer{display:none}}
+
+/* guide byline + table of contents (2026-12-01, farin-seo; written by site-src/reshell-content.mjs) */
+main.article .post-meta{font-size:.92rem;line-height:1.5;color:var(--muted);font-weight:700;margin:-.1em 0 1.1em}
+main.article .post-meta time{color:inherit}
+main.article details.toc{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:12px 18px;margin:-12px 0 30px;box-shadow:var(--shadow)}
+main.article details.toc summary{font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--ink)}
+main.article details.toc ol{margin:10px 0 4px;padding-inline-start:1.4em}
+main.article details.toc li{font-size:.98rem;line-height:1.5;margin:.35em 0}
+main.article details.toc a:not(.btn){font-weight:700}
+
+/* guide index topic hubs (2026-12-01, farin-seo; written by site-src/build-hubs.mjs) */
+main.article .hub-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 8px}
+main.article .hub-nav a:not(.btn):not(.card){background:var(--purple-soft);color:var(--purple-ink);border-radius:99px;padding:8px 15px;font-weight:800;font-size:.92rem;text-decoration:none}
+main.article .hub-nav a:not(.btn):not(.card):hover{background:var(--purple);color:#fff}
+main.article .hub-group{scroll-margin-top:90px}
+main.article .hub-group h2{margin:1.6em 0 .35em}
+main.article .hub-count{font-family:var(--body);font-size:.9rem;font-weight:800;color:var(--muted);margin-inline-start:6px;white-space:nowrap}
+main.article .hub-intro{max-width:760px;color:var(--muted);font-weight:600;margin:0 0 20px}
