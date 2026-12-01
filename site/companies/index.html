@@ -872,7 +872,7 @@ function cta(L){
   const o = L.overview;
   return `<section class="cta"><div><h3>${o.ctaH}</h3><p>${o.ctaP}</p></div>
   <div class="c"><div><b>WhatsApp</b> <span class="ltr">${WA}</span></div><div><b>Web</b> <a href="https://thefeschool.com" target="_blank" rel="noopener" style="color:#fff">thefeschool.com</a></div>
-  <div><a class="btn" href="https://farinrasuli.github.io/farin-english-app/farin-english-app.html" target="_blank" rel="noopener">${L.open}</a></div></div></section>`;
+  <div><a class="btn" href="https://farinrasuli.github.io/farin-english-app/farin-english-app.html?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=companies&amp;utm_content=report" target="_blank" rel="noopener">${L.open}</a></div></div></section>`;
 }
 
 function overview(L){
@@ -1050,7 +1050,7 @@ function planResult(L){
   const others = COURSES.filter(c=>!r.courses.includes(c)).map(c=>`<button type="button" class="orow" style="--c:${COLORS[c]}" data-go="${c}"><i></i><span>${L.courses[c].name}</span><small>${L.status[L.courses[c].status]}</small><span class="ar">→</span></button>`);
   others.push(`<button type="button" class="orow" style="--c:#7C5CFC" data-go="classes"><i></i><span>${z.classesL}</span><small>${z.clsName.business}</small><span class="ar">→</span></button>`);
   return `<div class="report">
-  <div class="heroWrap"><section class="phero rhero"><div class="main"><div class="brandrow"><img src="/assets/app-icon-128.png" alt="">FEschool</div><div class="eyebrow">${z.rEy}</div><h1 class="h1">${z.rH(esc(Q.company||z.rDef))}</h1><p class="rdate">${z.valid(date)}</p></div><div class="art"><div class="disc2"></div><img src="/assets/char-career.webp" alt=""></div></section>
+  <div class="heroWrap"><section class="phero rhero"><div class="main"><div class="brandrow"><img src="/assets/app-icon-128.png" alt="">FEschool</div><div class="eyebrow">${z.rEy}</div><h1 class="h1">${z.rH(esc(Q.company||z.rDef))}</h1><p class="rdate">${z.valid(date)}</p></div><div class="art"><div class="disc2"></div><img src="/assets/fe/fe-laptop.webp" alt=""></div></section>
     <div class="tiles"><div class="tile"><small>${z.tiles.ind}</small><b>${indL}</b></div><div class="tile"><small>${z.tiles.ppl}</small><b class="big">${num(r.n)}</b></div><div class="tile"><small>${z.tiles.pk}</small><b class="big">${num(r.courses.length)}</b></div><div class="tile"><small>${z.tiles.plan}</small><b class="big">${r.t?z.pctL(r.t):z.listL}</b></div></div></div>
   <section><div class="sh"><h2 class="h2">${S.h}</h2></div>
     <div class="focus2"><div><p class="statement">${S.use(indL,z.indCtx[ind])}</p><div class="meta2">${facts.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join("")}</div></div>

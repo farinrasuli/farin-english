@@ -41,7 +41,7 @@
 .wl-pill{display:inline-block;background:var(--ink);color:#fff;font-weight:800;font-size:.8rem;line-height:1.3;border-radius:99px;padding:7px 15px}
 .wl-hero h1{font-size:clamp(1.85rem,6.4vw,2.7rem);line-height:1.14;margin:20px 0 0}
 .wl-lead{margin-top:16px;font-size:1.06rem;line-height:1.55;max-width:30em}
-.wl-art{display:block;width:104px;height:104px;margin:24px 0 -6px auto;object-fit:contain}
+.wl-art{display:block;width:104px;height:104px;margin:24px 0 -6px auto;object-fit:contain;border-radius:50%;background:#EEE9FF}
 [dir="rtl"] .wl-art{margin:24px auto -6px 0}
 .wl-card{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:34px 26px 30px;box-shadow:var(--shadow)}
 .wl-form{display:flex;flex-direction:column;gap:26px}
@@ -89,7 +89,7 @@ html[lang="fa"] .wl-hero h1,html[lang="fa"] .wl-done-msg{line-height:1.45;letter
 </div></header>
 <main id="main" class="wl-main"><div class="wrap">
   <div class="wl-grid" id="wl-root"></div>
-  <noscript><p style="text-align:center;margin-top:24px">Bu form için JavaScript gerekir. <a href="https://wa.me/905467615951">WhatsApp</a></p></noscript>
+  <noscript><p style="text-align:center;margin-top:24px">Bu form için JavaScript gerekir. <a href="https://wa.me/905467615951?text=Merhaba%20Farin!%20%5Bwaitlist%20%C2%B7%20main%5D">WhatsApp</a></p></noscript>
 </div></main>
 <footer class="wl-small"><div class="wrap"><div class="footer-bottom"><a id="wl-privacy" href="/gizlilik-politikasi.html">Gizlilik Politikası</a></div></div></footer>
 <script>
@@ -97,13 +97,13 @@ html[lang="fa"] .wl-hero h1,html[lang="fa"] .wl-done-msg{line-height:1.45;letter
 "use strict";
 /* Course ids and English titles are the app's own (COURSES in app/farin-english-app.html); the admin panel groups by them. */
 var COURSES = {
-  'hr':          {art:'char-career',      en:'HR & Business English', tr:'İK ve İş İngilizcesi', fa:'انگلیسی منابع انسانی و کسب‌وکار'},
-  'ielts':       {art:'char-exam',        en:'IELTS: 10 full exams', tr:'IELTS: 10 tam sınav', fa:'آیلتس: ۱۰ آزمون کامل'},
-  'interview':   {art:'char-immigration', en:'Job Interview English', tr:'İngilizce İş Mülakatı', fa:'مصاحبه‌ی شغلی به انگلیسی'},
-  'marketing':   {art:'char-everyday',    en:'Copywriting & Content English', tr:'Metin Yazarlığı ve İçerik İngilizcesi', fa:'انگلیسی کپی‌رایتینگ و تولید محتوا'},
-  'sales':       {art:'char-travel',      en:'Sales & Trade English', tr:'Satış ve Dış Ticaret İngilizcesi', fa:'انگلیسی فروش و بازرگانی'},
-  'ai-internet': {art:'char-career',      en:'English for AI and the Internet', tr:'Yapay Zekâ ve İnternet için İngilizce', fa:'انگلیسی برای هوش مصنوعی و اینترنت'},
-  'business':    {art:'char-career',      en:'Complete Business English', tr:'Kapsamlı İş İngilizcesi', fa:'دوره‌ی جامع انگلیسی تجاری'},
+  'hr':          {art:'fe-laptop',      en:'HR & Business English', tr:'İK ve İş İngilizcesi', fa:'انگلیسی منابع انسانی و کسب‌وکار'},
+  'ielts':       {art:'fe-books',        en:'IELTS: 10 full exams', tr:'IELTS: 10 tam sınav', fa:'آیلتس: ۱۰ آزمون کامل'},
+  'interview':   {art:'fe-idea', en:'Job Interview English', tr:'İngilizce İş Mülakatı', fa:'مصاحبه‌ی شغلی به انگلیسی'},
+  'marketing':   {art:'fe-cheer',    en:'Copywriting & Content English', tr:'Metin Yazarlığı ve İçerik İngilizcesi', fa:'انگلیسی کپی‌رایتینگ و تولید محتوا'},
+  'sales':       {art:'fe-explorer',      en:'Sales & Trade English', tr:'Satış ve Dış Ticaret İngilizcesi', fa:'انگلیسی فروش و بازرگانی'},
+  'ai-internet': {art:'fe-laptop',      en:'English for AI and the Internet', tr:'Yapay Zekâ ve İnternet için İngilizce', fa:'انگلیسی برای هوش مصنوعی و اینترنت'},
+  'business':    {art:'fe-laptop',      en:'Complete Business English', tr:'Kapsamlı İş İngilizcesi', fa:'دوره‌ی جامع انگلیسی تجاری'},
 };
 /* Wording is the app's, word for word, where the app has the same sentence. */
 var T = {
@@ -220,7 +220,7 @@ function renderForm(){
     el('span', {class:'wl-pill', text:t.title}),
     headline(course[LANG], true),
     el('p', {class:'wl-lead', text:t.lead}),
-    el('img', {class:'wl-art', src:'/assets/' + course.art + '.png', alt:'', width:'150', height:'150'})
+    el('img', {class:'wl-art', src:'/assets/fe/' + course.art + '.webp', alt:'', width:'150', height:'150'})
   ]));
   root.appendChild(el('section', {class:'wl-card'}, [form]));
 

@@ -18,3 +18,8 @@ body.v4 footer.site .wrap{padding-top:0}
 
 /* the shell's header is sticky; keep in-page anchors (#kapsam, #ders, #sss ...) clear of it */
 body.v4 main [id]{scroll-margin-top:84px}
+
+/* 2026-12-01: three 1-to-1 packs (no 4-a-month pack any more) and FE on a soft purple disc in the goal row (white FE on a white card would vanish) */
+.pricing-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:980px){.pricing-grid.three{grid-template-columns:1fr;max-width:520px;margin-inline:auto}}
+.v-goal img{border-radius:50%;background:var(--purple-soft,#EEE9FF)}

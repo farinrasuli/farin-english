@@ -10,13 +10,17 @@
    2. If the saved source is Instagram (utm_source starting "ig" or "instagram"), every wa.me link
       gets a short tag at the end of its prefilled text, e.g. " (Instagram · p3-schools)", so
       Farin can see which post a WhatsApp lead came from. Without such a UTM nothing changes.
-   3. The GA4 block below adds utm_source / utm_content to whatsapp_click and app_open. */
+   3. The GA4 block below adds utm_source / utm_content to whatsapp_click and app_open.
+   4. (2026-12-01, for the app's sign-up source) Every app link already carries utm_source=thefeschool, utm_medium=website,
+      utm_campaign=<page slug>, utm_content=<button location> (site-src/utm-links.mjs). If this visit arrived with its own
+      campaign UTMs (Instagram, a QR code), those replace the site's on every app link, so the app learns the real source;
+      missing parts fall back to the site's values. App links built later in JS get the same tags when clicked. */
 (function(){
   var KEY = 'fe_utm';
   try {
     var sp = new URLSearchParams(location.search);
     if (sp.get('utm_source')) sessionStorage.setItem(KEY, JSON.stringify({
-      source: sp.get('utm_source') || '', campaign: sp.get('utm_campaign') || '', content: sp.get('utm_content') || ''
+      source: sp.get('utm_source') || '', medium: sp.get('utm_medium') || '', campaign: sp.get('utm_campaign') || '', content: sp.get('utm_content') || ''
     }));
     window.FE_UTM = JSON.parse(sessionStorage.getItem(KEY) || 'null');
   } catch (e) { window.FE_UTM = null; }
@@ -40,12 +44,44 @@
   }
   window.FE_tagWa = tagHref;
   function fix(a){ var h = a.getAttribute('href'), n = tagHref(h); if (n !== h) a.setAttribute('href', n); }
-  function tagAll(){ document.querySelectorAll('a[href*="wa.me/"]').forEach(fix); }
+  /* app links (same pattern and page slugs as site-src/utm-links.mjs) */
+  var APP_RE = /^(https:\/\/farinrasuli\.github\.io\/(farin-english-app\/(farin-english-app\.html|farin-english\.apk)|farin-spanish\/app\/farin-spanish-app\.html)|\/get\/)/;
+  function slug(){
+    var p = location.pathname.replace(/^\/+/, '').replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '').replace(/\/+$/, '');
+    var M = { '': 'home-tr', en: 'home-en', fa: 'home-fa', uygulama: 'app-tr', 'en/app': 'app-en', 'fa/app': 'app-fa', sistem: 'system-tr', 'en/system': 'system-en', 'fa/system': 'system-fa', iletisim: 'contact-tr', 'en/contact': 'contact-en', 'fa/contact': 'contact-fa' };
+    return M.hasOwnProperty(p) ? M[p] : (p.replace(/[^a-z0-9\/-]/gi, '').replace(/\//g, '-').toLowerCase() || 'page');
+  }
+  function where(a){
+    if (a.closest('section.offer')) return 'offer-panel';
+    var l = a.closest('[data-loc]'); if (l) return l.getAttribute('data-loc');
+    if (a.closest('header.site')) return 'nav';
+    if (a.closest('footer')) return 'footer';
+    var s = a.closest('section[id], div[id], article[id]'); return s ? s.id : 'body';
+  }
+  function appFix(a){
+    var href = a.getAttribute('href') || '';
+    if (!APP_RE.test(href) || href.indexOf('privacy-policy') !== -1) return;
+    var hashAt = href.indexOf('#'), hash = hashAt >= 0 ? href.slice(hashAt) : '', base = hashAt >= 0 ? href.slice(0, hashAt) : href;
+    var q = base.indexOf('?'), path = q >= 0 ? base.slice(0, q) : base, sp;
+    try { sp = new URLSearchParams(q >= 0 ? base.slice(q + 1) : ''); } catch (e) { return; }
+    var loc = String(where(a)).toLowerCase().replace(/[^a-z0-9_-]+/g, '-').slice(0, 60) || 'body';
+    var t = { utm_source: sp.get('utm_source') || 'thefeschool', utm_medium: sp.get('utm_medium') || 'website', utm_campaign: sp.get('utm_campaign') || slug(), utm_content: sp.get('utm_content') || loc };
+    var u = window.FE_UTM;
+    if (u && u.source){ t.utm_source = u.source; t.utm_medium = u.medium || t.utm_medium; t.utm_campaign = u.campaign || t.utm_campaign; t.utm_content = u.content || t.utm_content; }
+    for (var k in t) sp.set(k, t[k]);
+    var n = path + '?' + sp.toString() + hash;
+    if (n !== href) a.setAttribute('href', n);
+  }
+  function tagAll(){
+    document.querySelectorAll('a[href*="wa.me/"]').forEach(fix);
+    if (window.FE_UTM) document.querySelectorAll('a[href]').forEach(appFix);
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tagAll); else tagAll();
   /* links built later (wizard result, story game) are tagged at click time */
   document.addEventListener('click', function(e){
-    var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me/"]') : null;
-    if (a) fix(a);
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    if ((a.getAttribute('href') || '').indexOf('wa.me/') !== -1) fix(a); else appFix(a);
   }, true);
 })();
 
@@ -61,7 +97,6 @@
     try { t = m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; } catch (e) {}
     t = t.toLocaleLowerCase('tr');
     if (t.indexOf('ilk adım') !== -1) return 'ilk-adim';
-    if (t.indexOf('keşif') !== -1) return 'kesif';
     if (t.indexOf('macera') !== -1) return 'macera';
     if (t.indexOf('kahraman') !== -1) return 'kahraman';
     if (t.indexOf('özel ders') !== -1 || t.indexOf('özel dersi') !== -1 || t.indexOf('birebir') !== -1) return 'ozel';
@@ -77,7 +112,7 @@
     var loc = locEl ? locEl.getAttribute('data-loc') : (secEl ? (secEl.id || secEl.tagName.toLowerCase()) : 'page');
     /* 2026-10-22 (website YMn1axz5): every WhatsApp click is typed so GA4 can tell lead kinds apart.
        data-lead on the link wins: "course" = app-course request -> course_lead (course: data-course);
-       "private" = private/trial lesson or package -> private_lesson_lead (package: ilk-adim/kesif/macera/kahraman/ozel);
+       "private" = private/trial lesson or package -> private_lesson_lead (package: ilk-adim/macera/kahraman/ozel; the 4-a-month "kesif" pack ended 2026-12-01);
        "contact" = general question -> no lead event. Untagged links (blog CTAs, wizard result, story game
        built in JS) count as private_lesson_lead when they carry a prefilled ?text=, plain contact when bare.
        whatsapp_click still fires for every WhatsApp click (lead_type param) so older reports keep working.
@@ -348,11 +383,11 @@ document.querySelectorAll('.tile-expandable').forEach(function(tile){
    "sınav" goal and the outgoing WhatsApp text are localized.
    ================================================================== */
 var GOALS = [
-  { id:'kariyer', label:'Kariyer / İş Hayatı', desc:'Toplantı, e-posta, sunum', icon:'assets/char-career.webp' },
-  { id:'seyahat', label:'Seyahat', desc:'Gezerken rahat konuşmak', icon:'assets/char-travel.webp' },
-  { id:'sinav', label:'Sınav', desc:(LANG && LANG.examLabel) || 'Uluslararası sınavlar', icon:'assets/char-exam.webp' },
-  { id:'gocyurtdisi', label:'Yurt Dışı Yaşam', desc:'Taşınma, göç, günlük hayat', icon:'assets/char-immigration.webp' },
-  { id:'akici', label:'Sadece Akıcı Konuşmak', desc:'Özgüvenle konuşabilmek', icon:'assets/char-everyday.webp' },
+  { id:'kariyer', label:'Kariyer / İş Hayatı', desc:'Toplantı, e-posta, sunum', icon:'/assets/fe/fe-laptop.webp' },
+  { id:'seyahat', label:'Seyahat', desc:'Gezerken rahat konuşmak', icon:'/assets/fe/fe-walk.webp' },
+  { id:'sinav', label:'Sınav', desc:(LANG && LANG.examLabel) || 'Uluslararası sınavlar', icon:'/assets/fe/fe-books.webp' },
+  { id:'gocyurtdisi', label:'Yurt Dışı Yaşam', desc:'Taşınma, göç, günlük hayat', icon:'/assets/fe/fe-explorer.webp' },
+  { id:'akici', label:'Sadece Akıcı Konuşmak', desc:'Özgüvenle konuşabilmek', icon:'/assets/fe/fe-mug.webp' },
   { id:'yenidenbasla', label:'Yeniden Başlamak', desc:'Yarım kalmıştı, tazelemek istiyorum', badge:'↺' }
 ];
 var LEVELS = [
@@ -373,14 +408,13 @@ var GOAL_LABELS = {}; GOALS.forEach(function(g){ GOAL_LABELS[g.id] = g.label; })
 
 var PACKAGES = {
   ilkadim: { name:'İlk Adım — Ücretsiz Analiz Seansı', sessions:1, price:0, blurb:'Ödemeden sonra, paketinin dışında, ek olarak: seviye tespiti, hedef belirleme ve sana özel yol haritası.' },
-  kesif:   { name:'Keşif Paketi', sessions:4,  price:850, blurb:'Ritmi yakalamak ve düzenli konuşma alışkanlığı için ideal.' },
-  macera:     { name:'Macera Paketi', sessions:8,  price:840, blurb:'Belirgin bir hedefe düzenli adımlarla ilerlemek için.' },
-  kahraman:   { name:'Kahraman Yolculuğu Paketi', sessions:12, price:830, blurb:'Sınav, göç veya iş hedefi gibi yoğun programlar için en avantajlısı.' }
+  macera:     { name:'Macera Paketi (haftada 2 ders)', sessions:8,  price:950, blurb:'Belirgin bir hedefe düzenli adımlarla ilerlemek için.' },
+  kahraman:   { name:'Kahraman Yolculuğu Paketi (haftada 3 ders)', sessions:12, price:950, blurb:'Taşınma ya da yeni iş gibi tarihi yakın hedefler için yoğun tempo.' }
 };
 function recommendPackage(goalId){
   if (goalId === 'sinav' || goalId === 'gocyurtdisi') return 'kahraman';
   if (goalId === 'kariyer' || goalId === 'yenidenbasla') return 'macera';
-  return 'kesif';
+  return 'macera';
 }
 
 var wizardEl = document.getElementById('wizard');

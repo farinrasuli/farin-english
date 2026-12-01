@@ -11,12 +11,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { tagAppLinks } from './utm-links.mjs';   /* 2026-12-01: UTM tags on every app link (page slug + button location) */
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(HERE, '../site');
 const ORIGIN = 'https://thefeschool.com';
 const APP = 'https://farinrasuli.github.io/farin-english-app/farin-english-app.html';
 const APK = 'https://farinrasuli.github.io/farin-english-app/farin-english.apk';
+/* the Spanish side of the app (its own deploy, farinrasuli/farin-spanish; ?lang= sets its screen language once). Same games and clubs idea;
+   no premium course yet (Plus there = the page reports), a Starter level before A1 for complete beginners. Checked in the app 2026-12-01. */
+const ES_APP = 'https://farinrasuli.github.io/farin-spanish/app/farin-spanish-app.html';
 const WAN = '905467615951';
 const WA = t => 'https://wa.me/' + WAN + (t ? '?text=' + encodeURIComponent(t) : '');
 const ext = 'target="_blank" rel="noopener"';
@@ -45,7 +49,7 @@ nav1:['Kurslar','Courses','دوره‌ها'],nav2:['Uygulama','App','اپلیک�
 openApp:['Uygulamayı aç','Open the app','باز کردن اپ'],
 skip:['İçeriğe geç','Skip to content','رفتن به محتوا'],
 menu:['Menü','Menu','منو'],langLabel:['Dil','Language','زبان'],
-heroEb:['FE School · Ücretsiz İngilizce uygulaması, oyunlar ve kurslar','FE School · A free English app, games and courses','FE School · اپ رایگان انگلیسی، بازی‌ها و دوره‌ها'],
+heroEb:['FE School · Ücretsiz İngilizce ve İspanyolca uygulaması, oyunlar ve kurslar','FE School · A free English and Spanish app, games and courses','FE School · اپ رایگان انگلیسی و اسپانیایی، بازی‌ها و دوره‌ها'],
 h1:['Neden İngilizce öğrenmek istiyorsun'+dot('?'),'Why do you want to learn English'+dot('?'),'چرا می‌خواهی انگلیسی یاد بگیری'+dot('؟')],
 heroSub:['Cevabını seç. <b>Senin kursun hazır.</b>','Pick your answer. <b>Your course is ready.</b>','جوابت را انتخاب کن. <b>دوره‌ی تو آماده است.</b>'],
 note:['birini seç','pick one','یکی را انتخاب کن'],
@@ -62,7 +66,7 @@ twoWays:['İki yol var. Sana uyanı seç.','Two ways in. Pick what suits you.','
 selfT:['Kendi hızında kurs','Self-paced course','دوره با سرعت خودت'],
 selfS:['Uygulamada · Plus üyeliğiyle','In the app · with Plus','داخل اپ · با عضویت Plus'],
 liveT:['Birebir canlı ders','Live 1-to-1 lessons','کلاس آنلاین با فرین'],
-liveS:['Farin\'le online · ilk analiz seansı hediye','Online with Farin · free analysis session','تنها یا با حداکثر ۳ دوست (۱ تا ۴ نفر)'],
+liveS:['Farin\'le online · İngilizce, İspanyolca, Almanca','Online with Farin · English, Spanish, German',''],  /* 2026-12-01: the FA site has no live classes (Farin: "in persian just the app and premium courses and the rest") */
 /* 2026-11-10 (farin-seo, Loop 5): freebar + fP carry in-body text links to the app / system page of their own language (crawl help: /en/app.html + /en/system.html were nav/tlink-only) */
 freebar:['Kurslar <a href="/uygulama.html">FE App</a>\'in içinde ve Plus ile açılır. Uygulamanın kendisi her zaman ücretsiz.','The courses live inside <a href="/en/app.html">FE App</a> and open with Plus. The app itself is always free.','دوره‌ها داخل <a href="/fa/app.html">اپ FE</a> هستند و با Plus باز می‌شوند. خود اپ همیشه رایگان است.'],
 seeApp:['Uygulamayı gör →','See the app →','اپ را ببین ←'],
@@ -156,7 +160,7 @@ t_4:['Kontrol','Check','سنجش'],t_4s:['ne öğrendin','what you learned','آ�
 t_5:['Sonraki seviye','Next level','سطح بعدی'],
 studio:['FE Studio: oyunlarımızı kendimiz yapıyoruz →','FE Studio: we make our own games →','FE Studio: بازی‌هایمان را خودمان می‌سازیم ←'],
 ctH:['Bir mesaj yeter'+dot('.'),'One message is enough'+dot('.'),'یک پیام کافی است'+dot('.')],
-ctL:['Kurs, birebir ders ya da sadece bir soru. Aynı gün dönüyorum.','A course, 1-to-1 lessons or just a question. I reply the same day.','دوره، کلاس آنلاین یا فقط یک سؤال. همان روز جواب می‌دهم.'],
+ctL:['Kurs, birebir ders ya da sadece bir soru. Aynı gün dönüyorum.','A course, 1-to-1 lessons or just a question. I reply the same day.','دوره، عضویت یا فقط یک سؤال. همان روز جواب می‌دهم.'],
 waL:['WhatsApp','WhatsApp','واتس‌اپ'],
 waBtn:['WhatsApp\'tan yaz','Message on WhatsApp','پیام در واتس‌اپ'],
 copy:['Numarayı kopyala','Copy number','کپی شماره'],copied:['Kopyalandı','Copied','کپی شد'],
@@ -164,7 +168,7 @@ needH:['Yazarken bunları ekle','What to include','در پیامت این‌ها
 nd1:['Adın','Your name','اسمت'],
 nd2:['Hedefin: iş, IELTS, mülakat, konuşma…','Your goal: work, IELTS, interview, speaking…','هدفت: کار، آیلتس، مصاحبه، مکالمه…'],
 nd3:['Seviyen, biliyorsan','Your level, if you know it','سطحت، اگر می‌دانی'],
-nd4:['Birebir ders için uygun gün ve saatler','Days and times that suit you for 1-to-1 lessons','روزها و ساعت‌های مناسب، و اگر با دوستانت می‌آیی، تعداد نفرات'],
+nd4:['Birebir ders için dil (İngilizce, İspanyolca ya da Almanca) ve uygun gün ve saatler','For 1-to-1 lessons: the language (English, Spanish or German) and the days and times that suit you','دوره یا عضویتی که به آن فکر می‌کنی (Plus یا Guided)'],
 faqH:['Sık sorulanlar','Common questions','سؤال‌های رایج'],
 fq1:['Uygulama gerçekten ücretsiz mi?','Is the app really free?','اپ واقعاً رایگان است؟'],
 fa_1:['Evet. Yol haritası, oyunlar, dersler ve pratik ücretsiz. Plus üyeliği bütün premium kursları ve her yol haritası sayfasının sonundaki sayfa karnesini açar; Guided buna birebir koçluğu ekler.','Yes. The roadmap, games, lessons and practice are free. A Plus membership opens every premium course and the page report at the end of each roadmap page; Guided adds one-to-one coaching.','بله. نقشه‌ی راه، بازی‌ها، درس‌ها و تمرین‌ها رایگان‌اند. عضویت Plus همه‌ی دوره‌های ویژه و کارنامه‌ی پایان هر صفحه‌ی نقشه‌ی راه را باز می‌کند و Guided کوچینگ خصوصی را هم اضافه می‌کند.'],
@@ -172,8 +176,10 @@ fq2:['Bir kursu nasıl alırım?','How do I get a course?','دوره را چطو
 fa_2:['Her premium kursun Ders 1.1\'i uygulamada ücretsiz. Kursun tamamı Plus üyeliğinde: aylık ₺319 ya da yıllık ₺2.290. Uygulamada Ana Sayfa\'daki üyelik kutusuna dokun, Plus\'ı seç ve ödemeni yap; ödemen onaylanınca bütün premium kurslar açılır.','Lesson 1.1 of every premium course is free in the app. The full course comes with a Plus membership: ₺319 a month or ₺2,290 a year (in Iran 629,000 toman a month or 5,690,000 a year). In the app, tap the membership box on Home, choose Plus and pay; once your payment is confirmed, every premium course opens.','درس ۱.۱ هر دوره‌ی ویژه داخل اپ رایگان است. دوره‌ی کامل با عضویت Plus باز می‌شود: ماهی ۶۲۹٬۰۰۰ تومان یا سالی ۵٬۶۹۰٬۰۰۰ تومان. داخل اپ روی کادر عضویت در صفحه‌ی اصلی بزن، Plus را انتخاب کن و پرداخت را انجام بده؛ بعد از تأیید پرداخت، همه‌ی دوره‌های ویژه باز می‌شوند.'],
 fq4:['Perşembe konuşma kulüpleri nasıl işliyor?','How do the Thursday speaking clubs work?','باشگاه‌های مکالمه‌ی پنجشنبه چطور برگزار می‌شوند؟'],
 fa_4:['Her perşembe Türkiye saatiyle 12:30, 13:30, 14:30, 15:30, 16:30 ve 17:30\'da birer grup başlar (İran saatiyle 13:00–18:00): 4 İngilizce, 2 İspanyolca grup, A1–B1 seviyelerinde. Her grupta 8 kişilik yer var ve her seans bir saat sürer. Seans ₺300; Guided üyelerine ücretsiz. Yerini uygulamadan ayırtırsın: Kulüp › Gruplarım.','Every Thursday a group starts on the hour from 13:00 to 18:00 Iran time (12:30 to 17:30 in Turkey): 4 English and 2 Spanish groups, A1 to B1. Each group has 8 seats and each session lasts an hour. A session costs ₺300 or 500,000 toman, and Guided members join free. You book your seat in the app: Club › My Groups.','هر پنجشنبه از ساعت ۱۳ تا ۱۸ به وقت ایران، سر هر ساعت یک گروه شروع می‌شود: ۴ گروه انگلیسی و ۲ گروه اسپانیایی، در سطح A1 تا B1. هر گروه ۸ جا دارد و هر جلسه یک ساعت است. هر جلسه ۵۰۰٬۰۰۰ تومان است و برای اعضای Guided رایگان. جایت را داخل اپ رزرو می‌کنی: باشگاه › گروه‌های من.'],
-fq3:['Birebir ders nasıl işliyor?','How do 1-to-1 lessons work?','کلاس آنلاین چطور است؟'],
-fa_3:['Online, sadece sen ve Farin. Aylık paket: ayda 4 ders ₺3.400, 8 ders ₺6.720 ya da 12 ders ₺9.960, sen seç; 3 ayı tek seferde ödersen 8 ve 12 derslik paketlerde %20 indirim. Ödemeden sonra ücretsiz bir analiz seansı: seviye tespiti, hedef belirleme ve sana özel yol haritası. Paketinin dışında, ek olarak.','Online, just you and Farin. A monthly pack: 4 lessons a month ₺3,400, 8 lessons ₺6,720 or 12 lessons ₺9,960, your choice; pay 3 months at once and get 20% off the 8- and 12-lesson packs. Free analysis session after you pay: level test, goal setting and your personal roadmap. Extra to your pack.','آنلاین با فرین، تنها یا با حداکثر ۳ دوست (۱ تا ۴ نفر). پرداخت ماهانه است و هر جلسه ۵۰ دقیقه؛ ۴، ۸ یا ۱۲ جلسه در ماه، به انتخاب خودت. اگر هزینه‌ی ۳ ماه را یک‌جا بپردازی، بسته‌های ۸ و ۱۲ جلسه‌ای ۲۰٪ تخفیف دارند. بسته‌ی ۴ جلسه‌ای کلاس تجاری ماهی ۱۸٬۰۰۰٬۰۰۰ تومان و کلاس عمومی شخصی‌سازی‌شده ماهی ۱۴٬۰۰۰٬۰۰۰ تومان است (بسته‌ی ۸ و ۱۲ جلسه‌ای به همین نسبت) و هزینه‌ی بسته بین اعضای گروه تقسیم می‌شود. جلسه‌ی اول یک جلسه‌ی تحلیل رایگان است و جدا از جلسه‌های بسته‌ی ماهانه حساب می‌شود: تعیین سطح، تعیین هدف و ساخت نقشه‌ی راه شخصی‌ات. بعد از پرداخت برگزار می‌شود.'],
+/* 2026-12-01 (Farin): 1-to-1 lessons for Turkish speakers in English, Spanish and German, 2 or 3 a week at ₺950 a lesson, no 1-a-week pack;
+   3 months paid at once = -20% (08-final-prices.md top block). The FA site offers no live classes, so FA answers about Guided instead. */
+fq3:['Birebir ders nasıl işliyor?','How do 1-to-1 lessons work?','عضویت Guided چه چیزهایی دارد؟'],
+fa_3:['Online, sadece sen ve Farin: İngilizce, İspanyolca ya da Almanca, her ders 50 dakika. Haftada 2 ya da 3 ders seçersin: ayda 8 ders ₺7.600, ayda 12 ders ₺11.400 (ders başı ₺950). 3 ayı tek seferde ödersen %20 indirim: 8 derslik paket 3 ay ₺18.240, 12 derslik paket 3 ay ₺27.360. Ödemeden sonra ücretsiz bir analiz seansı: seviye tespiti, hedef belirleme ve sana özel yol haritası. Paketinin dışında, ek olarak.','Online, just you and Farin: English, Spanish or German, 50 minutes a lesson. Choose 2 or 3 lessons a week: 8 lessons a month ₺7,600 or 12 lessons ₺11,400 (₺950 a lesson). Pay 3 months at once and get 20% off: ₺18,240 for 3 months of 8 lessons, ₺27,360 for 3 months of 12. Free analysis session after you pay: level test, goal setting and your personal roadmap. Extra to your pack.','Guided همه‌ی امکانات Plus را دارد، به‌اضافه‌ی ماهی ۲ جلسه‌ی کوچینگ خصوصی با فرین بر اساس مسیر یادگیری‌ات، تکلیف‌هایی که مخصوص تو طراحی می‌شوند و فرین بررسی‌شان می‌کند، باشگاه‌های مکالمه‌ی پنجشنبه به‌صورت رایگان و پیام مستقیم در واتس‌اپ. Guided ماهی ۲٬۴۹۰٬۰۰۰ تومان یا سالی ۲۲٬۴۹۰٬۰۰۰ تومان است و داخل اپ، از کادر عضویت در صفحه‌ی اصلی، انتخابش می‌کنی.'],
 tag:['Öğrenmen gerektiği için değil, gidecek bir yerin olduğu için.','Not because you have to learn, but because you have somewhere to go.','نه چون باید یاد بگیری؛ چون جایی برای رفتن داری.'],
 blog:['Blog','Blog (Turkish)','وبلاگ (ترکی)'],
 coQ:['Şirketin için profesyonel kurslar mı istiyorsun','Want professional courses for your company','برای شرکتت دوره‌ی حرفه‌ای می‌خواهی'],
@@ -182,7 +188,7 @@ coS:['Çalışanların için Plus üyelikleri: bütün iş İngilizcesi kurslar�
 coEb:['Şirketler için','For companies','برای شرکت‌ها'],
 coP:['Her çalışana bir Plus üyeliği: bütün premium kurslar ve her yol haritası sayfasının karnesi. Herkes kendi hızında, kendi rolüne uyan kursla başlar.','Each employee gets a Plus seat: every premium course and the page reports. Everyone learns at their own pace and starts with the course for their role.','برای هر کارمند یک عضویت Plus: همه‌ی دوره‌های ویژه و کارنامه‌ی هر صفحه‌ی نقشه‌ی راه. هر کس با سرعت خودش و با دوره‌ی متناسب با نقشش شروع می‌کند.'],
 coEach:['çalışan başına','per employee','برای هر کارمند'],coSeat:['Plus üyeliği','Plus seat','عضویت Plus'],coIn:['Her Plus üyeliğinde','In every Plus seat','داخل هر عضویت Plus'],
-coOffer:['Ekibinin büyüklüğüne göre sana yazılı bir teklif hazırlarım. Analiz seansı ve Kurs Raporu her çalışan için ücretsiz. Canlı dersler isteğe bağlıdır ve ayrıca konuşulur.','I\'ll prepare a written offer based on the size of your team. The analysis session and the Course Report are free for every employee. Live classes are optional and agreed separately.','جلسه‌ی نیازسنجی و گزارش دوره برای هر کارمند رایگان است. کلاس زنده اختیاری است و جدا توافق می‌شود: هر ۵۰ دقیقه ۴٬۵۰۰٬۰۰۰ تومان برای گروه ۲ تا ۴ نفره، بدون تخفیف و بیرون از برآورد عضویت‌ها.'],
+coOffer:['Ekibinin büyüklüğüne göre sana yazılı bir teklif hazırlarım. Analiz seansı ve Kurs Raporu her çalışan için ücretsiz. Canlı dersler isteğe bağlıdır ve ayrıca konuşulur.','I\'ll prepare a written offer based on the size of your team. The analysis session and the Course Report are free for every employee. Live classes are optional and agreed separately.','جلسه‌ی نیازسنجی و گزارش دوره برای هر کارمند رایگان است. هر کارمند با سرعت خودش داخل اپ جلو می‌رود و پیشرفت تیم را با هم دنبال می‌کنیم.'],
 coFill:['','','برآورد هزینه برای تیمت'],
 coWa:['Şirketim için teklif al','Get an offer for my company','در واتس‌اپ بپرس'],
 coWaMsg:['Merhaba Farin! Şirketimiz için kurslarla ilgileniyoruz.','Hi Farin! We\'re interested in courses for our company.','سلام فرین! برای شرکتمان به دوره‌ها علاقه داریم.'],
@@ -190,7 +196,9 @@ fCo:['Şirketler için','For companies','برای شرکت‌ها'],
 also:['Ayrıca','Also','همچنین'],want:['Bu kursu istiyorum','I want this course','این دوره را می‌خواهم'],
 waHello:['Merhaba Farin! FE School hakkında bilgi almak istiyorum.','Hi Farin! I\'d like to know more about FE School.','سلام فرین! می‌خواهم درباره‌ی FE School بیشتر بدانم.'],
 // footer
-fcCourses:['Kurslar ve dersler','Course pages (in Turkish)','صفحه‌های دوره (به ترکی)'],
+fcCourses:['Kurslar ve dersler','Course pages (in Turkish)','دوره‌ها و عضویت'],
+/* 2026-12-01: 1-to-1 lessons in the TR/EN nav + the home band (#birebir); the FA site has none */
+navL:['Birebir dersler','1-to-1 lessons',''],
 fcSchool:['FE School','FE School','FE School'],fcGuide:['Rehber','Guides','راهنما'],
 gH:['Yeni rehberler','New guides','راهنماهای تازه'],gMore:['Diğer rehberler','More guides','راهنماهای دیگر'],gRead:['Oku','Read','بخوان'],gAll:['Tüm rehberler','All guides','همه‌ی راهنماها'],fcContact:['İletişim','Contact','تماس'],
 fBiz:['İş İngilizcesi','Business English','انگلیسی تجاری'],fIelts:['IELTS hazırlık','IELTS prep','آمادگی آیلتس'],
@@ -257,6 +265,25 @@ pkBadge:['Bütün kurslar','Every course','همه‌ی دوره‌ها'],
 pkNote:['Üyeliği uygulamadan alırsın: Ana Sayfa\'daki üyelik kutusuna dokun, planını seç ve ödemeni yap; ödemen onaylanınca üyeliğin başlar. Uygulamada, üyelik sayfasını ilk açtığında 48 saatlik bir tanışma fiyatı var.','You get a membership in the app: tap the membership box on Home, pick your plan and pay; it starts once your payment is confirmed. There is a 48-hour intro price in the app when you first open the membership page.','عضویت را داخل اپ می‌گیری: روی کادر عضویت در صفحه‌ی اصلی بزن، پلن خودت را انتخاب کن و پرداخت را انجام بده؛ بعد از تأیید پرداخت، عضویتت شروع می‌شود. وقتی صفحه‌ی عضویت را برای اولین بار باز کنی، داخل اپ یک قیمت ۴۸ ساعته‌ی شروع می‌بینی.'],
 pkAlt:['FE App: premium kurslar, her kartta "Ders 1.1 ücretsiz · tam kurs Plus ile"','FE App: the premium courses, each card saying "Lesson 1.1 free · full course with Plus"','اپ FE: دوره‌های ویژه، روی هر کارت «درس ۱.۱ رایگان · دوره‌ی کامل با Plus»'],
 };
+/* the app's two sides (English + Spanish), on the home app band and the app page */
+const ES2 = {
+  h: ['İki dil, tek uygulama', 'Two languages, one app', 'دو زبان، یک اپ'],
+  p: ['Uygulama İngilizce ve İspanyolca öğretir; ilk ekranda hangi dili öğreneceğini seçersin. İki tarafta da sana özel yol haritası, oyunlar ve perşembe konuşma kulüpleri var.',
+      'The app teaches English and Spanish; you pick the language on the first screen. Both sides have your own roadmap, the games and the Thursday speaking clubs.',
+      'اپ هم انگلیسی یاد می‌دهد و هم اسپانیایی؛ در صفحه‌ی اول انتخاب می‌کنی کدام را یاد بگیری. هر دو بخش نقشه‌ی راه مخصوص تو، بازی‌ها و باشگاه‌های مکالمه‌ی پنجشنبه را دارند.'],
+  en: ['İngilizce öğren', 'Learn English', 'انگلیسی یاد بگیر'],
+  es: ['İspanyolca öğren', 'Learn Spanish', 'اسپانیایی یاد بگیر'],
+  esNote: ['İspanyolca tarafında: hiç bilmeyenler için A1\'den önce bir Başlangıç seviyesi, Kırmızı Bavul\'un İspanyolca albümü <i lang="es">La maleta roja</i> (Cudillero, A1), oyunlar ve iki İspanyolca konuşma kulübü. Premium kurslar şimdilik yalnızca İngilizce; İspanyolca tarafında Plus sayfa karnelerini açar.',
+      'On the Spanish side: a Starter level before A1 for complete beginners, the Spanish album of The Red Suitcase, <i lang="es">La maleta roja</i> (Cudillero, A1), the games and two Spanish speaking clubs. The premium courses are in English only for now; on the Spanish side Plus gives you the page reports.',
+      'در بخش اسپانیایی: برای کسی که از صفر شروع می‌کند یک سطح «شروع» پیش از A1، آلبوم اسپانیایی چمدان قرمز، <i lang="es">La maleta roja</i> (<bdi lang="es">Cudillero</bdi>، سطح A1)، بازی‌ها و دو باشگاه مکالمه‌ی اسپانیایی. دوره‌های ویژه فعلاً فقط انگلیسی‌اند و در بخش اسپانیایی، Plus کارنامه‌ی صفحه‌ها را باز می‌کند.'],
+  plusEs: ['Premium kurslar şimdilik İngilizce. İspanyolca tarafında Plus sayfa karnelerini açar.', 'The premium courses are in English for now. On the Spanish side Plus gives you the page reports.', 'دوره‌های ویژه فعلاً انگلیسی‌اند؛ در بخش اسپانیایی، Plus کارنامه‌ی صفحه‌ها را باز می‌کند.'],
+};
+function twoSides(l, where) {
+  const i = LANGS[l].i, arrow = l === 'fa' ? '←' : '→';
+  return `<div class="sides"><p class="sides-h">${ES2.h[i]}</p><p class="sides-p">${ES2.p[i]}</p>
+      <div class="sides-btns"><a class="side side-en" data-loc="${where}-en" href="${APP}?lang=${l}" ${ext}><b>${ES2.en[i]}</b><span lang="en" dir="ltr">English</span><i aria-hidden="true">${arrow}</i></a><a class="side side-es" data-loc="${where}" href="${ES_APP}?lang=${l}" ${ext}><b>${ES2.es[i]}</b><span lang="es" dir="ltr">Español</span><i aria-hidden="true">${arrow}</i></a></div>
+      <p class="sides-note">${ES2.esNote[i]}</p></div>`;
+}
 /* membership prices = MB_PRICES regular in the app (Claude/tools/membership/mb-app.js, farin-24, 2026-11-26). Regular prices only:
    the 48-hour intro price lives only in the app (per account, server clock). Iran in toman, never rial. */
 const MB = { tr: { plus: [319, 2290], guided: [3190, 28900] }, ir: { plus: [629000, 5690000], guided: [2490000, 22490000] } };
@@ -264,6 +291,9 @@ const SPK_TL = 300, SPK_TOMAN = 500000;   /* speaking club session, = SPK_PRICE 
 const grp = (n, sep) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
 const faNum = n => grp(n, '٬').replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const lira = (l, n) => '₺' + grp(n, l === 'tr' ? '.' : ',');
+/* 1-to-1 lessons (TR + EN only), 08-final-prices.md 2026-12-01: ₺950 a lesson, 2 or 3 a week, 3 months at once -20% */
+const L1 = { lesson: 950, pack: [[2, 8], [3, 12]], off: 0.2 };
+const l1Month = n => L1.lesson * n, l1Three = n => Math.round(L1.lesson * n * 3 * (1 - L1.off)), l1Cut = Math.round(L1.lesson * (1 - L1.off));
 const yearTxt = (l, plan) => l === 'fa' ? `یا سالی ${faNum(MB.ir[plan][1])} تومان` : l === 'tr' ? `ya da yıllık ${lira('tr', MB.tr[plan][1])}` : `or ${lira('en', MB.tr[plan][1])} a year`;
 /* The games (names = gameDisplayName() in the app; levels checked in the app's GAME_ROTATION / CASE_LEVELS / YC_LEVELS, 2026-11-26).
    Art = the 3D posters of farin-english dda98a5a, copied into site/assets/game (the site never links the app's files). */
@@ -388,6 +418,68 @@ function communityBand(l) {
 `;
 }
 
+/* 1-to-1 lessons band, TR + EN home only (Farin 2026-12-01: "on turkish website i want the 1 to 1 classes also be promoted beside other thing";
+   "i have german, spanish and english 1 to 1 classes for turkish people"). Prices = L1 (08-final-prices.md top block). The FA site has no classes. */
+const L1S = {
+  eb: ['Birebir dersler', '1-to-1 lessons'],
+  h: ['Farin\'le birebir: İngilizce, İspanyolca, Almanca' + dot('.'), 'Learn 1-to-1 with Farin: English, Spanish, German' + dot('.')],
+  lead: ['Online, 50 dakikalık, konuşma ağırlıklı dersler. Her ders senin hedefine, seviyene ve hatalarına göre hazırlanır. Haftada 2 ya da 3 ders seçersin, saatleri birlikte ayarlarız.',
+    'Online 50-minute lessons, mostly speaking. Each one is built on your goal, your level and your mistakes. Choose 2 or 3 lessons a week; we set the times together.'],
+  pill: ['Canlı · online · 50 dk', 'Live · online · 50 min'],
+  who: ['Dersleri Farin veriyor: 11 yıllık öğretmen, beş dil konuşuyor. Her dersten sonra sana özel bir ödev sayfası gelir; aradaki günler için ücretsiz FE App yanında.',
+    'Farin teaches every lesson: 11 years of teaching, five languages. After each lesson you get your own homework page, and the free FE App fills the days in between.'],
+  pic: ['Farin, FE School kurucu eğitmeni', 'Farin, founder and teacher at FE School'],
+  /* the three cards' link text is exactly the language page's keyword (farin-seo 2026-12-01, specs/seo-turkey-ctr-2026-12-01/PLAN.md §2.4) */
+  langs: [['/english.html', ['Online İngilizce özel ders', 'Online English lessons'], ['Genel İngilizce ya da iş İngilizcesi', 'General or Business English (page in Turkish)']],
+    ['/spanish.html', ['Online İspanyolca özel ders', 'Online Spanish lessons'], ['Günlük hayat, seyahat ve iş', 'Everyday life, travel and work (page in Turkish)']],
+    ['/german.html', ['Online Almanca özel ders', 'Online German lessons'], ['Günlük hayat, iş ve yeni bir şehir', 'Everyday life, work and a new city (page in Turkish)']]],
+  more: ['Paketler, fiyatlar ve sorular', 'Packs, prices and questions'],
+  reply: ['Genelde aynı gün cevap veriyorum.', 'I usually reply the same day.'],
+  giftN: ['İlk Adım', 'First step'], giftB: ['Ödemeden sonra, her pakete ek', 'After you pay, with every pack'], giftP: ['Hediye', 'Free'],
+  giftF: [['Analiz seansı: seviye tespiti', 'Analysis session: level test'], ['Hedef belirleme', 'Goal setting'], ['Sana özel yol haritası', 'Your personal roadmap'], ['Paketinin dışında, ek olarak', 'Extra to your pack']],
+  pN: [['Haftada 2 ders', '2 lessons a week'], ['Haftada 3 ders', '3 lessons a week']],
+  pB: [['Macera · ayda 8 ders', '8 lessons a month'], ['Kahraman Yolculuğu · ayda 12 ders', '12 lessons a month']],
+  pF: [[['Haftada iki konuşma: donmadan cevap vermeye alışırsın', 'Speaking twice a week: you get used to answering without freezing'], ['Mülakat, seyahat ya da sunum: bir hedefe baştan sona hazırlık', 'An interview, a trip or a talk: one goal, prepared from start to finish']],
+    [['Taşınma, yeni iş ya da önemli bir toplantı: tarihi yakın hedefler için', 'For a goal with a close date: a move, a new job, a big meeting'], ['Konu soğumadan bir sonrakine geçersin', 'You move on before the last topic goes cold']]],
+  month: ['/ ay', '/ month'],
+  note: [`Tek indirim: 3 ayı tek seferde ödersen %20, yani ders başı ${lira('tr', l1Cut)}. Fiyat İngilizce, İspanyolca ve Almanca için aynı. Ödeme ve saatler WhatsApp'ta netleşir; otomatik yenileme yok.`,
+    `The only discount: pay 3 months at once and get 20% off, ${lira('en', l1Cut)} a lesson. The price is the same for English, Spanish and German. Payment and times are agreed on WhatsApp; nothing renews automatically.`],
+  cta: ['WhatsApp\'tan dersini ayarla', 'Book your lessons on WhatsApp'],
+  wa: ['Merhaba Farin! Birebir ders hakkında bilgi almak istiyorum (İngilizce / İspanyolca / Almanca).', 'Hi Farin! I\'d like to know about 1-to-1 lessons (English / Spanish / German).'],
+};
+function liveBand(l) {
+  if (l === 'fa') return '';
+  const i = LANGS[l].i, tr = l === 'tr' ? '' : ' hreflang="tr"';
+  const ul = arr => `<ul class="pk-feats">${arr.map(f => `<li>${ic('check')}<span>${f[i]}</span></li>`).join('')}</ul>`;
+  const pack = (n, k) => `<article class="pk-card${k ? ' pk-plus' : ''}">
+      <p class="pk-name">${L1S.pN[k][i]}</p><p class="pk-blurb">${L1S.pB[k][i]}</p>
+      <div class="pk-price"><b>${lira(l, l1Month(n))}</b><span>${L1S.month[i]}</span><small>${[`Ders başı ${lira(l, L1.lesson)}`, `${lira(l, L1.lesson)} a lesson`][i]}</small></div>
+      <p class="l1-three">${[`3 ay tek ödeme: <b>${lira(l, l1Three(n))}</b> (%20 indirim)`, `3 months in one payment: <b>${lira(l, l1Three(n))}</b> (20% off)`][i]}</p>
+      ${ul(L1S.pF[k])}
+    </article>`;
+  return `
+<section class="sec l1" id="birebir"><div class="wrap">
+  <div class="sec-head c"><p class="eyebrow">${L1S.eb[i]}</p><h2>${L1S.h[i]}</h2><p class="lead">${L1S.lead[i]}</p></div>
+  <div class="l1-top">
+    <div class="l1-who"><img src="/assets/farin-portrait.webp" alt="${esc(L1S.pic[i])}" width="88" height="88" loading="lazy" decoding="async"><div><span class="pill dark">${L1S.pill[i]}</span><p>${L1S.who[i]}</p></div></div>
+    <ul class="l1-langs">${L1S.langs.map(([href, n, s]) => `<li><h3><a href="${href}"${tr}>${n[i]}</a></h3><span>${s[i]}</span><i aria-hidden="true">${L1S.more[i]} →</i></li>`).join('')}</ul>
+  </div>
+  <div class="pk-grid l1-grid">
+    <article class="pk-card l1-gift">
+      <p class="pk-name">${L1S.giftN[i]}</p><p class="pk-blurb">${L1S.giftB[i]}</p>
+      <div class="pk-price"><b>${L1S.giftP[i]}</b></div>
+      ${ul(L1S.giftF)}
+    </article>
+    ${pack(8, 0)}
+    ${pack(12, 1)}
+  </div>
+  <p class="pk-note">${L1S.note[i]}</p>
+  <div class="cta-row"><a class="btn btn-orange" data-lead="private" data-loc="home-1to1" href="${WA(L1S.wa[i])}" ${ext}>${L1S.cta[i]} <span aria-hidden="true">→</span></a></div>
+  <p class="l1-reply">${L1S.reply[i]}</p>
+</div></section>
+`;
+}
+
 /* the app's features grid (home: 8, app page: all) */
 function featGrid(l, all) {
   const i = LANGS[l].i;
@@ -419,6 +511,7 @@ function packagesBand(l) {
       <p class="pk-in">${S2.pkInFree[i]}</p>
       ${ul(S2.pkP)}
       <p class="pk-courses">${S2.pkCourses[i]}</p>
+      <p class="pk-courses">${ES2.plusEs[i]}</p>
       <a class="btn btn-orange" data-loc="pk-plus" href="${APP}" ${ext}>${S2.pkBtnP[i]} <span aria-hidden="true">${arrow}</span></a>
     </article>
     <article class="pk-card pk-guided">
@@ -435,8 +528,8 @@ function packagesBand(l) {
 }
 
 const WAMSG = [n => `Merhaba Farin! "${n}" ile ilgileniyorum.`, n => `Hi Farin! I'm interested in "${n}".`, n => `سلام فرین! به «${n}» علاقه دارم.`];
-const LIVE_PRICE = ['₺3.400<small>\'dan / ay</small>', '<small style="margin:0 4px 0 0">from</small>₺3,400<small>/ month</small>', null];
-const FREE1 = ['İlk analiz seansı hediye', 'Free analysis session', '۱ تا ۴ نفر'];
+const LIVE_PRICE = [`₺${grp(L1.lesson, '.')}<small> / ders</small>`, `₺${grp(L1.lesson, ',')}<small> / lesson</small>`, null];
+const FREE1 = ['İlk analiz seansı hediye', 'Free analysis session', ''];
 const BOOK = ['Dersini ayarla', 'Book your lessons', 'رزرو کلاس'];
 const OWN = ['Kendi hızında, uygulamada', 'At your own pace, in the app', 'با سرعت خودت، داخل اپ'];
 /* Farin 2026-11-07 (P8): only Lesson 1.1 of each premium course is free; every other lesson is paid. */
@@ -453,19 +546,21 @@ const salePill = k => [SALE[k] === 'now' || SALE[k].startsWith('start') ? 'free'
 
 /* 2026-11-10 (farin-seo, Loop 5): TR line links the Spanish + German lesson pages (both had no in-body links); rendered unescaped in card() */
 const ES_DE = ['<a href="/spanish.html">İspanyolca</a> ve <a href="/german.html">Almanca</a> da var', 'Spanish and German too', 'اسپانیایی و آلمانی هم هست'];
-/* 2026-11-09 (farin-seo): pageFa = the indexable FA live-class page, linked under the FA live-class button */
+/* 2026-12-01: live 1-to-1 lessons show on the TR and EN home pages only (the FA live-class page /fa/kelas-zaban-englisi-online.html was taken down). */
 const LIVES = {
   biz: { key: 'business-live', name: ['Birebir İş İngilizcesi', 'Business English 1-to-1', 'کلاس انگلیسی تجاری'],
     for: ['Senin işin ve senin toplantıların üzerine kurulur.', 'Built around your job and your meetings.', 'بر اساس کار و جلسه‌های کاری خودت ساخته می‌شود.'],
     outs: [['Konuşma ağırlıklı', 'Speaking-focused', 'تمرکز روی مکالمه'], ['Sektörüne göre içerik, mülakat provası dahil', 'Content for your industry, interview practice included', 'محتوا بر اساس حوزه‌ی کاری، همراه با تمرین مصاحبه'], ['Esnek saatler', 'Flexible hours', 'ساعت‌های منعطف']],
-    toman: '۴٬۵۰۰٬۰۰۰', month: '۱۸٬۰۰۰٬۰۰۰', each: '۱٬۱۲۵٬۰۰۰', more: ['/is-ingilizcesi.html#ders', 'İş İngilizcesi dersleri →'], pageFa: ['/fa/kelas-zaban-englisi-online.html', 'جزئیات کلاس: بسته‌ها، قیمت و سؤال‌ها ←'] },
+    more: ['/is-ingilizcesi.html#ders', 'İş İngilizcesi dersleri →'] },
   gen: { key: 'general-live', name: ['Birebir genel İngilizce', 'General English 1-to-1', 'کلاس انگلیسی عمومی شخصی‌سازی‌شده'],
     for: ['Ders tamamen senin hedefine ve ilgi alanına göre.', 'Lessons built entirely on your goal and interests.', 'کلاس کاملاً بر اساس هدف و علاقه‌های خودت.'],
     outs: [['Konuşma odaklı', 'Speaking-focused', 'تمرکز روی مکالمه'], ['Senin konuların', 'Your topics', 'موضوع‌های خودت'], ES_DE],
-    toman: '۳٬۵۰۰٬۰۰۰', month: '۱۴٬۰۰۰٬۰۰۰', each: '۸۷۵٬۰۰۰', more: ['/english.html#paketler', 'Online İngilizce özel ders →'], pageFa: ['/fa/kelas-zaban-englisi-online.html', 'جزئیات کلاس: بسته‌ها، قیمت و سؤال‌ها ←'] },
+    more: ['/english.html#paketler', 'Online İngilizce özel ders →'] },
 };
+/* img = the goal's FE picture (Farin 2026-12-01: "the FE character should be on website instead of last clay characters"); files in site/assets/fe/,
+   cut from the 11-21 white sheet (Claude/specs/fe-character-2026-11-19/out/app-v3), neutral white, square 320 px canvas framed like the old clay figures. */
 const GOALS = {
-  is: { img: 'char-career', c: '--g-career', title: ['İş ve kariyer', 'Work & career', 'کار و شغل'], label: 'gIs', sub: 'gIsS',
+  is: { img: 'fe/fe-laptop', c: '--g-career', title: ['İş ve kariyer', 'Work & career', 'کار و شغل'], label: 'gIs', sub: 'gIsS',
     self: { key: 'hr', name: ['İK ve İş İngilizcesi', 'HR & Business English', 'انگلیسی منابع انسانی و کسب‌وکار'],
       for: ['Toplantı, e-posta, sunum ve İK yazışmaları için hazır bir yol.', 'A ready path for meetings, emails, presentations and HR writing.', 'یک مسیر آماده برای جلسه، ایمیل، ارائه و مکاتبات منابع انسانی.'],
       outs: [['Gerçek iş senaryoları', 'Real workplace scenarios', 'سناریوهای واقعی محیط کار'], ['Hazır cümle kalıpları', 'Ready-to-use phrases', 'الگوهای جمله‌ی آماده'], OWN],
@@ -476,21 +571,21 @@ const GOALS = {
       [null, ['Satış ve Dış Ticaret İngilizcesi', 'Sales & Trade English', 'انگلیسی فروش و بازرگانی'], null, 'sales', 'sales', true, '/fa/dore-zaban-englisi-bazargani.html', '/dis-ticaret-ingilizcesi.html'],
       [null, ['Yapay Zekâ ve İnternet için İngilizce', 'English for AI and the Internet', 'انگلیسی برای هوش مصنوعی و اینترنت'], null, 'ai', 'ai-internet', true, '/fa/dore-prompt-nevisi-englisi.html', '/ingilizce-prompt-yazma.html'],
       [null, ['Kapsamlı İş İngilizcesi', 'Complete Business English', 'دوره‌ی جامع انگلیسی تجاری'], null, 'biz', 'business', true, '/fa/dore-zaban-englisi-tejari.html', '/is-ingilizcesi.html#kapsamli-kurs']] },
-  ielts: { img: 'char-exam', c: '--g-exam', title: ['IELTS ve yurt dışı', 'IELTS & moving abroad', 'آیلتس و مهاجرت'], label: 'gIe', sub: 'gIeS',
+  ielts: { img: 'fe/fe-books', c: '--g-exam', title: ['IELTS ve yurt dışı', 'IELTS & moving abroad', 'آیلتس و مهاجرت'], label: 'gIe', sub: 'gIeS',
     self: { key: 'ielts', name: ['IELTS: 10 tam sınav', 'IELTS: 10 full exams', 'آیلتس: ۱۰ آزمون کامل'],
       for: ['Gerçek sınava yakın 10 deneme, bölüm bölüm teknik.', '10 practice tests close to the real exam, with technique part by part.', '۱۰ آزمون نزدیک به آزمون واقعی، با تکنیک بخش به بخش.'],
       outs: [['Listening, Reading, Writing, Speaking', 'Listening, Reading, Writing, Speaking', 'Listening، Reading، Writing، Speaking'], ['Her sınav 10 ders', '10 lessons per exam', '۱۰ درس برای هر آزمون'], OWN],
       pills: [salePill('ielts')],
       cta: FREE11, more: ['/ielts-hazirlik.html#ielts-kursu', 'IELTS kursunun detayları →'], moreFa: ['/fa/blog/nameh-nevisi-ielts-general.html', 'راهنما: نامه‌نویسی آیلتس جنرال ←'], pageFa: ['/fa/dore-ielts-online.html', 'جزئیات دوره: فصل‌ها و درس‌ها ←'] },
     live: null },
-  mulakat: { img: 'char-immigration', c: '--g-imm', title: ['İş görüşmesi', 'Job interview', 'مصاحبه‌ی کاری'], label: 'gMu', sub: 'gMuS',
+  mulakat: { img: 'fe/fe-idea', c: '--g-imm', title: ['İş görüşmesi', 'Job interview', 'مصاحبه‌ی کاری'], label: 'gMu', sub: 'gMuS',
     self: { key: 'interview', name: ['İngilizce İş Mülakatı', 'Job Interview English', 'مصاحبه‌ی شغلی به انگلیسی'],
       for: ['En sık sorulan sorular ve güçlü cevaplar.', 'The most common questions and strong answers.', 'رایج‌ترین سؤال‌ها و جواب‌های قوی.'],
       outs: [['Hazır cevap kalıpları', 'Ready-made answer patterns', 'الگوهای آماده برای جواب'], ['Kendini tanıtma, CV ve ön yazı', 'Your introduction, CV and cover letter', 'معرفی خودت، رزومه و کاور لتر'], OWN],
       pills: [salePill('interview')],
       cta: FREE11, pageTr: '/ingilizce-mulakat-hazirligi.html', more: ['/blog/is-ingilizcesi-mulakat-sorulari.html', 'Mülakat soruları rehberi →'], moreFa: ['/fa/blog/moarefi-khod-mosahebe-englisi.html', 'راهنما: معرفی خود در مصاحبه به انگلیسی ←'], pageFa: ['/fa/amadegi-mosahebe-kari-englisi.html', 'جزئیات دوره: فصل‌ها و درس‌ها ←'] },
     live: 'biz', also: [['is', ['İK ve İş İngilizcesi', 'HR & Business English', 'انگلیسی منابع انسانی و کسب‌وکار'], null, 'hr']] },
-  konusma: { img: 'char-everyday', c: '--g-every', title: ['Rahat konuşmak', 'Speak with confidence', 'راحت حرف زدن'], label: 'gKo', sub: 'gKoS',
+  konusma: { img: 'fe/fe-cheer', c: '--g-every', title: ['Rahat konuşmak', 'Speak with confidence', 'راحت حرف زدن'], label: 'gKo', sub: 'gKoS',
     self: { key: 'roadmap', name: ['Ücretsiz yol haritası', 'Free roadmap', 'نقشه‌ی راه رایگان'],
       for: ['Hedefini ve seviyeni seç, uygulama yolunu kursun.', 'Pick your goal and level, and the app builds your path.', 'هدف و سطحت را انتخاب کن تا اپ مسیرت را بسازد.'],
       outs: [['Hikaye, kelime, dilbilgisi', 'Stories, vocabulary, grammar', 'داستان، واژگان، گرامر'], ['15 oyun', '15 games', '۱۵ بازی'], ['Tamamen ücretsiz', 'Completely free', 'کاملاً رایگان']],
@@ -543,8 +638,9 @@ const ALT = {
 const META = {
   /* TR title, farin-seo 2026-11-15 (Loop 6, Trello 00woqQiS): targets 'online ingilizce kursu' (#1 completion of "online ingilizce");
      GSC 08-01..11-14 shows no non-brand impression for the old app phrase. Keep "Ücretsiz" + "Uygulama" (IG calls to action promise free). */
-  home: { t: ['Online İngilizce Kursu ve Ücretsiz Uygulama | FE School', 'English Courses and a Free English App | FE School', 'کلاس و دوره‌ی آنلاین زبان انگلیسی + اپ رایگان | FE School'],
-    d: ['Hedefini seç: İş İngilizcesi, IELTS, iş görüşmesi ya da konuşma. Oyunlarla ücretsiz İngilizce uygulaması, perşembe konuşma kulüpleri ve Plus ile online kurslar.',
+  home: { t: ['Online İngilizce Kursu ve Ücretsiz Uygulama | FE School', 'English Courses and a Free English App | FE School', 'دوره‌ی آنلاین زبان انگلیسی + اپ رایگان با بازی | FE School'],
+    /* 2026-12-01: TR adds the 1-to-1 lessons (English, Spanish, German); the FA title drops «کلاس» (no live classes on the FA site) */
+    d: ['Hedefini seç: İş İngilizcesi, IELTS, mülakat ya da konuşma. Oyunlu ücretsiz uygulama, Plus ile kurslar ve İngilizce, İspanyolca, Almanca birebir dersler.',
         'Pick your goal: Business English, IELTS, interviews or speaking. A free English app full of games, Thursday speaking clubs and every course with Plus.',
         'هدفت را انتخاب کن: انگلیسی تجاری، آیلتس، مصاحبه یا مکالمه. اپ رایگان انگلیسی پر از بازی، باشگاه مکالمه‌ی پنجشنبه و همه‌ی دوره‌ها با Plus.'] },
   app: { t: ['FE App: Oyunla İngilizce, Sana Özel Yol Haritası | FE School', 'FE App: a Free English App with Games | FE School', 'اپ FE: انگلیسی با بازی و نقشه‌ی راه شخصی | FE School'],
@@ -558,7 +654,7 @@ const META = {
   contact: { t: ['İletişim: Farin\'e WhatsApp\'tan Yaz | FE School', 'Contact: Message Farin on WhatsApp | FE School', 'تماس: در واتس‌اپ به فرین پیام بده | FE School'],
     d: ['Kurs, birebir ders ya da sadece bir soru: Farin\'e WhatsApp\'tan yaz, aynı gün dönüyor. Uygulama, Plus üyeliği, konuşma kulüpleri ve birebir ders hakkında sık sorulanlar.',
         'A course, live lessons or just a question: message Farin on WhatsApp and get a reply the same day. Plus answers to the most common questions.',
-        'دوره، کلاس آنلاین یا فقط یک سؤال: در واتس‌اپ به فرین پیام بده، همان روز جواب می‌دهد. جواب سؤال‌های رایج درباره‌ی اپ، عضویت Plus، باشگاه مکالمه و کلاس‌ها.'] },
+        'دوره، عضویت یا فقط یک سؤال: در واتس‌اپ به فرین پیام بده، همان روز جواب می‌دهد. جواب سؤال‌های رایج درباره‌ی اپ، عضویت Plus و Guided و باشگاه مکالمه.'] },
 };
 
 /* ---------------- templates ---------------- */
@@ -661,7 +757,9 @@ function schema(l, page) {
 function header(l, page) {
   const i = LANGS[l].i;
   const nav = [['home', 'nav1'], ['app', 'nav2'], ['sys', 'nav3'], ['contact', 'nav4']]
-    .map(([p, k]) => `<a href="${url(l, p)}"${p === page ? ' aria-current="page"' : ''}>${S[k][i]}</a>`).join('\n    ');
+    .map(([p, k]) => `<a href="${url(l, p)}"${p === page ? ' aria-current="page"' : ''}>${S[k][i]}</a>`)
+    /* 2026-12-01: "Birebir dersler" in the TR/EN nav (hidden under 640 px, where the four items fill the bar; the footer and the home band carry it there) */
+    .concat(l === 'fa' ? [] : [`<a class="nav-l1" href="${url(l, 'home')}#birebir">${S.navL[i]}</a>`]).join('\n    ');
   const langs = Object.keys(LANGS).map(k => `<a href="${url(k, page)}" hreflang="${k}" lang="${k}"${k === l ? ' aria-current="true"' : ''}>${LANGS[k].label}</a>`).join('');
   return `<body>
 ${ICONS}
@@ -714,12 +812,18 @@ function footer(l) {
 <footer class="site"><div class="wrap">
   <div class="f-top"><a class="logo" href="${url(l, 'home')}" aria-label="FE School"><img src="/assets/app-icon-128.png" alt="" width="38" height="38" loading="lazy"><span class="wm" dir="ltr">FE<i>School</i></span></a><span class="tag">${S.tag[i]}</span></div>
   <div class="f-cols">
-    <div><h4>${S.fcCourses[i]}</h4>
+    ${l === 'fa' ? `<div><h4>${S.fcCourses[i]}</h4>
+      <a href="/fa/dore-haye-zaban-englisi.html">همه‌ی دوره‌ها</a>
+      <a href="/fa/dore-zaban-englisi-tejari.html">انگلیسی تجاری</a>
+      <a href="/fa/dore-ielts-online.html">دوره‌ی آیلتس</a>
+      <a href="/fa/#paketler">عضویت Plus و Guided</a>
+      <a href="/fa/#topluluk">باشگاه مکالمه‌ی پنجشنبه</a>
+      <a href="/fa/blog/">وبلاگ فارسی</a></div>` : `<div><h4>${S.fcCourses[i]}</h4>
       <a href="/is-ingilizcesi.html"${tr}>${S.fBiz[i]}</a>
       <a href="/ielts-hazirlik.html"${tr}>${S.fIelts[i]}</a>
-      ${l === 'fa' ? `<a href="/fa/kelas-zaban-englisi-online.html">${S.fEn[i]}</a>` : `<a href="/english.html"${tr}>${S.fEn[i]}</a>`}
+      <a href="/english.html"${tr}>${S.fEn[i]}</a>
       <a href="/spanish.html"${tr}>${S.fEs[i]}</a>
-      <a href="/german.html"${tr}>${S.fDe[i]}</a>${l === 'tr' ? '' : `\n      <a href="/blog/"${tr}>${S.blog[i]}</a>`}${l === 'fa' ? `\n      <a href="/fa/blog/">وبلاگ فارسی</a>` : ''}</div>
+      <a href="/german.html"${tr}>${S.fDe[i]}</a>${l === 'tr' ? '' : `\n      <a href="/blog/"${tr}>${S.blog[i]}</a>`}</div>`}
     <div><h4>${S.fcSchool[i]}</h4>
       <a href="${url(l, 'home')}">${S.nav1[i]}</a>
       <a href="${url(l, 'app')}">${S.nav2[i]}</a>
@@ -746,7 +850,7 @@ function footer(l) {
 /* course card (port of the preview's card()) */
 function card(l, c, live, also) {
   const i = LANGS[l].i, name = c.name[i];
-  const pills = (live ? (l === 'fa' ? [['free', FREE1], ['free', ['', '', 'جلسه‌ی اول هدیه']]] : [['free', FREE1]]) : c.pills)
+  const pills = (live ? [['free', FREE1]] : c.pills)
     .map(p => `<span class="pill ${p[0]}"><i></i>${esc(p[1][i])}</span>`).join('');
   const msg = WA(WAMSG[i](name));
   let ctas;
@@ -755,12 +859,12 @@ function card(l, c, live, also) {
   if (live) ctas = `<a class="btn btn-purple" data-lead="private" href="${msg}" ${ext}>${esc(BOOK[i])}</a>`;
   else ctas = `<a class="btn btn-orange" data-loc="course-${c.key}" href="${APP}${c.cta === FREE11 ? `?course=${c.key}&amp;lang=${l}` : ''}" ${ext}>${esc(c.cta[i])}</a>` +
     (c.noWa ? '' : `<a class="tlink" data-loc="course-plus" href="${url(l, 'home')}#paketler">${esc(S2.seePlus[i])} <span aria-hidden="true">${arrow}</span></a>`);
-  const price = live ? (l === 'fa' ? c.month + '<small>تومان در ماه، از بسته‌ی ۴ جلسه‌ای</small>' : LIVE_PRICE[i]) : (c.price ? c.price[i] : `<span class="inplus">${ic('star')}${esc(S2.fullPlus[i])}</span>`);
-  const PACK = ['Aylık · 50 dk · ayda 4, 8 veya 12 ders · 3 ay peşin: 8 ve 12 derslik paketlerde %20 indirim', 'Monthly · 50 min · 4, 8 or 12 lessons a month · Pay 3 months upfront: 20% off the 8- and 12-lesson packs'];
+  const price = live ? LIVE_PRICE[i] : (c.price ? c.price[i] : `<span class="inplus">${ic('star')}${esc(S2.fullPlus[i])}</span>`);
+  const lr = n => lira(l, n);
+  const PACK = [`50 dk · haftada 2 ders: ayda ${lr(l1Month(8))} · haftada 3 ders: ayda ${lr(l1Month(12))}`, `50 min · 2 a week: ${lr(l1Month(8))} a month · 3 a week: ${lr(l1Month(12))} a month`];
+  const OFF3 = [`3 ayı tek seferde öde, %20 indirim: ${lr(l1Three(8))} ya da ${lr(l1Three(12))} (ders başı ${lr(l1Cut)})`, `Pay 3 months at once, 20% off: ${lr(l1Three(8))} or ${lr(l1Three(12))} (${lr(l1Cut)} a lesson)`];
   const note = (icon, html, cls = '') => `<li${cls ? ` class="${cls}"` : ''}>${ic(icon)}<span>${html}</span></li>`;
-  const liveNotes = !live ? '' : l === 'fa'
-    ? `<ul class="lnotes">${note('cal', 'ماهانه · جلسه‌ی ۵۰ دقیقه · ۴، ۸ یا ۱۲ جلسه در ماه · ۳ ماه یک‌جا: ۲۰٪ تخفیف (بسته‌ی ۸ و ۱۲)')}${note('users', `هزینه‌ی بسته بین اعضای گروه (۱ تا ۴ نفر) تقسیم می‌شود`)}${note('gift', '<b>هدیه:</b> بعد از پرداخت، یک جلسه‌ی تحلیل رایگان (تعیین سطح و هدف، ساخت نقشه‌ی راهت)، جدا از جلسه‌های بسته', 'g')}</ul>`
-    : `<ul class="lnotes">${note('cal', esc(PACK[i]))}${note('gift', ['<b>Hediye:</b> ödemeden sonra ücretsiz bir analiz seansı (seviye tespiti, hedef belirleme, sana özel yol haritası). Paketinin dışında, ek olarak.', '<b>Free:</b> after you pay, an analysis session (level test, goal setting, your personal roadmap). Extra to your pack.'][i], 'g')}</ul>`;
+  const liveNotes = !live ? '' : `<ul class="lnotes">${note('cal', esc(PACK[i]))}${note('star', esc(OFF3[i]))}${note('gift', ['<b>Hediye:</b> ödemeden sonra ücretsiz bir analiz seansı (seviye tespiti, hedef belirleme, sana özel yol haritası). Paketinin dışında, ek olarak.', '<b>Free:</b> after you pay, an analysis session (level test, goal setting, your personal roadmap). Extra to your pack.'][i], 'g')}</ul>`;
   const more = l === 'tr' && c.more ? `<a class="tlink more" href="${c.more[0]}">${esc(c.more[1])}</a>`
     : l === 'fa' && c.moreFa ? `<a class="tlink more" href="${c.moreFa[0]}">${esc(c.moreFa[1])}</a>` : '';
   /* 2026-11-07 (farin-seo): indexable FA course pages (/fa/<slug>.html), linked above the guide */
@@ -839,7 +943,7 @@ function home(l) {
     `<a class="goal" href="#kurs-${k}" data-goal="${k}"${k === 'is' ? ' aria-current="true"' : ''} style="--c:var(${g.c})"><span class="tick">${ic('tick')}</span><span class="art"><img src="/assets/${g.img}.webp" alt="" width="128" height="128"></span><span><strong>${S[g.label][i]}</strong><small>${S[g.sub][i]}</small></span></a>`).join('\n        ')
     + `\n        <a class="goal goal-co" href="#kurs-sirket" data-goal="sirket"><span class="co-ico">${ic('users')}</span><span><strong>${S.coQ[i]}${S.coMark[i]}</strong><small>${S.coS[i]}</small></span><span class="co-arrow" aria-hidden="true">${l === 'fa' ? '←' : '→'}</span></a>`;
   const panels = Object.entries(GOALS).map(([k, g]) => {
-    const lv = g.live ? LIVES[g.live] : null;
+    const lv = g.live && l !== 'fa' ? LIVES[g.live] : null;
     return `<div class="gres${k === 'is' ? ' on' : ''}" id="kurs-${k}" data-goal="${k}">
     <div class="r-head">
       <div class="r-who"><span class="r-badge" style="--c:var(${g.c})"><img src="/assets/${g.img}.webp" alt="" width="56" height="56" loading="lazy"></span>
@@ -884,7 +988,7 @@ function home(l) {
   <div class="freebar">${ic('gift')}<span>${S.freebar[i]}</span><a class="tlink" href="${url(l, 'app')}">${S.seeApp[i]}</a></div>
 </div></section>
 
-${gamesShow(l)}${communityBand(l)}
+${liveBand(l)}${gamesShow(l)}${communityBand(l)}
 <div class="wrap" id="uygulama">
   <section class="appband">
     <div class="copy">
@@ -892,6 +996,7 @@ ${gamesShow(l)}${communityBand(l)}
       <h2>${S.appH[i]}</h2>
       <p class="lead">${S2.ftL[i]}</p>
       <div class="ctas"><a class="btn btn-purple" data-loc="appband" href="${APP}" ${ext}>${S.startFree[i]}</a><a class="tlink" href="${url(l, 'app')}">${S.explore[i]}</a></div>
+      ${twoSides(l, 'appband')}
     </div>
     <div class="phones" aria-hidden="false">
       <span class="sticker s1" aria-hidden="true">${S.st1[i]}</span>
@@ -970,6 +1075,7 @@ function appPage(l) {
     <a class="btn btn-purple" data-loc="app-page" href="${APP}" ${ext}>${S.startFree[i]}</a>
     <span class="muted"><a class="tlink" data-loc="app-page" href="${APK}">${S.andA[i]}</a> · ${S.andB[i]}</span>
   </div>
+  ${twoSides(l, 'app-page')}
 </div>
 
 <section class="sec" id="sana-gore"><div class="wrap">
@@ -1083,7 +1189,7 @@ for (const l of Object.keys(LANGS)) {
     const rel = (LANGS[l].base + (LANGS[l].pages[p] || 'index.html')).replace(/^\//, '');
     const out = path.join(SITE, rel);
     fs.mkdirSync(path.dirname(out), { recursive: true });
-    fs.writeFileSync(out, dropUnusedExt(head(l, p) + '\n' + header(l, p) + BODY[p](l) + footer(l)));
+    fs.writeFileSync(out, tagAppLinks(dropUnusedExt(head(l, p) + '\n' + header(l, p) + BODY[p](l) + footer(l)), '/' + rel).html);
     const i = LANGS[l].i;
     report.push(`${rel.padEnd(20)} title ${META[p].t[i].length}  desc ${META[p].d[i].length}`);
   }

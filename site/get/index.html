@@ -44,6 +44,9 @@ h1 span{color:var(--primary)}
 .btn small{display:block; font-size:13px; opacity:.9; margin-top:2px}
 .android{background:linear-gradient(135deg,var(--primary),var(--primary-deep)); box-shadow:0 10px 26px rgba(255,122,89,.4)}
 .iphone{background:linear-gradient(135deg,var(--teal),var(--teal-deep)); box-shadow:0 10px 26px rgba(31,143,176,.35)}
+/* 2026-12-01: the Spanish side of the app (Farin: "its spanish and english in the app") */
+.spanish{background:#fff; color:var(--ink); border:2px solid #FFA53D; box-shadow:0 10px 26px rgba(255,165,61,.22)}
+.sides-k{margin:6px 0 10px; font-size:14px; font-weight:700; color:var(--ink-soft)}
 .mine{outline:3px solid var(--gold); outline-offset:3px}
 .tip{
   background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px;
@@ -61,11 +64,15 @@ h1 span{color:var(--primary)}
   <h1>Your goal.<br><span>Your roadmap.</span></h1>
   <p class="sub">English 🇬🇧 + Spanish 🇪🇸 · 100% personalized<br>Pick your phone 👇</p>
 
-  <a class="btn android" id="android" href="https://farinrasuli.github.io/farin-english-app/farin-english.apk">
+  <a class="btn android" id="android" href="https://farinrasuli.github.io/farin-english-app/farin-english.apk?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=get&amp;utm_content=get">
     <span class="ic">🤖</span><span><b>Android</b><small>Download the app · Uygulamayı indir · دانلود اپ</small></span>
   </a>
-  <a class="btn iphone" id="iphone" href="https://farinrasuli.github.io/farin-english-app/farin-english-app.html">
+  <a class="btn iphone" id="iphone" href="https://farinrasuli.github.io/farin-english-app/farin-english-app.html?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=get&amp;utm_content=get">
     <span class="ic">🍏</span><span><b>iPhone</b><small>Open the app · Uygulamayı aç · باز کردن اپ</small></span>
+  </a>
+  <p class="sides-k">Spanish? · İspanyolca mı? · اسپانیایی؟</p>
+  <a class="btn spanish" id="spanish" href="https://farinrasuli.github.io/farin-spanish/app/farin-spanish-app.html?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=get&amp;utm_content=get-es" data-loc="get-es">
+    <span class="ic">🇪🇸</span><span><b>Español</b><small>Learn Spanish · İspanyolca öğren · اسپانیایی یاد بگیر</small></span>
   </a>
 
   <div class="tip">
@@ -86,7 +93,7 @@ h1 span{color:var(--primary)}
   try {
     var sp = new URLSearchParams(location.search);
     if (sp.get("utm_source")) sessionStorage.setItem("fe_utm", JSON.stringify({
-      source: sp.get("utm_source") || "", campaign: sp.get("utm_campaign") || "", content: sp.get("utm_content") || ""
+      source: sp.get("utm_source") || "", medium: sp.get("utm_medium") || "", campaign: sp.get("utm_campaign") || "", content: sp.get("utm_content") || ""
     }));
     window.FE_UTM = JSON.parse(sessionStorage.getItem("fe_utm") || "null");
   } catch (e) { window.FE_UTM = null; }
@@ -117,6 +124,29 @@ h1 span{color:var(--primary)}
   var a = document.getElementById("android"), i = document.getElementById("iphone");
   if (ios) { i.classList.add("mine"); i.parentNode.insertBefore(i, a); }
   else if (android) { a.classList.add("mine"); }
+})();
+</script>
+<script>
+/* UTM pass-through (2026-12-01, for the app's sign-up source): app links carry utm_source=thefeschool etc. (site-src/utm-links.mjs);
+   a visit that arrived with its own campaign UTMs swaps them in, so the app learns the real source. Same rule as site.js. */
+(function(){
+  var u = null;
+  try {
+    var sp = new URLSearchParams(location.search);
+    if (sp.get("utm_source")) sessionStorage.setItem("fe_utm", JSON.stringify({
+      source: sp.get("utm_source") || "", medium: sp.get("utm_medium") || "", campaign: sp.get("utm_campaign") || "", content: sp.get("utm_content") || ""
+    }));
+    u = JSON.parse(sessionStorage.getItem("fe_utm") || "null");
+  } catch (e) {}
+  if (!u || !u.source) return;
+  var RE = /^https:\/\/farinrasuli\.github\.io\/(farin-english-app\/(farin-english-app\.html|farin-english\.apk)|farin-spanish\/app\/farin-spanish-app\.html)|^\/get\//;
+  document.querySelectorAll("a[href]").forEach(function(a){
+    var h = a.getAttribute("href") || "";
+    if (!RE.test(h)) return;
+    var q = h.indexOf("?"), base = q >= 0 ? h.slice(0, q) : h, p = new URLSearchParams(q >= 0 ? h.slice(q + 1) : "");
+    p.set("utm_source", u.source); if (u.medium) p.set("utm_medium", u.medium); if (u.campaign) p.set("utm_campaign", u.campaign); if (u.content) p.set("utm_content", u.content);
+    a.setAttribute("href", base + "?" + p.toString());
+  });
 })();
 </script>
 </body>

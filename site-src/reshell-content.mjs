@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { tagAppLinks } from './utm-links.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -123,6 +124,10 @@ for (const rel of files) {
   for (const [re, name] of [[/<header class="site">/g, 'header'], [/<footer class="site">/g, 'footer'], [/<main /g, 'main'], [/<h1[\s>]/g, 'h1']]) {
     const n = (h.match(re) || []).length; if (n !== 1) throw new Error(`${pagePath}: ${n} × ${name}`);
   }
+  // 6. UTM tags on every app link (2026-12-01): the header and panel copied from the homepage carry the homepage's slug,
+  //    so every app link is re-tagged for this page (body links too; tagAppLinks only rewrites utm_* on app hrefs)
+  h = tagAppLinks(h, pagePath).html;
+
   report.push(`${pagePath}  lang=${lang} offer=${panel ? g : 'none'} ${h === before ? 'unchanged' : 'updated'}`);
   if (!CHECK && (h !== before || /\r/.test(raw))) fs.writeFileSync(file, h); // also rewrites a page whose only change is its line endings
 }
