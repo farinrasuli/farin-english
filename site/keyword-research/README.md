@@ -456,3 +456,15 @@ Method: same Google suggest endpoint (`client=firefox`), bare stems, Google's ow
 | FA home | «آموزش زبان» → #1 «آموزش زبان انگلیسی» (از صفر تا صد رایگان، برای کودکان، از پایه، در منزل)؛ «آموزش زبان انگلیسی آنلاین» (خصوصی، رایگان، سفیر) | `/fa/` retitled «آموزش زبان انگلیسی آنلاین …» |
 | Level test | "ingilizce seviye testi" 10 (ücretsiz, kısa, kelime, pdf, online, a1, cambridge); «تعیین سطح زبان» → #1 «… انگلیسی» (رایگان، انلاین، سفیر، کانون) | Specced only (HEAD-TERMS.md) |
 | Not chased | "ingilizce kursu", "almanca kursu", "ispanyolca kursu", "yabancı dil kursu" (city completions: ankara, izmir, istanbul, ismek, halk eğitim); "ingilizce ders" (school textbook answers); «زبان انگلیسی» (school grades) | — |
+
+## Level test + Spanish beginner cluster, TR + FA (2026-12-02, farin-seo WP5)
+
+Method: same Google suggest endpoint (`client=firefox`), bare stems, Google's own order. Türkiye `hl=tr gl=tr`: **`loop-1202-tr-wp5-2026-12.csv`** (35 stems: ispanyolca sayılar / rakamlar / selamlaşma / merhaba / günaydın / nasılsın / tanışma / alfabe / harfler / okunuş / kelimeler / günler / aylar / renkler, "ispanyolca a/g/h/r/s/t", ingilizce seviye testi / seviyemi / seviyeleri). Iran `hl=fa gl=ir`: **`loop-1202-fa-wp5-2026-12.csv`** (38 stems: اعداد / الفبای / سلام و احوالپرسی / سلام / تلفظ / روزهای هفته / جملات / کلمات / گرامر / صرف فعل اسپانیایی، تعیین سطح / آزمون تعیین سطح / سطح های زبان انگلیسی). Demand signal only, no volumes.
+
+| Question | What autocomplete said | Decision |
+|---|---|---|
+| Level test pages | "ingilizce seviye testi" 10 (ücretsiz, kısa, kelime, pdf, online, a1, cambridge); "ingilizce seviyemi" → test et, belirle, bul, nasıl ölçerim; «تعیین سطح زبان انگلیسی آنلاین» → رایگان; «آزمون تعیین سطح زبان انگلیسی» 10 (رایگان، آنلاین، مبتدی) | `/ingilizce-seviye-testi.html` + `/fa/azmoon-taeen-sath-englisi.html` |
+| FA level guide's own term | «سطح های زبان انگلیسی» 10 (به ترتیب، بزرگسالان، کانون…); «سطح بندی زبان انگلیسی» 10 (چگونه است، به چه صورت است) | FA guide retitled to «سطح های زبان انگلیسی به ترتیب» |
+| TR Spanish beginner | "ispanyolca sayılar" 10 (#5 of bare "ispanyolca", #1 of "ispanyolca s"); "ispanyolca selamlaşma" 7 + "merhaba ne demek" (#6 of bare) + "günaydın" (#9) + "nasılsın" 10 + "tanışma" 10; "ispanyolca alfabe" 10 (#1 of "ispanyolca a") | sayılar + selamlaşma built; alfabe = next |
+| FA Spanish beginner | «اعداد اسپانیایی» 10 + «اعداد به اسپانیایی» 10; «الفبای اسپانیایی» 10 + «حروف الفبای اسپانیایی» 10; «سلام و احوالپرسی به اسپانیایی» 4 + «سلام به اسپانیایی» 10 | all three built |
+| Not built | «جملات اسپانیایی (با تلفظ فارسی)» 10, «کلمات اسپانیایی» 10, «صرف فعل اسپانیایی» 10 (a conjugation tool), «روزهای هفته به اسپانیایی» 2, "ispanyolca günler/aylar/renkler" 10 each | later candidates |
