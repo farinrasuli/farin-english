@@ -71,16 +71,19 @@
       vocab: 'Kelime cevapların dilbilgisi cevaplarından belirgin şekilde zayıf: önce kelime dağarcığını büyütmek sana en çok şeyi kazandırır.'
     },
     note: 'Bu sonuç dilbilgisi ve kelime bilgine dayanan bir tahmin; dinleme, konuşma ve yazmayı ölçmez.',
-    cards: function (lv) {
-      var wa = 'https://wa.me/905467615951?text=' + encodeURIComponent('Merhaba Farin! Seviye testinde ' + lv + ' çıktı. Birebir dersler için ücretsiz seviye görüşmesi ayarlamak istiyorum. [ingilizce-seviye-testi · result]');
+    /* 2026-12-02 (WP6): the 1-to-1 next step comes first and its WhatsApp message carries the result (and the weaker side);
+       the free app stays as the second card. Turkish speakers only: the FA page has no classes. */
+    cards: function (lv, r) {
+      var weak = r && r.weaker === 'grammar' ? ' Dilbilgisi tarafım daha zayıf çıktı.' : (r && r.weaker === 'vocab' ? ' Kelime tarafım daha zayıf çıktı.' : '');
+      var wa = 'https://wa.me/905467615951?text=' + encodeURIComponent('Merhaba Farin! İngilizce seviye testinde ' + lv + ' çıktı.' + weak + ' Birebir dersler için ücretsiz seviye görüşmesi istiyorum. [ingilizce-seviye-testi · result]');
       if (window.FE_tagWa) wa = window.FE_tagWa(wa);
-      return '<div class="lt-card"><h3>Ücretsiz uygulamayla ' + lv + ' seviyesinden başla</h3>' +
+      return '<div class="lt-card lt-card-live"><span class="pill dark">Birebir ders · ücretsiz ilk adım</span><h3>' + lv + ' seviyesinden Farin\'le birebir devam et</h3>' +
+        '<p>Konuşma ağırlıklı 50 dakikalık dersler, haftada 2 ya da 3 ders, ders başı ₺950. Önce 15–20 dakikalık ücretsiz bir seviye görüşmesi (WhatsApp görüntülü): bu test konuşmanı ölçmez, onu birlikte dinler, sana uygun planı söylerim. Sonucun WhatsApp mesajına hazır yazılır.</p>' +
+        '<a class="btn btn-purple" data-lead="private" data-loc="result" href="' + wa + '" target="_blank" rel="noopener">Ücretsiz seviye görüşmesi ayarla</a> ' +
+        '<a class="tlink" href="/english.html#paketler">Online İngilizce özel ders paketleri <span aria-hidden="true">→</span></a></div>' +
+        '<div class="lt-card"><h3>Ücretsiz uygulamayla ' + lv + ' seviyesinden başla</h3>' +
         '<p>Uygulama ikinci soruda seviyeni sorar; orada <b>' + lv + '</b> seviyesini seç. Yol haritan seviyene ve hedeflerine göre kurulur: hikâyeler, kelimeler, dilbilgisi ve oyunlar, ücretsiz.</p>' +
-        '<a class="btn btn-orange" href="' + appUrl(lv) + '" target="_blank" rel="noopener">Uygulamayı ücretsiz aç</a></div>' +
-        '<div class="lt-card"><h3>Konuşmana da birlikte bakalım</h3>' +
-        '<p>Bu test konuşmanı ölçmez. Birebir derslerden önceki ücretsiz 15–20 dakikalık seviye görüşmesinde (WhatsApp görüntülü) konuşma seviyene birlikte bakarız.</p>' +
-        '<a class="btn btn-purple" href="' + wa + '" target="_blank" rel="noopener">Ücretsiz seviye görüşmesi ayarla</a> ' +
-        '<a class="tlink" href="/english.html">Online İngilizce özel ders <span aria-hidden="true">→</span></a></div>';
+        '<a class="btn btn-orange" data-loc="result" href="' + appUrl(lv) + '" target="_blank" rel="noopener">Uygulamayı ücretsiz aç</a></div>';
     },
     again: 'Testi yeniden yap'
   };
@@ -133,7 +136,7 @@
       '<p class="lt-score">' + T.score(r) + '</p>' +
       (r.weaker && T.weak[r.weaker] ? '<p class="lt-weak">' + T.weak[r.weaker] + '</p>' : '') +
       '<p class="calc-note">' + T.note + '</p>' +
-      '<div class="lt-next">' + T.cards(lv) + '</div>' +
+      '<div class="lt-next">' + T.cards(lv, r) + '</div>' +
       '<button type="button" class="btn btn-ghost btn-sm" id="lt-again">' + T.again + '</button>';
     qBox.hidden = true; resBox.hidden = false;
     root.setAttribute('data-state', 'result');
