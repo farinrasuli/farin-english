@@ -6,16 +6,40 @@
   <link rel="self" type="application/atom+xml" href="https://thefeschool.com/fa/blog/feed.xml"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://thefeschool.com/fa/blog/"/>
-  <updated>2026-12-01T00:00:00Z</updated>
+  <updated>2026-12-02T00:00:00Z</updated>
   <author><name>Farin</name><uri>https://thefeschool.com/</uri></author>
   <icon>https://thefeschool.com/icon-180.png</icon>
   <entry>
-    <title>تعیین سطح زبان انگلیسی: آزمون آنلاین رایگان و معنی سطح‌های A1 تا C2</title>
+    <title>اعداد اسپانیایی با تلفظ فارسی: از صفر تا ۱۰۰ و تا ۱۰۰۰</title>
+    <link rel="alternate" type="text/html" href="https://thefeschool.com/fa/blog/adad-espaniyayi.html"/>
+    <id>https://thefeschool.com/fa/blog/adad-espaniyayi.html</id>
+    <published>2026-12-02T00:00:00Z</published>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>اعداد اسپانیایی با تلفظ فارسی: جدول ۰ تا ۲۰، دهگان‌ها تا ۱۰۰، صدگان تا ۱۰۰۰، فرق cien و ciento، اعداد ترتیبی و کاربرد روزمره.</summary>
+  </entry>
+  <entry>
+    <title>الفبای اسپانیایی با تلفظ فارسی: ۲۷ حرف و صدای هر کدام</title>
+    <link rel="alternate" type="text/html" href="https://thefeschool.com/fa/blog/alefba-espaniyayi.html"/>
+    <id>https://thefeschool.com/fa/blog/alefba-espaniyayi.html</id>
+    <published>2026-12-02T00:00:00Z</published>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>الفبای اسپانیایی ۲۷ حرف دارد: اسم و صدای هر حرف با تلفظ فارسی، حرف‌های دوصدایی c و g، جفت‌حرف‌های ch، ll و rr، حرف ñ و علامت روی مصوت‌ها.</summary>
+  </entry>
+  <entry>
+    <title>سلام و احوالپرسی به اسپانیایی با تلفظ فارسی: سلام، حالت چطوره، خداحافظ</title>
+    <link rel="alternate" type="text/html" href="https://thefeschool.com/fa/blog/salam-ahvalporsi-espaniyayi.html"/>
+    <id>https://thefeschool.com/fa/blog/salam-ahvalporsi-espaniyayi.html</id>
+    <published>2026-12-02T00:00:00Z</published>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>سلام و احوالپرسی به اسپانیایی با تلفظ فارسی: سلام، صبح بخیر، حالت چطور است، اسمت چیست، از آشنایی‌ات خوشحالم و خداحافظ؛ و فرق tú و usted.</summary>
+  </entry>
+  <entry>
+    <title>سطح‌های زبان انگلیسی به ترتیب: A1 تا C2 یعنی چه و سطحت را چطور بسنجی؟</title>
     <link rel="alternate" type="text/html" href="https://thefeschool.com/fa/blog/taeen-sath-zaban-englisi.html"/>
     <id>https://thefeschool.com/fa/blog/taeen-sath-zaban-englisi.html</id>
     <published>2026-12-01T00:00:00Z</published>
-    <updated>2026-12-01T00:00:00Z</updated>
-    <summary>تعیین سطح زبان انگلیسی رایگان و آنلاین: سطح‌های A1 تا C2 یعنی چه، کدام آزمون رایگان چه می‌سنجد و مکالمه‌ات را چطور خودت بسنجی.</summary>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>سطح های زبان انگلیسی به ترتیب از A1 تا C2 یعنی چه، خودارزیابی پنج‌دقیقه‌ای، آزمون‌های تعیین سطح چه می‌سنجند و مکالمه‌ات را چطور خودت بسنجی.</summary>
   </entry>
   <entry>
     <title>تمرین مکالمه انگلیسی در خانه: ۸ روش، روتین ۱۵ دقیقه‌ای و تمرین با هوش مصنوعی</title>

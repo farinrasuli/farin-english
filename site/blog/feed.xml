@@ -6,9 +6,33 @@
   <link rel="self" type="application/atom+xml" href="https://thefeschool.com/blog/feed.xml"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/"/>
-  <updated>2026-12-01T00:00:00Z</updated>
+  <updated>2026-12-02T00:00:00Z</updated>
   <author><name>Farin</name><uri>https://thefeschool.com/</uri></author>
   <icon>https://thefeschool.com/icon-180.png</icon>
+  <entry>
+    <title>İspanyolca Sayılar: 0'dan 1000'e Okunuşları, Yazılışı ve Kuralları</title>
+    <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/ispanyolca-sayilar.html"/>
+    <id>https://thefeschool.com/blog/ispanyolca-sayilar.html</id>
+    <published>2026-12-02T00:00:00Z</published>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>İspanyolca sayılar 0'dan 1000'e: Türkçe okunuşlarıyla tablo, 16–29 ve 31–99 nasıl kurulur, cien mi ciento mu, sıra sayıları ve günlük kullanım.</summary>
+  </entry>
+  <entry>
+    <title>İspanyolca Selamlaşma ve Tanışma Cümleleri: Merhaba, Günaydın, Nasılsın, Hoşça Kal</title>
+    <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/ispanyolca-selamlasma.html"/>
+    <id>https://thefeschool.com/blog/ispanyolca-selamlasma.html</id>
+    <published>2026-12-02T00:00:00Z</published>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>İspanyolca selamlaşma ve tanışma cümleleri okunuşlarıyla: merhaba, günaydın, nasılsın, adın ne, memnun oldum, hoşça kal; tú ile usted farkı.</summary>
+  </entry>
+  <entry>
+    <title>İngilizce Seviyemi Nasıl Anlarım? A1'den C1'e Seviyeler ve Ücretsiz Testler</title>
+    <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/ingilizce-seviyemi-nasil-anlarim.html"/>
+    <id>https://thefeschool.com/blog/ingilizce-seviyemi-nasil-anlarim.html</id>
+    <published>2026-10-14T00:00:00Z</published>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>A1, B1, C1 ne demek? Seviyeni 5 dakikalık bir öz değerlendirme ve ücretsiz online testlerle bul. Testin ölçmediği konuşmanı da kendin kontrol et.</summary>
+  </entry>
   <entry>
     <title>Almanca Kaç Ayda Öğrenilir? A1, B1, B2 ve C1 İçin Gerçekçi Süreler</title>
     <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/almanca-kac-ayda-ogrenilir.html"/>
@@ -136,14 +160,6 @@
     <published>2026-11-10T00:00:00Z</published>
     <updated>2026-11-11T00:00:00Z</updated>
     <summary>İngilizce sunuma nasıl başlanır, nasıl bitirilir? Giriş, geçiş, grafik anlatma, soru-cevap ve bitirme cümleleri, son slayttaki teşekkür ve prova rutini.</summary>
-  </entry>
-  <entry>
-    <title>İngilizce Seviyemi Nasıl Anlarım? A1'den C1'e Seviyeler ve Ücretsiz Testler</title>
-    <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/ingilizce-seviyemi-nasil-anlarim.html"/>
-    <id>https://thefeschool.com/blog/ingilizce-seviyemi-nasil-anlarim.html</id>
-    <published>2026-10-14T00:00:00Z</published>
-    <updated>2026-11-11T00:00:00Z</updated>
-    <summary>A1, B1, C1 ne demek? Seviyeni 5 dakikalık bir öz değerlendirme ve ücretsiz online testlerle bul. Testin ölçmediği konuşmanı da kendin kontrol et.</summary>
   </entry>
   <entry>
     <title>İş Görüşmesi ve Mülakat İçin İngilizce Kendini Tanıtma: Formül ve 4 Örnek</title>

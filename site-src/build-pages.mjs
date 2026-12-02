@@ -862,12 +862,13 @@ function footer(l) {
       <a href="/fa/dore-zaban-englisi-tejari.html">انگلیسی تجاری</a>
       <a href="/fa/dore-ielts-online.html">دوره‌ی آیلتس</a>
       <a href="/fa/mohasebe-nomre-ielts.html">محاسبه نمره آیلتس</a>
+      <a href="/fa/azmoon-taeen-sath-englisi.html">آزمون تعیین سطح زبان انگلیسی</a>
       <a href="/fa/amozesh-zaban-espaniyayi.html">آموزش زبان اسپانیایی</a>
       <a href="/fa/#paketler">عضویت Plus و Guided</a>
       <a href="/fa/#topluluk">باشگاه مکالمه‌ی پنجشنبه</a>
       <a href="/fa/blog/">وبلاگ فارسی</a></div>` : `<div><h4>${S.fcCourses[i]}</h4>
       <a href="/is-ingilizcesi.html"${tr}>${S.fBiz[i]}</a>
-      <a href="/ielts-hazirlik.html"${tr}>${S.fIelts[i]}</a>${l === 'tr' ? '\n      <a href="/ielts-puan-hesaplama.html">IELTS puan hesaplama</a>' : ''}
+      <a href="/ielts-hazirlik.html"${tr}>${S.fIelts[i]}</a>${l === 'tr' ? '\n      <a href="/ielts-puan-hesaplama.html">IELTS puan hesaplama</a>\n      <a href="/ingilizce-seviye-testi.html">İngilizce seviye testi</a>' : ''}
       <a href="/english.html"${tr}>${S.fEn[i]}</a>
       <a href="/spanish.html"${tr}>${S.fEs[i]}</a>${l === 'tr' ? '\n      <a href="/ispanyolca-ogren.html">İspanyolca öğren</a>' : ''}
       <a href="/german.html"${tr}>${S.fDe[i]}</a>${l === 'tr' ? '' : `\n      <a href="/blog/"${tr}>${S.blog[i]}</a>`}</div>`}
@@ -979,7 +980,7 @@ function guidesBand(l) {
   <nav class="glist" aria-label="${esc(S.gMore[i])}"><b>${S.gMore[i]}</b>
     ${rest.map(p => `<a data-loc="home-guides-list" href="${p.href}">${esc(shortTitle(p.title))}</a>`).join('\n    ')}
   </nav>` : ''}
-  <div class="cta-row c"><a class="tlink" href="/${l === 'fa' ? 'fa/' : ''}blog/">${S.gAll[i]} ${arrow}</a></div>
+  <div class="cta-row c"><a class="tlink" href="/${l === 'fa' ? 'fa/' : ''}blog/">${S.gAll[i]} ${arrow}</a><a class="tlink" data-loc="home-guides" href="${l === 'fa' ? '/fa/azmoon-taeen-sath-englisi.html' : '/ingilizce-seviye-testi.html'}">${l === 'fa' ? 'آزمون رایگان تعیین سطح زبان انگلیسی' : 'Ücretsiz İngilizce seviye testi'} ${arrow}</a></div>
 </div>
 `;
 }
