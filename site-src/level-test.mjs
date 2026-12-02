@@ -150,7 +150,7 @@ W.FELevelTest = {
 })();
 `;
 
-const prev = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
+const prev = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8').replace(/\r\n/g, '\n') : ''; // a CRLF checkout (core.autocrlf) is not a change
 const hash = crypto.createHash('sha256').update(body).digest('hex').slice(0, 10);
 const per = LEVELS.map((lv) => `${lv} ${G.filter((x) => x.level === lv).length}g/${V.filter((x) => x.level === lv).length}v`).join(', ');
 if (CHECK) {
@@ -162,7 +162,7 @@ fs.writeFileSync(OUT, body);
 // the two test pages load engine.js with ?v=<hash>, so a changed item bank is never served from an old cache
 // (ui.js, the hand-written page UI next to it, gets its own ?v= the same way)
 const UI = path.join(path.dirname(OUT), 'ui.js');
-const uiHash = fs.existsSync(UI) ? crypto.createHash('sha256').update(fs.readFileSync(UI)).digest('hex').slice(0, 10) : null;
+const uiHash = fs.existsSync(UI) ? crypto.createHash('sha256').update(fs.readFileSync(UI, 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 10) : null;
 const PAGES = ['site/ingilizce-seviye-testi.html', 'site/fa/azmoon-taeen-sath-englisi.html'];
 for (const rel of PAGES) {
   const f = path.join(ROOT, rel);
