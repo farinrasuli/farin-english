@@ -603,3 +603,41 @@ if (storyEl && LANG && LANG.story){
     el.insertBefore(l, el.firstChild);
   });
 })();
+
+/* Level-talk helper (farin-seo, 2026-12-02; markup from site-src/wa-form.mjs): writes the WhatsApp message for the free
+   15–20 minute level talk from the chips (language, goal, level, lessons a week, times). Only the link's ?text= changes:
+   no request, nothing stored, no name or phone field. Clicks are counted like every WhatsApp link (data-lead="private"). */
+(function(){
+  var forms = document.querySelectorAll('[data-wa-form]');
+  if (!forms.length) return;
+  var NAME = { en: 'İngilizce', es: 'İspanyolca', de: 'Almanca' };
+  var GOAL = { is: 'İş için öğrenmek istiyorum.', mulakat: 'Bir iş mülakatına hazırlanıyorum.', seyahat: 'Seyahatte rahat konuşabilmek istiyorum.',
+    tasinma: 'Yurt dışına taşınmaya hazırlanıyorum.', gunluk: 'Günlük hayatta rahat konuşabilmek istiyorum.', diger: 'Hedefimi görüşmede anlatırım.' };
+  var TIME = { gunduz: 'hafta içi gündüz', aksam: 'hafta içi akşam', haftasonu: 'hafta sonu' };
+  var HINT_EN = 'Emin değil misin? <a href="/ingilizce-seviye-testi.html">Ücretsiz İngilizce seviye testi</a> 6–12 soruda tahmini seviyeni söyler.';
+  var HINT_X = 'Emin değilsen “Bilmiyorum”u seç; görüşmede birlikte bakarız.';
+  function val(f, n){ var e = f.querySelector('input[name$="-' + n + '"]:checked'); return e ? e.value : ''; }
+  function message(f){
+    var lang = val(f, 'lang'), goal = val(f, 'goal'), level = val(f, 'level'), week = val(f, 'week');
+    var times = [].map.call(f.querySelectorAll('input[name$="-time"]:checked'), function(e){ return TIME[e.value]; });
+    var s = ['Merhaba Farin! ' + (lang ? NAME[lang] + ' birebir' : 'Birebir') + ' ders için ücretsiz seviye görüşmesi ayarlamak istiyorum.'];
+    if (goal) s.push(GOAL[goal]);
+    if (level) s.push(level === '?' ? 'Seviyemi bilmiyorum.' : 'Seviyem sanırım ' + level + '.');
+    if (week) s.push('Haftada ' + week + ' ders düşünüyorum.');
+    if (times.length) s.push('Benim için uygun zaman: ' + (times.length > 1 ? times.slice(0, -1).join(', ') + ' ya da ' + times[times.length - 1] : times[0]) + '.');
+    return s.join(' ');
+  }
+  [].forEach.call(forms, function(f){
+    var a = f.querySelector('a[href*="wa.me/"]'), out = f.querySelector('.wform-msg'), hint = f.querySelector('.wform-hint');
+    var tag = f.getAttribute('data-tag') || 'page', lastLang = null;
+    function update(){
+      var m = message(f), lang = val(f, 'lang');
+      if (out) out.textContent = m;
+      var u = 'https://wa.me/905467615951?text=' + encodeURIComponent(m + ' [' + tag + ' · form]');
+      a.setAttribute('href', window.FE_tagWa ? window.FE_tagWa(u) : u);
+      if (hint && lang !== lastLang){ hint.innerHTML = (!lang || lang === 'en') ? HINT_EN : HINT_X; lastLang = lang; }
+    }
+    f.addEventListener('change', update);
+    update();
+  });
+})();

@@ -13,6 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tagAppLinks } from './utm-links.mjs';   /* 2026-12-01: UTM tags on every app link (page slug + button location) */
 import { waQr } from './wa-qr.mjs';   /* 2026-12-01 (farin-seo): desktop QR beside the 1-to-1 level-talk button, same text tagged [home-tr · qr] */
+import { waForm } from './wa-form.mjs';   /* 2026-12-02 (farin-seo WP6): level-talk helper under the TR band's button, writes the WhatsApp message */
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(HERE, '../site');
@@ -490,7 +491,7 @@ function liveBand(l) {
   ${off3Box(l, true)}
   <p class="pk-note">${L1S.note[i]}</p>
   <div class="cta-row l1-cta"><a class="btn btn-orange" data-lead="private" data-loc="home-1to1" href="${WA(L1S.wa[i])}" ${ext}>${L1S.cta[i]} <span aria-hidden="true">→</span></a>${waQr(L1S.qr[i], l === 'tr' ? 'home-tr' : 'home-en', l)}</div>
-  <p class="l1-reply">${L1S.reply[i]}</p>
+  <p class="l1-reply">${L1S.reply[i]}</p>${l === 'tr' ? '\n  ' + waForm('', 'home-tr') : ''}
 </div></section>
 `;
 }
