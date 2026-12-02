@@ -15,6 +15,8 @@
      decision  {d:'d1'|'d2'}  two side-by-side choice panels; chosen line spoken; outcome panels + feel line + toast;
                decisions[d].mid = 'note' (ch4: build the chosen note) | 'letter' (ch6: the letter, read or whispered)
      photo     Then & Now (modes basic, same-chair, split, trail; robert and last are page beats, no finding)
+     map       {id} 0.8.0 Follow the Map (A2 GDD 5): chapter.maps[id] = {art, nodes[{id,x,y,lm}], edges, start, pace{level}, whisper,
+               legs[{say, line, via[], to, wrong{node:line}, key?}], pool[lines]}; panels with mapFallback:id are skipped when it plays
      note | flip | tin | ending | credits
    No right answers, no visible score, no timer shown. Then & Now cannot fail: hint at 15 s after the line ends,
    3 misses in 5 s -> shimmer, 45 s -> auto-circle; tap tolerance max(9 % of the stage width, 28 px).
@@ -39,7 +41,7 @@
 'use strict';
 if(window.YourCall) return;
 var D = document, W = window;
-var VERSION = '0.7.2';   // 0.7.2 (2026-11-26): a sign can carry its own ink (chalk on a slate); 0.7.1 (2026-11-26): signs in real type on the picture (.yc-signlet: a sign / note the Higgsfield art leaves blank)
+var VERSION = '0.8.0';   // 0.8.0 (2026-12-02): A2 Follow the Map plays (map beats, GDD 5; the mapFallback panels are skipped); 0.7.2 (2026-11-26): a sign can carry its own ink (chalk on a slate); 0.7.1 (2026-11-26): signs in real type on the picture (.yc-signlet: a sign / note the Higgsfield art leaves blank)
 
 /* ---------- chrome strings (the UI language; Persian informal) ---------- */
 var UI = {
@@ -85,6 +87,7 @@ var UI = {
   backGames:{en:'Back to Games in {s}…', tr:'{s} saniye sonra Oyunlar’a dönüyorsun…', fa:'{s} ثانیه‌ی دیگر به بازی‌ها برمی‌گردی…', es:'Vuelves a Juegos en {s}…'},
   tapChanged:{en:'Tap the things that changed.', tr:'Değişen şeylere dokun.', fa:'چیزهایی را که عوض شده‌اند بزن.', es:'Toca las cosas que han cambiado.'},
   tapFind:{en:'Tap it in the photo.', tr:'Fotoğrafta ona dokun.', fa:'توی عکس رویش بزن.', es:'Tócalo en la foto.'},
+  mapTap:{en:'Tap the right street.', tr:'Doğru sokağa dokun.', fa:'روی کوچهٔ درست بزن.', es:'Toca la calle correcta.'},   // 0.8.0: content.ui.mapTap first
   dev:{en:'DEV ART · not for learners', tr:'DEV ART · not for learners', fa:'DEV ART · not for learners', es:'DEV ART · not for learners'}
 };
 var ICON = {
@@ -155,6 +158,7 @@ function chapterArt(c){
   if(c.photo){ add(c.photo.now); add(c.photo.then); if(c.photo.trail){ c.photo.trail.forEach(function(t){ add(t.plate); }); if(c.photo.revealFind) add(c.photo.revealFind.plate); } }
   ['d1', 'd2'].forEach(function(dk){ var d = c.decisions[dk]; if(d) ['a', 'b'].forEach(function(o){ add(d[o].art); }); });   // 0.7.0 picture choices
   (c.seq || []).concat.apply([], [c.seq || []].concat(['d1', 'd2'].map(function(dk){ var d = c.decisions[dk]; return d ? [].concat(d.a.panels || [], d.b.panels || []) : []; }))).forEach(function(p){ if(p && p.prop) add(p.prop.art); });   // 0.7.0 props
+  Object.keys(c.maps || {}).forEach(function(k){ add(c.maps[k] && c.maps[k].art); });   // 0.8.0 Follow the Map plates (preloaded, counted by ready())
   add(c.postcard);
   return ids;
 }
@@ -1634,6 +1638,242 @@ function start(o){
     await waitNext(null, 'next');
   }
 
+  /* ---------- 0.8.0 A2 Follow the Map (A2 GDD §5; farin-gamification 2026-12-02). The street plan whole at its own shape, a paper
+     strip on top with the direction line, which plays by itself (listening is the task; a tap on the strip plays it again), and the
+     learner taps the corners. A right corner walks the cat's ink dot there (600 ms; a jump with reduced motion) and leaves paw prints;
+     a corner further along the same leg walks there through the ones before it. A wrong corner: the dot goes 30 % into that street
+     and back, and a shopkeeper says why (leg.wrong[node], else the next pool line) with the paper rustle: no X, no count.
+     Help, timed from the end of the line and never reset by a wrong tap: 25 s, the line again a little slower with its landmark words
+     underlined (not in Brave); 3 wrong taps within 20 s, the right corner shimmers; 75 s, a pencil ring on it and from then on any tap
+     walks there, so a learner (or a bot) tapping anywhere always finishes. No numbers, no timer, nothing that loops.
+     The end: the route is inked in, the map folds into a print on the page, then Next. Saved as run.map[id] = {leg, at, done}; a
+     resume opens the same leg at the same corner (old saves without run.map play it from the start). ---------- */
+  // landmark words per landmark kind (lm), longest first when matched; a leg can name its own (leg.key)
+  var MAP_WORDS = {
+    pier:['pier', 'boats', 'muelle'], spices:['spice sacks', 'spices', 'especias'], mosque:['mosque door', 'mosque', 'mezquita'], fountain:['fountain', 'fuente'],
+    tea:['tea seller', 'tea', 'té'], lamps:['lamp shop', 'lamps', 'lamp', 'lámparas'], gate:['big gate', 'gate'], han:['han'], arch:['old arch', 'arch', 'arco'],
+    carpets:['carpet shop', 'carpets', 'alfombras'], well:['well', 'pozo'], gold:['gold shops', 'gold shop', 'gold', 'joyerías'],
+    'arch-big':['bigger arch', 'big arch', 'arco más grande', 'arco grande'], 'arch-small':['smaller arch', 'small arch', 'arco más pequeño', 'arco pequeño'],
+    'door-old':['oldest door', 'oldest one', 'oldest', 'más antigua'], 'door-new':['new door']
+  };
+  function mapOf(ch, id){ var M = ch && ch.maps && ch.maps[id]; return M && M.start && (M.nodes || []).length && (M.legs || []).length ? M : null; }
+  function legPath(l){ return (l.via || []).concat(l && l.to ? [l.to] : []); }
+  function mapRoute(M){ var r = [M.start]; M.legs.forEach(function(l){ legPath(l).forEach(function(n){ r.push(n); }); }); return r; }
+  // the corners walked so far: every leg before st.leg, then this leg up to st.at (the whole route once done)
+  function mapWalked(M, st){
+    var r = mapRoute(M); if(!st || st.done) return r;
+    var i0 = 1; for(var k = 0; k < st.leg && k < M.legs.length; k++) i0 += legPath(M.legs[k]).length;
+    return r.slice(0, i0 + legPath(M.legs[st.leg] || {}).indexOf(st.at) + 1);
+  }
+  function mapFallbacks(ch, id){ return (ch.seq || []).filter(function(p){ return p.type === 'panel' && p.mapFallback === id; }); }
+  function pawsAlong(P, Q){   // paw prints along one street, clear of the round landmark at each end
+    var dx = Q.x - P.x, dy = Q.y - P.y, L = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / L, uy = dy / L, a = Math.atan2(dy, dx) * 180 / Math.PI, out = [], k = 0;
+    for(var s = 6.5; s < L - 6; s += 3.6){ var side = k++ % 2 ? 1 : -1; out.push({x:P.x + ux * s - uy * side * .9, y:P.y + uy * s + ux * side * .9, a:a, s:s}); }
+    return out;
+  }
+  function pawSvg(p){
+    return '<g class="yc-paw" transform="translate(' + p.x.toFixed(2) + ' ' + p.y.toFixed(2) + ') rotate(' + (p.a + 90).toFixed(1) + ') scale(.68)"><ellipse cx="0" cy="1" rx="1.5" ry="1.25"/>' +
+      '<circle cx="-1.55" cy="-1.05" r=".62"/><circle cx="-.55" cy="-1.95" r=".62"/><circle cx=".55" cy="-1.95" r=".62"/><circle cx="1.55" cy="-1.05" r=".62"/></g>';
+  }
+  function mapPt(M, VH, id){ var n = M.nodes.filter(function(x){ return x.id === id; })[0]; return n ? {x:+n.x, y:n.y * VH / 100} : null; }
+  function trailSvg(M, VH, list){ var h = ''; for(var i = 1; i < list.length; i++){ var P = mapPt(M, VH, list[i - 1]), Q = mapPt(M, VH, list[i]); if(P && Q) h += pawsAlong(P, Q).map(pawSvg).join(''); } return h; }
+  function routeSvg(M, VH, list, cls){ var pts = list.map(function(id){ var p = mapPt(M, VH, id); return p ? p.x.toFixed(2) + ',' + p.y.toFixed(2) : ''; }).filter(Boolean).join(' '); return pts ? '<polyline class="' + cls + '" pathLength="100" points="' + pts + '"/>' : ''; }
+  // the map as a print on the page, the whole route inked in, then the story captions of the panels it stands for
+  function mapPrint(ch, id, M, instant){
+    var VH = 100 / artRatio(M.art), all = mapRoute(M);
+    var fig = el('figure', 'yc-panel yc-wide yc-printpanel yc-mapprint' + (instant ? ' yc-instant' : ''));
+    fig.innerHTML = '<div class="yc-print"><img src="' + esc(artSrc(M.art)) + '" alt="" style="aspect-ratio:' + artRatio(M.art) + '"><svg viewBox="0 0 100 ' + VH + '" preserveAspectRatio="none" style="aspect-ratio:' + artRatio(M.art) + '" aria-hidden="true">' +
+      routeSvg(M, VH, all, 'yc-map-route yc-drawn') + '<g class="yc-map-trail">' + trailSvg(M, VH, all) + '</g></svg></div>';
+    page.appendChild(fig);
+    var lines = {}; M.legs.forEach(function(l){ lines[tg(l.line)] = 1; });
+    var caps = [], chs = arcChoices();
+    mapFallbacks(ch, id).forEach(function(p){ if(!whenOk(p.when, chs)) return; (p.els || []).forEach(function(e){ if(e.type === 'cap' && tg(e.text) && !lines[tg(e.text)] && whenOk(e.when, chs)) caps.push(e.text); }); });
+    caps.forEach(function(t){ page.appendChild(el('div', 'yc-cap yc-cap-static yc-mapcap', lineHtml(t, ch) + '<button type="button" class="th-say-btn yc-saybtn" tabindex="-1" aria-label="' + esc(us('listen')) + '">' + ICON.say + '</button>')).setAttribute('data-say', tg(t)); });
+    return caps.map(tg);
+  }
+  async function playMap(ch, instant, id){
+    var M = mapOf(ch, id); if(!M) return;
+    if(!G.run.map) G.run.map = {};
+    var st = G.run.map[id] || (G.run.map[id] = {leg:0, at:M.start, done:false});
+    if(!(st.leg >= 0 && st.leg < M.legs.length)) st.leg = 0;
+    if(!mapPt(M, 125, st.at)) st.at = mapWalked(M, {leg:st.leg, at:null}).slice(-1)[0] || M.start;
+    if(instant || st.done){ mapPrint(ch, id, M, true); return; }
+    var fb = mapFallbacks(ch, id); if(fb[0]) scene(fb[0]);   // the bed of the streets it stands for
+    var ratio = artRatio(M.art), VH = 100 / ratio, rate = (M.pace && (M.pace[C.level] || M.pace[Object.keys(M.pace)[0]])) || .92;
+    var quiet = !!M.whisper, brave = !!(C.brave || o.brave), light = M.light || (M.whisper ? 'night' : '');
+    var mt = (C.ui && C.ui.mapTap) || UI.mapTap;
+    var scr = el('section', 'yc-map' + (quiet ? ' yc-map-quiet' : ''));
+    scr.setAttribute('aria-label', tg(mt) || 'Map');
+    scr.innerHTML = '<div class="yc-map-strip" role="button" tabindex="0" aria-label="' + esc(us('listen')) + '"><div class="yc-map-ins"><span lang="' + target + '">' + esc(tg(mt)) + '</span>' +
+        (ui !== target && mt[ui] ? '<small dir="auto" lang="' + ui + '">' + esc(mt[ui]) + '</small>' : '') + '</div><div class="yc-map-line" lang="' + target + '" dir="ltr"></div><span class="yc-map-say" aria-hidden="true">' + ICON.say + '</span></div>' +
+      '<div class="yc-map-wrap"><div class="yc-map-stage' + (light ? ' yc-light-' + light : '') + '" style="aspect-ratio:' + ratio + ';width:min(calc(100cqw - 6px), calc(' + (100 * ratio).toFixed(2) + 'cqh - ' + (6 * ratio).toFixed(1) + 'px))">' +
+        '<img class="yc-map-img" src="' + esc(artSrc(M.art)) + '" alt="" decoding="async">' +
+        '<svg class="yc-map-ov" viewBox="0 0 100 ' + VH + '" preserveAspectRatio="none" role="img" aria-label="' + esc(tg(mt) || 'Map') + '"><g class="yc-map-help"></g><g class="yc-map-trail"></g><g class="yc-map-ink"></g>' +
+          '<g class="yc-map-me"><circle class="yc-map-halo" r="2.9"/><circle class="yc-map-dot" r="1.85"/></g></svg>' +
+        ((art(M.art) && art(M.art).dev) || !art(M.art) ? '<span class="yc-devtag">' + esc(us('dev')) + '</span>' : '') + '</div></div>';
+    layer.appendChild(scr);
+    scr.scrollTop = 0;
+    var strip = scr.querySelector('.yc-map-strip'), lineEl = scr.querySelector('.yc-map-line'), stage = scr.querySelector('.yc-map-stage'), ov = scr.querySelector('.yc-map-ov');
+    var helpG = ov.querySelector('.yc-map-help'), trailG = ov.querySelector('.yc-map-trail'), inkG = ov.querySelector('.yc-map-ink'), me = ov.querySelector('.yc-map-me');
+    var busy = false, misses = [], poolI = 0, t25 = null, t75 = null, armed = false, ringOn = false, shimOn = null, bal = null, balT = null;
+    var leg = function(){ return M.legs[st.leg] || M.legs[M.legs.length - 1]; };
+    var remaining = function(){ var lp = legPath(leg()), j = lp.indexOf(st.at); return lp.slice(j + 1); };
+    var setMe = function(p){ me.setAttribute('transform', 'translate(' + p.x.toFixed(2) + ' ' + p.y.toFixed(2) + ')'); };
+    var walked = mapWalked(M, st);
+    trailG.innerHTML = trailSvg(M, VH, walked);
+    setMe(mapPt(M, VH, st.at));
+    G.map = {id:id, M:M, st:st, scr:scr, ov:ov, VH:VH, remaining:remaining, busy:function(){ return busy; }, bal:function(){ return bal ? bal.getAttribute('data-line') : null; }, ring:function(){ return ringOn; }, shim:function(){ return shimOn; }};
+    G.wait = 'map';
+    var drawLine = function(marked){
+      lineEl.innerHTML = '<span class="yc-t">' + glossHtml(tg(leg().line), ch) + '</span>' + trSpan(leg().line);
+      if(marked){ var re = mapWordsRe(leg()); if(re) markWords(lineEl.querySelector('.yc-t'), re); }
+    };
+    function mapWordsRe(l){
+      var words = [], add = function(w){ if(w && words.indexOf(w) < 0) words.push(w); };
+      M.nodes.forEach(function(n){ (MAP_WORDS[n.lm] || []).forEach(add); }); [].concat(l.key || []).forEach(add);
+      if(!words.length) return null;
+      words.sort(function(a, b){ return b.length - a.length; });
+      return new RegExp('(^|[^\\p{L}\\p{N}])(' + words.map(reEsc).join('|') + ')(?![\\p{L}\\p{N}])', 'giu');
+    }
+    function markWords(root, re){
+      var tw = D.createTreeWalker(root, 4), list = [], t; while((t = tw.nextNode())) list.push(t);
+      list.forEach(function(tx){
+        var s = tx.nodeValue, frag = D.createDocumentFragment(), last = 0, m, hit = false; re.lastIndex = 0;
+        while((m = re.exec(s))){ var at = m.index + m[1].length; frag.appendChild(D.createTextNode(s.slice(last, at))); var u = D.createElement('u'); u.textContent = m[2]; frag.appendChild(u); last = at + m[2].length; hit = true; }
+        if(!hit) return; frag.appendChild(D.createTextNode(s.slice(last))); tx.parentNode.replaceChild(frag, tx);
+      });
+    }
+    // the line: by itself at the album's pace (whispered at night); the help clock starts when it ends
+    var sayLine = function(slow){
+      G.speakTok = (G.speakTok || 0) + 1; var tok = G.speakTok; stopSpeech();
+      strip.classList.add('yc-saying');
+      return speak(tg(leg().line), {rate:rate * (slow ? .83 : 1), quiet:quiet}).then(function(){ if(G.speakTok === tok) strip.classList.remove('yc-saying'); });
+    };
+    var arm = function(){
+      if(armed || st.done) return; armed = true;
+      var legNow = st.leg;
+      if(!brave) t25 = later(function(){ if(st.leg !== legNow || st.done) return; drawLine(true); G.hinted = (G.hinted || 0) + 1; sayLine(true); }, 25000 * pace);   // Brave: no replay
+      t75 = later(function(){ if(st.leg !== legNow || st.done) return; ringOn = true; G.autoSolved = (G.autoSolved || 0) + 1; mark(); }, 75000 * pace);
+    };
+    var startLeg = function(){
+      clear(t25); clear(t75); armed = false; ringOn = false; shimOn = null; misses = []; helpG.innerHTML = '';
+      drawLine(false);
+      var first = sayLine(false);
+      first.then(function(){ if(G.alive && scr.isConnected) arm(); });
+    };
+    // the help marks on the next right corner: the pencil ring (75 s) or the shimmer (3 wrong taps)
+    var mark = function(){
+      helpG.innerHTML = ''; var nx = remaining()[0], P = nx && mapPt(M, VH, nx); if(!P) return;
+      if(ringOn){ helpG.innerHTML = '<ellipse class="yc-map-ring' + (reduced() ? ' yc-drawn' : '') + '" pathLength="100" cx="' + P.x + '" cy="' + P.y + '" rx="7.6" ry="7.2" transform="rotate(-8 ' + P.x + ' ' + P.y + ')"/>'; snd.play('pencil'); }
+      else if(shimOn === nx) helpG.innerHTML = '<circle class="yc-map-shimink" cx="' + P.x + '" cy="' + P.y + '" r="7.4"/><circle class="yc-map-shim" cx="' + P.x + '" cy="' + P.y + '" r="7.4"/>';
+    };
+    var tween = function(ms, fn){
+      if(reduced() || ms <= 0){ fn(1); return Promise.resolve(); }
+      return new Promise(function(ok){
+        var t0 = null, step = function(ts){ if(!G.alive || !scr.isConnected){ ok(); return; } if(t0 == null) t0 = ts; var t = Math.min(1, (ts - t0) / ms); fn(t); if(t < 1) W.requestAnimationFrame(step); else ok(); };
+        W.requestAnimationFrame(step);
+      });
+    };
+    var easeOut = function(t){ return 1 - Math.pow(1 - t, 3); };
+    var hideBal = function(){ clear(balT); if(bal){ bal.remove(); bal = null; } };
+    var showBal = function(nodeId, t){
+      hideBal();
+      var P = mapPt(M, VH, nodeId); if(!P) return;
+      bal = el('div', 'yc-map-bal', '<span class="yc-t" lang="' + target + '" dir="ltr">' + esc(tg(t)) + '</span>' + trSpan(t));
+      bal.setAttribute('data-line', tg(t)); bal.setAttribute('role', 'status');
+      stage.appendChild(bal);
+      // above, below or beside the corner: wherever it covers the fewest landmarks (never the next right one if it can help it)
+      var W0 = stage.clientWidth, H0 = stage.clientHeight, bw = bal.offsetWidth, bh = bal.offsetHeight, px = P.x / 100 * W0, py = P.y / VH * H0, gap = Math.max(26, W0 * .075);
+      var clampX = function(x){ return Math.max(4, Math.min(W0 - bw - 4, x)); }, clampY = function(y){ return Math.max(4, Math.min(H0 - bh - 4, y)); };
+      var nx = remaining()[0], pad = W0 * .06;
+      var cost = function(x, y){ var c = 0; M.nodes.forEach(function(n){ if(n.id === nodeId) return; var cx = n.x / 100 * W0, cy = n.y / 100 * H0; if(cx > x - pad && cx < x + bw + pad && cy > y - pad && cy < y + bh + pad) c += n.id === nx ? 5 : 1; }); return c; };
+      var opts = [{k:'', x:clampX(px - bw / 2), y:py - gap - bh}, {k:'yc-below', x:clampX(px - bw / 2), y:py + gap}, {k:'yc-side', x:px - gap - bw, y:clampY(py - bh / 2)}, {k:'yc-side', x:px + gap, y:clampY(py - bh / 2)}]
+        .filter(function(q){ return q.x >= 3 && q.x + bw <= W0 - 3 && q.y >= 3 && q.y + bh <= H0 - 3; });
+      var best = opts.reduce(function(a, q){ var c = cost(q.x, q.y) + (q.k === 'yc-side' ? .5 : 0); return !a || c < a.c ? {q:q, c:c} : a; }, null);
+      var b0 = best ? best.q : {k:'yc-below', x:clampX(px - bw / 2), y:clampY(py + gap)};
+      if(b0.k) bal.classList.add(b0.k);
+      bal.style.left = b0.x + 'px'; bal.style.top = b0.y + 'px';
+      bal.style.setProperty('--tx', Math.max(14, Math.min(bw - 14, px - b0.x)) + 'px');
+    };
+    // walk the dot through these corners (a right tap); the paw prints follow it
+    var walk = async function(ids){
+      busy = true; hideBal();
+      for(var i = 0; i < ids.length && G.alive; i++){
+        var P = mapPt(M, VH, st.at), Q = mapPt(M, VH, ids[i]); if(!P || !Q) continue;
+        var paws = pawsAlong(P, Q), shown = 0, L = Math.sqrt(Math.pow(Q.x - P.x, 2) + Math.pow(Q.y - P.y, 2)) || 1;
+        await tween(600, function(t){ var e = easeOut(t); setMe({x:P.x + (Q.x - P.x) * e, y:P.y + (Q.y - P.y) * e}); while(shown < paws.length && paws[shown].s <= e * L){ trailG.insertAdjacentHTML('beforeend', pawSvg(paws[shown])); shown++; } });
+        while(shown < paws.length){ trailG.insertAdjacentHTML('beforeend', pawSvg(paws[shown])); shown++; }
+        if(!G.alive) return;
+        st.at = ids[i]; save(); snd.play('pop');
+      }
+      busy = false;
+    };
+    // a wrong corner: 30 % into that street and back (a corner off the dot's streets: a short lean toward it), then the shopkeeper's line
+    var wrongTap = async function(nd){
+      G.misses = (G.misses || 0) + 1; busy = true; hideBal(); snd.play('rustle');
+      var P = mapPt(M, VH, st.at), Q = mapPt(M, VH, nd.id), adj = (M.edges || []).some(function(e){ return (e[0] === st.at && e[1] === nd.id) || (e[1] === st.at && e[0] === nd.id); });
+      var dx = Q.x - P.x, dy = Q.y - P.y, L = Math.sqrt(dx * dx + dy * dy) || 1, k = adj ? .3 : Math.min(.3, 4 / L);
+      await tween(300, function(t){ var e = easeOut(t) * k; setMe({x:P.x + dx * e, y:P.y + dy * e}); });
+      await tween(300, function(t){ var e = (1 - easeOut(t)) * k; setMe({x:P.x + dx * e, y:P.y + dy * e}); });
+      setMe(P);
+      if(!G.alive || !scr.isConnected) return;
+      busy = false;
+      var w = leg().wrong && leg().wrong[nd.id], pool = M.pool || [], line = w || (pool.length ? pool[poolI++ % pool.length] : null);
+      if(line){
+        showBal(nd.id, line);
+        G.speakTok = (G.speakTok || 0) + 1; var tok = G.speakTok; stopSpeech(); strip.classList.remove('yc-saying');
+        var shownAt = bal;
+        speak(tg(line), {rate:rate, quiet:quiet}).then(function(){ if(G.speakTok === tok && bal === shownAt) balT = later(hideBal, (voiceOff() ? 2600 : 1400) * pace); });
+      }
+      var now = Date.now(); misses = misses.filter(function(x){ return now - x < 20000; }).concat([now]);
+      if(misses.length >= 3 && !ringOn){ shimOn = remaining()[0]; mark(); }
+      if(!armed) arm();   // a tap during the first play of the line: the clock starts now
+    };
+    var finish;
+    var onTap = async function(e){
+      if(busy || st.done || !G.alive) return;
+      var r = ov.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * VH;
+      var tol = tnTol(r.width), best = null, bd = 1e9;
+      M.nodes.forEach(function(n){ var d = Math.sqrt(Math.pow(n.x - x, 2) + Math.pow(n.y * VH / 100 - y, 2)); if(d < bd){ bd = d; best = n; } });
+      var rem = remaining();
+      if(ringOn && rem.length){ await walk([rem[0]]); return afterStep(); }   // the pencil ring: any tap walks there
+      if(!best || bd > tol || best.id === st.at) return;   // the paper or the corner the dot is on: nothing
+      var k = rem.indexOf(best.id);
+      if(k >= 0){ await walk(rem.slice(0, k + 1)); return afterStep(); }
+      return wrongTap(best);
+    };
+    var afterStep = function(){
+      if(!G.alive || !scr.isConnected) return;
+      shimOn = null; misses = []; helpG.innerHTML = '';
+      if(st.at !== leg().to){ if(ringOn) mark(); return; }   // mid-leg: the line goes on; after the pencil ring, the ring walks ahead
+      if(st.leg < M.legs.length - 1){ st.leg++; save(); busy = true; clear(t25); clear(t75); later(function(){ busy = false; if(scr.isConnected) startLeg(); }, 450 * pace); return; }   // a beat at the corner, then the next line
+      finish();
+    };
+    on(ov, 'click', onTap);
+    on(strip, 'click', function(e){ if(e.target.closest('.yc-gl') || st.done) return; sayLine(false).then(function(){ if(G.alive && scr.isConnected) arm(); }); });
+    on(strip, 'keydown', function(e){ if((e.key === 'Enter' || e.key === ' ') && !st.done){ e.preventDefault(); sayLine(false); } });
+    await new Promise(function(done){
+      finish = function(){
+        clear(t25); clear(t75); hideBal(); helpG.innerHTML = '';
+        st.done = true; save(); G.wait = 'map-done';
+        G.speakTok = (G.speakTok || 0) + 1; stopSpeech(); strip.classList.remove('yc-saying');
+        inkG.innerHTML = routeSvg(M, VH, mapRoute(M), 'yc-map-route' + (reduced() ? ' yc-drawn' : '')); snd.play('pencil');
+        later(function(){
+          if(reduced()){ done(); return; }
+          scr.classList.add('yc-map-fold'); snd.play('page');
+          later(done, 650);
+        }, reduced() ? 500 : 1100);
+      };
+      startLeg();
+    });
+    if(!G.alive) return;
+    scr.remove(); G.map = null; G.wait = null;
+    var said = mapPrint(ch, id, M, false);
+    scrollEnd();
+    if(said.length) await narrateAll(said);
+    await waitNext(null, 'next');
+  }
+
   /* ---------- notes across time (Build It style, no decoys at A1; 0.5.0: decoy tiles that bounce back with a rule, B1) ---------- */
   async function playNote(ch, opt, pick, instant){
     var N = ch.note; if(!N) return;
@@ -1857,6 +2097,7 @@ function start(o){
     if(b.type === 'flipfeel') return playFlipFeel(ch, instant);
     if(b.type === 'radio') return playRadio(ch, instant, b.id);   // 0.5.0 (B1 Radio Watch)
     if(b.type === 'rewind') return playRewind(ch, instant, b.id);   // 0.5.0 (B2 Rewind)
+    if(b.type === 'map') return playMap(ch, instant, b.id);   // 0.8.0 (A2 Follow the Map)
     return Promise.resolve();
   }
   async function runChapter(n, resume){
@@ -1887,6 +2128,7 @@ function start(o){
       // 0.5.0: the panels that stood in for a Radio Watch beat (radioFallback) are skipped now that the beat plays
       if(ch.seq[i].type === 'panel' && ch.seq[i].radioFallback && (ch.radios || {})[ch.seq[i].radioFallback]) continue;
       if(ch.seq[i].type === 'panel' && ch.seq[i].rewindFallback && (ch.rewinds || {})[ch.seq[i].rewindFallback]) continue;   // B2
+      if(ch.seq[i].type === 'panel' && ch.seq[i].mapFallback && mapOf(ch, ch.seq[i].mapFallback)) continue;   // 0.8.0 A2: the map plays (its captions follow its print)
       var instant = i < startI;
       if(!instant){ G.run.i = i; save(); }
       if(G.sheet) turnPage(ch.seq[i], instant);
@@ -1939,6 +2181,14 @@ function start(o){
       r.tn = {phase:tn && tn.phase, step:tn && tn.step, found:tn ? tn.found.slice() : [], frames:tn ? tn.frames : null, gold:tn ? !!tn.gold : false, rect:{x:rc.left, y:rc.top, w:rc.width, h:rc.height},
         targets:G.tn.st.finds.filter(function(f){ return !tn || tn.found.indexOf(f.id) < 0; }).map(function(f){ var b = boxesOf(f)[0]; return {id:f.id, x:rc.left + (b.x + b.w / 2) / 100 * rc.width, y:rc.top + (b.y + b.h / 2) / 100 * rc.height}; }),
         is70:G.tn.scr.classList.contains('yc-is70')};
+    }
+    // 0.8.0 Follow the Map: every corner in client px (right = on the rest of this leg), the next right one, what is shown
+    if(G.map && G.map.scr.isConnected){
+      var gm = G.map, mo = gm.ov.getBoundingClientRect(), rem = gm.remaining(), px = function(n){ return {x:mo.left + n.x / 100 * mo.width, y:mo.top + n.y / 100 * mo.height}; };
+      r.map = {id:gm.id, leg:gm.st.leg, legs:gm.M.legs.length, at:gm.st.at, done:!!gm.st.done, busy:gm.busy(), ring:gm.ring(), shimmer:gm.shim() || null, wrongLine:gm.bal(),
+        line:tg((gm.M.legs[gm.st.leg] || {}).line), marked:!!gm.scr.querySelector('.yc-map-line u'), rect:{x:mo.left, y:mo.top, w:mo.width, h:mo.height},
+        nodes:gm.M.nodes.map(function(n){ return Object.assign({id:n.id, lm:n.lm, right:rem.indexOf(n.id) >= 0, here:n.id === gm.st.at}, px(n)); }), next:null};
+      var nx = rem[0] && gm.M.nodes.filter(function(n){ return n.id === rem[0]; })[0]; if(nx) r.map.next = Object.assign({id:nx.id}, px(nx));
     }
     return r;
   }
