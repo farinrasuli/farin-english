@@ -3213,6 +3213,130 @@
   .ie-recdot i{width:10px; height:10px; border-radius:50%; background:var(--error); animation:ieBlink 1s infinite;}
   @keyframes ieBlink{50%{opacity:.25;}}
   html[dir="rtl"] .ie-paper .ie-gw, html[dir="rtl"] .ie-xtbl{direction:ltr;}
+  /* DELE-CSS-BEGIN: DELE exam papers (Claude/tools/dele/dele.css, put in by patch-dele.mjs; byte-identical in both apps). The IELTS paper look
+     (ie-*), plus what the DELE tasks need: the email, the notices, three people and the answer grid, the blog, pictures, 7 of 11 statements,
+     the writing points check, the speaking choices. */
+  .dl-head{display:flex; justify-content:space-between; align-items:center; gap:8px; margin:0 0 8px;}
+  .dl-head .ie-eyebrow{margin:0;}
+  .dl-head .cq-clock{margin:0;}
+  .dl-sheet{font-size:12px; color:var(--ink-faint); font-style:italic; margin:-4px 0 10px; line-height:1.45;}
+  .dl-let{display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; min-width:22px; height:22px; border-radius:7px; background:var(--bg-sunken); color:var(--ink); font-size:12px; font-weight:800; margin-inline-end:8px;}
+  .dl-obox{display:flex; align-items:flex-start;}
+  .dl-obox span{flex:1; min-width:0;}
+  .ie-obox.on .dl-let, .dl-pic.on .dl-let{background:var(--lx); color:#fff;}
+  .ie-obox.ok .dl-let, .dl-pic.ok .dl-let{background:var(--success); color:#fff;}
+  .ie-obox.bad .dl-let, .dl-pic.bad .dl-let{background:var(--error); color:#fff;}
+  .dl-ex{opacity:.9;}
+  .dl-ex .ie-obox[disabled], .dl-ex .dl-pic[disabled]{cursor:default;}
+  .dl-exlab{font-size:10.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); margin:0 0 6px;}
+  .dl-exnote{font-size:12.5px; color:var(--ink-soft); font-style:italic; margin:6px 0 0; line-height:1.45;}
+  .dl-evrow{display:flex; justify-content:flex-end; margin-top:10px;}
+  .dl-paper .ie-mq + .dl-nlab{margin-top:22px;}
+  /* Reading: the email */
+  .dl-mail, .dl-blog{padding:0; overflow:hidden; text-align:left; margin-top:4px;}
+  .dl-mhead{background:var(--bg-sunken); padding:10px 14px; font-size:13px; line-height:1.65; border-bottom:1px solid var(--border-soft);}
+  .dl-mhead span{display:inline-block; min-width:46px; color:var(--ink-faint);}
+  .dl-mbody, .dl-bbody{padding:12px 14px 4px;}
+  .dl-mbody p, .dl-bbody p{margin:0 0 10px; font-size:14.5px; line-height:1.65;}
+  /* Reading: the blog */
+  .dl-bbar{background:var(--lx); color:#fff; padding:10px 14px; font-family:'Fredoka',sans-serif; font-weight:700; font-size:19px; line-height:1.25;}
+  .dl-src{font-size:11.5px !important; color:var(--ink-faint); font-style:italic;}
+  /* Reading: Texto 0 and the notices */
+  .dl-nlab{font-size:10.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); margin:16px 0 6px;}
+  .dl-notice{border:1.5px solid var(--ink-soft); border-radius:14px; padding:12px 14px; background:var(--bg-elevated); text-align:left;}
+  .dl-notice.ex{border-style:dashed;}
+  .dl-notice h4{margin:0 0 6px; font-size:13.5px; font-weight:900; letter-spacing:.03em; text-align:center; line-height:1.35;}
+  .dl-notice p{margin:0; font-size:14px; line-height:1.55;}
+  .dl-q{margin-top:8px;}
+  .dl-q .ie-mq{border-top:none; padding-top:2px;}
+  /* Reading: three people */
+  .dl-person{text-align:left; margin-top:12px;}
+  .dl-pname{display:flex; align-items:center; gap:8px; margin-bottom:6px;}
+  .dl-pname b{font-size:14px; letter-spacing:.04em;}
+  .dl-person p{margin:0; font-size:14.5px; line-height:1.65;}
+  /* the answer grid (¿Quién…? / él, ella, ninguno) */
+  .dl-grid{display:grid; grid-template-columns:minmax(0, 1fr) repeat(var(--n, 3), 42px); gap:6px; align-items:center; text-align:left;}
+  .dl-gh{font-size:10.5px; font-weight:700; text-align:center; line-height:1.15; color:var(--ink-soft); overflow-wrap:anywhere; padding-bottom:4px;}
+  .dl-gh b{display:block; font-size:13px; color:var(--ink);}
+  .dl-gq{font-size:14px; font-weight:700; line-height:1.4; padding:8px 0; border-top:1px solid var(--border-soft);}
+  .dl-gc{height:38px; border-radius:10px; border:1.5px solid var(--border); background:var(--bg-elevated); color:var(--ink); font:inherit; font-weight:800; font-size:13.5px; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  .dl-gc.on{border-color:var(--lx); background:var(--lx-soft);}
+  .dl-gc.ok{border-color:var(--success); background:var(--success-soft);}
+  .dl-gc.bad{border-color:var(--error); background:var(--error-soft);}
+  .dl-gc[disabled]{cursor:default;}
+  .dl-gq.dl-ex{font-style:italic; font-weight:600;}
+  /* Listening: pictures */
+  .dl-pics{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin-top:8px;}
+  .dl-pic{position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; min-width:0; padding:26px 6px 8px; border-radius:14px; border:1.5px solid var(--border); background:var(--bg-elevated); color:var(--ink); font:inherit; cursor:pointer;}
+  .dl-pic .dl-let{position:absolute; top:6px; inset-inline-start:6px; margin:0;}
+  .dl-pic img{width:100%; aspect-ratio:1; object-fit:contain; border-radius:8px;}
+  .dl-emo{font-size:34px; line-height:1.1;}
+  .dl-plab{font-size:12px; font-weight:700; line-height:1.25; text-align:center; color:var(--ink-soft); overflow-wrap:anywhere;}
+  .dl-pic.on{border-color:var(--lx); background:var(--lx-soft);}
+  .dl-pic.ok{border-color:var(--success); background:var(--success-soft);}
+  .dl-pic.bad{border-color:var(--error); background:var(--error-soft);}
+  .dl-pic[disabled]{cursor:default;}
+  /* Listening: 7 of 11 statements */
+  .dl-mbank .dl-used{color:var(--ink-faint);}
+  .dl-utag{display:inline-block; font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; background:var(--bg-sunken); color:var(--ink-soft); border-radius:99px; padding:1px 7px; margin-inline-start:4px;}
+  .ie-lc.dl-taken{opacity:.4;}
+  .ie-lc[disabled]:not(.ok):not(.bad){opacity:.35;}
+  .dl-script .dl-sclip{padding:6px 0; border-top:1px dashed var(--border);}
+  .dl-script .dl-sclip:first-child{border-top:none;}
+  /* Writing */
+  .dl-sit{font-style:italic; color:var(--ink-soft);}
+  .dl-input{background:var(--bg-sunken); border-inline-start:3px solid var(--lx); border-radius:10px; padding:8px 12px; margin:8px 0 10px;}
+  .dl-input p{margin:0 0 4px;}
+  .dl-wline{font-size:12.5px; color:var(--ink-soft); margin:6px 0 0 !important;}
+  .dl-oplab{font-family:'Fredoka',sans-serif; font-weight:700; font-size:16px; margin-bottom:4px;}
+  .dl-opt{margin-top:12px;}
+  .dl-optbtn{margin-top:8px; width:100%;}
+  .dl-data{margin:6px 0 8px;}
+  .dl-wc.low, .dl-wc.over{color:var(--cat-gram, #c77700); font-weight:700;}
+  .dl-wc.ok{color:var(--success); font-weight:700;}
+  .dl-parts{margin-top:12px;}
+  .dl-pt{display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-top:1px solid var(--border-soft); font-size:13.5px; line-height:1.45;}
+  .dl-parts .eyebrow + .dl-pt{border-top:none;}
+  .dl-pt i{flex:0 0 22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--bg-sunken); color:var(--success);}
+  .dl-pt i svg{width:14px; height:14px;}
+  .dl-pt.ok i{background:var(--success-soft);}
+  .dl-weak{color:var(--ink-soft);}
+  .dl-fix{padding:9px 0; border-top:1px solid var(--border-soft);}
+  .dl-fix:first-child{border-top:none; padding-top:0;}
+  .dl-fix p{margin:0; font-size:14px; line-height:1.5;}
+  .dl-fix s{color:var(--error); text-decoration-thickness:1.5px;}
+  .dl-fix b{color:var(--success);}
+  .dl-fix small{display:block; color:var(--ink-soft); font-size:12.5px; line-height:1.45; margin-top:3px;}
+  .dl-fixes{margin-top:8px;}
+  .dl-rvtop{display:flex; align-items:center; gap:8px; margin-bottom:4px;}
+  .dl-rvlock p{font-size:13px; color:var(--ink-soft); margin:4px 0 10px; line-height:1.5;}
+  .dl-rvbtn{width:100%; display:flex; align-items:center; justify-content:center; gap:8px; background:var(--bg-sunken); color:var(--ink-soft); border:1.5px dashed var(--border); font-weight:800;}
+  /* Speaking */
+  .dl-cands p{margin:0 0 8px;}
+  .dl-prep{margin-bottom:6px;}
+  .dl-choice{border:1.5px solid var(--border); border-radius:16px; padding:2px 10px 10px; margin-top:10px;}
+  .dl-choice.on{border-color:var(--lx); background:var(--lx-soft);}
+  .dl-choice .ie-cue{border:none; background:none; padding:10px 4px 6px; margin:0;}
+  .dl-pick{width:100%;}
+  .btn.btn-sm.ie-acc.dl-pick.on{background:var(--lx); color:#fff;}
+  .dl-pick svg{width:14px; height:14px; vertical-align:-2px;}
+  .dl-photo{margin:8px 0;}
+  .dl-photo img{width:100%; border-radius:12px; display:block;}
+  .dl-phbox{border:1.5px dashed var(--border); border-radius:12px; padding:12px; text-align:center; background:var(--bg-sunken);}
+  .dl-phbox span{font-size:28px; display:block;}
+  .dl-phbox small{display:block; font-size:12px; color:var(--ink-soft); font-weight:700; margin:4px 0;}
+  .dl-phbox p{margin:0; font-size:13px; line-height:1.5; text-align:left;}
+  .dl-cue{margin-top:12px;}
+  .dl-esq{margin-top:12px;}
+  .dl-nextq{margin-top:8px; width:100%;}
+  .ie-timer.dl-up.ok{color:var(--success);}
+  .dl-notes{margin-top:12px;}
+  .dl-notes summary{cursor:pointer; font-size:13px; font-weight:700; color:var(--ink-soft);}
+  .dl-notes p{white-space:pre-wrap; margin:8px 0 0; font-size:13.5px;}
+  .dl-tick{margin-top:0;}
+  .dl-dlg div{padding:3px 0;}
+  html[dir="rtl"] .dl-paper .dl-grid, html[dir="rtl"] .dl-paper .ie-lchips{direction:ltr;}
+  /* DELE-CSS-END */
   /* AI-ENGINE (screens shape): one Learn screen at a time, judge pictures, writing routes, the tool guide sheet, the listening step. */
   .cl-top{margin:0 0 18px;}
   .cl-seg{display:flex; gap:3px;}
@@ -15431,6 +15555,7 @@ function render(){
   document.documentElement.lang = LANG;   // DbRQXYiY: the page says which language its UI is in (browser translate is off: translate="no")
   // Course return context (yNFXBq6k) ends once the learner is back in the course area or on Home.
   if(state.courseReturn && courseReturnEnds(state.view)) state.courseReturn = null;
+  deleSync();   // DELE: the full course for a preview (?dele=1, Farin's review password) or once live (Claude/tools/dele)
   const screenHtml = screens[state.view] ? screens[state.view]() : screens['dashboard']();
   root.innerHTML = courseWrapViewer(screenHtml);   // a reused viewer opened from a course lesson gets the lesson shell (Phase 0)
   courseAfterRender(root);
@@ -16281,7 +16406,7 @@ function renderPrivacyPolicy(){
         ${H(L('13. Voice and artwork credits','13. Ses ve görsel lisansları','۱۳. اعتبار صداها و تصاویر','13. Créditos de voces e imágenes'))}
         ${LANG === 'en' ? '' : P(L('','Uygulamadaki seslerin ve görsellerin lisans bilgileri (İngilizce):','مجوز صداها و تصاویری که در اپ به کار رفته (به انگلیسی):','Las licencias de las voces e imágenes de la app (en inglés):'))}
         <div dir="ltr" style="text-align:left; overflow-wrap:anywhere;">
-          <p style="margin:0 0 8px;">English voices "Bella" and "George", and the game characters' "Emma" and "Michael": Kokoro-82M (Apache License 2.0). Spanish voice "Daniela": Piper voice es_AR-daniela-high, trained on Google's crowdsourced Argentinian Spanish recordings (OpenSLR 61), licensed CC BY-SA 4.0; the Daniela audio clips are shared under the same licence (creativecommons.org/licenses/by-sa/4.0). Spanish voice "Dave": Piper voice es_ES-davefx-medium (CC0). Spanish game-character voices: "Lucía", Piper voice es_ES-sharvard-medium (its female speaker), trained on the Sharvard Corpus (Aubanel, García Lecumberri and Cooke, 2014; University of Edinburgh DataShare), licensed CC BY 3.0 (creativecommons.org/licenses/by/3.0); "Aldo", Piper voice es_MX-ald-medium, trained on the Ald Mexican Spanish speech dataset (The Unlicense). Piper is open-source software by Rhasspy / the Open Home Foundation.</p>
+          <p style="margin:0 0 8px;">English voices "Bella" and "George", and the game characters' "Emma" and "Michael": Kokoro-82M (Apache License 2.0). Spanish voice "Daniela": Piper voice es_AR-daniela-high, trained on Google's crowdsourced Argentinian Spanish recordings (OpenSLR 61), licensed CC BY-SA 4.0; the Daniela audio clips are shared under the same licence (creativecommons.org/licenses/by-sa/4.0). Spanish voice "Dave": Piper voice es_ES-davefx-medium (CC0). Piper voice es_ES-sharvard-medium, both its speakers (its female speaker is the game character "Lucía"; the DELE course recordings use the female and the male speaker), trained on the Sharvard Corpus (Aubanel, García Lecumberri and Cooke, 2014; University of Edinburgh DataShare), licensed CC BY 3.0 (creativecommons.org/licenses/by/3.0). Spanish game-character voice "Aldo": Piper voice es_MX-ald-medium, trained on the Ald Mexican Spanish speech dataset (The Unlicense). The DELE course recordings also use the Kokoro-82M voices ef_dora and em_alex (Apache License 2.0), with Spanish phonemes from eSpeak NG. Piper is open-source software by Rhasspy / the Open Home Foundation.</p>
           <p style="margin:0 0 8px;">IELTS course voices (English app): Kokoro-82M voices bm_george, bm_daniel, bm_lewis, bm_fable, bf_emma, bf_isabella, bf_alice, bf_lily, af_sarah, af_nicole, af_heart, am_michael, am_adam and am_puck (Apache License 2.0). Piper voice "Jenny (Dioco)" (en_GB-jenny_dioco-medium), from the Jenny dataset by Dioco (github.com/dioco-group/jenny-tts-dataset). Piper voice "Alba" (en_GB-alba-medium), trained on the Edinburgh "alba" recordings (datashare.ed.ac.uk/handle/10283/3270), licensed CC BY 4.0 (creativecommons.org/licenses/by/4.0). Piper voices en_GB-northern_english_male-medium and en_GB-southern_english_female-low, trained on Google's crowdsourced UK and Ireland English dialect recordings (OpenSLR 83), licensed CC BY-SA 4.0; the clips made with these two voices are shared under the same licence (creativecommons.org/licenses/by-sa/4.0).</p>
           <p style="margin:0 0 8px;">Cozy Chores artwork, all in the public domain and re-composed and recoloured for the game: Carl Larsson, "The Kitchen" (1898), "Mamma's and the Small Girls' Room" (1897), "Cosy Corner" (1894), "When the Children Have Gone to Bed" (1894–98) and "Flowers on the Windowsill" (1894), all from "Ett hem"; August Macke, "Little Walter's Toys" (1912); Pierre Bonnard, "Dining Room in the Country" (1913); Félix Vallotton, "Dinner, Lamp Effect" (1899); Moritz Daniel Oppenheim (attr.), "Interior of a Bakery" (1854); Job Adriaenszoon Berckheyde, "The Baker" (c. 1681); Henri Fantin-Latour, "Large Bouquet with Three Peonies" (1879); Childe Hassam, "At the Florist" (1889). The building is Jacob Appel's "The Dolls' House of Petronella Oortman" (c. 1710, Rijksmuseum, CC0). Everything else in the rooms is painted for the game.</p>
           <p style="margin:0 0 8px;">The Red Suitcase artwork (the Whitby scenes), re-composed and repainted for the game: "Jubilee Confectioners interior, Town, Beamish Museum" by milo bostock, licensed CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons, modified (people and signs painted out, goods repainted, recoloured). In the public domain or CC0, with thanks: "Whitby, from West Cliff", Photochrom print, Detroit Publishing Co., 1890–1900 (Library of Congress); A. Winter Moore, "Tate Hill, Whitby", painted postcard, c. 1903 (Newberry Library); Louis Thévenet, "Kitchen Interior" (1907, MSK Gent); Frances Elizabeth Wynne, "Whitby from Abbey Terrace" (1861, CC0); Harriet Backer, "Interior from Vendelsborg" (1924). People, streets, signs, food, sky, water and props are painted for the game.</p>
@@ -34895,7 +35020,7 @@ const COURSE_CATALOG_ALL = [
   {id:'ai-internet', app:'en', title:'English for AI and the Internet'},
   {id:'hr', app:'en', title:'HR & Business English'}, {id:'travel', app:'en', title:'Travel English'},
   {id:'ielts', app:'en', title:'IELTS: 10 full exams'}, {id:'marketing', app:'en', title:'Copywriting & Content English'},
-  {id:'interview', app:'en', title:'Job Interview English'}, {id:'sales', app:'en', title:'Sales & Trade English'}, {id:'business', app:'en', title:'Complete Business English'}, {id:'travel-es', app:'es', title:'Travel Spanish'}
+  {id:'interview', app:'en', title:'Job Interview English'}, {id:'sales', app:'en', title:'Sales & Trade English'}, {id:'business', app:'en', title:'Complete Business English'}, {id:'travel-es', app:'es', title:'Travel Spanish'}, {id:'dele', app:'es', title:'DELE A2: 6 full exams'}
 ];
 function courseAccessMap(){ const pr = state.progress; if(!pr.courseAccess || typeof pr.courseAccess !== 'object') pr.courseAccess = {}; return pr.courseAccess; }
 /* All-courses password (Farin 2026-11-13): a courseAccess doc with course '*' opens every premium course on its side (app),
@@ -35017,7 +35142,7 @@ const REVIEW_RECHECK_DONE_MS = 6 * 3600 * 1000;    // a reviewed one every 6 h (
 function courseReviewTestOn(){ try{ if(/[?&]reviewTest=1/.test(location.search)) localStorage.setItem('farinReviewTest','1'); if(/[?&]reviewTest=0/.test(location.search)) localStorage.removeItem('farinReviewTest'); return localStorage.getItem('farinReviewTest') === '1'; }catch(e){ return false; } }
 function courseReviewMap(){ const pr = state.progress; if(!pr.reviewRequests || typeof pr.reviewRequests !== 'object') pr.reviewRequests = {}; return pr.reviewRequests; }
 function courseReviewReq(w){ const r = w && w.id ? courseReviewMap()[w.id] : null; return r && typeof r === 'object' ? r : null; }
-function courseReviewOn(cid, uid){ const c = courseGet(cid); if(!c) return false; if(courseReviewTestOn()) return courseUnitAccess(c, uid); return !!c.teacherReview && courseUnlocked(cid); }
+function courseReviewOn(cid, uid){ const c = courseGet(cid); if(!c) return false; if(courseReviewTestOn()) return courseUnitAccess(c, uid); if(deleReviewOff(cid, uid)) return false; return !!c.teacherReview && courseUnlocked(cid); }
 function courseReviewLocked(cid, uid, w){ return !!courseReviewReq(w); }
 function courseReviewText(cid, uid){ const a = courseProg(cid).answers[uid+':writing']; return (a && a.text) || ''; }
 // One reviewable writing task: a lesson or finale writing card (the unit's writing), or a mock writing task (IELTS: 2 per mock per track,
@@ -35047,7 +35172,7 @@ function courseReviewSend(cid, uid, taskId){
   const p = state.profile || {}, id = courseReviewNewId(), now = Date.now(), code = p.recoveryCode || '';
   return (code ? courseSha256Hex(code).catch(()=>null) : Promise.resolve(null)).then(hash=>{
     const doc = {kind:'writingReview', v:1, app:LOGIN_APP, course:cid, unit:uid, taskId:w.id, track:courseTrack(cid), taskKind:w.taskKind || 'unit', reviewLabel:(w.reviewLabel && w.reviewLabel.en) || '',
-      prompt:(w.prompt && w.prompt.en) || '', text, wordCount:wc,
+      prompt:deleReviewPrompt(cid, uid, w) || (w.prompt && w.prompt.en) || '', text, wordCount:wc,
       learner:{name:p.name || '', uiLang:LANG, level:p.level || '', accountHash:hash, phone:p.contactPhone || null, accessId:(courseAccessInfo(cid) || {}).id || null},
       submittedAt:now, status:'sent', readAt:null, feedback:null, test:courseReviewTestOn()};
     return firebase.firestore().collection('progress').doc(id).set(doc);
@@ -37517,7 +37642,7 @@ function courseTrackDefault(cid){ const pr = state.progress, keep = pr.courseTra
    start). First screen: how the course works and "Which IELTS do you need?" (the answer sets courseTrack 'academic' | 'gt'). Then the
    test description for that track (intro.meet / meetGT, neutral since 2026-10-18) and one button that starts Lesson 1. */
 // An exam course: its tracks are test types (IELTS academic / gt), not course levels (HR's B1 / B2 use the level intro).
-function courseIsExam(c){ return !!(c && (c.tracks || []).includes('gt')); }
+function courseIsExam(c){ return !!(c && (c.exam || (c.tracks || []).includes('gt'))); }   // DELE: exam:true (Claude/tools/dele, 2026-12-01)
 // "Chapter finale" (HR and the other courses) / "Chapter check" (exam courses).
 // One name for the test at the end of a chapter in every course (UX-FLOW 1: 'Chapter review'; 'Chapter finale' / 'Chapter check' are gone).
 function courseFinaleName(cid){ return CL('Chapter review','Bölüm tekrarı','مرور فصل','Repaso del capítulo'); }
@@ -40194,7 +40319,7 @@ const COURSE_SKILLS = [
   {k:'r', c:'#5FC9B8', name:{en:'Reading', tr:'Reading', fa:'ریدینگ', es:'Reading'}, line:{en:'Find the answer fast.', tr:'Cevabı metinde hızlı bul.', fa:'جواب را سریع در متن پیدا کن.', es:'Encuentra la respuesta rápido.'}, d:'M4 6c3-1.5 5-1.5 8 0v12c-3-1.5-5-1.5-8 0zM12 6c3-1.5 5-1.5 8 0v12c-3-1.5-5-1.5-8 0z'},
   {k:'w', c:'#FFA53D', name:{en:'Writing', tr:'Writing', fa:'رایتینگ', es:'Writing'}, line:{en:'Plan, structure, feedback from Farin.', tr:'Plan, yapı, Farin’den geri bildirim.', fa:'برنامه، ساختار، بازخورد از فرین.', es:'Plan, estructura y comentarios de Farin.'}, d:'M5 19l1-4 9-9 3 3-9 9zM14 7l3 3'},
   {k:'s', c:'#7C93FF', name:{en:'Speaking', tr:'Speaking', fa:'اسپیکینگ', es:'Speaking'}, line:{en:'Parts 1–3, timed practice.', tr:'Kısım 1–3, süreli pratik.', fa:'بخش ۱ تا ۳، تمرین زمان‌دار.', es:'Partes 1–3, práctica con tiempo.'}, d:'M12 4a3 3 0 013 3v4a3 3 0 01-6 0V7a3 3 0 013-3zM6 11a6 6 0 0012 0M12 17v3'}];
-function courseSkillOf(c, uid){ if(!c || !c.chapterName || !courseIsExam(c)) return ''; const m = /-(l|r|w|s)\d*$/.exec(String(uid || '')); return m ? m[1] : ''; }
+function courseSkillOf(c, uid){ if(!c || !c.chapterName || !courseIsExam(c)) return ''; if(deleCourse(c)) return deleSkillOf(uid); const m = /-(l|r|w|s)\d*$/.exec(String(uid || '')); return m ? m[1] : ''; }
 // Done = every step done; an exam whose files are not loaded yet is read from the saved step marks (sessions are in the course entry).
 function courseUnitFinished(cid, uid){
   const s = courseUnitSteps(cid, uid); if(s.length) return s.every(x=>x.done);
@@ -40212,7 +40337,7 @@ function courseRingHtml(d, t){ const r = 18, cc = 2 * Math.PI * r, f = t ? Math.
   return `<span class="fs-ring"><svg viewBox="0 0 46 46" aria-hidden="true"><circle class="bg" cx="23" cy="23" r="${r}"/><circle class="fg${f ? '' : ' z'}" cx="23" cy="23" r="${r}" stroke-dasharray="${(cc * f).toFixed(1)} ${cc.toFixed(1)}"/></svg><b dir="ltr">${d}/${t}</b></span>`; }
 function courseSkillTilesHtml(c, nx){
   if(!courseIsExam(c) || !c.chapterName) return '';
-  const st = courseSkillStats(c), list = COURSE_SKILLS.filter(s=>st[s.k].total); if(!list.length) return '';
+  const st = courseSkillStats(c), list = courseSkillsOf(c).filter(s=>st[s.k].total); if(!list.length) return '';
   const cur = nx && !nx.final && nx.uid ? courseSkillOf(c, nx.uid) : '';
   const tiles = list.map(s=>{ const o = st[s.k], on = s.k === cur, all = o.done >= o.total;
     return `<button class="fs-tile${on ? ' on' : ''}" data-action="course-skill-open" data-cid="${c.id}" data-skill="${s.k}" aria-pressed="${on ? 'true' : 'false'}" aria-label="${esc(cl(s.name) + ', ' + o.done + ' / ' + o.total)}">
@@ -40422,8 +40547,9 @@ function courseLazyLoad(c, m){
   if(COURSE_LAZY.wait[k]) return COURSE_LAZY.wait[k];
   COURSE_LAZY.state[k] = 'loading';
   const v = lz.v ? '?v=' + lz.v : '';
-  return (COURSE_LAZY.wait[k] = Promise.all(lz.files.map(f=>courseLazyScript(COURSE_LAZY.base + lz.dir + f + v)))
-    .then(()=>{ courseLazyRegister(c, m); COURSE_LAZY.state[k] = 'ok'; return true; })
+  const one = f=>courseLazyScript(COURSE_LAZY.base + lz.dir + f + v);   // lz.first (DELE): the first file runs before the others
+  return (COURSE_LAZY.wait[k] = (lz.first ? one(lz.files[0]).then(()=>Promise.all(lz.files.slice(1).map(one))) : Promise.all(lz.files.map(one)))
+    .then(()=>{ deleLazyPrep(c, m); courseLazyRegister(c, m); COURSE_LAZY.state[k] = 'ok'; return true; })
     .catch(()=>{ COURSE_LAZY.state[k] = 'error'; return false; })
     .then(ok=>{ COURSE_LAZY.wait[k] = null;
       // re-render only a screen that shows this exam (its course page, or a lesson / card / done screen of one of its lessons)
@@ -40494,6 +40620,7 @@ function courseIeQRange(groups){ let a = 1e9, b = 0; (groups || []).forEach(g=>(
 function courseIeCards(cid, ex){ const want = courseTrack(cid) === 'gt' ? 'gt' : 'academic'; return (((ex || {}).context || {}).cards || []).filter(k=>!k.track || k.track === want); }
 // null = not an exam lesson (the usual line is used)
 function courseIeStepLine(cid, uid, types, it){
+  { const dl = deleStepLine(cid, uid, types, it); if(dl !== null) return dl; }   // DELE (Claude/tools/dele)
   const t = types.length === 1 ? types[0] : '';
   if(t === 'explain' && it.explain && it.explain.context){ const n = courseIeLearnCards(cid, it.explain).length;   // Review 5 READY-7: each card ends with a word check
     return CL('The context: '+n+' cards, each with a short word check. Then the technique: key points, a worked example, a quick check.', 'Bağlam: '+n+' kart, her birinde kısa bir kelime kontrolü. Sonra teknik: ana noktalar, çözümlü bir örnek, hızlı bir kontrol.', 'زمینه: '+n+' کارت، هرکدام با یک امتحان کوتاه کلمه. بعد تکنیک: نکته‌های اصلی، یک مثال حل‌شده، یک سؤال سریع.', 'El contexto: '+n+' tarjetas, cada una con una breve comprobación de palabras. Luego la técnica: puntos clave, un ejemplo resuelto y una pregunta rápida.'); }
@@ -40508,6 +40635,7 @@ function courseIeStepLine(cid, uid, types, it){
   return null;
 }
 function courseIeDoneWork(cid, uid, it){
+  if(deleItem(it.drill || it.writing || it.sets)) return deleDoneWork(cid, uid, it);   // DELE
   const cp = courseProg(cid);
   if(it.sets){ const s = cp.scores[uid+':sets']; if(!s) return '';
     return `<div class="card-flat cd-work"><div class="cs-eyebrow">${esc(courseUp(cl(it.sets.title)))}</div><p>${esc(CL((s.parts || 0)+' of 3 parts done', (s.parts || 0)+' / 3 kısım bitti', (s.parts || 0)+' از ۳ بخش انجام شد', (s.parts || 0)+' de 3 partes hechas'))}</p></div>`; }
@@ -40805,6 +40933,7 @@ function courseIePassageHtml(raw, ev){
   return `<div class="ie-para"><p>${h}</p></div>`;
 }
 function courseIeDrillHtml(cid, uid, d){
+  if(deleItem(d)) return deleDrillHtml(cid, uid, d);   // DELE (Claude/tools/dele)
   const st = courseDrillState(uid, d), lis = d.skill === 'listening', sc = st.checked ? courseQScore(d.groups, st.ans) : null;
   if(!st.startedAt){ st.stage = 1; st.startedAt = Date.now(); }
   const groups = `<div class="cq-set ie-set">${(d.groups || []).map(g=>courseIeGroupHtml(d.id, g, d, st)).join('')}</div>`;
@@ -40872,6 +41001,7 @@ function courseIeExamDone(c, uid){
   return m && m.units.length && m.units[m.units.length - 1].id === uid ? {mi, m} : null;
 }
 function courseIeExamDoneHtml(c, ed){
+  if(deleCourse(c)) return deleExamDoneHtml(c, ed);   // DELE
   const cp = courseProg(c.id), num = s=>`<bdi dir="ltr">${esc(String(s))}</bdi>`, rows = [];
   COURSE_SKILLS.forEach(s=>{
     const us = ed.m.units.filter(u=>courseSkillOf(c, u.id) === s.k); if(!us.length) return;
@@ -40894,6 +41024,7 @@ function courseIeExamDoneHtml(c, ed){
     <p class="ie-note" style="margin:8px 0 0;" dir="${courseTD()}">${CL('The number of answers you got right in each part. This is not an IELTS band.','Her kısımda doğru verdiğin cevap sayısı. Bu bir IELTS bandı değil.','تعداد جواب‌های درستت در هر بخش. این نمره‌ی باند آیلتس نیست.','El número de respuestas correctas en cada parte. No es una banda IELTS.')}</p></div>`;
 }
 function courseIeWritingHtml(cid, uid, w){
+  if(deleItem(w)) return deleWriteHtml(cid, uid, w);   // DELE
   const cp = courseProg(cid), key = uid+':writing', a = cp.answers[key] || {}, done = !!a.compared;
   let st = courseUi.iew; if(!st || st.uid !== uid || st.id !== w.id) st = courseUi.iew = {uid, id:w.id, startedAt:Date.now(), model:false, inLang:false};
   const text = (courseUi.wdraft && courseUi.wdraft.uid === uid ? courseUi.wdraft.text : a.text) || '', n = courseWordCount(text);
@@ -40979,6 +41110,7 @@ function courseIeSayLines(lines, s){
 }
 function courseIeSpLines(p, i){ return i === 0 ? [].concat(p.examinerIntro || [], p.frame || [], p.topicIntro ? [p.topicIntro] : [], p.questions || []) : i === 1 ? [].concat(p.examinerIntro || []) : [].concat(p.examinerIntro || [], ...(p.subtopics || []).map(t=>t.questions || [])); }
 function courseIeSetsHtml(cid, uid, s, ex){
+  if(deleItem(s)) return deleSpeakHtml(cid, uid, s);   // DELE
   const st = courseIeSpState(uid, s), i = Math.min(st.part, s.sets.length - 1), p = s.sets[i], k = courseIeSpPart(st, i), N = s.sets.length;
   const exq = (arr, intro)=>(arr || []).map(l=>`<div class="ie-exq${intro ? ' intro' : ''}"><button class="ie-spk" data-action="course-ie-say" data-text="${esc(l)}" aria-label="${esc(CL('Listen','Dinle','گوش کن','Escuchar'))}">${ICONS.soundOn}</button><span dir="ltr" translate="no">${esc(l)}</span></div>`).join('');
   let exBox = '';
@@ -41033,6 +41165,7 @@ function courseIePartCtxHtml(cid, uid, ex, part){
 
 /* ---------- after each render: the context-card pager, the writing box ---------- */
 function courseIeBind(root){
+  deleBind(root);   // DELE: the writing box, the speaking notes
   const cards = root.querySelector('#ie-cards');
   if(cards){
     const x0 = courseUi.ieCardsX && courseUi.ieCardsX.uid === (state.viewParams || {}).uid ? courseUi.ieCardsX.x : 0;
@@ -41086,6 +41219,602 @@ Object.assign(HANDLERS, {
     courseIeSpLeave(); courseMarkDone(cid, uid, 'sets'); courseAdvance(cid, uid); }
 });
 
+/* DELE-ENGINE-BEGIN: DELE exams in the shared course engine (farin-app 2026-12-01; contract Claude/specs/lxd-course-dele/APP-CONTRACT.md).
+   Source Claude/tools/dele/dele-engine.js + dele.css, put in by Claude/tools/dele/patch-dele.mjs (re-runnable); byte-identical in both apps.
+   Only the Spanish app has a DELE course (sync-dele.mjs writes its DELE-COURSE block); in the English app nothing here runs.
+   - The course: DELE_COURSE (exam:true, rounds:true, lazy DELE_EXAMS per exam) is installed over the "soon" card only when DELE_LIVE is
+     true, or for a preview: ?dele=1 on this device (?dele=0 off) or Farin's course review password (coursePreviewOn). deleSync() runs
+     at the start of every render().
+   - Data: deleLazyPrep() turns the lettered answers of DELE matching questions (correct:'H') into bank indexes (the engine's scoring),
+     and gives each writing task minWords and a {en} reviewLabel, before the exam's items are registered.
+   - Screens: the timed task of a DELE lesson (drill / writing / sets) is drawn here instead of by the IELTS paper renderers (hooks at the
+     top of courseIeDrillHtml, courseIeWritingHtml, courseIeSetsHtml), in the course step and as Round 3 of the IELTS round map.
+     Reading: the email, Texto 0 + eight notices, three people + the "¿Quién…?" grid, the blog. Listening: the official sequence
+     (narrator, pauses, every clip twice, 0.4 s between lines; no pause or replay), pictures (emoji + label until drawings exist), the
+     él / ella / ninguno grid, 7 of 11 statements (each used once). Writing: one task or a choice of two, live word count against the
+     range, the points check, model, moves, weak version + fixes, 0-3 self-check, Farin's review for Guided members only. Speaking: one
+     12-minute preparation, a choice of topic and photo, the contact questions, Tasks 1-3 with the examiner's voice; recording only
+     through the IELTS recorder helpers (courseIeSpRecStart / courseIeSpRecStop, tested by speaking-mic-check.mjs).
+   - Voice: clip key = ttsKey(tts.voice + ('#' + tts.speaker) + ' ' + text) in dele/audio/ (manifest.json); a missing clip falls back to
+     the app's natural clip for the line, else the device's es-ES voice. */
+var deleFlag = null;
+function deleDevOn(){
+  if(deleFlag == null){
+    try{ const q = new URLSearchParams(location.search).get('dele');
+      if(q === '1') localStorage.setItem('farinDele', '1');
+      if(q === '0') localStorage.removeItem('farinDele');
+      deleFlag = localStorage.getItem('farinDele') === '1'; }catch(e){ deleFlag = false; }
+  }
+  return deleFlag;
+}
+function deleLiveFlag(){ try{ return typeof DELE_LIVE !== 'undefined' && !!DELE_LIVE; }catch(e){ return false; } }
+function deleFull(){ try{ return typeof DELE_COURSE !== 'undefined' ? DELE_COURSE : null; }catch(e){ return null; } }
+function deleWant(){ if(!deleFull()) return false; if(deleLiveFlag()) return true; let on = false; try{ on = deleDevOn() || coursePreviewOn(); }catch(e){} return !!on; }
+var deleSwap = {on:false, soon:null};   // var: render() may run before this line (then deleSync waits)
+function deleSync(){
+  const full = deleFull(); if(!full || !deleSwap || deleLiveFlag()) return;
+  const want = deleWant(); if(want === deleSwap.on) return;
+  const i = COURSES.findIndex(c=>c.id === full.id);
+  if(want){ deleSwap.soon = i >= 0 ? COURSES[i] : null; const c = Object.assign({}, full, {status:'live'}); if(i >= 0) COURSES[i] = c; else COURSES.push(c); }
+  else if(i >= 0){ if(deleSwap.soon) COURSES[i] = deleSwap.soon; else COURSES.splice(i, 1); }
+  deleSwap.on = want; COURSE_LAZY.byUid = null;
+}
+function deleCourse(c){ return !!(c && /^dele(-|$)/.test(String(c.id || ''))); }
+function deleItem(x){ return !!(x && /^dele(-|$)/.test(String(x.course || ''))); }
+function deleGuided(){ try{ return typeof mbPlan === 'function' && mbPlan() === 'guided'; }catch(e){ return false; } }
+// Spanish word count as a DELE examiner counts it (Claude/specs/lxd-course-dele/tools/h.js words()).
+function deleWords(s){ return String(s || '').replace(/[«»"“”¿¡()]/g, ' ').split(/\s+/).filter(w=>/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]/.test(w)).length; }
+function deleHl(text, ev){ let h = esc(text); (ev || []).filter(Boolean).forEach(e=>{ const x = esc(e), i = h.indexOf(x); if(i >= 0) h = h.slice(0, i) + '<mark>' + x + '</mark>' + h.slice(i + x.length); }); return h; }
+
+/* ---------- data ---------- */
+function deleLazyPrep(c, m){
+  const lz = m && m.lazy; if(!lz || lz.global !== 'DELE_EXAMS') return;
+  const all = (typeof window !== 'undefined' && window.DELE_EXAMS) || {}, data = all[lz.key]; if(!data || data.__prep) return;
+  Object.keys(data.units || {}).forEach(id=>{
+    const u = data.units[id] || {}, d = u.drill, w = u.writing;
+    if(d) (d.groups || []).forEach(g=>{ const bank = g.bank || [];
+      (g.questions || []).forEach(q=>{ if(q.kind === 'match' && typeof q.correct === 'string'){ const i = bank.findIndex(b=>courseIeBankLabel(b) === q.correct); if(i >= 0){ q.letter = q.correct; q.correct = i; } } }); });
+    if(w){ if(!w.minWords && Array.isArray(w.words)) w.minWords = Number(w.words[0]) || 0; if(typeof w.reviewLabel === 'string') w.reviewLabel = {en:w.reviewLabel}; }
+  });
+  data.__prep = 1;
+}
+// R / L / W / S of a DELE lesson id (dNN-cl1 reading, -ca listening, -ee writing, -eo speaking)
+function deleSkillOf(uid){ const m = /-(cl|ca|ee|eo)\d*$/.exec(String(uid || '')); return m ? ({cl:'r', ca:'l', ee:'w', eo:'s'})[m[1]] : ''; }
+// The course's skills: its own names, lines and order (course.skills), else the IELTS list
+function courseSkillsOf(c){
+  const sk = c && c.skills; if(!sk) return COURSE_SKILLS;
+  return (sk.order || COURSE_SKILLS.map(s=>s.k)).map(k=>{ const s = COURSE_SKILLS.find(x=>x.k === k); return s ? Object.assign({}, s, sk[k] || {}) : null; }).filter(Boolean);
+}
+
+/* ---------- lesson page, lesson done, exam done ---------- */
+function deleStepLine(cid, uid, types, it){
+  const t = types.length === 1 ? types[0] : '', x = it[t];
+  if(!x || !deleItem(x) || !['drill', 'writing', 'sets'].includes(t)) return null;
+  if(t === 'drill'){ const r = courseIeQRange(x.groups), m = x.timed || 10;
+    return x.skill === 'listening' ? CL('The recording runs as in the exam, every part twice. Answer Questions '+r+'.', 'Kayıt sınavdaki gibi ilerler, her bölüm iki kez çalar. '+r+'. soruları cevapla.', 'فایل صوتی مثل آزمون پخش می‌شود و هر قسمت دو بار. به سؤال‌های '+r+' جواب بده.', 'La grabación suena como en el examen, cada parte dos veces. Responde a las preguntas '+r+'.')
+      : CL('Read and answer Questions '+r+' in about '+m+' minutes.', 'Oku ve '+r+'. soruları yaklaşık '+m+' dakikada cevapla.', 'بخوان و در حدود '+m+' دقیقه به سؤال‌های '+r+' جواب بده.', 'Lee y responde a las preguntas '+r+' en unos '+m+' minutos.'); }
+  if(t === 'writing'){ const m = x.timed || 20, a = (x.words || [])[0] || '', b = (x.words || [])[1] || '';
+    return CL('Write the task in about '+m+' minutes ('+a+'-'+b+' words), then compare with a model answer.', 'Görevi yaklaşık '+m+' dakikada yaz ('+a+'-'+b+' kelime), sonra örnek cevapla karşılaştır.', 'تکلیف را در حدود '+m+' دقیقه بنویس ('+a+' تا '+b+' کلمه) و بعد با جواب نمونه مقایسه کن.', 'Escribe la tarea en unos '+m+' minutos ('+a+'-'+b+' palabras) y compárala con un texto modelo.'); }
+  const pm = Math.round((Number(x.prepSeconds) || 720) / 60);
+  return CL(pm+' minutes to prepare, then Tasks 1, 2 and 3 back to back, as in the exam.', pm+' dakika hazırlık, sonra sınavdaki gibi art arda Görev 1, 2 ve 3.', pm+' دقیقه آماده‌سازی، بعد تکلیف ۱، ۲ و ۳ پشت سر هم، مثل آزمون.', pm+' minutos para preparar y luego las tareas 1, 2 y 3 seguidas, como en el examen.');
+}
+function deleSelfSum(w, a){ const sc = w && w.selfCheck, sf = a && a.self; if(!sc || !sf) return null; const ks = sc.order || [];
+  return ks.length && ks.every(k=>typeof sf[k] === 'number') ? {v:ks.reduce((n, k)=>n + sf[k], 0), max:ks.length * 3} : null; }
+function deleDoneWork(cid, uid, it){
+  const cp = courseProg(cid);
+  if(it.sets){ const s = cp.scores[uid+':sets']; if(!s) return ''; const p = s.parts || 0;
+    return `<div class="card-flat cd-work"><div class="cs-eyebrow">${esc(courseUp(cl(it.sets.title)))}</div><p>${esc(CL(p+' of 3 tasks done', '3 görevden '+p+' tanesi bitti', p+' از ۳ تکلیف انجام شد', p+' de 3 tareas hechas'))}</p></div>`; }
+  if(it.writing){ const r = deleSelfSum(it.writing, cp.answers[uid+':writing']); if(!r) return '';
+    return `<div class="card-flat cd-work"><div class="cs-eyebrow">${CL('Your self-check','Öz kontrolün','خودسنجی تو','Tu autoevaluación')}</div><p><bdi dir="ltr">${r.v} / ${r.max}</bdi></p></div>`; }
+  return '';
+}
+function deleExamDoneHtml(c, ed){
+  const cp = courseProg(c.id), num = s=>`<bdi dir="ltr">${esc(String(s))}</bdi>`, rows = [];
+  courseSkillsOf(c).forEach(s=>{
+    const us = ed.m.units.filter(u=>courseSkillOf(c, u.id) === s.k); if(!us.length) return;
+    let val = '';
+    if(s.k === 'l' || s.k === 'r'){
+      let r = 0, t = 0, d = 0; us.forEach(u=>{ const sc = cp.scores[u.id+':drill']; if(sc && sc.total){ r += sc.right || 0; t += sc.total; d++; } });
+      val = t ? num(r + ' / ' + t) : esc(CL('Not done yet','Henüz yapılmadı','هنوز انجام نشده','Aún sin hacer'));
+      if(t && d < us.length) val += `<small>${esc(CL(d+' of '+us.length+' tasks', us.length+' görevden '+d, d+' از '+us.length+' تکلیف', d+' de '+us.length+' tareas'))}</small>`;
+    } else if(s.k === 'w'){
+      const d = us.filter(u=>{ const a = cp.answers[u.id+':writing']; return !!(a && (a.compared || a.text)); }).length;
+      val = esc(CL(d+' of '+us.length+' tasks written', us.length+' görevden '+d+' tanesi yazıldı', d+' از '+us.length+' تکلیف نوشته شد', d+' de '+us.length+' tareas escritas'));
+    } else { const sc = cp.scores[us[0].id+':sets'], p = sc ? (sc.parts || 0) : 0; val = esc(CL(p+' of 3 tasks done', '3 görevden '+p+' tanesi bitti', p+' از ۳ تکلیف انجام شد', p+' de 3 tareas hechas')); }
+    rows.push(`<div class="ie-xd-row"><span class="ie-xd-ic" style="--c:${s.c};"></span><b>${esc(cl(s.name))}</b><span class="ie-xd-v" dir="${courseTD()}">${val}</span></div>`);
+  });
+  if(!rows.length) return '';
+  return `<div class="card-flat ie-xd" style="margin-top:16px; text-align:start;"><div class="eyebrow">${CL('Your raw scores','Ham puanların','نمره‌های خام تو','Tus puntuaciones brutas')}</div>${rows.join('')}
+    <p class="ie-note" style="margin:8px 0 0;" dir="${courseTD()}">${CL('The number of answers you got right in each task. This is not a DELE result.','Her görevde doğru verdiğin cevap sayısı. Bu bir DELE sonucu değildir.','تعداد جواب‌های درستت در هر تکلیف. این نتیجه‌ی DELE نیست.','El número de respuestas correctas en cada tarea. No es un resultado del DELE.')}</p></div>`;
+}
+
+/* ---------- the paper: shared pieces ---------- */
+function deleHeadHtml(d, clock){ return `<div class="dl-head"><div class="ie-eyebrow" dir="ltr" translate="no">${esc(d.prueba || '')}${d.tarea ? ' · Tarea ' + d.tarea : ''}</div>${clock || ''}</div>`; }
+function deleInstrHtml(d, g){ const ins = (g && g.instruction) || d.instruction; return `${ins ? `<p class="ie-instr" dir="ltr" translate="no">${esc(ins)}</p>` : ''}${d.sheet ? `<p class="dl-sheet" dir="ltr" translate="no">${esc(d.sheet)}</p>` : ''}`; }
+function deleLetBtn(i){ return `<b class="dl-let">${COURSE_IE_LET(i)}</b>`; }
+// A/B/C answers, the letter in front (ex = the solved example: the right one shows, nothing can be picked)
+function deleOptsHtml(key, st, q, ex){
+  const done = !!st.checked || !!ex, a = ex ? q.correct : st.ans[q.n];
+  return (q.options || []).map((o, i)=>{ const sel = a !== undefined && a !== null && a !== '' && Number(a) === i; let cls = sel ? ' on' : '';
+    if(done) cls = i === q.correct ? ' ok' : sel ? ' bad' : '';
+    return `<button class="ie-obox dl-obox${cls}" dir="ltr" translate="no" data-action="course-q-pick" data-cq="${esc(key)}" data-n="${q.n}" data-v="${i}" ${done ? 'disabled' : ''}>${deleLetBtn(i)}<span>${esc(o)}</span></button>`; }).join('');
+}
+function deleMcqHtml(key, st, q, ex){ return `<div class="ie-mq${ex ? ' dl-ex' : ''}"><div class="ie-qp">${courseIeQno(q.n)}${esc(q.prompt || q.stem || q.q || '')}</div>${deleOptsHtml(key, st, q, ex)}</div>`; }
+// The answer grid: one row a statement, one column a letter (reading "¿Quién…?", listening él / ella / ninguno)
+function deleGridHtml(key, st, g, heads, exRow){
+  const done = !!st.checked, cols = heads.length;
+  const head = `<span></span>${heads.map((h, i)=>`<span class="dl-gh"><b>${COURSE_IE_LET(i)}</b>${esc(h)}</span>`).join('')}`;
+  const ex = exRow ? `<div class="dl-gq dl-ex">${courseIeQno(0)}${esc(exRow.text)}</div>${heads.map((h, i)=>`<span class="dl-gc${COURSE_IE_LET(i) === exRow.correct ? ' ok' : ''}" aria-hidden="true">${COURSE_IE_LET(i)}</span>`).join('')}` : '';
+  const rows = (g.questions || []).map(q=>{ const a = st.ans[q.n];
+    return `<div class="dl-gq">${courseIeQno(q.n)}${esc(q.prompt)}</div>${heads.map((h, i)=>{ const sel = a !== undefined && a !== '' && Number(a) === i; let cls = sel ? ' on' : ''; if(done) cls = i === q.correct ? ' ok' : sel ? ' bad' : '';
+      return `<button class="dl-gc${cls}" data-action="course-q-pick" data-cq="${esc(key)}" data-n="${q.n}" data-v="${i}" aria-label="${esc(q.n + ': ' + COURSE_IE_LET(i))}" ${done ? 'disabled' : ''}>${COURSE_IE_LET(i)}</button>`; }).join('')}`; }).join('');
+  return `<div class="dl-grid" style="--n:${cols};" dir="ltr" translate="no">${head}${ex}${rows}</div>`;
+}
+function deleBankName(b){ const m = String(b).match(/^[A-Z]\s+(.*)$/); return m ? m[1] : String(b); }
+
+/* ---------- Reading ---------- */
+function deleMailHtml(t, ev){
+  return `<div class="card-flat dl-mail" dir="ltr" translate="no"><div class="dl-mhead">${t.from ? `<div><span>De:</span> <b>${esc(t.from)}</b></div>` : ''}${t.to ? `<div><span>Para:</span> <b>${esc(t.to)}</b></div>` : ''}${t.subject ? `<div><span>Asunto:</span> ${esc(t.subject)}</div>` : ''}</div>
+    <div class="dl-mbody">${(t.body || []).map(p=>`<p>${deleHl(p, ev)}</p>`).join('')}</div></div>`;
+}
+function deleBlogHtml(t, d, ev){
+  return `<div class="card-flat dl-blog" dir="ltr" translate="no"><div class="dl-bbar"><span aria-hidden="true">✎</span> ${esc(t.title || '')}</div>
+    <div class="dl-bbody">${(t.body || []).map(p=>`<p>${deleHl(p, ev)}</p>`).join('')}${d.source ? `<p class="dl-src">${esc(d.source)}</p>` : ''}</div></div>`;
+}
+function deleNoticeHtml(t, label, ev, cls){ return `<div class="dl-nlab">${esc(label)}</div><div class="dl-notice${cls || ''}" dir="ltr" translate="no">${t.title ? `<h4>${esc(t.title)}</h4>` : ''}<p>${deleHl(t.body, ev)}</p></div>`; }
+function delePeopleHtml(d, ev){
+  return (d.texts || []).map(t=>`<div class="card-flat dl-person" dir="ltr" translate="no"><div class="dl-pname"><span class="ie-pl">${esc(t.l || '')}</span><b>${esc(t.name || '')}</b></div><p>${deleHl(t.body, ev)}</p></div>`).join('');
+}
+function deleReadHtml(cid, uid, d){
+  const st = courseDrillState(uid, d), done = !!st.checked, sc = done ? courseQScore(d.groups, st.ans) : null, key = d.id, g = (d.groups || [])[0] || {questions:[]};
+  if(!st.startedAt){ st.stage = 1; st.startedAt = Date.now(); }
+  const ev = done && st.ev ? courseQList(d.groups).map(x=>x.q.evidence).filter(Boolean) : [];
+  const clock = !done && d.timed ? courseClockLeftHtml(st.startedAt, d.timed) : '';
+  const evBtn = done ? `<button class="btn btn-sm ie-acc" data-action="course-ie-ev">${st.ev ? CL('Hide the marks','İşaretleri gizle','پنهان کردن علامت‌ها','Ocultar las marcas') : CL('Show where the answers are','Cevapların yerini göster','جای جواب‌ها را نشان بده','Mostrar dónde están las respuestas')}</button>` : '';
+  const checkBtn = done ? `<button class="btn btn-primary cs-main" data-action="course-drill-finish" data-cid="${cid}" data-uid="${esc(uid)}">${esc(CL('Next: Check','Sırada: Kontrol et','بعدی: بسنج','Siguiente: Comprueba'))}</button>`
+    : `<button class="btn btn-primary cs-main" data-action="course-drill-check" data-cid="${cid}" data-uid="${esc(uid)}">${CL('Check answers','Cevapları kontrol et','جواب‌ها را بررسی کن','Comprobar respuestas')}</button>`;
+  const fb = courseIeFeedbackHtml(g, st), score = sc ? courseIeScoreHtml(sc) : '';
+  // Tarea 2: Texto 0 (the example) and the eight notices, each with its question under it, on one page
+  if((d.texts || []).length && !d.texts[0].l){
+    const ex = d.example, ques = n=>(g.questions || []).filter(q=>Number(q.text) === Number(n));
+    const exQ = ex ? {n:0, prompt:ex.stem, options:ex.options, correct:ex.correct} : null;
+    return `${deleHeadHtml(d, clock)}${score}${evBtn ? `<div class="dl-evrow">${evBtn}</div>` : ''}
+      <div class="cq-set ie-set"><div class="ie-paper dl-paper">${deleInstrHtml(d, g)}
+        ${ex ? `${deleNoticeHtml(ex, 'Texto 0 · ' + CL('Example','Örnek','نمونه','Ejemplo'), [], ' ex')}<div class="dl-q">${deleMcqHtml(key, st, exQ, true)}${ex.note ? `<p class="dl-exnote" dir="ltr" translate="no">${esc(ex.note)}</p>` : ''}</div>` : ''}
+        ${d.texts.map((t, i)=>`${deleNoticeHtml(t, 'Texto ' + (t.n || i + 1), ev, '')}<div class="dl-q">${ques(t.n || i + 1).map(q=>deleMcqHtml(key, st, q, false)).join('')}</div>`).join('')}
+        ${fb}</div></div>${checkBtn}`;
+  }
+  // Tareas 1, 3 and 4: the text on one tab, the questions on the other (as the IELTS reading)
+  const tab = st.tab || 'passage', nQ = courseQList(d.groups).length, three = (d.texts || []).length && d.texts[0].l;
+  const textLbl = three ? CL('Texts A-C','Metinler A-C','متن‌های A تا C','Textos A-C') : CL('Text','Metin','متن','Texto');
+  const tabs = `<div class="ie-tabs"><div class="ie-seg2" role="tablist"><button class="${tab === 'passage' ? 'on' : ''}" role="tab" aria-selected="${tab === 'passage'}" data-action="course-ie-tab" data-tab="passage">📄 ${esc(textLbl)}</button><button class="${tab === 'questions' ? 'on' : ''}" role="tab" aria-selected="${tab === 'questions'}" data-action="course-ie-tab" data-tab="questions">✏️ ${CL('Questions','Sorular','سؤال‌ها','Preguntas')} (${nQ})</button></div>
+    <div class="ie-tabrow">${clock || '<span></span>'}${evBtn}</div></div>`;
+  let text = '';
+  if(three) text = delePeopleHtml(d, ev);
+  else if(d.text && d.text.kind === 'email') text = deleMailHtml(d.text, ev);
+  else if(d.text) text = deleBlogHtml(d.text, d, ev);
+  let qs = '';
+  if(three) qs = deleGridHtml(key, st, g, (g.bank || []).map(deleBankName), null);
+  else qs = `<div dir="ltr" translate="no">${(g.questions || []).map(q=>deleMcqHtml(key, st, q, false)).join('')}</div>`;
+  const toQ = `<button class="btn btn-primary cs-main" data-action="course-ie-tab" data-tab="questions">${CL('Go to the questions','Sorulara geç','برو سراغ سؤال‌ها','Ir a las preguntas')}</button>`;
+  return `${deleHeadHtml(d, '')}${tabs}
+    ${tab === 'passage' ? `<p class="ie-instr" dir="ltr" translate="no">${esc(d.instruction || '')}</p>${text}${done ? checkBtn : toQ}`
+      : `${score}<div class="cq-set ie-set"><div class="ie-paper dl-paper">${deleInstrHtml(d, g)}${qs}${fb}</div></div>${checkBtn}`}`;
+}
+
+/* ---------- Listening: the recording ---------- */
+var DELE_CLIP_BASE = 'dele/audio/';
+var deleClipMap = null, deleClipLoading = null;
+function deleClipsLoad(){
+  if(deleClipLoading) return deleClipLoading;
+  deleClipLoading = (typeof fetch === 'function' ? fetch(COURSE_LAZY.base + DELE_CLIP_BASE + 'manifest.json').then(r=>r.ok ? r.json() : {}) : Promise.resolve({}))
+    .then(m=>{ deleClipMap = m && typeof m === 'object' ? m : {}; return deleClipMap; }).catch(()=>{ deleClipMap = {}; return deleClipMap; });
+  return deleClipLoading;
+}
+function deleVoiceId(t){ return t && t.voice ? t.voice + (t.speaker ? '#' + t.speaker : '') : ''; }
+function deleClipKey(def, text){ const v = deleVoiceId(def && def.tts); return v ? ttsKey(v + ' ' + String(text || '')) : ''; }
+var DELE_FEM = /female|mujer|m[oó]nica|paulina|helena|laura|elvira|luc[ií]a|conchita|pen[eé]lope|lupe|marisol|esperanza|dalia|elena|sabina|ximena|carmen|in[eé]s|google espa/i;
+var DELE_MAL = /\bmale|hombre|jorge|pablo|diego|enrique|juan|carlos|[aá]lvaro|ra[uú]l|dar[ií]o|jaime|gonzalo|miguel|antonio|tom[aá]s/i;
+// The device's Spanish (Spain first) voice for a woman's or a man's part
+function deleDeviceVoice(fem){
+  let vs = []; try{ vs = (typeof speechSynthesis !== 'undefined' && speechSynthesis.getVoices()) || []; }catch(e){}
+  const g = v=>{ const n = String(v.name || ''); return DELE_FEM.test(n) ? 'F' : DELE_MAL.test(n) ? 'M' : '?'; };
+  const sc = v=>(/^es[-_]es$/i.test(String(v.lang || '')) ? 4 : 0) + (g(v) === (fem ? 'F' : 'M') ? 3 : g(v) === '?' ? 0 : -3) + (/natural|neural|online|google|premium|enhanced/i.test(String(v.name || '')) ? 2 : 0);
+  return vs.filter(v=>/^es[-_]/i.test(String(v.lang || ''))).sort((a, b)=>sc(b) - sc(a))[0] || null;
+}
+// One line: the DELE clip when the manifest lists it, else the app's natural clip, else the device voice (sentence chunks). Resolves at the end.
+function deleSay(text, def, run){
+  return new Promise(res=>{
+    if(run.cancel || COURSE_LISTEN.fast || !text) return res();
+    const key = deleClipKey(def, text), fem = /^f/i.test(String((def && def.gender) || ''));
+    let fin = false; const end = ()=>{ if(!fin){ fin = true; run.skip = null; run.audio = null; res(); } };
+    const device = ()=>{
+      if(run.cancel) return end();
+      if(typeof ttsHasClip === 'function' && ttsHasClip(text)){ run.skip = ()=>{ try{ ttsStop(); }catch(e){} end(); }; try{ ttsSpeak(text, 0.92, {end, error:end}, {voice:TTS_ACCENTS[fem ? 0 : 1]}); }catch(e){ end(); } return; }
+      if(typeof speechSynthesis === 'undefined' || typeof SpeechSynthesisUtterance === 'undefined'){ const w = setTimeout(end, Math.min(6000, String(text).length * 55)); run.skip = ()=>{ clearTimeout(w); end(); }; return; }
+      const parts = String(text).match(/[^.!?…]+[.!?…]+["'’”)»]*\s*|[^.!?…]+$/g) || [String(text)], vo = deleDeviceVoice(fem);
+      run.skip = ()=>{ try{ speechSynthesis.cancel(); }catch(e){} end(); };
+      const next = i=>{
+        if(run.cancel || fin || i >= parts.length) return end();
+        let ok = false; const step = ()=>{ if(!ok){ ok = true; clearTimeout(wd); next(i + 1); } };
+        const wd = setTimeout(step, parts[i].length * 120 + 4000);
+        try{ const u = new SpeechSynthesisUtterance(parts[i]); if(vo){ u.voice = vo; u.lang = vo.lang; } else u.lang = 'es-ES'; u.pitch = fem ? 1.05 : 0.92; u.rate = 0.95; u.onend = step; u.onerror = step; speechSynthesis.speak(u); }catch(e){ step(); }
+      };
+      next(0);
+    };
+    if(key && deleClipMap && deleClipMap[key]){
+      const a = new Audio(COURSE_LAZY.base + DELE_CLIP_BASE + key + '.mp3'); run.audio = a;
+      run.skip = ()=>{ try{ a.pause(); }catch(e){} end(); };
+      a.onended = end; a.onerror = ()=>{ if(!fin){ run.audio = null; device(); } };
+      a.ontimeupdate = ()=>{ if(run.cancel){ try{ a.pause(); }catch(e){} end(); } };   // a screen left mid-clip: it stops
+      try{ const p = a.play(); if(p && p.catch) p.catch(()=>{ if(!fin){ run.audio = null; device(); } }); }catch(e){ run.audio = null; device(); }
+    } else device();
+  });
+}
+function deleGap(ms, run){ return new Promise(res=>{ if(run.cancel || COURSE_LISTEN.fast) return res(); setTimeout(res, ms); }); }
+// A pause of the sequence (the questions stay on screen); Skip ends it.
+function deleWait(sec, st, run){
+  return new Promise(res=>{
+    if(run.cancel || COURSE_LISTEN.fast || !(sec > 0)) return res();
+    let left = sec; st.ie.left = left; deleListenUpd(st);
+    const end = ()=>{ clearInterval(iv); run.skip = null; st.ie.left = 0; res(); };
+    const iv = setInterval(()=>{ if(run.cancel) return end(); left -= 1; st.ie.left = left; deleListenUpd(st); if(left <= 0) end(); }, COURSE_LISTEN.secMs || 1000);
+    run.skip = end;
+  });
+}
+// The official sequence, in order: narrator -> its line; pause -> wait; clip -> its lines (0.4 s apart); clip note:'repeat' -> the same again.
+function deleAudioRun(d, st){
+  const run = {cancel:false, skip:null, audio:null}; st.ieRun = run;
+  const A = d.audio || {}, V = A.voices || {}, seq = A.sequence || [], clips = A.clips || {}, cast = A.cast || {};
+  const wds = t=>String(t || '').split(/\s+/).filter(Boolean).length;
+  const dur = x=>x.type === 'narrator' ? 1 + wds(x.text) / 2.6 : x.type === 'pause' ? (Number(x.seconds) || 0) : x.type === 'clip' ? ((clips[x.id] || {}).lines || []).reduce((a, l)=>a + 0.4 + wds(l[1]) / 2.6, 0) : 0;
+  const total = seq.reduce((a, x)=>a + dur(x), 0) || 1; let doneT = 0; const plays = {};
+  st.ie = {label:'', sub:'', left:0, pct:0}; st.dlLog = [];
+  const show = (label, sub)=>{ st.ie.label = label; st.ie.sub = sub || ''; st.ie.left = 0; deleListenUpd(st); };
+  const go = async ()=>{
+    await deleClipsLoad();
+    for(const x of seq){
+      if(run.cancel) return;
+      if(x.type === 'narrator'){ show(CL('Narrator','Anlatıcı','گوینده','Narrador'), x.text); st.dlLog.push('n'); await deleSay(x.text, V.narrator, run); }
+      else if(x.type === 'pause'){ show(CL('Time to read the questions','Soruları okuma süresi','وقت خواندن سؤال‌ها','Tiempo para leer las preguntas'), ''); st.dlLog.push('p' + (x.seconds || 0)); await deleWait(Number(x.seconds) || 0, st, run); }
+      else if(x.type === 'clip'){
+        const c = clips[x.id] || {}, who = cast[x.id] || {}, k = (plays[x.id] = (plays[x.id] || 0) + 1), second = x.note === 'repeat' || k > 1;
+        show(second ? CL('Second play','İkinci dinleme','پخش دوم','Segunda audición') : CL('First play','İlk dinleme','پخش اول','Primera audición'), [...new Set((c.lines || []).map(l=>l[0]))].join(' · '));
+        st.dlLog.push((second ? 'r:' : 'c:') + x.id);
+        for(let i = 0; i < (c.lines || []).length; i++){ if(run.cancel) return; const l = c.lines[i]; if(i) await deleGap(400, run); await deleSay(l[1], V[who[l[0]]] || V.narrator, run); }
+      }
+      doneT += dur(x); st.ie.pct = Math.min(99, Math.round(100 * doneT / total)); deleListenUpd(st);
+    }
+    if(run.cancel) return;
+    st.playing = false; st.ieRun = null; st.ie.pct = 100; deleListenUpd(st);
+    if(state.view === 'course-step' && courseUi.dr === st) render();
+  };
+  go();
+}
+function deleListenPlayerInner(d, st){
+  const s0 = st.played ? (st.playing ? 'playing' : 'done') : 'idle', ie = st.ie || {}, noVoice = typeof speechSynthesis === 'undefined';
+  const lbl = s0 === 'idle' ? CL('Play the recording','Kaydı başlat','پخش فایل صوتی','Reproduce la grabación') : s0 === 'done' ? CL('The recording has finished. Every part played twice, as in the exam.','Kayıt bitti. Sınavdaki gibi her bölüm iki kez çaldı.','فایل تمام شد. مثل آزمون هر قسمت دو بار پخش شد.','La grabación ha terminado. Cada parte sonó dos veces, como en el examen.') : ie.label;
+  const sub = s0 === 'idle' ? CL('It runs as in the exam: the instructions, the pauses to read and every part twice. You cannot pause or replay it, so keep the questions open.','Sınavdaki gibi ilerler: yönergeler, okuma araları ve her bölüm iki kez. Durduramaz, tekrar dinleyemezsin; sorular açık kalsın.','مثل آزمون پخش می‌شود: دستورالعمل‌ها، مکث‌ها برای خواندن و هر قسمت دو بار. نمی‌توانی متوقفش کنی یا دوباره گوشش بدهی، پس سؤال‌ها را باز نگه دار.','Suena como en el examen: las instrucciones, las pausas para leer y cada parte dos veces. No se puede pausar ni repetir, así que ten las preguntas abiertas.') : s0 === 'playing' ? (ie.sub || '') : '';
+  const p = s0 === 'done' ? 100 : s0 === 'playing' ? (ie.pct || 0) : 0;
+  const clipsOn = deleClipMap && Object.keys(deleClipMap).length;
+  return `<div class="ie-prow"><button class="ie-pb" data-action="dele-play" ${s0 === 'idle' && !st.checked ? '' : 'disabled'} aria-label="${esc(CL('Play','Dinle','پخش','Escuchar'))}">${s0 === 'playing' ? '♪' : s0 === 'done' ? '✓' : '▶'}</button>
+      <div class="ie-pt"><div class="ie-pst">${esc(lbl)}</div>${sub ? `<div class="ie-psub" dir="${s0 === 'playing' ? 'ltr' : courseTD()}"${s0 === 'playing' ? ' translate="no"' : ''}>${esc(sub)}</div>` : ''}</div>
+      ${s0 === 'playing' && ie.left > 0 ? `<b class="ie-pcnt">${courseClock(ie.left)}</b><button class="btn btn-sm ie-pskip" data-action="course-ie-skip">${CL('Skip','Geç','رد شو','Saltar')}</button>` : ''}</div>
+    <div class="ie-pbar"><i style="width:${p}%;"></i></div>
+    <div class="ie-vlist">${noVoice ? CL('This device has no voices. Answer, check, then read what was said.','Bu cihazda ses yok. Cevapla, kontrol et, sonra söyleneni oku.','این دستگاه صدا ندارد. جواب بده، بررسی کن و بعد متن گفت‌وگو را بخوان.','Este dispositivo no tiene voces. Responde, comprueba y luego lee lo que se dijo.') : clipsOn ? CL('Studio voices where recorded; your device’s voice for the rest.','Kaydedilen yerlerde stüdyo sesleri; geri kalanında cihazının sesi.','هر جا ضبط شده باشد صدای استودیو پخش می‌شود و بقیه با صدای دستگاه خودت.','Voces de estudio donde están grabadas; la voz de tu dispositivo para el resto.') : CL('Your device’s voices stand in for the studio recording here.','Burada stüdyo kaydının yerine cihazının sesleri çalar.','اینجا به‌جای ضبط استودیویی، صدای دستگاه خودت پخش می‌شود.','Aquí las voces de tu dispositivo sustituyen a la grabación de estudio.')}</div>`;
+}
+function deleListenUpd(st){ const el = typeof document !== 'undefined' && document.getElementById('dl-player'); if(el && courseUi.dr === st){ const d = courseUnitItems(st.uid).drill; if(d) el.innerHTML = deleListenPlayerInner(d, st); } }
+
+/* ---------- Listening: the question layouts ---------- */
+// A drawing when one exists (pic.img, or an image file name in pic.art), else the emoji with its label
+function delePicSrc(p){ const s = String((p && (p.img || p.art)) || ''); return /\.(webp|png|jpe?g|svg)$/i.test(s) ? (/^(https?:|\/)/.test(s) ? s : 'dele/' + s) : ''; }
+function delePicsHtml(key, st, q, ex){
+  const done = !!st.checked || !!ex, a = ex ? q.correct : st.ans[q.n];
+  return `<div class="dl-pics">${(q.pics || []).map((p, i)=>{ const sel = a !== undefined && a !== null && a !== '' && Number(a) === i; let cls = sel ? ' on' : ''; if(done) cls = i === q.correct ? ' ok' : sel ? ' bad' : '';
+    const img = delePicSrc(p);
+    return `<button class="dl-pic${cls}" data-action="course-q-pick" data-cq="${esc(key)}" data-n="${q.n}" data-v="${i}" aria-label="${esc(COURSE_IE_LET(i) + ': ' + (p.label || ''))}" ${done ? 'disabled' : ''}>${deleLetBtn(i)}${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : `<span class="dl-emo" aria-hidden="true">${esc(p.emoji || '🖼️')}</span><span class="dl-plab" dir="ltr" translate="no">${esc(p.label || '')}</span>`}</button>`; }).join('')}</div>`;
+}
+function deleListenQsHtml(key, st, d, g){
+  const ex = d.example, qt = g.qtype;
+  if(qt === 'pictures'){
+    const exQ = ex ? {n:0, prompt:ex.q, pics:ex.pics, correct:ex.correct} : null;
+    return `${exQ ? `<div class="ie-mq dl-ex"><div class="dl-exlab">${CL('Example','Örnek','نمونه','Ejemplo')}</div><div class="ie-qp">${courseIeQno(0)}${esc(exQ.prompt)}</div>${delePicsHtml(key, st, exQ, true)}${ex.note ? `<p class="dl-exnote" dir="ltr" translate="no">${esc(ex.note)}</p>` : ''}</div>` : ''}
+      ${(g.questions || []).map(q=>`<div class="ie-mq"><div class="ie-qp">${courseIeQno(q.n)}${esc(q.prompt)}</div>${delePicsHtml(key, st, q, false)}</div>`).join('')}`;
+  }
+  if(qt === 'who3'){
+    const P = d.people || {}, heads = (g.bank || []).map(b=>{ const L0 = courseIeBankLabel(b); return P[L0] || deleBankName(b); });
+    return `${ex ? `<div class="dl-exlab">${CL('Example','Örnek','نمونه','Ejemplo')}: 0</div>` : ''}${deleGridHtml(key, st, g, heads, ex && ex.text ? {text:ex.text, correct:ex.correct} : null)}`;
+  }
+  if(qt === 'match'){
+    const used = (g.used || []).map(String), taken = {}; (g.questions || []).forEach(q=>{ const a = st.ans[q.n]; if(a !== undefined && a !== '') taken[Number(a)] = q.n; });
+    const bank = `<div class="ie-bank dl-mbank" dir="ltr" translate="no">${(g.bank || []).map(b=>{ const L0 = courseIeBankLabel(b), u = used.includes(L0); return `<div class="${u ? 'dl-used' : ''}"><b>${esc(L0)}</b>${esc(deleBankName(b))}${u ? ` <span class="dl-utag">${CL('Example','Örnek','نمونه','Ejemplo')}</span>` : ''}</div>`; }).join('')}</div>`;
+    const exRow = ex ? `<div class="ie-mq dl-ex dl-mrow"><div class="ie-qp">${courseIeQno(0)}Mensaje 0</div><div class="ie-lchips" dir="ltr" translate="no"><span class="ie-lc ok">${esc(ex.correct || '')}</span></div>${ex.note ? `<p class="dl-exnote" dir="ltr" translate="no">${esc(ex.note)}</p>` : ''}</div>` : '';
+    const rows = (g.questions || []).map(q=>{ const a = st.ans[q.n], done = !!st.checked;
+      return `<div class="ie-mq dl-mrow"><div class="ie-qp">${courseIeQno(q.n)}${esc(q.prompt)}</div><div class="ie-lchips" dir="ltr" translate="no">${(g.bank || []).map((b, i)=>{ const L0 = courseIeBankLabel(b), u = used.includes(L0), sel = a !== undefined && a !== '' && Number(a) === i;
+        let cls = sel ? ' on' : (taken[i] !== undefined ? ' dl-taken' : ''); if(done) cls = i === q.correct ? ' ok' : sel ? ' bad' : '';
+        return `<button class="ie-lc${cls}" data-action="dele-q-pick" data-cq="${esc(key)}" data-n="${q.n}" data-v="${i}" ${done || u ? 'disabled' : ''}>${esc(L0)}</button>`; }).join('')}</div></div>`; }).join('');
+    return `${bank}<p class="ie-note" dir="${courseTD()}">${CL('Each statement fits one message at most.','Her ifade en fazla bir mesaja uyar.','هر جمله حداکثر به یک پیام می‌خورد.','Cada enunciado corresponde como mucho a un mensaje.')}</p>${exRow}${rows}`;
+  }
+  // mcq3 (Tarea 2): the example, then the questions
+  const exQ = ex && ex.options ? {n:0, prompt:ex.stem || ex.q, options:ex.options, correct:ex.correct} : null;
+  return `${exQ ? `<div class="dl-exlab">${CL('Example','Örnek','نمونه','Ejemplo')}</div>${deleMcqHtml(key, st, exQ, true)}${ex.note ? `<p class="dl-exnote" dir="ltr" translate="no">${esc(ex.note)}</p>` : ''}` : ''}
+    <div dir="ltr" translate="no">${(g.questions || []).map(q=>deleMcqHtml(key, st, q, false)).join('')}</div>`;
+}
+function deleListenHtml(cid, uid, d){
+  const st = courseDrillState(uid, d), done = !!st.checked, sc = done ? courseQScore(d.groups, st.ans) : null, g = (d.groups || [])[0] || {questions:[]};
+  if(!st.startedAt){ st.stage = 1; st.startedAt = Date.now(); }
+  const ev = done ? courseQList(d.groups).map(x=>x.q.evidence).filter(Boolean) : [];
+  const A = d.audio || {}, ids = [...new Set((A.sequence || []).filter(x=>x.type === 'clip').map(x=>x.id))];
+  const checkBtn = done ? `<button class="btn btn-primary cs-main" data-action="course-drill-finish" data-cid="${cid}" data-uid="${esc(uid)}">${esc(CL('Next: Check','Sırada: Kontrol et','بعدی: بسنج','Siguiente: Comprueba'))}</button>`
+    : `<button class="btn btn-primary cs-main" data-action="course-drill-check" data-cid="${cid}" data-uid="${esc(uid)}">${CL('Check answers','Cevapları kontrol et','جواب‌ها را بررسی کن','Comprobar respuestas')}</button>`;
+  const script = done && st.script ? `<div class="card-flat cx-dlg ie-script dl-script" dir="ltr" translate="no">${ids.map((id, k)=>`<div class="dl-sclip">${(((A.clips || {})[id] || {}).lines || []).map(l=>`<div><b>${esc(l[0])}:</b> ${deleHl(l[1], ev)}</div>`).join('')}</div>`).join('')}</div>` : '';
+  return `${deleHeadHtml(d, '')}
+    <div class="ie-player dl-player" id="dl-player">${deleListenPlayerInner(d, st)}</div>
+    ${sc ? courseIeScoreHtml(sc) : ''}
+    <div class="cq-set ie-set"><div class="ie-paper dl-paper">${deleInstrHtml(d, g)}${deleListenQsHtml(d.id, st, d, g)}${courseIeFeedbackHtml(g, st)}</div></div>
+    ${done ? `<button class="link-btn ie-link" data-action="course-ie-script">${st.script ? CL('Hide the text','Metni gizle','پنهان کردن متن','Ocultar el texto') : CL('Show what you heard','Duyduğunu göster','متن چیزی که شنیدی را نشان بده','Mostrar lo que oíste')}</button>${script}` : ''}
+    ${checkBtn}`;
+}
+function deleDrillHtml(cid, uid, d){ return d.skill === 'listening' ? deleListenHtml(cid, uid, d) : deleReadHtml(cid, uid, d); }
+
+/* ---------- Writing ---------- */
+function deleWState(uid, w){
+  let st = courseUi.dlw;
+  if(!st || st.uid !== uid || st.id !== w.id) st = courseUi.dlw = {uid, id:w.id, startedAt:Date.now(), opt:null, show:{}};
+  return st;
+}
+function deleWOpt(cid, uid, w){ if(!w.choose) return null; const a = courseProg(cid).answers[uid+':writing'] || {}, st = deleWState(uid, w);
+  const o = st.opt != null ? st.opt : (typeof a.opt === 'number' ? a.opt : null); return o != null && (w.options || [])[o] ? o : null; }
+// The task as printed: Tarea 1 = situation, the message, the instruction and its points; Tarea 2 = the chosen option (prompt, points, data)
+function deleTaskBoxHtml(w, o){
+  const pts = arr=>(arr || []).length ? `<ul>${arr.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>` : '';
+  const data = x=>x && x.rows ? `<div class="ie-xwrap"><table class="ie-xtbl ie-ctbl dl-data">${x.title ? `<caption>${esc(x.title)}</caption>` : ''}<thead><tr>${(x.cols || []).map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+  if(!w.choose) return `<div class="ie-taskbox" dir="ltr" translate="no">${w.situation ? `<p class="dl-sit">${esc(w.situation)}</p>` : ''}${(w.input || []).length ? `<div class="dl-input">${w.input.map(l=>`<p>${esc(l)}</p>`).join('')}</div>` : ''}${w.instruction ? `<p class="ie-strong">${esc(w.instruction)}</p>` : ''}${pts(w.bullets)}${w.wordsLine ? `<p class="dl-wline">${esc(w.wordsLine)}</p>` : ''}</div>`;
+  const op = (w.options || [])[o]; if(!op) return '';
+  return `<div class="ie-taskbox" dir="ltr" translate="no"><div class="dl-oplab">Opción ${esc(String(op.opcion || o + 1))}</div><p>${esc(op.prompt || '')}</p>${data(op.data)}${pts(op.bullets)}${w.wordsLine ? `<p class="dl-wline">${esc(w.wordsLine)}</p>` : ''}</div>`;
+}
+function deleWParts(w, o){ return w.choose ? (((w.options || [])[o] || {}).parts || []) : (w.parts || []); }
+function deleWHits(parts, text){ const low = ' ' + String(text || '').toLowerCase().replace(/\s+/g, ' ') + ' '; return parts.map(p=>(p.find || []).some(f=>low.includes(String(f).toLowerCase()))); }
+function deleWPartsHtml(w, o, text, live){
+  const parts = deleWParts(w, o); if(!parts.length) return '';
+  const hits = deleWHits(parts, text);
+  return `<div class="card-flat dl-parts"${live ? ' id="dl-parts"' : ''}><div class="eyebrow">${CL('Every point covered?','Her madde var mı?','همه‌ی بندها هست؟','¿Están todos los puntos?')}</div>
+    ${parts.map((p, i)=>`<div class="dl-pt${hits[i] ? ' ok' : ''}" data-i="${i}"><i aria-hidden="true">${hits[i] ? ICONS.check : ''}</i><span dir="${courseTD()}">${esc(cl(p.t))}</span></div>`).join('')}
+    <p class="ie-note" dir="${courseTD()}">${CL('A tick shows when your text has words for that point. It checks words, not grammar.','Metninde o madde için kelimeler olunca tik çıkar. Dilbilgisini değil, kelimeleri kontrol eder.','وقتی متنت برای آن بند کلمه داشته باشد، تیک می‌خورد. کلمه‌ها را می‌سنجد، نه گرامر را.','Aparece una marca cuando tu texto tiene palabras de ese punto. Comprueba palabras, no gramática.')}</p></div>`;
+}
+function deleWCountTxt(n, w){ const a = Number((w.words || [])[0]) || 0, b = Number((w.words || [])[1]) || 0;
+  const z = !a ? '' : n < a ? 'low' : b && n > b ? 'over' : 'ok';
+  const lab = z === 'low' ? CL('a little short','biraz kısa','کمی کوتاه','un poco corto') : z === 'over' ? CL('over the range','aralığın üstünde','بیشتر از محدوده','por encima del rango') : z === 'ok' ? CL('in the range','aralıkta','در محدوده','dentro del rango') : '';
+  return {z, t:CL(n+' words', n+' kelime', n+' کلمه', n+' palabras') + (a ? ' · ' + CL('aim for '+a+'-'+b, 'hedef '+a+'-'+b, 'هدف: '+a+' تا '+b, 'objetivo: '+a+'-'+b) : '') + (lab ? ' · ' + lab : '')}; }
+function deleSelfHtml(cid, uid, w, a){
+  const sc = w.selfCheck; if(!sc || !(sc.order || []).length) return '';
+  const sf = a.self || {};
+  return `<div class="lx-sec"><div class="lx-eyebrow">${CL('Check yourself: 0-3','Kendini kontrol et: 0-3','خودت را بسنج: ۰ تا ۳','Compruébate: 0-3')}</div>${sc.note ? `<p class="ie-note" dir="${courseTD()}">${esc(cl(sc.note))}</p>` : ''}<div class="card-flat">
+    ${sc.order.map(k=>{ const v = typeof sf[k] === 'number' ? sf[k] : null, dsc = v !== null && sc[k] ? sc[k][v] : null;
+      return `<div class="ie-rub"><div class="ie-rubl"><span dir="${courseTD()}">${esc(cl((sc.label || {})[k] || {en:k}))}</span></div><div class="cs-band-seg" role="group">${[0, 1, 2, 3].map(x=>`<button class="${v === x ? 'on' : ''}" data-action="dele-w-band" data-cid="${cid}" data-uid="${esc(uid)}" data-k="${esc(k)}" data-v="${x}" aria-pressed="${v === x ? 'true' : 'false'}">${x}</button>`).join('')}</div>${dsc ? `<p class="cs-band-d" dir="${courseTD()}"><b>${v}</b> · ${esc(cl(dsc))}</p>` : ''}</div>`; }).join('')}</div></div>`;
+}
+// "Send to Farin for review": Guided members only (Farin 2026-12-01); everyone else sees it locked, and the tap opens the Guided plan
+function deleReviewOff(cid, uid){ const w = courseUnitItems(uid).writing; return !!(w && deleItem(w) && w.review && w.review.plan === 'guided' && !deleGuided()); }
+function deleReviewHtml(cid, uid, w){
+  const rv = w.review;
+  if(rv && rv.plan === 'guided' && !deleGuided() && !courseReviewReq(w) && !courseReviewTestOn()){
+    const tag = typeof mbTagHtml === 'function' ? mbTagHtml('guided') : '<b>GUIDED</b>';
+    return `<div class="card-flat course-review dl-rvlock" style="margin-top:14px;"><div class="dl-rvtop">${tag}<span class="eyebrow">${CL('Teacher review','Öğretmen incelemesi','بررسی معلم','Revisión del profesor')}</span></div>
+      <p dir="${courseTD()}">${esc(cl(rv.locked))}</p>
+      <button class="btn dl-rvbtn" data-action="mb-buy" data-plan="guided" data-from="${esc(cid)}">${COURSE_LOCK_SVG} <span>${esc(cl(rv.label))}</span></button></div>`;
+  }
+  return courseReviewHtml(cid, uid, w);
+}
+function deleReviewPrompt(cid, uid, w){
+  if(!deleItem(w)) return '';
+  const a = courseProg(cid).answers[uid+':writing'] || {}, o = w.choose ? (typeof a.opt === 'number' ? a.opt : 0) : null;
+  if(!w.choose) return [w.situation, (w.input || []).join(' / '), w.instruction, (w.bullets || []).join(' '), w.wordsLine].filter(Boolean).join('\n');
+  const op = (w.options || [])[o] || {}; return ['Opción ' + (op.opcion || o + 1) + ': ' + (op.prompt || ''), (op.bullets || []).join(' '), w.wordsLine].filter(Boolean).join('\n');
+}
+function deleWriteHtml(cid, uid, w){
+  const cp = courseProg(cid), key = uid+':writing', a = cp.answers[key] || {}, done = !!a.compared, st = deleWState(uid, w);
+  const o = deleWOpt(cid, uid, w);
+  const text = (courseUi.wdraft && courseUi.wdraft.uid === uid ? courseUi.wdraft.text : a.text) || '', n = deleWords(text), wc = deleWCountTxt(n, w);
+  const ab = (w.words || []).length ? `<span class="ie-chip">${esc(CL(w.words[0]+'-'+w.words[1]+' words', w.words[0]+'-'+w.words[1]+' kelime', w.words[0]+' تا '+w.words[1]+' کلمه', w.words[0]+'-'+w.words[1]+' palabras'))}</span>` : '';
+  const head = `<div class="dl-head"><div class="ie-eyebrow" dir="ltr" translate="no">${esc(w.prueba || '')}${w.tarea ? ' · Tarea ' + w.tarea : ''}</div></div>
+    <div class="ie-wchips">${done ? '<span></span>' : courseClockLeftHtml(st.startedAt, w.timed || 20)}${ab}</div>`;
+  // Tarea 2 before a choice: the two options side by side, choose one
+  if(w.choose && o === null && !done){
+    return `${head}<p class="ie-instr" dir="ltr" translate="no">${esc(w.instruction || '')}</p>
+      <div class="lx-eyebrow" style="margin-top:4px;">${CL('Choose one option','Bir seçenek seç','یک گزینه را انتخاب کن','Elige una opción')}</div>
+      ${(w.options || []).map((op, i)=>`<div class="dl-opt">${deleTaskBoxHtml(w, i)}<button class="btn btn-sm ie-acc dl-optbtn" data-action="dele-w-opt" data-o="${i}">${CL('Write this one','Bunu yaz','همین را بنویس','Escribir esta')}</button></div>`).join('')}`;
+  }
+  const task = deleTaskBoxHtml(w, o);
+  if(!done){
+    return `${head}${w.choose ? `<p class="ie-instr" dir="ltr" translate="no">${esc(w.instruction || '')}</p>` : ''}${task}
+      ${w.choose ? `<button class="link-btn ie-link" data-action="dele-w-opt" data-o="${o === 0 ? 1 : 0}">${CL('Choose the other option','Diğer seçeneği seç','گزینه‌ی دیگر را انتخاب کن','Elegir la otra opción')}</button>` : ''}
+      <textarea id="dl-wtext" class="game-input ie-wta" dir="ltr" translate="no" rows="9" placeholder="${esc(CL('Write here','Buraya yaz','اینجا بنویس','Escribe aquí'))}">${esc(text)}</textarea>
+      <div class="ie-wcount dl-wc ${wc.z}" id="dl-wcount">${esc(wc.t)}</div>
+      ${deleWPartsHtml(w, o, text, true)}
+      <button class="btn btn-primary cs-main" data-action="dele-w-done" data-cid="${cid}" data-uid="${esc(uid)}" ${n >= 10 ? '' : 'disabled'}>${CL('I’m done: check and compare','Bitirdim: kontrol et ve karşılaştır','تمام شد: بسنج و مقایسه کن','He terminado: comprobar y comparar')}</button>
+      <p class="ie-note" id="dl-write-hint" style="text-align:center;${n >= 10 ? ' display:none;' : ''}">${CL('Write a few sentences first (10+ words).','Önce birkaç cümle yaz (10+ kelime).','اول چند جمله بنویس (۱۰ کلمه یا بیشتر).','Escribe primero unas frases (10+ palabras).')}</p>`;
+  }
+  const op = w.choose ? ((w.options || [])[o != null ? o : 0] || {}) : w, an = deleWords(a.text), awc = deleWCountTxt(an, w);
+  const model = (op.model || []).join('\n'), weak = (op.weak || []).join('\n'), fixes = op.fixes || [], moves = op.moves || [];
+  const tog = (k, on, off)=>`<button class="link-btn ie-link" data-action="dele-w-show" data-k="${k}">${st.show[k] ? off : on}</button>`;
+  return `${head}${task}
+    <div class="lx-sec"><div class="lx-eyebrow">${CL('Your answer','Senin cevabın','جواب تو','Tu respuesta')}</div><div class="card-flat"><p class="ie-model" dir="ltr" translate="no">${esc(a.text || '')}</p><small class="ie-wc dl-wc ${awc.z}">${esc(awc.t)}</small></div></div>
+    ${deleWPartsHtml(w, w.choose ? (o != null ? o : 0) : null, a.text, false)}
+    ${moves.length ? `<div class="lx-sec"><div class="lx-eyebrow">🧭 ${CL('The answer moves','Cevabın adımları','قدم‌های جواب','Los pasos de la respuesta')}</div><div class="card-flat">${moves.map(m=>`<div class="ie-move"><b dir="${courseTD()}">${esc(cl(m.label))}</b><p dir="ltr" translate="no">${esc(m.text)}</p></div>`).join('')}</div></div>` : ''}
+    ${model ? `<div class="lx-sec"><div class="lx-eyebrow">⭐ ${CL('Model answer','Örnek cevap','جواب نمونه','Respuesta modelo')}</div>${st.show.model ? `<div class="card-flat"><p class="ie-model" dir="ltr" translate="no">${esc(model)}</p><small class="ie-wc">${esc(CL(deleWords(model)+' words', deleWords(model)+' kelime', deleWords(model)+' کلمه', deleWords(model)+' palabras'))}</small></div>` : ''}
+      ${tog('model', CL('Show the model answer','Örnek cevabı göster','جواب نمونه را نشان بده','Mostrar la respuesta modelo'), CL('Hide the model answer','Örnek cevabı gizle','پنهان کردن جواب نمونه','Ocultar la respuesta modelo'))}</div>` : ''}
+    ${weak ? `<div class="lx-sec"><div class="lx-eyebrow">🛠️ ${CL('A weak answer and how to fix it','Zayıf bir cevap ve nasıl düzeltilir','یک جواب ضعیف و راه درست کردنش','Una respuesta floja y cómo arreglarla')}</div>${st.show.weak ? `<div class="card-flat"><p class="ie-model dl-weak" dir="ltr" translate="no">${esc(weak)}</p></div>
+        ${fixes.length ? `<div class="card-flat dl-fixes">${fixes.map(f=>`<div class="dl-fix"><p dir="ltr" translate="no"><s>${esc(f.wrong)}</s></p><p dir="ltr" translate="no"><b>→ ${esc(f.right)}</b></p>${f.why ? `<small dir="${courseTD()}">${esc(cl(f.why))}</small>` : ''}</div>`).join('')}</div>` : ''}` : ''}
+      ${tog('weak', CL('Show a weak answer and its fixes','Zayıf bir cevabı ve düzeltmelerini göster','یک جواب ضعیف و اصلاح‌هایش را نشان بده','Mostrar una respuesta floja y sus correcciones'), CL('Hide the weak answer','Zayıf cevabı gizle','پنهان کردن جواب ضعیف','Ocultar la respuesta floja'))}</div>` : ''}
+    ${deleSelfHtml(cid, uid, w, a)}
+    ${deleReviewHtml(cid, uid, w)}
+    <button class="btn btn-primary cs-main" data-action="course-advance" data-cid="${cid}" data-uid="${esc(uid)}">${esc(CL('Next: Check','Sırada: Kontrol et','بعدی: بسنج','Siguiente: Comprueba'))}</button>`;
+}
+
+/* ---------- Speaking: 12 minutes to prepare, then Tasks 1-3 with the examiner ---------- */
+function deleSpState(uid, s){ const st = courseIeSpState(uid, s); if(!st.dl) st.dl = {ph:'intro', t1:null, t2:null, left:Number(s.prepSeconds) || 720, notes:''}; return st; }
+function deleContactLines(s){ const c = s.contact; return Array.isArray(c) ? c : (c && c.lines) || []; }
+function deleSpT3(s, D){ const t3 = (s.sets || [])[2] || {}, n = (D.t2 == null ? 0 : D.t2) + 1; return (t3.options || []).find(o=>Number(o.follows) === n) || (t3.options || [])[D.t2 || 0] || null; }
+function deleEsq(s, D){ const t3 = (s.sets || [])[2] || {}, o = deleSpT3(s, D) || {}, esq = o.esquema || t3.esquema || []; return [].concat(...esq.map(e=>(e.qs || []).map(q=>({stage:e.stage, q})))); }
+function deleSayList(lines, s){
+  const st = courseUi.ies; if(!st) return; if(st.run){ st.run.cancel = true; if(st.run.skip) try{ st.run.skip(); }catch(e){} } try{ if(typeof speechSynthesis !== 'undefined') speechSynthesis.cancel(); }catch(e){}
+  const run = st.run = {cancel:false, skip:null, audio:null}; st.dlSaid = (st.dlSaid || []).concat(lines);
+  deleClipsLoad().then(async ()=>{ for(const l of lines){ if(run.cancel) return; await deleSay(l, s.examinerVoice, run); await deleGap(350, run); } });
+}
+function deleSpLines(s, st){
+  const D = st.dl; if(D.ph === 'contact') return deleContactLines(s);
+  if(D.ph !== 'task') return [];
+  const p = s.sets[st.part] || {}, k = courseIeSpPart(st, st.part);
+  if(st.part === 2 && k.stage === 'rec'){ const q = deleEsq(s, D)[k.qi || 0]; return q ? [q.q] : []; }
+  return k.stage === 'review' ? [].concat(p.examinerEnd || []) : [].concat(p.examinerIntro || []);
+}
+function deleSpShow(st){
+  const el = typeof document !== 'undefined' && document.getElementById('dl-sptimer'); if(!el) return;
+  const D = st.dl; if(D.ph === 'prep'){ el.textContent = courseClock(D.left); return; }
+  const k = courseIeSpPart(st, st.part); el.textContent = courseClock(k.el || 0);
+  const s = courseUnitItems(st.uid).sets, p = s && s.sets[st.part], min = p && p.talk ? Number(p.talk[0]) : 0; el.classList.toggle('ok', !!min && (k.el || 0) >= min);
+}
+function deleSpTick(st, s){
+  courseIeSpStopTimer(st);
+  st.timer = setInterval(()=>{
+    if(courseUi.ies !== st){ clearInterval(st.timer); return; }
+    const D = st.dl;
+    if(D.ph === 'prep'){ D.left -= 1; deleSpShow(st); if(D.left <= 0) deleSpPhase(st, s, 'contact'); return; }
+    const k = courseIeSpPart(st, st.part); if(D.ph !== 'task' || k.stage !== 'rec'){ courseIeSpStopTimer(st); return; }
+    k.el = (k.el || 0) + 1; deleSpShow(st);
+    const max = Number(((s.sets[st.part] || {}).talk || [])[1]) || 240; if(k.el >= max) deleSpStage(st, s, 'review');
+  }, 1000);
+}
+function deleSpPhase(st, s, ph){
+  const D = st.dl;
+  if(ph === 'prep' && D.ph === 'intro'){ D.ph = 'prep'; D.left = Number(s.prepSeconds) || 720; deleSpTick(st, s); }
+  else if(ph === 'contact' && (D.ph === 'intro' || D.ph === 'prep')){ courseIeSpStopTimer(st); if(D.t1 == null) D.t1 = 0; if(D.t2 == null) D.t2 = 0; D.ph = 'contact'; deleSayList(deleContactLines(s), s); }
+  else if(ph === 'task' && D.ph === 'contact'){ D.ph = 'task'; st.part = 0; st.model = false; deleSayList([].concat((s.sets[0] || {}).examinerIntro || []), s); }
+  else return;
+  if(state.view === 'course-step'){ render(); try{ window.scrollTo(0, 0); }catch(e){} }
+}
+// One task's stage: 0 (the examiner's intro) -> 'rec' (talking; the recorder runs when "Record myself" is on) -> 'review'
+function deleSpStage(st, s, stage){
+  const p = s.sets[st.part] || {}, k = courseIeSpPart(st, st.part);
+  if(stage === 'rec' && k.stage === 0){ k.stage = 'rec'; k.el = 0; k.qi = 0; deleSpTick(st, s); courseIeSpRecStart(st, k); if(st.part === 2){ const q = deleEsq(s, st.dl)[0]; if(q) deleSayList([q.q], s); } }
+  else if(stage === 'review' && k.stage === 'rec'){ k.stage = 'review'; courseIeSpStopTimer(st); courseIeSpRecStop(st); deleSayList([].concat(p.examinerEnd || []), s); }
+  else return;
+  if(state.view === 'course-step') render();
+}
+// A minute range: 2-3 (Persian: ۲ تا ۳, which keeps its order in a right-to-left line)
+function deleRange(a){ const x = (a || []).filter(v=>v != null); return x.length < 2 ? x.map(v=>trN(v)).join('') : LANG === 'fa' ? trN(x[0]) + ' تا ' + trN(x[1]) : x[0] + '-' + x[1]; }
+function deleExq(lines, intro){ return (lines || []).map(l=>`<div class="ie-exq${intro ? ' intro' : ''}"><button class="ie-spk" data-action="dele-sp-say" data-text="${esc(l)}" aria-label="${esc(CL('Listen','Dinle','گوش کن','Escuchar'))}">${ICONS.soundOn}</button><span dir="ltr" translate="no">${esc(l)}</span></div>`).join(''); }
+function deleExBoxHtml(lines, note){ return `<div class="card-flat ie-exbox"><div class="ie-exhead"><div class="lx-eyebrow">${CL('The examiner','Sınav görevlisi','ممتحن','El examinador')}</div><button class="btn btn-sm ie-acc" data-action="dele-sp-sayall">${ICONS.soundOn} ${CL('Hear the examiner','Sınav görevlisini dinle','صدای ممتحن را بشنو','Escucha al examinador')}</button></div>${note ? `<p class="ie-note" dir="${courseTD()}" style="margin:0 0 6px;">${esc(note)}</p>` : ''}${deleExq(lines)}</div>`; }
+function delePhotoHtml(op){
+  const ph = op.photo || {}, img = ph.img || ph.src ? (/^(https?:|\/)/.test(ph.img || ph.src) ? (ph.img || ph.src) : 'dele/' + (ph.img || ph.src)) : '';
+  return `<div class="dl-photo">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : `<div class="dl-phbox"><span aria-hidden="true">📷</span><small>${CL('Photo coming soon. Describe this scene:','Fotoğraf yakında. Bu sahneyi anlat:','عکس به‌زودی می‌آید. این صحنه را توصیف کن:','La foto llegará pronto. Describe esta escena:')}</small><p dir="ltr" translate="no">${esc(ph.brief || '')}</p></div>`}</div>`;
+}
+function deleTopicHtml(op){ return `<div class="ie-cue dl-cue" dir="ltr" translate="no"><b>${esc(op.title || '')}</b>${op.instruction ? `<div style="margin-top:6px;">${esc(op.instruction)}</div>` : ''}<ul>${(op.bullets || []).map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>`; }
+function deleT2Html(s, op){ const t2 = s.sets[1] || {}; return `<div class="ie-cue dl-cue" dir="ltr" translate="no"><b>${esc(op.title || '')}</b>${delePhotoHtml(op)}<ul>${(t2.questions || []).map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>`; }
+function deleT3Html(o){ return o ? `<div class="ie-cue dl-cue" dir="ltr" translate="no"><p style="margin:0 0 6px;">${esc(o.situation || '')}</p><ul>${(o.candidate || []).map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>` : ''; }
+function deleSpeakHtml(cid, uid, s){
+  const st = deleSpState(uid, s), D = st.dl, N = (s.sets || []).length;
+  const head = `<div class="dl-head"><div class="ie-eyebrow" dir="ltr" translate="no">🎙️ ${esc(s.prueba || '')}</div></div>`;
+  const recRow = courseRecSupported() ? `<button class="cs-rec${st.rec ? ' on' : ''}" data-action="course-ie-sp-recmode" aria-pressed="${st.rec ? 'true' : 'false'}"><span class="cs-box">${st.rec ? ICONS.check : ''}</span><span><b>${CL('Record myself','Sesimi kayda al','صدایم را ضبط کن','Grabarme')}</b><small>${CL('You hear it back after each task. It stays on this phone and is not saved.','Her görevden sonra dinlersin. Bu telefonda kalır, saklanmaz.','بعد از هر تکلیف دوباره گوشش می‌کنی. ضبطت از همین گوشی بیرون نمی‌رود و ذخیره هم نمی‌شود.','Lo escuchas después de cada tarea. Se queda en este móvil y no se guarda.')}</small></span></button>` : '';
+  const btn = (act, label, extra)=>`<button class="btn btn-primary cs-main" data-action="${act}" ${extra || ''}>${esc(label)}</button>`;
+  const pm = Math.round((Number(s.prepSeconds) || 720) / 60);
+  if(D.ph === 'intro') return `${head}<h2 class="display ie-sph" dir="${courseTD()}">${esc(cl(s.title))}<span class="dot">.</span></h2>
+    <div class="ie-taskbox dl-cands" dir="ltr" translate="no">${(s.candidateInstructions || []).map(l=>`<p>${esc(l)}</p>`).join('')}</div>
+    <p class="ie-note" dir="${courseTD()}">${esc(CL('One timer of '+pm+' minutes for all three tasks: choose your topic and your photo, and make notes. In the exam you may look at your notes, not read them out.', 'Üç görev için tek bir '+pm+' dakikalık süre: konunu ve fotoğrafını seç, not al. Sınavda notlarına bakabilirsin ama onları okuyamazsın.', 'یک زمان '+pm+' دقیقه‌ای برای هر سه تکلیف: موضوع و عکست را انتخاب کن و یادداشت بردار. در آزمون می‌توانی به یادداشت‌هایت نگاه کنی، ولی نمی‌توانی از رویشان بخوانی.', 'Un solo tiempo de '+pm+' minutos para las tres tareas: elige tu tema y tu foto y toma notas. En el examen puedes mirar tus notas, pero no leerlas.'))}</p>
+    ${recRow}${btn('dele-sp-go', CL('Start: '+pm+' minutes to prepare', 'Başla: '+pm+' dakika hazırlık', 'شروع: '+pm+' دقیقه آماده‌سازی', 'Empieza: '+pm+' minutos para preparar'), 'data-ph="prep"')}`;
+  const t1 = s.sets[0] || {}, t2 = s.sets[1] || {}, o3 = deleSpT3(s, D);
+  if(D.ph === 'prep'){
+    const pick = (t, i, o)=>`<button class="btn btn-sm ie-acc dl-pick${(t === 0 ? D.t1 : D.t2) === i ? ' on' : ''}" data-action="dele-sp-pick" data-t="${t}" data-o="${i}" aria-pressed="${(t === 0 ? D.t1 : D.t2) === i ? 'true' : 'false'}">${(t === 0 ? D.t1 : D.t2) === i ? ICONS.check + ' ' : ''}${t === 0 ? CL('This topic','Bu konu','این موضوع','Este tema') : CL('This photo','Bu fotoğraf','این عکس','Esta foto')}</button>`;
+    return `${head}<div class="card-flat ie-spbox dl-prep"><div class="lx-eyebrow">${CL('Prepare all three tasks','Üç görevin hepsine hazırlan','برای هر سه تکلیف آماده شو','Prepara las tres tareas')}</div><b class="ie-timer" id="dl-sptimer">${courseClock(D.left)}</b></div>
+      <div class="lx-sec"><div class="lx-eyebrow">${esc(cl(t1.title))} · ${CL('choose one topic','bir konu seç','یک موضوع انتخاب کن','elige un tema')}</div>${(t1.options || []).map((op, i)=>`<div class="dl-choice${D.t1 === i ? ' on' : ''}">${deleTopicHtml(op)}${pick(0, i)}</div>`).join('')}</div>
+      <div class="lx-sec"><div class="lx-eyebrow">${esc(cl(t2.title))} · ${CL('choose one photo','bir fotoğraf seç','یک عکس انتخاب کن','elige una foto')}</div>${(t2.options || []).map((op, i)=>`<div class="dl-choice${D.t2 === i ? ' on' : ''}">${deleT2Html(s, op)}${pick(1, i)}</div>`).join('')}</div>
+      <div class="lx-sec"><div class="lx-eyebrow">${esc(cl((s.sets[2] || {}).title))} · ${CL('it follows your photo','fotoğrafına bağlı','به عکست مربوط است','va con tu foto')}</div>${deleT3Html(o3)}</div>
+      <div class="lx-sec"><div class="lx-eyebrow">${CL('Your notes','Notların','یادداشت‌های تو','Tus notas')}</div><textarea id="dl-spnotes" class="game-input" dir="ltr" translate="no" rows="5" placeholder="Notas">${esc(D.notes)}</textarea></div>
+      ${btn('dele-sp-go', CL('I’m ready: start the test','Hazırım: sınava başla','آماده‌ام: آزمون را شروع کن','Estoy listo: empieza la prueba'), 'data-ph="contact"')}`;
+  }
+  if(D.ph === 'contact') return `${head}<h2 class="display ie-sph" dir="${courseTD()}">${CL('Before Task 1','Görev 1’den önce','قبل از تکلیف ۱','Antes de la tarea 1')}<span class="dot">.</span></h2>
+    ${deleExBoxHtml(deleContactLines(s), CL('A few questions to start. They are not marked: answer aloud.','Başlangıç için birkaç soru. Puanlanmaz: sesli cevap ver.','چند سؤال برای شروع. نمره ندارند: بلند جواب بده.','Unas preguntas para empezar. No se califican: responde en voz alta.'))}
+    ${btn('dele-sp-go', CL('Start Task 1','Görev 1’e başla','شروع تکلیف ۱','Empieza la tarea 1'), 'data-ph="task"')}`;
+  const i = Math.min(st.part, N - 1), p = s.sets[i] || {}, k = courseIeSpPart(st, i), mins = deleRange(p.minutes);
+  const card = i === 0 ? deleTopicHtml((t1.options || [])[D.t1 || 0] || {}) : i === 1 ? deleT2Html(s, (t2.options || [])[D.t2 || 0] || {}) : deleT3Html(o3);
+  const notes = D.notes ? `<details class="card-flat dl-notes"><summary>${CL('Your notes','Notların','یادداشت‌های تو','Tus notas')}</summary><p dir="ltr" translate="no">${esc(D.notes)}</p></details>` : '';
+  let tail = '', act = '';
+  if(k.stage === 0){
+    tail = deleExBoxHtml([].concat(p.examinerIntro || [])) + card + notes;
+    act = btn('dele-sp-stage', CL('Start talking · '+mins+' min', 'Konuşmaya başla · '+mins+' dk', 'شروع صحبت – '+mins+' دقیقه', 'Empieza a hablar · '+mins+' min'), 'data-stage="rec"');
+  } else if(k.stage === 'rec'){
+    let esq = '';
+    if(i === 2){ const qs = deleEsq(s, D), qi = Math.min(k.qi || 0, qs.length - 1), q = qs[qi];
+      esq = q ? `<div class="card-flat ie-exbox dl-esq"><div class="ie-exhead"><div class="lx-eyebrow" dir="ltr" translate="no">${esc(q.stage || '')} · ${qi + 1} / ${qs.length}</div><button class="btn btn-sm ie-acc" data-action="dele-sp-sayall">${ICONS.soundOn}</button></div>${deleExq([q.q])}
+        ${qi < qs.length - 1 ? `<button class="btn btn-sm ie-acc dl-nextq" data-action="dele-sp-q">${CL('Next question','Sonraki soru','سؤال بعدی','Siguiente pregunta')} ${LANG === 'fa' ? '←' : '→'}</button>` : `<p class="ie-note" dir="${courseTD()}">${CL('That was the last question. Say goodbye, then finish.','Bu son soruydu. Vedalaş, sonra bitir.','این آخرین سؤال بود. خداحافظی کن و بعد تمام کن.','Era la última pregunta. Despídete y termina.')}</p>`}</div>` : ''; }
+    tail = `<div class="card-flat ie-spbox"><div class="lx-eyebrow">${esc(CL('Talk now: '+mins+' minutes', 'Şimdi konuş: '+mins+' dakika', 'حالا حرف بزن: '+mins+' دقیقه', 'Habla ahora: '+mins+' minutos'))}</div><b class="ie-timer dl-up" id="dl-sptimer">${courseClock(k.el || 0)}</b>
+      ${st.rec ? `<div class="ie-recdot"><i></i>${CL('Recording','Kaydediliyor','در حال ضبط','Grabando')}</div>` : ''}${st.recErr ? `<p class="ie-note">${CL('The microphone is off, so this task is not recorded. The timer still works.','Mikrofon kapalı, bu yüzden bu görev kaydedilmiyor. Süre yine çalışır.','میکروفون خاموش است، پس این تکلیف ضبط نمی‌شود. زمان‌سنج همچنان کار می‌کند.','El micrófono está apagado, así que esta tarea no se graba. El temporizador sigue funcionando.')}</p>` : ''}</div>
+      ${esq}${card}${notes}`;
+    act = btn('dele-sp-stage', CL('I’m done','Bitirdim','تمام شد','He terminado'), 'data-stage="review"');
+  } else {
+    const op = i === 0 ? (t1.options || [])[D.t1 || 0] : i === 1 ? (t2.options || [])[D.t2 || 0] : o3;
+    const m = (op && op.model) || null, mtxt = Array.isArray(m) ? '' : (m && m.text) || '', moves = (m && !Array.isArray(m) && m.moves) || [];
+    const dlg = Array.isArray(m) ? `<div class="cx-dlg dl-dlg" dir="ltr" translate="no">${m.map(l=>`<div><b>${esc(l[0] === 'E' ? CL('Examiner','Sınav görevlisi','ممتحن','Examinador') : CL('You','Sen','تو','Tú'))}:</b> ${esc(l[1])}</div>`).join('')}</div>` : '';
+    tail = `${(p.examinerEnd ? deleExBoxHtml([].concat(p.examinerEnd)) : '')}
+      ${k.clip ? `<div class="card-flat cs-clip"><div class="eyebrow">${CL('Listen to yourself','Kendini dinle','به صدای خودت گوش کن','Escúchate')}</div><audio controls preload="auto" src="${k.clip}"></audio></div>` : ''}
+      ${(p.selfCheck || []).length ? `<div class="lx-sec"><div class="lx-eyebrow">${CL('Check yourself','Kendini kontrol et','خودت را بسنج','Compruébate')}</div><div class="card-flat">${p.selfCheck.map((x, j)=>`<button class="cs-rec dl-tick${(k.ticks || [])[j] ? ' on' : ''}" data-action="course-ie-sp-tick" data-i="${j}" aria-pressed="${(k.ticks || [])[j] ? 'true' : 'false'}"><span class="cs-box">${(k.ticks || [])[j] ? ICONS.check : ''}</span><span dir="${courseTD()}">${esc(cl(x))}</span></button>`).join('')}</div></div>` : ''}
+      ${moves.length ? `<div class="lx-sec"><div class="lx-eyebrow">🧭 ${CL('The answer moves','Cevabın adımları','قدم‌های جواب','Los pasos de la respuesta')}</div><div class="card-flat">${moves.map(x=>`<div class="ie-move"><b dir="${courseTD()}">${esc(cl(x.label))}</b><p dir="ltr" translate="no">${esc(x.text)}</p></div>`).join('')}</div></div>` : ''}
+      ${mtxt || dlg ? `<div class="lx-sec"><div class="lx-eyebrow">⭐ ${CL('Model answer','Örnek cevap','جواب نمونه','Respuesta modelo')}</div>${st.model ? (mtxt ? `<div class="card-flat"><p class="ie-model" dir="ltr" translate="no">${esc(mtxt)}</p></div>` : `<div class="card-flat">${dlg}</div>`) : ''}<button class="link-btn ie-link" data-action="course-ie-sp-model">${st.model ? CL('Hide the model answer','Örnek cevabı gizle','پنهان کردن جواب نمونه','Ocultar la respuesta modelo') : CL('Show the model answer','Örnek cevabı göster','جواب نمونه را نشان بده','Mostrar la respuesta modelo')}</button></div>` : ''}`;
+    act = i < N - 1 ? btn('dele-sp-next', CL('Next: Task '+(i+2), 'Sırada: Görev '+(i+2), 'بعدی: تکلیف '+(i+2), 'Siguiente: tarea '+(i+2)))
+      : `<button class="btn btn-primary cs-main" data-action="dele-sp-finish" data-cid="${cid}" data-uid="${esc(uid)}">${esc(CL('Next: Check','Sırada: Kontrol et','بعدی: بسنج','Siguiente: Comprueba'))}</button>`;
+  }
+  return `${head}<div class="ie-dots">${s.sets.map((_, j)=>`<i class="${j === i ? 'on' : j < i ? 'done' : ''}"></i>`).join('')}</div>
+    <div class="ie-eyebrow">${esc(CL('Task '+(i+1)+' of '+N, 'Görev '+(i+1)+' / '+N, 'تکلیف '+(i+1)+' از '+N, 'Tarea '+(i+1)+' de '+N))} · ${esc(CL(mins+' min', mins+' dk', mins+' دقیقه', mins+' min'))}</div>
+    <h2 class="display ie-sph" dir="${courseTD()}">${esc(cl(p.title))}<span class="dot">.</span></h2>
+    ${tail}${act}`;
+}
+
+/* ---------- after each render: the writing box, the speaking notes ---------- */
+function deleBind(root){
+  const ta = root.querySelector('textarea#dl-wtext');
+  if(ta) ta.addEventListener('input', ()=>{
+    const uid = (state.viewParams || {}).uid, w = courseUnitItems(uid).writing; courseUi.wdraft = {uid, text:ta.value}; if(!w) return;
+    const n = deleWords(ta.value), wc = deleWCountTxt(n, w), c = root.querySelector('#dl-wcount'); if(c){ c.textContent = wc.t; c.className = 'ie-wcount dl-wc ' + wc.z; }
+    const cid = (state.viewParams || {}).cid, o = deleWOpt(cid, uid, w), box = root.querySelector('#dl-parts');
+    if(box){ const hits = deleWHits(deleWParts(w, o), ta.value); box.querySelectorAll('.dl-pt').forEach(el=>{ const ok = !!hits[Number(el.dataset.i)]; el.classList.toggle('ok', ok); const ic = el.querySelector('i'); if(ic) ic.innerHTML = ok ? ICONS.check : ''; }); }
+    const b = document.querySelector('[data-action="dele-w-done"]'); if(b) b.disabled = n < 10;
+    const h = document.getElementById('dl-write-hint'); if(h) h.style.display = n < 10 ? '' : 'none'; });
+  const nt = root.querySelector('#dl-spnotes');
+  if(nt) nt.addEventListener('input', ()=>{ const st = courseUi.ies; if(st && st.dl) st.dl.notes = nt.value; });
+  if(courseUi.ies && courseUi.ies.dl && root.querySelector('#dl-sptimer')) deleSpShow(courseUi.ies);
+}
+
+Object.assign(HANDLERS, {
+  'dele-play'(){ const st = courseUi.dr; if(!st || st.played || st.checked) return; const d = courseUnitItems(st.uid).drill; if(!d || !d.audio) return;
+    st.played = true; st.playing = true; deleAudioRun(d, st); deleListenUpd(st); },
+  // Tarea 4: a statement goes to one message only (picking it for another moves it); a tap on the chosen letter clears it
+  'dele-q-pick'(el){ const st = courseQState(el.dataset.cq); if(!st || st.checked || st.locked) return; const n = Number(el.dataset.n), v = Number(el.dataset.v), x = courseQFind(el.dataset.cq, n); if(!x) return;
+    if(Number(st.ans[n]) === v && st.ans[n] !== undefined && st.ans[n] !== ''){ delete st.ans[n]; render(); return; }
+    (x.g.questions || []).forEach(q=>{ if(q.n !== n && st.ans[q.n] !== undefined && st.ans[q.n] !== '' && Number(st.ans[q.n]) === v) delete st.ans[q.n]; });
+    st.ans[n] = v; if(st.persist) st.persist(); render(); },
+  'dele-w-opt'(el){ const st = courseUi.dlw; if(!st) return; const ta = document.getElementById('dl-wtext'); if(ta) courseUi.wdraft = {uid:st.uid, text:ta.value}; st.opt = Number(el.dataset.o) || 0; render(); try{ window.scrollTo(0, 0); }catch(e){} },
+  'dele-w-show'(el){ const st = courseUi.dlw; if(!st) return; st.show[el.dataset.k] = !st.show[el.dataset.k]; render(); },
+  'dele-w-done'(el){ const cid = el.dataset.cid, uid = el.dataset.uid, w = courseUnitItems(uid).writing, ta = document.getElementById('dl-wtext'); if(!w) return;
+    const text = ta ? ta.value : ((courseUi.wdraft && courseUi.wdraft.uid === uid && courseUi.wdraft.text) || ''); if(deleWords(text) < 10) return;
+    const st = courseUi.dlw && courseUi.dlw.uid === uid ? courseUi.dlw : null, o = deleWOpt(cid, uid, w), old = courseProg(cid).answers[uid+':writing'] || {};
+    courseProg(cid).answers[uid+':writing'] = Object.assign({text, date:todayISO(), compared:Date.now(), secs:st ? Math.round((Date.now() - st.startedAt) / 1000) : null}, w.choose ? {opt:o != null ? o : 0} : {}, old.self ? {self:old.self} : {});
+    courseUi.wdraft = null; courseMarkDone(cid, uid, 'writing'); render(); try{ window.scrollTo(0, 0); }catch(e){} },
+  'dele-w-band'(el){ const cid = el.dataset.cid, uid = el.dataset.uid, a = courseProg(cid).answers[uid+':writing']; if(!a) return;
+    a.self = Object.assign({}, a.self || {}, {[el.dataset.k]:Number(el.dataset.v)}); save(); render(); },
+  'dele-sp-go'(el){ const st = courseUi.ies, s = st && courseUnitItems(st.uid).sets; if(!s || !st.dl) return; deleSpPhase(st, s, el.dataset.ph); },
+  'dele-sp-pick'(el){ const st = courseUi.ies; if(!st || !st.dl) return; const o = Number(el.dataset.o) || 0; if(el.dataset.t === '0') st.dl.t1 = o; else st.dl.t2 = o; render(); },
+  'dele-sp-stage'(el){ const st = courseUi.ies, s = st && courseUnitItems(st.uid).sets; if(!s || !st.dl) return; deleSpStage(st, s, el.dataset.stage); },
+  'dele-sp-q'(){ const st = courseUi.ies, s = st && courseUnitItems(st.uid).sets; if(!s || !st.dl) return; const k = courseIeSpPart(st, st.part), qs = deleEsq(s, st.dl);
+    if(k.stage !== 'rec' || (k.qi || 0) >= qs.length - 1) return; k.qi = (k.qi || 0) + 1; deleSayList([qs[k.qi].q], s); render(); },
+  'dele-sp-say'(el){ const st = courseUi.ies, s = st && courseUnitItems(st.uid).sets; if(s) deleSayList([el.dataset.text], s); },
+  'dele-sp-sayall'(){ const st = courseUi.ies, s = st && courseUnitItems(st.uid).sets; if(s && st.dl) deleSayList(deleSpLines(s, st), s); },
+  'dele-sp-next'(){ const st = courseUi.ies, s = st && courseUnitItems(st.uid).sets; if(!s || !st.dl || st.part >= s.sets.length - 1) return;
+    courseIeSpStopTimer(st); courseIeSpRecStop(st); st.part++; st.model = false; deleSayList([].concat((s.sets[st.part] || {}).examinerIntro || []), s); render(); try{ window.scrollTo(0, 0); }catch(e){} },
+  'dele-sp-finish'(el){ const cid = el.dataset.cid, uid = el.dataset.uid, st = courseUi.ies, s = courseUnitItems(uid).sets;
+    if(st && st.uid === uid && s) courseProg(cid).scores[uid+':sets'] = {parts:s.sets.filter((_, j)=>(st.parts[j] || {}).stage === 'review').length, ticks:s.sets.map((p, j)=>(p.selfCheck || []).map((_, x)=>!!((st.parts[j] || {}).ticks || [])[x])), t1:st.dl ? st.dl.t1 : null, t2:st.dl ? st.dl.t2 : null, date:todayISO()};
+    courseIeSpLeave(); courseMarkDone(cid, uid, 'sets'); courseAdvance(cid, uid); }
+});
+/* DELE-ENGINE-END */
 /* ---------- handlers ---------- */
 Object.assign(HANDLERS, {
   // ---- premium course flow v3 (2026-10-23) ----
