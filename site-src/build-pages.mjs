@@ -21,7 +21,8 @@ const ORIGIN = 'https://thefeschool.com';
 const APP = 'https://farinrasuli.github.io/farin-english-app/farin-english-app.html';
 const APK = 'https://farinrasuli.github.io/farin-english-app/farin-english.apk';
 /* the Spanish side of the app (its own deploy, farinrasuli/farin-spanish; ?lang= sets its screen language once). Same games and clubs idea;
-   no premium course yet (Plus there = the page reports), a Starter level before A1 for complete beginners. Checked in the app 2026-12-01. */
+   a Starter level before A1 for complete beginners. Checked in the app 2026-12-01. Since 2026-12-03 its one premium course is DELE A2: 6 full exams
+   (farin-spanish c15e1b55): in Plus and Guided, the first 5 lessons of Exam 1 free, writing review for Guided only; Plus there also = the page reports. */
 const ES_APP = 'https://farinrasuli.github.io/farin-spanish/app/farin-spanish-app.html';
 const WAN = '905467615951';
 const WA = t => 'https://wa.me/' + WAN + (t ? '?text=' + encodeURIComponent(t) : '');
@@ -123,7 +124,8 @@ k1:['Adım 1','Step 1','قدم ۱'],k2:['Adım 2','Step 2','قدم ۲'],k3:['Kı
 b2:['Yolun kurulur','Your path is built','مسیرت ساخته می‌شود'],b3:['Senin seçimin, senin hikâyen','Your choices, your story','انتخاب با تو، داستان مال تو'],b4:['Oyunla pekiştir','Lock it in with games','با بازی تثبیتش کن'],
 andA:['Android\'e indir','Download for Android','دانلود نسخه‌ی اندروید'],andB:['iPhone\'da tarayıcıdan açılır','opens in the browser on iPhone','در آیفون از مرورگر باز می‌شود'],
 pmH:['Premium kurslar Plus\'ta'+dot('.'),'The premium courses are in Plus'+dot('.'),'دوره‌های ویژه در Plus هستند'+dot('.')],
-pmP:['İş İngilizcesi, IELTS, mülakat ve daha fazlası uygulamanın içinde. Her kursun Ders 1.1\'i ücretsiz; tam kurslar Plus üyeliğiyle açılır.','Business English, IELTS, job interviews and more, inside the app. Lesson 1.1 of every course is free; the full courses open with a Plus membership.','انگلیسی تجاری، آیلتس، مصاحبه و دوره‌های دیگر داخل اپ هستند. درس ۱.۱ هر دوره رایگان است و دوره‌های کامل با عضویت Plus باز می‌شوند.'],
+/* 2026-12-03: DELE A2 (the Spanish side's first premium course) named next to IELTS */
+pmP:['İş İngilizcesi, IELTS, mülakat ve daha fazlası uygulamanın içinde; İspanyolca tarafında da DELE A2 var. Her kursun Ders 1.1\'i ücretsiz; tam kurslar Plus üyeliğiyle açılır.','Business English, IELTS, job interviews and more, inside the app, and DELE A2 on the Spanish side. Lesson 1.1 of every course is free; the full courses open with a Plus membership.','انگلیسی تجاری، آیلتس، مصاحبه و دوره‌های دیگر داخل اپ هستند و در بخش اسپانیایی هم <bdi dir="ltr">DELE A2</bdi> هست. درس ۱.۱ هر دوره رایگان است و دوره‌های کامل با عضویت Plus باز می‌شوند.'],
 pmBtn:['Üyelikleri gör','See the plans','عضویت‌ها را ببین'],
 gamesEb:['Oyunlar','Games','بازی‌ها'],
 gamesH:['Yol haritanın yarısı oyun'+dot('.'),'Half your roadmap is games'+dot('.'),'نیمی از نقشه‌ی راهت بازی است'+dot('.')],  /* 2026-11-12: app rot:5 'Learn, then play' puts a game between every two lessons, at least half of every roadmap page (was 'A game at every stop') */
@@ -264,7 +266,7 @@ pkInPlus:['Plus\'taki her şey, artı:','Everything in Plus, plus:','همه‌ی
 pkF:[['Kişisel seviye testi ve yol haritası','Personal level test and roadmap','تعیین سطح و نقشه‌ی راه شخصی'],['Bütün öğrenme hedefleri','All learning goals','همه‌ی هدف‌های یادگیری'],['Oyunlar, dersler, alıştırmalar ve pratik','Games, lessons, exercises and practice','بازی‌ها، درس‌ها، تمرین‌ها و پرکتیس'],['Her premium kursun ilk dersi','The first lesson of every premium course','درس اول همه‌ی دوره‌های ویژه']],
 pkP:[['Bütün premium kurslar','All premium courses','همه‌ی دوره‌های ویژه'],['Her yol haritası sayfasını bitirince sayfa karnen','A page report each time you finish a roadmap page','کارنامه‌ی صفحه، هر بار که یک صفحه‌ی نقشه‌ی راه را تمام می‌کنی']],
 pkG:[['Ayda 2 birebir koçluk seansı, öğrenme yoluna göre','2 one-to-one coaching sessions a month, on your learning path','ماهی ۲ جلسه‌ی کوچینگ خصوصی، بر اساس مسیر یادگیری‌ات'],['Perşembe konuşma kulüpleri ücretsiz','Thursday speaking clubs, free','باشگاه‌های مکالمه‌ی پنجشنبه، رایگان'],['Sana özel ödevler','Homework made for you','تکلیف‌هایی که مخصوص تو طراحی می‌شوند'],['Farin ödevlerini kontrol edip geri bildirim verir','Farin checks your homework and gives you feedback','فرین تکلیف‌هایت را بررسی می‌کند و بازخورد می‌دهد'],['Farin\'e WhatsApp\'tan yaz','Message Farin on WhatsApp','در واتس‌اپ به فرین پیام بده']],
-pkCourses:['İK ve İş İngilizcesi · IELTS · İş Mülakatı · Metin Yazarlığı · Satış ve Dış Ticaret · Yapay Zekâ ve İnternet · Kapsamlı İş İngilizcesi','HR &amp; Business · IELTS · Job Interview · Copywriting · Sales &amp; Trade · AI &amp; the Internet · Complete Business English','منابع انسانی و کسب‌وکار · آیلتس · مصاحبه‌ی شغلی · کپی‌رایتینگ · فروش و بازرگانی · هوش مصنوعی و اینترنت · دوره‌ی جامع تجاری'],
+pkCourses:['İK ve İş İngilizcesi · IELTS · DELE A2 (İspanyolca) · İş Mülakatı · Metin Yazarlığı · Satış ve Dış Ticaret · Yapay Zekâ ve İnternet · Kapsamlı İş İngilizcesi','HR &amp; Business · IELTS · DELE A2 (Spanish) · Job Interview · Copywriting · Sales &amp; Trade · AI &amp; the Internet · Complete Business English','منابع انسانی و کسب‌وکار · آیلتس · <bdi dir="ltr">DELE A2</bdi> (اسپانیایی) · مصاحبه‌ی شغلی · کپی‌رایتینگ · فروش و بازرگانی · هوش مصنوعی و اینترنت · دوره‌ی جامع تجاری'],
 pkBtnF:['Ücretsiz başla','Start free','رایگان شروع کن'],pkBtnP:['Plus\'ı uygulamada al','Get Plus in the app','Plus را در اپ بگیر'],pkBtnG:['Guided\'ı uygulamada seç','Choose Guided in the app','Guided را در اپ انتخاب کن'],
 pkBadge:['Bütün kurslar','Every course','همه‌ی دوره‌ها'],
 pkNote:['Üyeliği uygulamadan alırsın: Ana Sayfa\'daki üyelik kutusuna dokun, planını seç ve ödemeni yap; ödemen onaylanınca üyeliğin başlar. Uygulamada, üyelik sayfasını ilk açtığında 48 saatlik bir tanışma fiyatı var.','You get a membership in the app: tap the membership box on Home, pick your plan and pay; it starts once your payment is confirmed. There is a 48-hour intro price in the app when you first open the membership page.','عضویت را داخل اپ می‌گیری: روی کادر عضویت در صفحه‌ی اصلی بزن، پلن خودت را انتخاب کن و پرداخت را انجام بده؛ بعد از تأیید پرداخت، عضویتت شروع می‌شود. وقتی صفحه‌ی عضویت را برای اولین بار باز کنی، داخل اپ یک قیمت ۴۸ ساعته‌ی شروع می‌بینی.'],
@@ -278,10 +280,11 @@ const ES2 = {
       'اپ هم انگلیسی یاد می‌دهد و هم اسپانیایی؛ در صفحه‌ی اول انتخاب می‌کنی کدام را یاد بگیری. هر دو بخش نقشه‌ی راه مخصوص تو، بازی‌ها و باشگاه‌های مکالمه‌ی پنجشنبه را دارند.'],
   en: ['İngilizce öğren', 'Learn English', 'انگلیسی یاد بگیر'],
   es: ['İspanyolca öğren', 'Learn Spanish', 'اسپانیایی یاد بگیر'],
-  esNote: ['İspanyolca tarafında: hiç bilmeyenler için A1\'den önce bir Başlangıç seviyesi, Kırmızı Bavul\'un İspanyolca albümü <i lang="es">La maleta roja</i> (Cudillero, A1), oyunlar ve iki İspanyolca konuşma kulübü. Premium kurslar şimdilik yalnızca İngilizce; İspanyolca tarafında Plus sayfa karnelerini açar.',
-      'On the Spanish side: a Starter level before A1 for complete beginners, the Spanish album of The Red Suitcase, <i lang="es">La maleta roja</i> (Cudillero, A1), the games and two Spanish speaking clubs. The premium courses are in English only for now; on the Spanish side Plus gives you the page reports.',
-      'در بخش اسپانیایی: برای کسی که از صفر شروع می‌کند یک سطح «شروع» پیش از A1، آلبوم اسپانیایی چمدان قرمز، <i lang="es">La maleta roja</i> (<bdi lang="es">Cudillero</bdi>، سطح A1)، بازی‌ها و دو باشگاه مکالمه‌ی اسپانیایی. دوره‌های ویژه فعلاً فقط انگلیسی‌اند و در بخش اسپانیایی، Plus کارنامه‌ی صفحه‌ها را باز می‌کند.'],
-  plusEs: ['Premium kurslar şimdilik İngilizce. İspanyolca tarafında Plus sayfa karnelerini açar.', 'The premium courses are in English for now. On the Spanish side Plus gives you the page reports.', 'دوره‌های ویژه فعلاً انگلیسی‌اند؛ در بخش اسپانیایی، Plus کارنامه‌ی صفحه‌ها را باز می‌کند.'],
+  esNote: ['İspanyolca tarafında: hiç bilmeyenler için A1\'den önce bir Başlangıç seviyesi, Kırmızı Bavul\'un İspanyolca albümü <i lang="es">La maleta roja</i> (Cudillero, A1), oyunlar ve iki İspanyolca konuşma kulübü. Premium kursu da var: <b>DELE A2: 6 tam sınav</b>. DELE A2\'ye 6 tam ve süreli sınavla hazırlan; Plus ve Guided\'a dahil, ilk 5 ders ücretsiz. Plus orada sayfa karnelerini de açar.',
+      'On the Spanish side: a Starter level before A1 for complete beginners, the Spanish album of The Red Suitcase, <i lang="es">La maleta roja</i> (Cudillero, A1), the games and two Spanish speaking clubs. It has a premium course too: <b>DELE A2: 6 full exams</b>. Prepare for the DELE A2 with 6 full, timed exams; it is included in Plus and Guided, and the first 5 lessons are free. Plus there also gives you the page reports.',
+      'در بخش اسپانیایی: برای کسی که از صفر شروع می‌کند یک سطح «شروع» پیش از A1، آلبوم اسپانیایی چمدان قرمز، <i lang="es">La maleta roja</i> (<bdi lang="es">Cudillero</bdi>، سطح A1)، بازی‌ها و دو باشگاه مکالمه‌ی اسپانیایی. دوره‌ی ویژه هم دارد: <b><bdi dir="ltr">DELE A2</bdi>: ۶ آزمون کامل</b>. با ۶ آزمون کامل و زمان‌دار برای <bdi dir="ltr">DELE A2</bdi> آماده شو؛ داخل Plus و Guided است و ۵ درس اولش رایگان است. Plus آنجا کارنامه‌ی صفحه‌ها را هم باز می‌کند.'],
+  /* 2026-12-03: DELE A2 is live on the Spanish side (farin-spanish c15e1b55); it was 'the premium courses are in English for now' */
+  plusEs: ['DELE A2 uygulamanın İspanyolca tarafında, ilk 5 dersi ücretsiz. Plus orada sayfa karnelerini de açar.', 'DELE A2 is on the Spanish side of the app, with the first 5 lessons free. There, Plus also gives you the page reports.', '<bdi dir="ltr">DELE A2</bdi> در بخش اسپانیایی اپ است و ۵ درس اولش رایگان است. Plus آنجا کارنامه‌ی صفحه‌ها را هم باز می‌کند.'],
 };
 function twoSides(l, where) {
   const i = LANGS[l].i, arrow = l === 'fa' ? '←' : '→';
@@ -564,13 +567,17 @@ const OWN = ['Kendi hızında, uygulamada', 'At your own pace, in the app', 'ب�
 /* Farin 2026-11-07 (P8): only Lesson 1.1 of each premium course is free; every other lesson is paid. */
 const FREE11 = ['Ücretsiz Ders 1.1\'e başla', 'Start free Lesson 1.1', 'شروع درس ۱.۱ رایگان'];
 const DETAILS = ['Kurs detayları →', 'Details (Turkish) →', 'جزئیات (ترکی) ←'];
+/* 2026-12-03: a course of the Spanish app (DELE A2) in an 'Also' row */
+const ES_COURSE = ['İspanyolca uygulamada', 'In the Spanish app', 'در اپ اسپانیایی'];
+const FREE_ES = ['İspanyolca uygulamada ücretsiz başla', 'Start free in the Spanish app', 'در اپ اسپانیایی رایگان شروع کن'];
 
 /* SALE STATUS: one field per premium course. Courses go on sale as soon as they are complete
    (Farin 2026-10-29: the sale-date calendar is gone). Flip 'soon' -> 'now' here and re-run.
    Then also flip the data-sale markers in /kelas/ + /dersler/ and the IELTS block in ielts-hazirlik.html by hand. */
-const SALE = { hr: 'start11', ielts: 'start11', interview: 'start11', marketing: 'start11', sales: 'start11', ai: 'start11', biz: 'start11', mktg: 'plan', pro: 'plan', meetings: 'plan', email: 'plan' };
+const SALE = { hr: 'start11', ielts: 'start11', dele: 'start5', interview: 'start11', marketing: 'start11', sales: 'start11', ai: 'start11', biz: 'start11', mktg: 'plan', pro: 'plan', meetings: 'plan', email: 'plan' };
 /* 'start11' = live in the app, Lesson 1.1 free, the rest paid (Farin 2026-11-07, P8; replaces the old free parts HR 2/4, IELTS 5/10, Interview/Copywriting/AI/Business 2, Sales 1). Complete Business English is complete in the app (40 lessons) since 2026-11-09. */
-const SALE_TXT = { start11: ['Ders 1.1 ücretsiz', 'Lesson 1.1 free', 'درس ۱.۱ رایگان'], soon: ['Yakında satışta', 'Coming soon', 'به‌زودی'], now: ['Şimdi satışta', 'On sale now', 'در حال فروش'], plan: ['Planlanıyor', 'Planned', 'در برنامه'] };
+/* 'start5' = DELE A2 (Spanish app, live 2026-12-03): the first 5 lessons of Exam 1 are free, the rest with Plus or Guided */
+const SALE_TXT = { start11: ['Ders 1.1 ücretsiz', 'Lesson 1.1 free', 'درس ۱.۱ رایگان'], start5: ['İlk 5 ders ücretsiz', 'First 5 lessons free', '۵ درس اول رایگان'], soon: ['Yakında satışta', 'Coming soon', 'به‌زودی'], now: ['Şimdi satışta', 'On sale now', 'در حال فروش'], plan: ['Planlanıyor', 'Planned', 'در برنامه'] };
 const salePill = k => [SALE[k] === 'now' || SALE[k].startsWith('start') ? 'free' : 'soon', SALE_TXT[SALE[k]]];
 
 /* 2026-11-10 (farin-seo, Loop 5): TR line links the Spanish + German lesson pages (both had no in-body links); rendered unescaped in card() */
@@ -606,7 +613,9 @@ const GOALS = {
       outs: [['Listening, Reading, Writing, Speaking', 'Listening, Reading, Writing, Speaking', 'Listening، Reading، Writing، Speaking'], ['Her sınav 10 ders', '10 lessons per exam', '۱۰ درس برای هر آزمون'], OWN],
       pills: [salePill('ielts')],
       cta: FREE11, more: ['/ielts-hazirlik.html#ielts-kursu', 'IELTS kursunun detayları →'], moreFa: ['/fa/blog/nameh-nevisi-ielts-general.html', 'راهنما: نامه‌نویسی آیلتس جنرال ←'], pageFa: ['/fa/dore-ielts-online.html', 'جزئیات دوره: فصل‌ها و درس‌ها ←'] },
-    live: null },
+    /* 2026-12-03: DELE A2 (the other exam course, in the Spanish app) next to IELTS; a[8] = 'es' -> Spanish app link + 'In the Spanish app'.
+       FA name: DELE A2 isolated (U+2066 ... U+2069) so the digit stays with its words in RTL. */
+    live: null, also: [[null, ['DELE A2: 6 tam sınav', 'DELE A2: 6 full exams', '\u2066DELE A2\u2069: ۶ آزمون کامل'], null, 'dele', 'dele', true, null, null, 'es']] },
   mulakat: { img: 'fe/fe-idea', c: '--g-imm', title: ['İş görüşmesi', 'Job interview', 'مصاحبه‌ی کاری'], label: 'gMu', sub: 'gMuS',
     self: { key: 'interview', name: ['İngilizce İş Mülakatı', 'Job Interview English', 'مصاحبه‌ی شغلی به انگلیسی'],
       for: ['En sık sorulan sorular ve güçlü cevaplar.', 'The most common questions and strong answers.', 'رایج‌ترین سؤال‌ها و جواب‌های قوی.'],
@@ -766,7 +775,7 @@ function schema(l, page) {
     graph.push(
       { '@type': 'EducationalOrganization', '@id': ORIGIN + '/#fe-school', name: 'FE School', alternateName: 'FEschool', url: ORIGIN + '/',
         logo: { '@type': 'ImageObject', url: ORIGIN + '/icon-512.png', width: 512, height: 512 }, image: ORIGIN + '/og-image.jpg',
-        description: 'Oyunlarla ücretsiz İngilizce öğrenme uygulaması (FE App), Plus üyeliğiyle uygulama içinde kendi hızında premium İngilizce kursları (İK ve İş İngilizcesi, Kapsamlı İş İngilizcesi, IELTS, İş Mülakatı, Metin Yazarlığı ve İçerik, Satış ve Dış Ticaret, Yapay Zekâ ve İnternet), perşembe konuşma kulüpleri ve Farin ile canlı online dersler.',
+        description: 'Oyunlarla ücretsiz İngilizce öğrenme uygulaması (FE App), Plus üyeliğiyle uygulama içinde kendi hızında premium İngilizce kursları (İK ve İş İngilizcesi, Kapsamlı İş İngilizcesi, IELTS, İş Mülakatı, Metin Yazarlığı ve İçerik, Satış ve Dış Ticaret, Yapay Zekâ ve İnternet), uygulamanın İspanyolca tarafında DELE A2 sınav kursu, perşembe konuşma kulüpleri ve Farin ile canlı online dersler.',
         email: 'mailto:farinrasuli@gmail.com', founder: { '@id': ORIGIN + '/#farin' }, areaServed: ['TR', 'IR'],
         contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: 'https://wa.me/' + WAN, email: 'farinrasuli@gmail.com', availableLanguage: ['tr', 'en', 'fa'] },
         sameAs: ['https://www.instagram.com/the_feschool/', 'https://www.linkedin.com/company/thefeschool/'] },
@@ -922,7 +931,12 @@ function card(l, c, live, also) {
     : l === 'tr' && c.pageTr ? `<a class="tlink more" href="${c.pageTr}">${esc(DETAILS[0])}</a>` : '';
   /* also = list of [panel anchor or null, name x3, price x3, SALE key, app course id for the request button, true (or its own label) if it also has a free Lesson 1.1 link, optional FA course page that the name links to, optional TR course page that the name links to (2026-11-09)]; one row per course, one 'Also' label */
   /* 2026-11-26: one row per course = name + "Lesson 1.1 free · full course with Plus" + the free lesson link (no price, no request button) */
-  const alsoRow = also && also.length ? `<div class="also"><b class="al">${esc(S.also[i])}</b>${also.map(a => `<div class="arow"><b>${a[0] ? `<a href="#kurs-${a[0]}">${esc(a[1][i])}</a>` : l === 'fa' && a[6] ? `<a href="${a[6]}">${esc(a[1][i])}</a>` : l === 'tr' && a[7] ? `<a href="${a[7]}">${esc(a[1][i])}</a>` : esc(a[1][i])}</b><span>${esc(SALE_TXT[SALE[a[3]]][i] + ' · ' + S2.fullPlusMid[i])}</span>${a[4] ? `<div class="alinks"><a data-loc="course-${a[4]}" href="${APP}?course=${a[4]}&amp;lang=${l}" ${ext}>${esc(FREE11[i])}</a></div>` : ''}</div>`).join('')}</div>` : '';
+  /* 2026-12-03: optional a[8] = 'es' = a course of the Spanish app (DELE A2): "In the Spanish app · <its free part> · full course with Plus" and a link to the
+     Spanish app (tagAppLinks routes it to /get/?side=es; /get/ does not pass ?course= on to the Spanish app yet, so no course id in the link) */
+  const lc1 = t => t.charAt(0).toLocaleLowerCase(l) + t.slice(1);
+  const alsoTxt = a => (a[8] === 'es' ? ES_COURSE[i] + ' · ' + lc1(SALE_TXT[SALE[a[3]]][i]) : SALE_TXT[SALE[a[3]]][i]) + ' · ' + S2.fullPlusMid[i];
+  const alsoLink = a => a[8] === 'es' ? `<a data-loc="course-${a[4]}" href="${ES_APP}?lang=${l}" ${ext}>${esc(FREE_ES[i])}</a>` : `<a data-loc="course-${a[4]}" href="${APP}?course=${a[4]}&amp;lang=${l}" ${ext}>${esc(FREE11[i])}</a>`;
+  const alsoRow = also && also.length ? `<div class="also"><b class="al">${esc(S.also[i])}</b>${also.map(a => `<div class="arow"><b>${a[0] ? `<a href="#kurs-${a[0]}">${esc(a[1][i])}</a>` : l === 'fa' && a[6] ? `<a href="${a[6]}">${esc(a[1][i])}</a>` : l === 'tr' && a[7] ? `<a href="${a[7]}">${esc(a[1][i])}</a>` : esc(a[1][i])}</b><span>${esc(alsoTxt(a))}</span>${a[4] ? `<div class="alinks">${alsoLink(a)}</div>` : ''}</div>`).join('')}</div>` : '';
   return `<div class="course"><h3>${esc(name)}</h3><p class="for">${esc(c.for[i])}</p>
         <ul class="outs">${c.outs.map(o => `<li>${ic('check')}${o === ES_DE ? o[i] : esc(o[i])}</li>`).join('')}</ul>
         <div class="pricebox"><span class="price">${price}</span><span class="pills">${pills}</span></div>${liveNotes}
