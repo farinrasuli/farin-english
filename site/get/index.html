@@ -48,6 +48,9 @@ h1 span{color:var(--primary)}
 .spanish{background:#fff; color:var(--ink); border:2px solid #FFA53D; box-shadow:0 10px 26px rgba(255,165,61,.22)}
 .sides-k{margin:6px 0 10px; font-size:14px; font-weight:700; color:var(--ink-soft)}
 .mine{outline:3px solid var(--gold); outline-offset:3px}
+/* 2026-12-03: a course link from the site ("Start free Lesson 1.1") lands here; this line says the lesson waits in the app */
+.course-k{margin:-14px 0 20px; display:inline-block; padding:8px 14px; border-radius:999px; background:#FFF4E5; color:#8a4b00; font-size:14px; font-weight:700}
+.course-k[hidden]{display:none}
 .tip{
   background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px;
   font-size:14px; line-height:1.55; color:var(--ink-soft); text-align:left; margin-top:6px;
@@ -62,18 +65,24 @@ h1 span{color:var(--primary)}
 <main class="wrap" data-loc="get">
   <img class="logo" src="/assets/app-icon.png" alt="FE App">
   <h1>Your goal.<br><span>Your roadmap.</span></h1>
-  <p class="sub">English 🇬🇧 + Spanish 🇪🇸 · 100% personalized<br>Pick your phone 👇</p>
+  <p class="sub">English 🇬🇧 + Spanish 🇪🇸 · 100% personalized<br><span id="pick">Pick your phone 👇</span></p>
+  <p class="course-k" id="course-k" hidden></p>
 
+  <div id="en-side">
+  <p class="sides-k" id="en-k" hidden>English? · İngilizce mi? · انگلیسی؟</p>
   <a class="btn android" id="android" href="https://farinrasuli.github.io/farin-english-app/farin-english.apk?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=get&amp;utm_content=get">
     <span class="ic">🤖</span><span><b>Android</b><small>Download the app · Uygulamayı indir · دانلود اپ</small></span>
   </a>
   <a class="btn iphone" id="iphone" href="https://farinrasuli.github.io/farin-english-app/farin-english-app.html?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=get&amp;utm_content=get">
     <span class="ic">🍏</span><span><b>iPhone</b><small>Open the app · Uygulamayı aç · باز کردن اپ</small></span>
   </a>
-  <p class="sides-k">Spanish? · İspanyolca mı? · اسپانیایی؟</p>
+  </div>
+  <div id="es-side">
+  <p class="sides-k" id="es-k">Spanish? · İspanyolca mı? · اسپانیایی؟</p>
   <a class="btn spanish" id="spanish" href="https://farinrasuli.github.io/farin-spanish/app/farin-spanish-app.html?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=get&amp;utm_content=get-es" data-loc="get-es">
     <span class="ic">🇪🇸</span><span><b>Español</b><small>Learn Spanish · İspanyolca öğren · اسپانیایی یاد بگیر</small></span>
   </a>
+  </div>
 
   <div class="tip">
     <p><b>🍏 iPhone:</b> open in Safari → Share → <b>Add to Home Screen</b> ✨</p>
@@ -90,12 +99,16 @@ h1 span{color:var(--primary)}
    is a no-op. iPhone = app_open (lang en), Android APK = apk_download, both with location=get.
    UTM: a visit with ?utm_source= is saved in sessionStorage (fe_utm) and added to app_open, as on the site. */
 (function(){
+  /* 2026-12-03: site buttons arrive with the site's own tags (utm_source=thefeschool, campaign = page, content = button).
+     Those count for THIS visit only and are not saved to fe_utm, so a later site page in this tab keeps its own page tags;
+     a real campaign (Instagram, a QR code) is saved as before. */
   try {
-    var sp = new URLSearchParams(location.search);
-    if (sp.get("utm_source")) sessionStorage.setItem("fe_utm", JSON.stringify({
+    var sp = new URLSearchParams(location.search), inc = null;
+    if (sp.get("utm_source")) inc = {
       source: sp.get("utm_source") || "", medium: sp.get("utm_medium") || "", campaign: sp.get("utm_campaign") || "", content: sp.get("utm_content") || ""
-    }));
-    window.FE_UTM = JSON.parse(sessionStorage.getItem("fe_utm") || "null");
+    };
+    if (inc && inc.source !== "thefeschool") sessionStorage.setItem("fe_utm", JSON.stringify(inc));
+    window.FE_UTM = inc || JSON.parse(sessionStorage.getItem("fe_utm") || "null");
   } catch (e) { window.FE_UTM = null; }
   document.addEventListener("click", function(e){
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
@@ -111,7 +124,8 @@ h1 span{color:var(--primary)}
     if (!name) return;
     var params = { page_path: location.pathname, link_text: (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60), transport_type: "beacon" };
     for (var k in extra) params[k] = extra[k];
-    if (window.FE_UTM && name === "app_open"){ params.utm_source = window.FE_UTM.source; params.utm_content = window.FE_UTM.content; }
+    /* 2026-12-03: every site app button now lands here first, so apk_download carries the UTMs too (utm_campaign = the site page) */
+    if (window.FE_UTM){ params.utm_source = window.FE_UTM.source; params.utm_campaign = window.FE_UTM.campaign; params.utm_content = window.FE_UTM.content; }
     window.gtag("event", name, params);
   }, true);
 })();
@@ -121,23 +135,49 @@ h1 span{color:var(--primary)}
   var ua = navigator.userAgent || "";
   var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var android = /Android/i.test(ua);
-  var a = document.getElementById("android"), i = document.getElementById("iphone");
-  if (ios) { i.classList.add("mine"); i.parentNode.insertBefore(i, a); }
-  else if (android) { a.classList.add("mine"); }
+  var a = document.getElementById("android"), i = document.getElementById("iphone"), s = document.getElementById("spanish");
+  /* 2026-12-03 (Farin: every site link to the app comes here, site-src/utm-links.mjs getHref):
+     ?side=es = a Spanish link -> the Spanish button goes first and is the one highlighted;
+     ?lang=tr|fa|en and ?course=<id> are handed to the browser buttons (the app reads them; the APK can't take them);
+     on a computer the browser button reads "Computer" and goes first. */
+  var sp = new URLSearchParams(location.search);
+  var es = sp.get("side") === "es";
+  var lang = (sp.get("lang") || "").toLowerCase(), course = sp.get("course") || "";
+  function put(el, k, v){
+    var h = el.getAttribute("href") || "", q = h.indexOf("?"), p = new URLSearchParams(q >= 0 ? h.slice(q + 1) : "");
+    p.set(k, v); el.setAttribute("href", (q >= 0 ? h.slice(0, q) : h) + "?" + p.toString());
+  }
+  if (/^(tr|fa|en)$/.test(lang)) { put(i, "lang", lang); put(s, "lang", lang); }
+  if (/^[a-z][a-z-]{1,24}$/.test(course) && !es) {
+    put(i, "course", course);
+    var ck = document.getElementById("course-k");
+    ck.textContent = lang === "fa" ? "درس ۱.۱ رایگان در اپ منتظر توست 👇" : lang === "en" ? "Your free Lesson 1.1 is waiting in the app 👇" : "Ücretsiz Ders 1.1 uygulamada seni bekliyor 👇";
+    if (lang === "fa") ck.dir = "rtl";
+    ck.hidden = false;
+  }
+  if (ios) i.parentNode.insertBefore(i, a);
+  else if (!android) {
+    i.querySelector("b").textContent = "Computer · iPhone";
+    i.querySelector("small").textContent = "Open in the browser · Tarayıcıda aç · در مرورگر باز کن";
+    i.querySelector(".ic").textContent = "💻";
+    document.getElementById("pick").textContent = "Phone or computer 👇";
+    i.parentNode.insertBefore(i, a);
+  }
+  if (es) {
+    var en = document.getElementById("en-side"), ess = document.getElementById("es-side");
+    en.parentNode.insertBefore(ess, en);
+    document.getElementById("es-k").hidden = true;
+    document.getElementById("en-k").hidden = false;
+    s.classList.add("mine");
+  } else (ios || !android ? i : a).classList.add("mine");
 })();
 </script>
 <script>
 /* UTM pass-through (2026-12-01, for the app's sign-up source): app links carry utm_source=thefeschool etc. (site-src/utm-links.mjs);
-   a visit that arrived with its own campaign UTMs swaps them in, so the app learns the real source. Same rule as site.js. */
+   a visit that arrived with its own campaign UTMs swaps them in, so the app learns the real source. Same rule as site.js.
+   2026-12-03: u = this visit's UTMs (a site button's page + button, or a campaign), else the saved campaign; see the GA4 block. */
 (function(){
-  var u = null;
-  try {
-    var sp = new URLSearchParams(location.search);
-    if (sp.get("utm_source")) sessionStorage.setItem("fe_utm", JSON.stringify({
-      source: sp.get("utm_source") || "", medium: sp.get("utm_medium") || "", campaign: sp.get("utm_campaign") || "", content: sp.get("utm_content") || ""
-    }));
-    u = JSON.parse(sessionStorage.getItem("fe_utm") || "null");
-  } catch (e) {}
+  var u = window.FE_UTM || null;
   if (!u || !u.source) return;
   var RE = /^https:\/\/farinrasuli\.github\.io\/(farin-english-app\/(farin-english-app\.html|farin-english\.apk)|farin-spanish\/app\/farin-spanish-app\.html)|^\/get\//;
   document.querySelectorAll("a[href]").forEach(function(a){

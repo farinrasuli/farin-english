@@ -136,6 +136,9 @@
     /* 2026-11-07: Persian sale pages (/fa/c/<course>.html) for courses on sale */
     else if (href.indexOf('/fa/c/') === 0) { name = 'sale_page_open'; extra.course = (href.match(/\/fa\/c\/([^./?#]+)/) || [])[1] || ''; extra.location = loc; }
     else if (href.indexOf('mailto:') === 0) name = 'email_click';
+    /* 2026-12-03: every app button on the site now opens /get/ (Farin: "put the get link"). The click here is get_open;
+       the app_open / apk_download that follows on /get/ carries this page and button as utm_campaign / utm_content. */
+    else if (href.indexOf('/get/') === 0) { name = 'get_open'; extra.lang = /[?&]side=es(&|#|$)/.test(href) ? 'es' : 'en'; extra.location = loc; }
     else if (href.indexOf('farin-english.apk') !== -1) { name = 'apk_download'; extra.location = loc; }
     else if ((href.indexOf('farin-english-app') !== -1 || href.indexOf('farin-spanish-app') !== -1) && href.indexOf('privacy-policy') === -1) {
       name = 'app_open'; extra.lang = href.indexOf('farin-spanish') !== -1 ? 'es' : 'en'; extra.location = loc;
@@ -143,7 +146,7 @@
     if (!name) return;
     var params = { page_path: location.pathname, link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60), transport_type: 'beacon' };
     for (var k in extra) params[k] = extra[k];
-    if (window.FE_UTM && (name === 'whatsapp_click' || name === 'app_open' || name === 'waitlist_open' || name === 'sale_page_open')){ params.utm_source = window.FE_UTM.source; params.utm_content = window.FE_UTM.content; }
+    if (window.FE_UTM && (name === 'whatsapp_click' || name === 'app_open' || name === 'get_open' || name === 'waitlist_open' || name === 'sale_page_open')){ params.utm_source = window.FE_UTM.source; params.utm_content = window.FE_UTM.content; }
     window.gtag('event', name, params);
   }, true);
 })();

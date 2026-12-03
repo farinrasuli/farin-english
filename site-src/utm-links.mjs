@@ -14,11 +14,31 @@
 //
 //   node site-src/utm-links.mjs site/english.html site/blog/*.html     (paths relative to the repo root)
 //   build-pages.mjs and reshell-content.mjs call tagAppLinks() on every page they write.
+//
+// 2026-12-03 (Farin: "in all the parts on website that you are linking it to download the app instead of the app directly put
+// the get link"): every site link to the app goes through /get/ (Android APK, iPhone/computer, the Spanish side), never straight
+// to the app page or the APK. getHref() turns a direct app URL into /get/ and keeps what the app needs: ?lang= and ?course= ride
+// along (/get/ hands them to its browser buttons) and the Spanish side adds side=es. Only the /get/ page itself and the old /app/
+// redirect stubs keep the real URLs. Write links as plain app URLs or /get/: both come out as /get/ after a build or this CLI.
+// Guard: node Claude/tools/seo-audit/check-get-links.mjs <repo>/site
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const APP_RE = /^(https:\/\/farinrasuli\.github\.io\/(?:farin-english-app\/(?:farin-english-app\.html|farin-english\.apk)|farin-spanish\/app\/farin-spanish-app\.html)|\/get\/)/;
+export const DIRECT_RE = /^https:\/\/farinrasuli\.github\.io\/(?:farin-english-app\/(?:farin-english-app\.html|farin-english\.apk)|farin-spanish\/app\/farin-spanish-app\.html)/;
+/* pages that keep the real app URLs: the download page itself and the old /app/ redirect stubs */
+export const keepsDirect = pagePath => /^\/?(get|app)\//.test(String(pagePath).replace(/\\/g, '/'));
+
+/* direct app URL -> /get/ (utm_* dropped here, tagUrl adds the page's own; lang/course kept; Spanish side -> side=es first) */
+export function getHref(href) {
+  const raw = href.replace(/&amp;/g, '&');
+  const m = raw.match(/^([^?#]*)(?:\?([^#]*))?/);
+  const keep = (m[2] || '').split('&').filter(kv => kv && !/^utm_/i.test(kv) && !/^side=/i.test(kv));
+  if (/farin-spanish/.test(m[1])) keep.unshift('side=es');
+  return '/get/' + (keep.length ? '?' + keep.join('&') : '');
+}
+const isEs = href => /farin-spanish/.test(href) || /[?&](?:amp;)?side=es(?:&|#|$)/.test(href);
 
 export function slugOf(pagePath) {
   let p = String(pagePath).replace(/^\/+/, '').replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '').replace(/\/+$/, '');
@@ -51,8 +71,9 @@ const GREET = { tr: 'Merhaba Farin!', en: 'Hi Farin!', fa: 'سلام فرین!' 
 export function tagAppLinks(html, pagePath) {
   const campaign = slugOf(pagePath);
   const lang = ((html.match(/<html[^>]*\blang="([a-z]+)"/) || [])[1] || 'tr');
+  const route = !keepsDirect(pagePath);
   const stack = [];
-  let n = 0;
+  let n = 0, routed = 0;
   const out = html.replace(/<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1>|<\/?([a-zA-Z][a-zA-Z0-9-]*)\b[^>]*>/g, (tag, raw, name) => {
     if (!name) return tag;                                       // comments, scripts and styles are left as they are
     const lower = name.toLowerCase();
@@ -77,9 +98,10 @@ export function tagAppLinks(html, pagePath) {
     };
     if (href && APP_RE.test(href) && !/privacy-policy/.test(href)) {
       let loc = where();
-      if (/farin-spanish/.test(href) && !/-es$/.test(loc)) loc += '-es';   /* the Spanish app side shows "es" in utm_content */
-      const next = tagUrl(href, campaign, loc);
-      if (next !== href) { res = tag.replace(`href="${href}"`, () => `href="${next}"`); n++; }
+      if (isEs(href) && !/-es$/.test(loc)) loc += '-es';   /* the Spanish app side shows "es" in utm_content */
+      const direct = route && DIRECT_RE.test(href);      /* 2026-12-03: straight-to-the-app links go through /get/ */
+      const next = tagUrl(direct ? getHref(href) : href, campaign, loc);
+      if (next !== href) { res = tag.replace(`href="${href}"`, () => `href="${next}"`); n++; if (direct) routed++; }
     }
     /* WhatsApp links (2026-12-01, farin-seo PLAN §2.4 "Measurement"): the prefilled text ends with " [<page slug> · <location>]",
        so Farin's WhatsApp shows which page and button a lead came from. A bare wa.me link gets a greeting in the page's language.
@@ -112,7 +134,7 @@ export function tagAppLinks(html, pagePath) {
     }
     return res;
   });
-  return { html: out, count: n };
+  return { html: out, count: n, routed };
 }
 
 /* CLI */
@@ -122,8 +144,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const file = path.resolve(ROOT, rel);
     const before = fs.readFileSync(file, 'utf8');
     const pagePath = '/' + path.relative(path.join(ROOT, 'site'), file).replace(/\\/g, '/');
-    const { html, count } = tagAppLinks(before, pagePath);
+    const { html, count, routed } = tagAppLinks(before, pagePath);
     if (html !== before) fs.writeFileSync(file, html);
-    console.log(`${pagePath.padEnd(56)} ${slugOf(pagePath).padEnd(40)} ${count} link(s)${html === before ? ' (unchanged)' : ''}`);
+    console.log(`${pagePath.padEnd(56)} ${slugOf(pagePath).padEnd(40)} ${count} link(s)${routed ? `, ${routed} -> /get/` : ''}${html === before ? ' (unchanged)' : ''}`);
   }
 }
