@@ -10,4 +10,11 @@
           "08:47:59:D1:AC:7E:F3:F4:9A:B3:B3:3D:1B:B8:D0:50:35:92:18:6C:20:3B:E7:A4:60:C2:E7:D0:FF:B2:1C:A8"
         ]
       }
+    },
+    {
+      "relation": ["check_validation"],
+      "target": {
+        "namespace": "cafebazaar_twa",
+        "package_name": "io.github.farinrasuli.twa"
+      }
     }]
