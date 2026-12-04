@@ -8,7 +8,10 @@ export const HUBS = {
     groups: [
       { id: 'is-ingilizcesi', pose: 'laptop', title: 'İş İngilizcesi',
         intro: 'Mail, toplantı, telefon, sunum ve fiyat teklifi: iş yerinde her gün kullandığın İngilizce, Türkçe açıklamalı hazır kalıplarla. Önemli bir maili ya da toplantıyı birlikte hazırlamak istersen <a href="/is-ingilizcesi.html">İş İngilizcesi</a> sayfasına bak.',
-        slugs: ['insan-kaynaklari-ingilizcesi', 'ingilizce-resmi-mail-kaliplari', 'ingilizce-hatirlatma-maili', 'ingilizce-toplanti-kaliplari', 'ingilizce-fiyat-teklifi', 'ingilizce-sunum-kaliplari', 'ingilizce-telefon-konusmasi-ornekleri', 'ingilizce-small-talk-ornekleri'] },
+        slugs: ['ingilizce-resmi-mail-kaliplari', 'ingilizce-hatirlatma-maili', 'ingilizce-toplanti-kaliplari', 'ingilizce-fiyat-teklifi', 'ingilizce-sunum-kaliplari', 'ingilizce-telefon-konusmasi-ornekleri', 'ingilizce-small-talk-ornekleri'] },
+      { id: 'meslek-ingilizcesi', pose: 'books', title: 'Meslek İngilizcesi',
+        intro: 'Kendi alanının İngilizcesi: İK, muhasebe, lojistik, yazılım, mühendislik ve otelcilik için unvanlar, kısaltmalar, örnek cümleli terim tabloları ve hazır mail kalıpları. Kendi işinden örneklerle çalışmak istersen <a href="/is-ingilizcesi.html#ders">birebir iş İngilizcesi dersleri</a>.',
+        slugs: ['insan-kaynaklari-ingilizcesi', 'ingilizce-departman-isimleri', 'muhasebe-ingilizcesi', 'lojistik-ingilizcesi', 'yazilim-ingilizcesi', 'muhendislik-ingilizcesi', 'otel-ingilizcesi'] },
       { id: 'mulakat-ve-kariyer', pose: 'idea', title: 'Mülakat ve kariyer',
         intro: 'İlana başvurudan mülakatın son sorusuna kadar: CV, ön yazı, başvuru maili, kendini tanıtma ve en sık sorulan sorular. Adım adım hazırlanmak için <a href="/ingilizce-mulakat-hazirligi.html">İngilizce mülakat hazırlığı</a>.',
         slugs: ['is-ingilizcesi-mulakat-sorulari', 'ingilizce-kendini-tanitma-mulakat', 'ingilizce-cv-nasil-yazilir', 'ingilizce-on-yazi-cover-letter', 'ingilizce-is-basvurusu-maili'] },
@@ -16,8 +19,8 @@ export const HUBS = {
         intro: 'Puan tablosu, Writing Task 2 puanlaması, General Training mektubu ve Speaking hazırlığı; kurallar IELTS\'in resmî sayfalarından. Kursun ayrıntıları <a href="/ielts-hazirlik.html">IELTS hazırlık</a> sayfasında; dört puanından overall band\'ini bulmak için <a href="/ielts-puan-hesaplama.html">IELTS puan hesaplama</a>.',
         slugs: ['ielts-kac-puan-yeterli', 'ielts-writing-task-2-puanlama', 'ielts-general-training-mektup', 'ielts-speaking-nasil-hazirlanilir'] },
       { id: 'konusma-ve-ogrenme', pose: 'cheer', title: 'Konuşma ve öğrenme',
-        intro: 'Evde konuşma pratiği, çalışma programı, seviyeni bulmak, ne kadar süreceği ve özel ders mi kurs mu kararı. Seviyeni birkaç dakikada görmek için: ücretsiz <a href="/ingilizce-seviye-testi.html">İngilizce seviye testi</a>. Kendi hızında: ücretsiz <a href="/uygulama.html">İngilizce öğrenme uygulaması</a>. Birebir çalışmak istersen: <a href="/english.html">online İngilizce özel ders</a>.',
-        slugs: ['ingilizce-konusma-pratigi-nasil-yapilir', 'ingilizce-konusma-korkusu', 'ingilizce-dusunmek-nasil-olur', 'ingilizce-ogrenme-plani-nasil-olusturulur', 'ingilizce-kac-ayda-ogrenilir', 'ingilizce-seviyemi-nasil-anlarim', 'ingilizce-ogrenmek-icin-hangi-uygulama', 'ingilizce-ozel-ders-mi-kurs-mu', 'online-ingilizce-ozel-ders-fiyatlari'] },
+        intro: 'Evde konuşma pratiği, konuşma refleksi, çalışma programı, seviyeni bulmak, ne kadar süreceği ve özel ders mi kurs mu kararı. Seviyeni birkaç dakikada görmek için: ücretsiz <a href="/ingilizce-seviye-testi.html">İngilizce seviye testi</a>. Kendi hızında: ücretsiz <a href="/uygulama.html">İngilizce öğrenme uygulaması</a>. Birebir çalışmak istersen: <a href="/english.html">online İngilizce özel ders</a>.',
+        slugs: ['ingilizce-konusma-pratigi-nasil-yapilir', 'ingilizce-konusma-refleksi', 'ingilizce-konusma-korkusu', 'ingilizce-dusunmek-nasil-olur', 'ingilizce-ogrenme-plani-nasil-olusturulur', 'ingilizce-kac-ayda-ogrenilir', 'ingilizce-seviyemi-nasil-anlarim', 'ingilizce-ogrenmek-icin-hangi-uygulama', 'ingilizce-ozel-ders-mi-kurs-mu', 'online-ingilizce-ozel-ders-fiyatlari'] },
       { id: 'ispanyolca', pose: 'walk', title: 'İspanyolca',
         intro: 'İspanyolcaya sıfırdan başlayanlar için ilk adımlar: sayılar, selamlaşma ve tanışma, okunuşlarıyla; bir öğretmen arıyorsan güncel ders fiyatları. Nereden başlayacağın ve haftalık plan: <a href="/ispanyolca-ogren.html">İspanyolca öğren</a>. Birebir dersler: <a href="/spanish.html">online İspanyolca özel ders</a>.',
         slugs: ['ispanyolca-selamlasma', 'ispanyolca-sayilar', 'ispanyolca-ozel-ders-fiyatlari'] },
@@ -55,5 +58,13 @@ export const CARD = {
   'ispanyolca-ozel-ders-fiyatlari': ['İspanyolca Özel Ders Fiyatları 2026', "armut ve italki'deki güncel ders ücretleri, aylık bütçe ve İspanya mı Latin Amerika mı sorusu."],
   'almanca-kac-ayda-ogrenilir': ['Almanca Kaç Ayda Öğrenilir?', 'Goethe\'nin ders saatleriyle A1\'den C1\'e gerçekçi süreler, haftada kaç saat, Almanca zor mu ve süreyi kısaltan şeyler.'],
   'tamrin-mokaleme-englisi': ['تمرین مکالمه انگلیسی در خانه', 'روتین ۱۵ دقیقه‌ای، تمرین با صدای خودت، سایه‌خوانی، تمرین با هوش مصنوعی و این‌که کی به هم‌صحبت واقعی نیاز داری.'],
+  /* 2026-12-04 (WP7): Meslek İngilizcesi + konuşma refleksi */
+  'ingilizce-departman-isimleri': ['İngilizce Departman İsimleri ve Unvanlar', 'Departmanların İngilizce isimleri, uzman, şef, müdür, direktör farkı, CEO, CFO, COO kısaltmaları ve kartvizitte doğru yazım.'],
+  'muhasebe-ingilizcesi': ['Muhasebe İngilizcesi: Terimler, Unvanlar ve Kısaltmalar', 'Bilanço, cari hesap, KDV gibi terimler örnek cümleleriyle, AP, AR, P&L kısaltmaları, mail kalıpları ve ay sonu kapanışından bir diyalog.'],
+  'lojistik-ingilizcesi': ['Lojistik İngilizcesi: Terimler, Kısaltmalar ve Mail Kalıpları', 'Depo, taşıma ve gümrük terimleri, ETA, FCL, CMR kısaltmaları, gecikme ve teslimat kalıpları, forwarder ile bir telefon diyaloğu.'],
+  'yazilim-ingilizcesi': ['Yazılım İngilizcesi: Yazılımcılar İçin Terimler ve Kalıplar', 'Unvanlar, PR, LGTM, WIP gibi kısaltmalar, daily stand-up, code review ve bug raporu kalıpları, Türkçeden düşünürken yapılan hatalar.'],
+  'muhendislik-ingilizcesi': ['Mühendislik İngilizcesi: Teknik Terimler, Unvanlar ve Kalıplar', 'Mühendis unvanları, şartname ve tolerans gibi terimler, NCR, RFI, BOM kısaltmaları, teknik mail kalıpları ve tedarikçiyle kalite görüşmesi.'],
+  'otel-ingilizcesi': ['Otel ve Turizm İngilizcesi: Resepsiyon Kalıpları ve Diyaloglar', 'Otel departmanları ve unvanlar, AI, HB, DND kısaltmaları, check-in ve telefon kalıpları, resepsiyonda şikâyeti karşılama diyaloğu.'],
+  'ingilizce-konusma-refleksi': ['İngilizce Konuşma Refleksi: 6 Alıştırma, 30 Günlük Plan', 'Neden donup kalırsın? Kalıplar, shadowing, 4/3/2 tekniği, süreli cevaplar ve her gün 15–20 dakikalık 30 günlük plan.'],
 };
 

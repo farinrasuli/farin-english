@@ -125,6 +125,30 @@ for (const rel of files) {
     h = h.slice(0, ins).replace(/\s*$/, '') + offer + '\n\n  ' + h.slice(ins);
   }
 
+  // 4a. (2026-12-04, farin-seo WP7) inline 1-to-1 box inside a TR guide, placed by hand after the first useful section:
+  //       <!-- 1to1 goal="is|konusma" --> <p class="for">one line for this page</p> <!-- /1to1 -->
+  //     The box is the homepage goal panel's 1-to-1 card (price, packs, 3-month offer, free level talk, gift: the same source
+  //     as the end panel, so a price change on the homepage reaches it too) without its heading and bullet list, with the
+  //     page's own line and a level-talk WhatsApp button tagged [<page> · inline]. The only exception to "content inside
+  //     <main> is never rewritten": re-running finds the same <p class="for"> line inside the box and redraws it.
+  h = h.replace(/<!-- 1to1 goal="([a-z]+)" -->([\s\S]*?)<!-- \/1to1 -->/g, (m, goal, inner) => {
+    const forLine = (inner.match(/<p class="for">([\s\S]*?)<\/p>/) || [])[1];
+    const src = T.panels[goal] && T.panels[goal].match(/<article class="path live">[\s\S]*?<\/article>/);
+    if (lang !== 'tr' || !forLine || !src) throw new Error(`${pagePath}: 1to1 box needs a TR page, a <p class="for"> line and the "${goal}" panel`);
+    const tag = pagePath.replace(/^\//, '').replace(/\.html$/, '').replace(/\//g, '-');
+    const msg = (goal === 'is'
+      ? 'Merhaba Farin! İş İngilizcesi için birebir derslerle ilgileniyorum. Ücretsiz seviye görüşmesi ayarlamak istiyorum.'
+      : 'Merhaba Farin! İngilizce konuşmam için birebir derslerle ilgileniyorum. Ücretsiz seviye görüşmesi ayarlamak istiyorum.') + ` [${tag} · inline]`;
+    const card = src[0]
+      .replace(/^<article class="path live">/, '<div class="path live">').replace(/<\/article>$/, '</div>')
+      .replace(/<h3>[\s\S]*?<\/h3>/, '')
+      .replace(/<p class="for">[\s\S]*?<\/p>/, () => `<p class="for">${forLine.trim()}</p>`)
+      .replace(/\s*<ul class="outs">[\s\S]*?<\/ul>/, '')
+      .replace('<div class="off3">', '<div class="off3 sm">')
+      .replace(/<div class="ctas">[\s\S]*?<\/div>/, () => `<div class="ctas"><a class="btn btn-purple" data-lead="private" href="https://wa.me/905467615951?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Ücretsiz seviye görüşmesi ayarla <span aria-hidden="true">→</span></a></div>`);
+    return `<!-- 1to1 goal="${goal}" -->\n      <aside class="offer inline-1to1" data-loc="inline" aria-label="Farin'le birebir ders" style="padding-block:6px 26px">${card}</aside>\n      <!-- /1to1 -->`;
+  });
+
   // 4b. guides only (2026-12-01, farin-seo): a visible byline with the last-update date, and an optional table of contents.
   //     The date is read from the Article JSON-LD dateModified, so the visible date and the structured data can't disagree;
   //     dateModified is only moved for a real content change. Marked blocks, so re-running replaces them.

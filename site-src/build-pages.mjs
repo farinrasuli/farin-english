@@ -986,7 +986,7 @@ function guidesBand(l) {
   /* 2026-11-09: every other guide gets a compact homepage link too. GSC showed 4 older TR guides stuck at
      "Discovered - currently not indexed" after the newest posts took their footer slots; the homepage is the page
      Google crawls most, so linking all guides from it is the strongest crawl signal a young site has. */
-  const rest = all.slice(3, 33);
+  const rest = all.slice(3); /* 2026-12-04 (WP7): every guide, no cap: the 33 cap dropped the oldest posts (HR, konuşma pratiği) once the TR blog passed 36 guides */
   const arrow = l === 'fa' ? '←' : '→';
   const cut = (s, n) => s.length > n ? s.slice(0, s.lastIndexOf(' ', n)).replace(/[,،;:]$/, '') + '…' : s;
   return `

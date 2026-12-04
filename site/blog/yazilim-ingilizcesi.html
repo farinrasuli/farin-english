@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yazılım İngilizcesi: Yazılımcılar İçin Terimler ve Kalıplar</title>
+<meta name="description" content="Yazılımcılar için İngilizce: unvanlar, PR, CI/CD, LGTM gibi kısaltmalar, daily stand-up ve code review kalıpları, bug raporu ve sık yapılan hatalar.">
+<meta name="keywords" content="yazılım İngilizcesi, yazılımcılar için İngilizce, yazılımcı İngilizcesi, yazılım mühendisi İngilizce, yazılım terimleri İngilizce, yazılım geliştirici İngilizce, FE School">
+<meta name="robots" content="index, follow">
+<meta name="fe-toc" content="on">
+<meta name="author" content="Farin">
+<meta name="fe-offer" content="is">
+<link rel="canonical" href="https://thefeschool.com/blog/yazilim-ingilizcesi.html">
+<link rel="alternate" hreflang="tr" href="https://thefeschool.com/blog/yazilim-ingilizcesi.html">
+<link rel="alternate" hreflang="x-default" href="https://thefeschool.com/blog/yazilim-ingilizcesi.html">
+
+<meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1915" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon-512.png" type="image/png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FE School">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://thefeschool.com/blog/yazilim-ingilizcesi.html">
+<meta property="og:title" content="Yazılım İngilizcesi: Yazılımcılar İçin Terimler ve Kalıplar">
+<meta property="og:description" content="Yazılımcı unvanları, PR, LGTM, WIP gibi kısaltmalar, örnek cümleli terimler, stand-up, code review ve Slack kalıpları.">
+<meta property="og:image" content="https://thefeschool.com/assets/og/yazilim-ingilizcesi.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yazılım İngilizcesi: Yazılımcılar İçin Terimler, Kısaltmalar ve Kalıplar">
+<meta property="article:published_time" content="2026-12-04">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yazılım İngilizcesi: Yazılımcılar İçin Terimler ve Kalıplar">
+<meta name="twitter:description" content="Yazılımcı unvanları, PR, LGTM, WIP gibi kısaltmalar, örnek cümleli terimler, stand-up, code review ve Slack kalıpları.">
+<meta name="twitter:image" content="https://thefeschool.com/assets/og/yazilim-ingilizcesi.jpg">
+<meta name="twitter:image:alt" content="Yazılım İngilizcesi: Yazılımcılar İçin Terimler, Kısaltmalar ve Kalıplar">
+
+<!-- shell:head -->
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fredoka-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/atom+xml" title="FE School Rehber (Türkçe)" href="/blog/feed.xml">
+<link rel="stylesheet" href="/fonts/tr.css">
+<link rel="stylesheet" href="/feschool.css">
+<link rel="stylesheet" href="/article.css">
+<!-- /shell:head -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://thefeschool.com/blog/yazilim-ingilizcesi.html#article",
+      "headline": "Yazılım İngilizcesi: Yazılımcılar İçin Terimler, Kısaltmalar ve Kalıplar",
+      "description": "Yazılımcılar için İngilizce: unvanlar, PR, CI/CD, LGTM gibi kısaltmalar, daily stand-up ve code review kalıpları, bug raporu ve sık yapılan hatalar.",
+      "inLanguage": "tr",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Person",
+        "@id": "https://thefeschool.com/#farin",
+        "name": "Farin",
+        "url": "https://thefeschool.com/"
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "@id": "https://thefeschool.com/#fe-school",
+        "name": "FE School",
+        "url": "https://thefeschool.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://thefeschool.com/icon-512.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://thefeschool.com/blog/yazilim-ingilizcesi.html"
+      },
+      "isPartOf": {
+        "@id": "https://thefeschool.com/blog/"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Yazılımcılar için İngilizce"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://thefeschool.com/assets/og/yazilim-ingilizcesi.jpg",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thefeschool.com/blog/yazilim-ingilizcesi.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Yazılım İngilizcede ne demek?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yazılım İngilizcede software; yazılımcı software developer, yazılım mühendisi software engineer. Yazılım geliştirme software development olarak geçer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Yazılımcı olmak için ne kadar İngilizce gerekir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dokümantasyon okumak ve hata mesajlarını anlamak için iyi bir okuma becerisi yeter. Yabancı bir ekipte stand-up, code review ve mülakat için konuşma ve yazmada B2 hedeflemek işini kolaylaştırır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "LGTM ve PTAL ne demek?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "LGTM looks good to me, yani bence uygun; PTAL please take another look, yani değişiklikten sonra lütfen bir daha bak demek."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Daily stand-up'ta ne söylenir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Üç şey: dün ne yaptın, bugün ne yapacaksın, seni durduran bir şey var mı. Örneğin Yesterday I finished…, Today I'm going to…, I'm blocked on…"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Yazılımcılar için İngilizce nasıl öğrenilir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Okumayı zaten yapıyorsan açığın genelde konuşma ve yazmada. Bir hafta boyunca stand-up notlarını ve PR açıklamalarını İngilizce yaz, sonra sesli söyle; takıldığın kalıpları bir listede topla."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana Sayfa",
+          "item": "https://thefeschool.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://thefeschool.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Yazılım İngilizcesi",
+          "item": "https://thefeschool.com/blog/yazilim-ingilizcesi.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/consent.js" defer></script>
+</head>
+<body>
+
+<!-- shell:header -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="13" height="12" rx="2.5"/><path d="M15.5 10l6-3.5v10l-6-3.5"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S10 8 12 8c2 0 6 1 6-1.5S14 4 12 8z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M40 6C30 12 18 20 10 38"/><path d="M8 28l2 11 10-5"/></symbol>
+  <symbol id="i-story" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></symbol>
+  <symbol id="i-mask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v6a8 8 0 0 1-16 0z"/><path d="M8.5 10h.01M15.5 10h.01M9 14.5c1.8 1.4 4.2 1.4 6 0"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a5 5 0 0 1 4.6 7l-1 2.4a2.4 2.4 0 0 1-4 .6L15 15H9l-1.6 2a2.4 2.4 0 0 1-4-.6l-1-2.4A5 5 0 0 1 7 7z"/><path d="M8 10v3M6.5 11.5h3M15.5 11h.01M17.5 12.5h.01"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M3 3l18 18"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8l8.5-4.5L20.5 8v8.5L12 21l-8.5-4.5z"/><path d="M3.5 8L12 12.5 20.5 8M12 12.5V21"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.8 6 3.8 9.5s-1.2 6.9-3.8 9.5c-2.6-2.6-3.8-6-3.8-9.5S9.4 5.1 12 2.5z"/></symbol>
+  <symbol id="i-report" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><path d="M8.5 16.5v-3M12 16.5v-6M15.5 16.5v-4.5M8.5 6.5h7"/></symbol>
+</svg>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/app-icon-128.png" alt="" width="38" height="38"><span class="wm" dir="ltr">FE<i>School</i></span></a>
+  <nav class="main" aria-label="Menü">
+    <a href="/">Kurslar</a>
+    <a href="/uygulama.html">Uygulama</a>
+    <a href="/sistem.html">Sistemimiz</a>
+    <a href="/iletisim.html">İletişim</a>
+    <a class="nav-l1" href="/#birebir">Birebir dersler</a>
+  </nav>
+  <nav class="langs" aria-label="Dil"><a href="/" hreflang="tr" lang="tr" aria-current="true">TR</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/fa/" hreflang="fa" lang="fa">فا</a></nav>
+  <a class="btn btn-orange btn-sm" data-loc="nav" href="/get/?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=blog-yazilim-ingilizcesi&amp;utm_content=nav" target="_blank" rel="noopener">Uygulamayı aç</a>
+</div></header>
+<!-- /shell:header -->
+
+<main id="main" class="article">
+  <section>
+    <div class="wrap" style="max-width:760px">
+      <p class="eyebrow" style="text-align:left">FE School Blog</p>
+      <h1>Yazılım İngilizcesi: Yazılımcılar İçin Terimler, Kısaltmalar ve Kalıplar</h1>
+      <!-- byline --><p class="post-meta">Farin · Son güncelleme: <time datetime="2026-12-04">4 Aralık 2026</time></p><!-- /byline -->
+      <p class="lead" style="text-align:left; margin-bottom:32px">Yazılım İngilizcede <strong lang="en">software</strong>; yazılımcı <em lang="en">software developer</em>, yazılım mühendisi <em lang="en">software engineer</em> olur. Ama yazılımcının ihtiyaç duyduğu İngilizce kelimeden çok iş akışıdır: daily stand-up, pull request yorumları, bug raporu ve Slack mesajları. En sık göreceğin kısaltmalar PR (pull request), CI/CD, LGTM (bence uygun), WIP (devam eden iş) ve EOD (gün sonu). Dokümantasyonu okuyorsan işin yarısı tamam; bu rehber diğer yarısı için: unvanlar, kısaltmalar, örnek cümleli terimler, stand-up ve code review kalıpları, kısa bir diyalog ve Türkçeden düşünürken yapılan hatalar.</p>
+      <!-- toc --><details class="toc"><summary>İçindekiler</summary><ol>
+        <li><a href="#yazilim-unvanlari">Yazılım unvanları İngilizcede</a></li>
+        <li><a href="#yazilim-kisaltmalari">Yazılım kısaltmaları: PR, LGTM, WIP ne demek?</a></li>
+        <li><a href="#temel-terimler">Her gün kullandığın terimler, örnek cümleleriyle</a></li>
+        <li><a href="#stand-up-ve-code-review-kaliplari">Stand-up, code review ve bug raporu kalıpları</a></li>
+        <li><a href="#kisa-bir-diyalog">Kısa bir diyalog: daily stand-up</a></li>
+        <li><a href="#turkceden-dusunurken-yapilan-hatalar">Türkçeden düşünürken yapılan hatalar</a></li>
+        <li><a href="#nasil-calismali">Nasıl çalışmalı?</a></li>
+        <li><a href="#sik-sorulan-sorular">Sık sorulan sorular</a></li>
+      </ol></details><!-- /toc -->
+
+<h2 id="yazilim-unvanlari">Yazılım unvanları İngilizcede</h2>
+      <ul>
+        <li><strong lang="en">Software Developer</strong> / <strong lang="en">Software Engineer</strong>: yazılımcı, yazılım mühendisi (ilanlarda ikisi çoğu zaman aynı işi anlatır)</li>
+        <li><strong lang="en">Frontend</strong>, <strong lang="en">Backend</strong>, <strong lang="en">Full-stack Developer</strong>: ön yüz, arka uç, ikisini birden yapan geliştirici</li>
+        <li><strong lang="en">QA Engineer</strong> ya da <strong lang="en">Test Automation Engineer</strong>: test mühendisi</li>
+        <li><strong lang="en">DevOps Engineer</strong>, <strong lang="en">Site Reliability Engineer (SRE)</strong>: altyapı ve canlı sistemlerden sorumlu mühendis</li>
+        <li><strong lang="en">Data Engineer</strong>, <strong lang="en">Data Scientist</strong>: veri mühendisi, veri bilimci</li>
+        <li><strong lang="en">Tech Lead</strong>, <strong lang="en">Engineering Manager</strong>, <strong lang="en">CTO</strong> (Chief Technology Officer): teknik lider, mühendislik yöneticisi, teknolojiden sorumlu en üst yönetici</li>
+        <li><strong lang="en">Product Manager</strong>, <strong lang="en">Product Owner</strong>, <strong lang="en">Scrum Master</strong>: ürün yöneticisi, ürün sahibi, Scrum süreç sorumlusu</li>
+      </ul>
+      <p>Kıdem unvanın başına gelir: <em lang="en">Junior</em>, <em lang="en">Mid-level</em>, <em lang="en">Senior</em>, daha üstte <em lang="en">Staff</em> ve <em lang="en">Principal</em>. CV'de "Kıdemli Yazılım Uzmanı" yerine <em lang="en">Senior Software Engineer</em> yazman yeterli.</p>
+
+      <h2 id="yazilim-kisaltmalari">Yazılım kısaltmaları: PR, LGTM, WIP ne demek?</h2>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Kısaltma</th><th>Açılımı</th><th>Türkçesi</th></tr></thead>
+        <tbody>
+          <tr><td class="en" lang="en">PR / MR</td><td lang="en">Pull Request / Merge Request</td><td>kod değişikliğini incelemeye açmak</td></tr>
+          <tr><td class="en" lang="en">CI/CD</td><td lang="en">Continuous Integration / Continuous Delivery</td><td>sürekli entegrasyon / sürekli teslim</td></tr>
+          <tr><td class="en" lang="en">LGTM</td><td lang="en">Looks good to me</td><td>bence uygun, onaylıyorum</td></tr>
+          <tr><td class="en" lang="en">PTAL</td><td lang="en">Please take another look</td><td>değişiklikten sonra lütfen bir daha bak</td></tr>
+          <tr><td class="en" lang="en">WIP</td><td lang="en">Work in progress</td><td>yapım aşamasında, henüz bitmedi</td></tr>
+          <tr><td class="en" lang="en">nit</td><td lang="en">nitpick</td><td>küçük, önemsiz bir düzeltme önerisi</td></tr>
+          <tr><td class="en" lang="en">TL;DR</td><td lang="en">Too long; didn't read</td><td>kısaca özet</td></tr>
+          <tr><td class="en" lang="en">QA / UAT</td><td lang="en">Quality Assurance / User Acceptance Testing</td><td>kalite güvence / kullanıcı kabul testi</td></tr>
+          <tr><td class="en" lang="en">MVP / PoC</td><td lang="en">Minimum Viable Product / Proof of Concept</td><td>ilk çalışan sürüm / kavram kanıtı</td></tr>
+          <tr><td class="en" lang="en">SLA</td><td lang="en">Service Level Agreement</td><td>hizmet seviyesi sözleşmesi</td></tr>
+          <tr><td class="en" lang="en">EOD / OOO</td><td lang="en">End of Day / Out of Office</td><td>gün sonu / ofis dışında, izinde</td></tr>
+          <tr><td class="en" lang="en">RFC</td><td lang="en">Request for Comments</td><td>görüş istenen teknik öneri dokümanı</td></tr>
+        </tbody>
+      </table></div>
+
+      <!-- 1to1 goal="is" -->
+      <aside class="offer inline-1to1" data-loc="inline" aria-label="Farin'le birebir ders" style="padding-block:6px 26px"><div class="path live">
+        <div class="p-top"><span class="p-ico"><svg aria-hidden="true"><use href="#i-live"/></svg></span><div><strong>Birebir canlı ders</strong><span>Farin'le online · İngilizce, İspanyolca, Almanca</span></div></div>
+        <div class="course"><p class="for">Daily stand-up, code review ve yabancı ekiple toplantılar: kendi projenden örneklerle birlikte çalışalım.</p>
+        <div class="pricebox"><span class="price">₺950<small> / ders</small></span><span class="pills"><span class="pill free"><i></i>Ücretsiz seviye görüşmesi</span></span></div><ul class="lnotes"><li><svg aria-hidden="true"><use href="#i-cal"/></svg><span>50 dk · haftada 2 ders: ayda ₺7.600 · haftada 3 ders: ayda ₺11.400</span></li></ul><div class="off3 sm"><span class="off3-badge"><b>%20</b><small>indirim</small></span><div class="off3-txt"><span class="off3-h">3 ayı tek seferde öde</span><span class="off3-sum"><span>Haftada 2 · 3 ay <b>₺18.240</b></span><span>Haftada 3 · 3 ay <b>₺27.360</b></span></span><span class="off3-per">Ders başı ₺760'a düşer.</span></div></div><ul class="lnotes"><li><svg aria-hidden="true"><use href="#i-chat"/></svg><span><b>Ödemeden önce:</b> WhatsApp'ta 15–20 dakikalık ücretsiz seviye görüşmesi. Tanışırız, sana haftada 2 ders mi 3 ders mi uygun, önerimi söylerim.</span></li><li class="g"><svg aria-hidden="true"><use href="#i-gift"/></svg><span><b>Katılınca hediye:</b> ayrıntılı bir analiz seansı (seviye tespiti, hedef belirleme, sana özel yol haritası). Paketinin dışında, ek olarak.</span></li></ul>
+        <div class="ctas"><a class="btn btn-purple" data-lead="private" href="https://wa.me/905467615951?text=Merhaba%20Farin!%20%C4%B0%C5%9F%20%C4%B0ngilizcesi%20i%C3%A7in%20birebir%20derslerle%20ilgileniyorum.%20%C3%9Ccretsiz%20seviye%20g%C3%B6r%C3%BC%C5%9Fmesi%20ayarlamak%20istiyorum.%20%5Bblog-yazilim-ingilizcesi%20%C2%B7%20inline%5D" target="_blank" rel="noopener">Ücretsiz seviye görüşmesi ayarla <span aria-hidden="true">→</span></a></div><a class="tlink more" href="/is-ingilizcesi.html#ders">İş İngilizcesi dersleri →</a></div>
+      </div></aside>
+      <!-- /1to1 -->
+
+      <h2 id="temel-terimler">Her gün kullandığın terimler, örnek cümleleriyle</h2>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Türkçe</th><th>İngilizce</th><th>Örnek cümle</th></tr></thead>
+        <tbody>
+          <tr><td>canlıya almak</td><td class="en" lang="en">deploy to production / release</td><td lang="en"><em>We're deploying the fix to production tonight.</em></td></tr>
+          <tr><td>hata</td><td class="en" lang="en">bug / issue</td><td lang="en"><em>I found a bug in the login flow.</em></td></tr>
+          <tr><td>hata ayıklamak</td><td class="en" lang="en">debug</td><td lang="en"><em>I spent the morning debugging the payment service.</em></td></tr>
+          <tr><td>geri almak</td><td class="en" lang="en">roll back / revert</td><td lang="en"><em>Let's roll back to the previous version.</em></td></tr>
+          <tr><td>kod incelemesi</td><td class="en" lang="en">code review</td><td lang="en"><em>Could you review my PR when you have a minute?</em></td></tr>
+          <tr><td>gereksinim</td><td class="en" lang="en">requirement</td><td lang="en"><em>The requirements aren't clear yet.</em></td></tr>
+          <tr><td>süre tahmini</td><td class="en" lang="en">estimate</td><td lang="en"><em>My estimate is three days, including tests.</em></td></tr>
+          <tr><td>engel</td><td class="en" lang="en">blocker</td><td lang="en"><em>I'm blocked on the API keys.</em></td></tr>
+          <tr><td>test / canlı ortam</td><td class="en" lang="en">staging / production environment</td><td lang="en"><em>It works on staging but not in production.</em></td></tr>
+          <tr><td>bağımlılık</td><td class="en" lang="en">dependency</td><td lang="en"><em>We need to update this dependency.</em></td></tr>
+          <tr><td>teknik borç</td><td class="en" lang="en">technical debt</td><td lang="en"><em>Let's plan some time for tech debt this sprint.</em></td></tr>
+          <tr><td>yeniden düzenlemek</td><td class="en" lang="en">refactor</td><td lang="en"><em>I'd like to refactor this module before adding the feature.</em></td></tr>
+          <tr><td>kesinti</td><td class="en" lang="en">outage / downtime</td><td lang="en"><em>There was a 20-minute outage last night.</em></td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="stand-up-ve-code-review-kaliplari">Stand-up, code review ve bug raporu kalıpları</h2>
+      <h3>Daily stand-up</h3>
+      <ul>
+        <li><em lang="en">Yesterday I finished the search filter and opened a PR.</em></li>
+        <li><em lang="en">Today I'm going to work on the API tests.</em></li>
+        <li><em lang="en">I'm blocked on access to the staging database.</em></li>
+        <li><em lang="en">I might need some help with the caching issue. Can we pair after the call?</em></li>
+      </ul>
+      <h3>Code review yorumları</h3>
+      <p>Yorumda soru sormak, emir vermekten daha iyi karşılanır:</p>
+      <ul>
+        <li><em lang="en">nit: could we rename this variable to something clearer?</em></li>
+        <li><em lang="en">Could we extract this into a helper function?</em></li>
+        <li><em lang="en">What happens if the list is empty?</em></li>
+        <li><em lang="en">LGTM, just one small comment. Feel free to merge after that.</em></li>
+      </ul>
+      <h3>Bug raporu</h3>
+      <ul>
+        <li><strong>Title:</strong> <em lang="en">Checkout button does nothing on Safari 17</em></li>
+        <li><strong>Steps to reproduce:</strong> <em lang="en">1. Add an item to the cart. 2. Go to checkout. 3. Click "Pay now".</em></li>
+        <li><strong>Expected result:</strong> <em lang="en">The payment form opens.</em> <strong>Actual result:</strong> <em lang="en">Nothing happens; there's an error in the console.</em></li>
+      </ul>
+
+      <h2 id="kisa-bir-diyalog">Kısa bir diyalog: daily stand-up</h2>
+      <blockquote lang="en"><p>Sarah: Morning, everyone. Emre, do you want to go first?<br>Emre: Sure. Yesterday I finished the checkout validation and opened a PR. Today I'm going to fix the failing tests on CI.<br>Sarah: Any blockers?<br>Emre: Just one. I still don't have access to the payment sandbox.<br>Sarah: OK, I'll ping the DevOps team after the call.<br>Emre: Thanks. Could someone review my PR today? It's quite small.<br>Ana: I can take it after lunch.</p></blockquote>
+
+      <h2 id="turkceden-dusunurken-yapilan-hatalar">Türkçeden düşünürken yapılan hatalar</h2>
+      <ul>
+        <li><strong>"I will make a research":</strong> <em lang="en">research</em> sayılamaz ve <em lang="en">make</em> almaz. Doğrusu: <em lang="en">I'll look into it</em> ya da <em lang="en">I'll do some research.</em></li>
+        <li><strong>"Can you control my code?":</strong> Kodu kontrol etmek <em lang="en">review</em> ya da <em lang="en">check</em>. <em lang="en">Control</em> yönetmek anlamına yakın.</li>
+        <li><strong>informations, feedbacks, softwares:</strong> Üçü de sayılamaz: <em lang="en">information, feedback, software</em>.</li>
+        <li><strong>"I gave a PR":</strong> PR açılır: <em lang="en">I opened a PR</em> (İngiltere'de <em lang="en">raised</em> da denir).</li>
+        <li><strong>"This is wrong.":</strong> Review'da fazla sert durur. <em lang="en">I think this might break when the list is empty.</em> hem nazik hem net.</li>
+        <li><strong>"I am working on it since Monday":</strong> Doğrusu <em lang="en">I've been working on it since Monday.</em></li>
+      </ul>
+
+      <h2 id="nasil-calismali">Nasıl çalışmalı?</h2>
+      <p>Çoğu yazılımcının açığı okumada değil, üretmede: söyleyeceğini kafada kurmak uzun sürüyor. Bir hafta boyunca stand-up notlarını ve PR açıklamalarını İngilizce yaz, sonra stand-up'tan önce sesli söyle. Yabancı bir şirkete başvuruyorsan teklif mektubu, deneme süresi ve ihbar süresi gibi terimleri (<em lang="en">offer letter, probation, notice period</em>) <a href="insan-kaynaklari-ingilizcesi.html">insan kaynakları İngilizcesi</a> rehberinde, sık sorulan mülakat sorularını <a href="is-ingilizcesi-mulakat-sorulari.html">İngilizce mülakat soruları ve cevapları</a> rehberinde bulursun. Toplantı, sunum ve e-postanın tamamı için <a href="/is-ingilizcesi.html">iş İngilizcesi</a> sayfasına göz at.</p>
+
+      <h2 id="sik-sorulan-sorular">Sık sorulan sorular</h2>
+      <h3>Yazılım İngilizcede ne demek?</h3>
+      <p>Yazılım İngilizcede software; yazılımcı software developer, yazılım mühendisi software engineer. Yazılım geliştirme software development olarak geçer.</p>
+      <h3>Yazılımcı olmak için ne kadar İngilizce gerekir?</h3>
+      <p>Dokümantasyon okumak ve hata mesajlarını anlamak için iyi bir okuma becerisi yeter. Yabancı bir ekipte stand-up, code review ve mülakat için konuşma ve yazmada B2 hedeflemek işini kolaylaştırır.</p>
+      <h3>LGTM ve PTAL ne demek?</h3>
+      <p>LGTM looks good to me, yani bence uygun; PTAL please take another look, yani değişiklikten sonra lütfen bir daha bak demek.</p>
+      <h3>Daily stand-up'ta ne söylenir?</h3>
+      <p>Üç şey: dün ne yaptın, bugün ne yapacaksın, seni durduran bir şey var mı. Örneğin Yesterday I finished…, Today I'm going to…, I'm blocked on…</p>
+      <h3>Yazılımcılar için İngilizce nasıl öğrenilir?</h3>
+      <p>Okumayı zaten yapıyorsan açığın genelde konuşma ve yazmada. Bir hafta boyunca stand-up notlarını ve PR açıklamalarını İngilizce yaz, sonra sesli söyle; takıldığın kalıpları bir listede topla.</p>
+
+      <p data-loc="blog-end" style="margin-top:40px; padding-top:24px; border-top:1px solid var(--line)">Stand-up'larını, code review yorumlarını ya da bir mülakatı birlikte çalışmak istersen, birebir derslerden önceki <strong>ücretsiz seviye görüşmesi</strong> için <a data-lead="private" target="_blank" rel="noopener" href="https://wa.me/905467615951?text=Merhaba%20Farin!%20Yaz%C4%B1l%C4%B1mc%C4%B1lar%20i%C3%A7in%20%C4%B0ngilizce%20birebir%20derslerle%20ilgileniyorum.%20%5Bblog-yazilim-ingilizcesi%20%C2%B7%20blog-end%5D">WhatsApp'tan yazabilirsin</a>.</p>
+    </div>
+  </section>
+  <!-- offer -->
+  <section class="offer" data-loc="blog-offer-is"><div class="wrap">
+<div class="offer-panel">
+    <div class="r-head">
+      <div class="r-who"><span class="r-badge" style="--c:var(--g-career)"><img src="/assets/fe/fe-laptop.webp" alt="" width="56" height="56" loading="lazy"></span>
+        <div><p class="eyebrow">Senin için</p><h2>İş ve kariyer<span class="dot">.</span></h2></div></div>
+      <p>İki yol var. Sana uyanı seç.</p>
+    </div>
+    <div class="paths">
+      <article class="path live">
+        <div class="p-top"><span class="p-ico"><svg aria-hidden="true"><use href="#i-live"/></svg></span><div><strong>Birebir canlı ders</strong><span>Farin'le online · İngilizce, İspanyolca, Almanca</span></div></div>
+        <div class="course"><h3>Birebir İş İngilizcesi</h3><p class="for">Önemli bir maili ya da toplantıyı birlikte hazırlayalım.</p>
+        <ul class="outs"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Konuşma ağırlıklı</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Sektörüne göre içerik, mülakat provası dahil</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Esnek saatler</li></ul>
+        <div class="pricebox"><span class="price">₺950<small> / ders</small></span><span class="pills"><span class="pill free"><i></i>Ücretsiz seviye görüşmesi</span></span></div><ul class="lnotes"><li><svg aria-hidden="true"><use href="#i-cal"/></svg><span>50 dk · haftada 2 ders: ayda ₺7.600 · haftada 3 ders: ayda ₺11.400</span></li></ul><div class="off3"><span class="off3-badge"><b>%20</b><small>indirim</small></span><div class="off3-txt"><span class="off3-h">3 ayı tek seferde öde</span><span class="off3-sum"><span>Haftada 2 · 3 ay <b>₺18.240</b></span><span>Haftada 3 · 3 ay <b>₺27.360</b></span></span><span class="off3-per">Ders başı ₺760'a düşer.</span></div></div><ul class="lnotes"><li><svg aria-hidden="true"><use href="#i-chat"/></svg><span><b>Ödemeden önce:</b> WhatsApp'ta 15–20 dakikalık ücretsiz seviye görüşmesi. Tanışırız, sana haftada 2 ders mi 3 ders mi uygun, önerimi söylerim.</span></li><li class="g"><svg aria-hidden="true"><use href="#i-gift"/></svg><span><b>Katılınca hediye:</b> ayrıntılı bir analiz seansı (seviye tespiti, hedef belirleme, sana özel yol haritası). Paketinin dışında, ek olarak.</span></li></ul>
+        <div class="ctas"><a class="btn btn-purple" data-lead="private" href="https://wa.me/905467615951?text=Merhaba%20Farin!%20%22Birebir%20%C4%B0%C5%9F%20%C4%B0ngilizcesi%22%20ile%20ilgileniyorum.%20%5Bblog-yazilim-ingilizcesi%20%C2%B7%20offer-panel%5D" target="_blank" rel="noopener">Dersini ayarla</a></div><a class="tlink more" href="/is-ingilizcesi.html#ders">İş İngilizcesi dersleri →</a></div>
+      </article>
+      <article class="path self">
+        <div class="p-top"><span class="p-ico"><svg aria-hidden="true"><use href="#i-play"/></svg></span><div><strong>Kendi hızında kurs</strong><span>Uygulamada · Plus üyeliğiyle</span></div></div>
+        <div class="course"><h3>İK ve İş İngilizcesi</h3><p class="for">Toplantı, e-posta, sunum ve İK yazışmaları için hazır bir yol.</p>
+        <ul class="outs"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Gerçek iş senaryoları</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Hazır cümle kalıpları</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Kendi hızında, uygulamada</li></ul>
+        <div class="pricebox"><span class="price"><span class="inplus"><svg aria-hidden="true"><use href="#i-star"/></svg>Tam kurs Plus ile</span></span><span class="pills"><span class="pill free"><i></i>Ders 1.1 ücretsiz</span></span></div>
+        <div class="ctas"><a class="btn btn-orange" data-loc="course-hr" href="/get/?course=hr&amp;lang=tr&amp;utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=blog-yazilim-ingilizcesi&amp;utm_content=offer-panel" target="_blank" rel="noopener">Ücretsiz Ders 1.1'e başla</a><a class="tlink" data-loc="course-plus" href="/#paketler">Plus'ı gör <span aria-hidden="true">→</span></a></div><a class="tlink more" href="/is-ingilizcesi.html">İş İngilizcesi sayfası →</a></div><div class="also"><b class="al">Ayrıca</b><div class="arow"><b><a href="/#kurs-mulakat">İngilizce İş Mülakatı</a></b><span>Ders 1.1 ücretsiz · tam kurs Plus ile</span></div><div class="arow"><b><a href="/ingilizce-metin-yazarligi.html">Metin Yazarlığı ve İçerik İngilizcesi</a></b><span>Ders 1.1 ücretsiz · tam kurs Plus ile</span><div class="alinks"><a data-loc="course-marketing" href="/get/?course=marketing&amp;lang=tr&amp;utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=blog-yazilim-ingilizcesi&amp;utm_content=offer-panel" target="_blank" rel="noopener">Ücretsiz Ders 1.1'e başla</a></div></div><div class="arow"><b><a href="/dis-ticaret-ingilizcesi.html">Satış ve Dış Ticaret İngilizcesi</a></b><span>Ders 1.1 ücretsiz · tam kurs Plus ile</span><div class="alinks"><a data-loc="course-sales" href="/get/?course=sales&amp;lang=tr&amp;utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=blog-yazilim-ingilizcesi&amp;utm_content=offer-panel" target="_blank" rel="noopener">Ücretsiz Ders 1.1'e başla</a></div></div><div class="arow"><b><a href="/ingilizce-prompt-yazma.html">Yapay Zekâ ve İnternet için İngilizce</a></b><span>Ders 1.1 ücretsiz · tam kurs Plus ile</span><div class="alinks"><a data-loc="course-ai-internet" href="/get/?course=ai-internet&amp;lang=tr&amp;utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=blog-yazilim-ingilizcesi&amp;utm_content=offer-panel" target="_blank" rel="noopener">Ücretsiz Ders 1.1'e başla</a></div></div><div class="arow"><b><a href="/is-ingilizcesi.html#kapsamli-kurs">Kapsamlı İş İngilizcesi</a></b><span>Ders 1.1 ücretsiz · tam kurs Plus ile</span><div class="alinks"><a data-loc="course-business" href="/get/?course=business&amp;lang=tr&amp;utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=blog-yazilim-ingilizcesi&amp;utm_content=offer-panel" target="_blank" rel="noopener">Ücretsiz Ders 1.1'e başla</a></div></div></div>
+      </article>
+    </div>
+  </div>
+  </div></section>
+  <!-- /offer -->
+
+  <section class="tint">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Devamını Oku</p>
+        <h2>İlgili Yazılar</h2>
+      </div>
+      <div class="grid cols-3 reveal">
+        <a class="card blog-card" href="is-ingilizcesi-mulakat-sorulari.html">
+          <h3>İngilizce Mülakat Soruları ve Cevapları</h3>
+          <p>En sık sorulan 20 soru, İngilizce örnek cevaplar ve sık hatalar.</p>
+          <span class="blog-read-more">Yazıyı oku →</span>
+        </a>
+        <a class="card blog-card" href="ingilizce-toplanti-kaliplari.html">
+          <h3>İngilizce Toplantı Kalıpları</h3>
+          <p>Açılış, söz alma, kibarca itiraz, online toplantı ve kapanış cümleleri.</p>
+          <span class="blog-read-more">Yazıyı oku →</span>
+        </a>
+        <a class="card blog-card" href="ingilizce-departman-isimleri.html">
+          <h3>İngilizce Departman İsimleri ve Unvanlar</h3>
+          <p>Şirket departmanları, müdür ve uzman unvanları, CEO, CFO gibi kısaltmalar.</p>
+          <span class="blog-read-more">Yazıyı oku →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- shell:footer -->
+<footer class="site"><div class="wrap">
+  <div class="f-top"><a class="logo" href="/"><img src="/assets/app-icon-128.png" alt="" width="38" height="38" loading="lazy"><span class="wm" dir="ltr">FE<i>School</i></span></a><span class="tag">Öğrenmen gerektiği için değil, gidecek bir yerin olduğu için.</span></div>
+  <div class="f-cols">
+    <div><h4>Kurslar ve dersler</h4>
+      <a href="/is-ingilizcesi.html">İş İngilizcesi</a>
+      <a href="/ielts-hazirlik.html">IELTS hazırlık</a>
+      <a href="/ielts-puan-hesaplama.html">IELTS puan hesaplama</a>
+      <a href="/ingilizce-seviye-testi.html">İngilizce seviye testi</a>
+      <a href="/english.html">Online İngilizce özel ders</a>
+      <a href="/spanish.html">İspanyolca özel ders</a>
+      <a href="/ispanyolca-ogren.html">İspanyolca öğren</a>
+      <a href="/german.html">Almanca özel ders</a></div>
+    <div><h4>FE School</h4>
+      <a href="/">Kurslar</a>
+      <a href="/uygulama.html">Uygulama</a>
+      <a href="/sistem.html">Sistemimiz</a>
+      <a href="/iletisim.html">İletişim</a>
+      <a href="/#kurs-sirket">Şirketler için</a>
+      <a href="/studio.html">Stüdyo</a></div>
+    <div><h4>Rehber</h4>
+      <a href="/blog/ingilizce-departman-isimleri.html">İngilizce Departman İsimleri ve Unvanlar</a>
+      <a href="/blog/ingilizce-konusma-refleksi.html">İngilizce Konuşma Refleksi Nasıl Kazanılır?</a>
+      <a href="/blog/lojistik-ingilizcesi.html">Lojistik İngilizcesi</a>
+      <a href="/blog/muhasebe-ingilizcesi.html">Muhasebe İngilizcesi</a>
+      <a href="/blog/muhendislik-ingilizcesi.html">Mühendislik İngilizcesi</a>
+      <a href="/blog/">Tüm rehberler</a></div>
+    <div><h4>İletişim</h4>
+      <a data-lead="contact" href="https://wa.me/905467615951?text=Merhaba%20Farin!%20%5Bblog-yazilim-ingilizcesi%20%C2%B7%20footer%5D" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.instagram.com/the_feschool/" target="_blank" rel="noopener">Instagram</a>
+      <!--email_off--><a href="mailto:farinrasuli@gmail.com">E-posta</a><!--/email_off-->
+      <a href="/gizlilik-politikasi.html">Gizlilik Politikası</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 FE School. Tüm hakları saklıdır.</span></div>
+</div></footer>
+<!-- /shell:footer -->
+
+<a class="fab-whatsapp" target="_blank" rel="noopener" href="https://wa.me/905467615951?text=Merhaba%20Farin!%20Kendi%20hedefime%20g%C3%B6re%20bir%20%C4%B0ngilizce%20yol%20haritas%C4%B1%20konu%C5%9Fmak%20istiyorum.%20%5Bblog-yazilim-ingilizcesi%20%C2%B7%20body%5D" aria-label="WhatsApp'tan yaz">
+  <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v11H9l-3.5 3v-3H4v-11Z"/></svg>
+</a>
+<script src="/site.js"></script>
+</body>
+</html>
