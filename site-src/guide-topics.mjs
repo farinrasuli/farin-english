@@ -54,8 +54,8 @@ export const CARD = {
   'adad-espaniyayi': ['اعداد اسپانیایی با تلفظ فارسی', 'جدول ۰ تا ۲۰، دهگان‌ها، صدگان تا ۱۰۰۰، cien یا ciento و اعداد ترتیبی.'],
   'alefba-espaniyayi': ['الفبای اسپانیایی با تلفظ فارسی', '۲۷ حرف با اسم و صدا، c و g دوصدایی، ch، ll، rr و ñ.'],
   'salam-ahvalporsi-espaniyayi': ['سلام و احوالپرسی به اسپانیایی', 'سلام، حالت چطور است، معرفی خود، خداحافظ و فرق tú و usted؛ با تلفظ فارسی.'],
-  'almanca-ozel-ders-fiyatlari': ['Almanca Özel Ders Fiyatları 2026', "armut ve italki'deki güncel ders ücretleri, haftada 2–3 dersle aylık bütçe ve ödemeden önce sorman gereken 5 soru."],
-  'ispanyolca-ozel-ders-fiyatlari': ['İspanyolca Özel Ders Fiyatları 2026', "armut ve italki'deki güncel ders ücretleri, aylık bütçe ve İspanya mı Latin Amerika mı sorusu."],
+  'almanca-ozel-ders-fiyatlari': ['Almanca Özel Ders Fiyatları 2026', "armut ve italki'deki güncel ders ücretleri, aile birleşimi için A1'e kadar ders bütçesi ve öğretmene sorman gerekenler."],
+  'ispanyolca-ozel-ders-fiyatlari': ['İspanyolca Özel Ders Fiyatları 2026', "armut ve italki'deki güncel ders ücretleri, 3 aylık dönem bütçesi, İspanya mı Latin Amerika mı ve daha uygun iki yol."],
   'almanca-kac-ayda-ogrenilir': ['Almanca Kaç Ayda Öğrenilir?', 'Goethe\'nin ders saatleriyle A1\'den C1\'e gerçekçi süreler, haftada kaç saat, Almanca zor mu ve süreyi kısaltan şeyler.'],
   'tamrin-mokaleme-englisi': ['تمرین مکالمه انگلیسی در خانه', 'روتین ۱۵ دقیقه‌ای، تمرین با صدای خودت، سایه‌خوانی، تمرین با هوش مصنوعی و این‌که کی به هم‌صحبت واقعی نیاز داری.'],
   /* 2026-12-04 (WP7): Meslek İngilizcesi + konuşma refleksi */
