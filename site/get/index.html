@@ -12,14 +12,22 @@
 <meta property="og:title" content="Get the FE App">
 <meta property="og:description" content="English and Spanish, built around your goal. Android, iPhone and computer.">
 <meta property="og:image" content="https://thefeschool.com/og-image.jpg">
-<!-- 2026-12-05 (P8, Farin approved): the page speaks the visitor's language: ?lang first, then the phone's languages (fa right-to-left,
-     tr, en), then the time zone (Tehran / Istanbul), else English. It runs before consent.js reads <html lang>, so the cookie banner follows. -->
+<!-- 2026-12-05 (P8, Farin approved): the page speaks the visitor's language: ?lang first, then the language of the thefeschool.com page
+     they came from (the site's "Open the app" buttons carry no ?lang), then the phone's languages (fa right-to-left, tr, en), then the
+     time zone (Tehran / Istanbul), else English. It runs before consent.js reads <html lang>, so the cookie banner follows. -->
 <script>
 (function(){
   var q = '', L = '', sure = false;
   try { q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); } catch (e) {}
-  if (/^(tr|fa|en)$/.test(q)) { L = q; sure = true; }
-  else if (q === 'es') { L = 'en'; sure = true; }          /* no Spanish page; lang=es still goes on to the apps */
+  if (/^(tr|fa|en)$/.test(q)) { L = q; sure = true; }      /* lang=es (no Spanish page) falls through to the steps below; it still goes on to the apps */
+  if (!L) {
+    try {
+      var r = document.referrer ? new URL(document.referrer) : null;
+      if (r && /(^|\.)thefeschool\.com$/.test(r.hostname) && !/^\/get\//.test(r.pathname)) {
+        L = /^\/(fa|kelas)(\/|$)/.test(r.pathname) ? 'fa' : /^\/en(\/|$)/.test(r.pathname) ? 'en' : 'tr'; sure = true;
+      }
+    } catch (e) {}
+  }
   if (!L) {
     var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
     for (var k = 0; k < ls.length && !L; k++) { var c = String(ls[k] || '').slice(0, 2).toLowerCase(); if (c === 'fa' || c === 'tr' || c === 'en') { L = c; sure = true; } }
@@ -213,7 +221,7 @@ bdi{unicode-bidi:isolate}
 <script>
 /* /get/ (2026-12-05, P8, Farin approved). Every site link to the app lands here (site-src/utm-links.mjs), and so do the Instagram tagged links.
    (a) Instagram / Facebook / Telegram in-app browser: on iPhone step 1 is "Open in Safari" (with a picture of the ••• menu and a copy-link
-       fallback); on Android the APK stays first with "Open in Chrome" (an intent:// link) under it, and the browser buttons open in Chrome.
+       fallback); on Android the APK stays first with "Open in Chrome" (an intent:// link) under it.
        The way out carries utm_content=...inapp; a button tapped while still inside the in-app browser carries ...inapp-stay.
    (b) The page speaks the visitor's language (head script above) and has a TR / EN / fa switch.
    (c) Both app sides on one screen: ?side=es (or ?lang=es) puts Spanish first; the English iPhone button is no longer pushed by default.
@@ -225,7 +233,7 @@ bdi{unicode-bidi:isolate}
     en: { title: 'Get the FE App', h1: 'Get the FE App', sub: 'English and Spanish, built around your goal. Free to start.', course: 'Your free lesson is waiting in the app ↓',
       enK: 'Learn English', esK: 'Learn Spanish', apkB: 'Download the app', apkS: 'Android · free',
       webB: 'Open the app', webS_ios: 'iPhone · in Safari', webS_pc: 'In your browser', webB_and: 'Open in the browser', webS_and: 'No download needed',
-      esB: 'Open the Spanish app', esS_ios: 'iPhone · in Safari', esS_pc: 'In your browser', esS_and: 'In the browser', chromeS: 'Opens in Chrome',
+      esB: 'Open the Spanish app', esS_ios: 'iPhone · in Safari', esS_pc: 'In your browser', esS_and: 'In the browser',
       chrome: 'Download not starting? Open in Chrome', s1: 'First, open this page in Safari', s1a: 'Tap <span class="dots">•••</span> at the top of the screen.',
       s1b: 'Tap “<span class="nw">Open in external browser</span>” (or “Open in Safari”).', s1why: 'In Safari you can add the app to your Home Screen and open it like any other app.',
       copy: 'Copy the link', copied: 'Copied. Paste it into Safari.', s2: 'Then pick your app',
@@ -233,7 +241,7 @@ bdi{unicode-bidi:isolate}
     tr: { title: 'FE App\'le başla', h1: 'FE App\'le başla', sub: 'Hedefine göre kurulan İngilizce ve İspanyolca. Başlamak ücretsiz.', course: 'Ücretsiz dersin uygulamada seni bekliyor ↓',
       enK: 'İngilizce öğren', esK: 'İspanyolca öğren', apkB: 'Uygulamayı indir', apkS: 'Android · ücretsiz',
       webB: 'Uygulamayı aç', webS_ios: 'iPhone · Safari\'de', webS_pc: 'Tarayıcında', webB_and: 'Tarayıcıda aç', webS_and: 'İndirmeden',
-      esB: 'İspanyolca uygulamayı aç', esS_ios: 'iPhone · Safari\'de', esS_pc: 'Tarayıcında', esS_and: 'Tarayıcıda', chromeS: 'Chrome\'da açılır',
+      esB: 'İspanyolca uygulamayı aç', esS_ios: 'iPhone · Safari\'de', esS_pc: 'Tarayıcında', esS_and: 'Tarayıcıda',
       chrome: 'İndirme başlamadı mı? Chrome\'da aç', s1: 'Önce bu sayfayı Safari\'de aç', s1a: 'Ekranın üstündeki <span class="dots">•••</span> simgesine dokun.',
       s1b: '“Harici tarayıcıda aç” (ya da “Safari\'de aç”) seçeneğine dokun.', s1why: 'Safari\'de uygulamayı Ana Ekran\'a ekleyip diğer uygulamalar gibi açabilirsin.',
       copy: 'Bağlantıyı kopyala', copied: 'Kopyalandı. Safari\'ye yapıştır.', s2: 'Sonra uygulamanı seç',
@@ -241,7 +249,7 @@ bdi{unicode-bidi:isolate}
     fa: { title: 'اپ FE را بگیر', h1: 'اپ <bdi>FE</bdi> را بگیر', sub: 'انگلیسی و اسپانیایی، بر اساس هدف خودت. شروعش رایگان است.', course: 'درس رایگانت داخل اپ منتظر توست ↓',
       enK: 'انگلیسی یاد بگیر', esK: 'اسپانیایی یاد بگیر', apkB: 'دانلود اپ', apkS: 'اندروید · رایگان',
       webB: 'باز کردن اپ', webS_ios: 'آیفون · در <bdi>Safari</bdi>', webS_pc: 'در مرورگر', webB_and: 'باز کردن در مرورگر', webS_and: 'بدون دانلود',
-      esB: 'باز کردن اپ اسپانیایی', esS_ios: 'آیفون · در <bdi>Safari</bdi>', esS_pc: 'در مرورگر', esS_and: 'در مرورگر', chromeS: 'در <bdi>Chrome</bdi> باز می‌شود',
+      esB: 'باز کردن اپ اسپانیایی', esS_ios: 'آیفون · در <bdi>Safari</bdi>', esS_pc: 'در مرورگر', esS_and: 'در مرورگر',
       chrome: 'دانلود شروع نشد؟ در <bdi>Chrome</bdi> باز کن', s1: 'اول این صفحه را در <bdi>Safari</bdi> باز کن', s1a: 'روی <span class="dots">•••</span> بالای صفحه بزن.',
       s1b: 'گزینه‌ی «باز کردن در مرورگر» یا «<bdi class="nw">Open in external browser</bdi>» را بزن.', s1why: 'در <bdi>Safari</bdi> می‌توانی اپ را به صفحه‌ی اصلی گوشی اضافه کنی و مثل بقیه‌ی اپ‌ها بازش کنی.',
       copy: 'کپی لینک', copied: 'کپی شد. در <bdi>Safari</bdi> بچسبانش.', s2: 'بعد اپ خودت را انتخاب کن',
@@ -251,11 +259,14 @@ bdi{unicode-bidi:isolate}
   var sp = new URLSearchParams(location.search);
   var side = (sp.get('side') || '').toLowerCase(), langIn = G.langIn;
   if (!/^(en|es)$/.test(side)) side = '';
-  var es = side === 'es' || langIn === 'es', enPick = side === 'en';
+  var es = side === 'es' || langIn === 'es';
   var course = sp.get('course') || '';
   if (!/^[a-z][a-z0-9-]{1,30}$/.test(course)) course = '';
-  /* the language the apps get: the one asked for (even es), else the phone's / time zone's when we were sure */
-  var appLang = /^(tr|fa|en|es)$/.test(langIn) ? langIn : (G.langSure ? L : '');
+  /* side=en, or a course link with no side=es (the site's English-course buttons): the English browser button is the one asked for */
+  var enPick = side === 'en' || (!!course && !es);
+  /* the language the apps get: only the one in the link (even es). A guessed language (referrer, phone, time zone) only sets this
+     page: the apps take ?lang over a learner's saved language, so a guess would switch a returning learner's app language. */
+  var appLang = /^(tr|fa|en|es)$/.test(langIn) ? langIn : '';
 
   var ua = navigator.userAgent || '';
   var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -351,12 +362,9 @@ bdi{unicode-bidi:isolate}
     var out = selfUrl(withUtm(utm || siteTag, 'inapp'));
     try { history.replaceState(null, '', out); } catch (e) {}       /* "Open in external browser" opens this address, tags included */
     if (android) {
+      /* "Open in Chrome" (an intent:// link) sits under the APK button. The browser buttons stay plain https links that also work inside
+         the in-app browser: if Instagram ever refuses intent:// links, only this extra link fails, never the main buttons (Farin's P8e test). */
       $('chrome').setAttribute('href', chromeIntent(out)); $('chrome-k').hidden = false;
-      /* the browser buttons open straight in Chrome: an app page kept inside Instagram's browser is easily lost */
-      [i, s].forEach(function(el){
-        el.setAttribute('href', chromeIntent(build(el.getAttribute('href'), withUtm(utm || siteTag, 'inapp'), false)));
-        var sm = el.querySelector('small'); if (sm) sm.innerHTML = T.chromeS;
-      });
     } else if (ios) {
       $('inapp').hidden = false; $('step2').hidden = false;
       $('copy').addEventListener('click', function(){
