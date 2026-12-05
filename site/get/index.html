@@ -1,111 +1,192 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Get the FE App</title>
-<meta name="description" content="Download the FE App: English and Spanish, built around your goal. Android and iPhone.">
+<meta name="description" content="Get the FE App: English and Spanish, built around your goal. Android, iPhone and computer. Free to start.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://thefeschool.com/get/">
-<meta name="theme-color" content="#fdfbf8">
+<meta name="theme-color" content="#FAF7F0">
 <link rel="icon" href="/assets/app-icon.png" type="image/png">
-<meta property="og:title" content="Get the FE App 🚀">
-<meta property="og:description" content="English + Spanish. Your goal, your roadmap. Android & iPhone.">
+<meta property="og:title" content="Get the FE App">
+<meta property="og:description" content="English and Spanish, built around your goal. Android, iPhone and computer.">
 <meta property="og:image" content="https://thefeschool.com/og-image.jpg">
+<!-- 2026-12-05 (P8, Farin approved): the page speaks the visitor's language: ?lang first, then the phone's languages (fa right-to-left,
+     tr, en), then the time zone (Tehran / Istanbul), else English. It runs before consent.js reads <html lang>, so the cookie banner follows. -->
+<script>
+(function(){
+  var q = '', L = '', sure = false;
+  try { q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); } catch (e) {}
+  if (/^(tr|fa|en)$/.test(q)) { L = q; sure = true; }
+  else if (q === 'es') { L = 'en'; sure = true; }          /* no Spanish page; lang=es still goes on to the apps */
+  if (!L) {
+    var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var k = 0; k < ls.length && !L; k++) { var c = String(ls[k] || '').slice(0, 2).toLowerCase(); if (c === 'fa' || c === 'tr' || c === 'en') { L = c; sure = true; } }
+  }
+  if (!L) { try { var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; if (/Tehran/.test(tz)) { L = 'fa'; sure = true; } else if (/Istanbul/.test(tz)) { L = 'tr'; sure = true; } } catch (e) {} }
+  if (!L) L = 'en';
+  window.FE_GET = { lang: L, langIn: q, langSure: sure };
+  var h = document.documentElement; h.lang = L; h.dir = L === 'fa' ? 'rtl' : 'ltr';
+})();
+</script>
+<link rel="stylesheet" href="/fonts/tr.css">
+<link rel="stylesheet" href="/fonts/fa.css">
 <script src="/consent.js" defer></script>
 <style>
+/* FEschool brand (app design guide): warm paper, purple hero with orange dots, white rounded cards, one orange pill CTA, Fredoka + Nunito, Vazirmatn for Persian. Calm: no motion. */
 :root{
-  --bg:#fdfbf8; --card:#ffffff; --ink:#14332e; --ink-soft:#4d6b66; --line:#eeebe3;
-  --primary:#ff7a59; --primary-deep:#e85c3b; --teal:#4FC3E8; --teal-deep:#1F8FB0;
-  --gold:#FFA53D;
+  color-scheme:light;
+  --paper:#FAF7F0; --card:#FFFFFF; --ink:#1A1410; --muted:#6B5F55; --line:#E9E2D3;
+  --purple:#7C5CFC; --purple-ink:#5A3FD6; --purple-deep:#3F2A9E; --purple-soft:#EEE9FF;
+  --orange:#FFA53D; --orange-ink:#A85A05; --orange-soft:#FFF0DA; --orange-deep:#E8790A;
+  --primary:#5A3FD6; --surface-solid:#FFFFFF; --surface-border:#E9E2D3; --ink-soft:#6B5F55;
+  --shadow:0 1px 2px rgba(26,20,16,.05),0 10px 28px -14px rgba(26,20,16,.18);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  min-height:100vh; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  color:var(--ink); display:flex; align-items:center; justify-content:center; padding:24px 16px;
-  background:
-    radial-gradient(600px 400px at 15% 0%, rgba(79,195,232,.22), transparent 70%),
-    radial-gradient(500px 380px at 100% 100%, rgba(255,122,89,.18), transparent 70%),
-    var(--bg);
-}
-.wrap{width:100%; max-width:420px; text-align:center}
-.logo{width:84px; height:84px; border-radius:22px; box-shadow:0 10px 30px rgba(20,51,46,.15); margin-bottom:18px}
-h1{font-size:30px; line-height:1.15; font-weight:800; letter-spacing:-.02em}
-h1 span{color:var(--primary)}
-.sub{margin:10px 0 28px; color:var(--ink-soft); font-size:16px; line-height:1.5}
-.btn{
-  display:flex; align-items:center; gap:14px; width:100%; padding:18px 20px; margin-bottom:14px;
-  border-radius:20px; text-decoration:none; color:#fff; text-align:left;
-  transition:transform .15s ease, box-shadow .15s ease;
-}
-.btn:active{transform:scale(.98)}
-.btn .ic{font-size:30px; line-height:1}
-.btn b{display:block; font-size:19px}
-.btn small{display:block; font-size:13px; opacity:.9; margin-top:2px}
-.android{background:linear-gradient(135deg,var(--primary),var(--primary-deep)); box-shadow:0 10px 26px rgba(255,122,89,.4)}
-.iphone{background:linear-gradient(135deg,var(--teal),var(--teal-deep)); box-shadow:0 10px 26px rgba(31,143,176,.35)}
-/* 2026-12-01: the Spanish side of the app (Farin: "its spanish and english in the app") */
-.spanish{background:#fff; color:var(--ink); border:2px solid #FFA53D; box-shadow:0 10px 26px rgba(255,165,61,.22)}
-.sides-k{margin:6px 0 10px; font-size:14px; font-weight:700; color:var(--ink-soft)}
-.mine{outline:3px solid var(--gold); outline-offset:3px}
-/* 2026-12-03: a course link from the site ("Start free Lesson 1.1") lands here; this line says the lesson waits in the app */
-.course-k{margin:-14px 0 20px; display:inline-block; padding:8px 14px; border-radius:999px; background:#FFF4E5; color:#8a4b00; font-size:14px; font-weight:700}
-.course-k[hidden]{display:none}
-.tip{
-  background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px;
-  font-size:14px; line-height:1.55; color:var(--ink-soft); text-align:left; margin-top:6px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+html[lang="fa"] body{font-family:"Vazirmatn",system-ui,sans-serif;line-height:1.8}
+a{color:inherit}
+.wrap{max-width:440px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px)) 24px max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo img{width:34px;height:34px;border-radius:10px;box-shadow:var(--shadow)}
+.wm{font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif;font-weight:700;font-size:1.15rem}
+.wm i{font-style:normal;color:var(--orange-deep)}
+.langs{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px}
+.langs a{font-weight:800;font-size:.82rem;line-height:1.4;padding:4px 11px;border-radius:99px;color:var(--muted);text-decoration:none}
+.langs a[aria-current="true"]{background:var(--purple);color:#fff}
+.hero{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(150deg,var(--purple),var(--purple-ink) 60%,var(--purple-deep));color:#fff;padding:18px 20px}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,165,61,.6) 0 3px,transparent 3.5px),radial-gradient(circle,rgba(255,255,255,.3) 0 2px,transparent 2.5px);background-size:150px 130px,110px 100px;opacity:.8}
+.hero>*{position:relative}
+h1{font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif;font-weight:600;font-size:28px;line-height:1.15;letter-spacing:-.01em;margin:0}
+html[lang="fa"] h1{font-family:"Vazirmatn",system-ui,sans-serif;font-weight:800;font-size:25px;line-height:1.5;letter-spacing:0}
+.dot{color:var(--orange)}
+.sub{margin:6px 0 0;color:rgba(255,255,255,.92);font-size:15px}
+.course-k{display:inline-block;margin:12px 0 0;background:#fff;color:var(--purple-ink);font-weight:800;font-size:14px;padding:4px 13px;border-radius:99px}
+[hidden]{display:none!important}
+.step{background:var(--card);border:2px solid var(--orange);border-radius:22px;padding:14px 16px 16px;margin-top:12px;box-shadow:var(--shadow)}
+.step-h{display:flex;align-items:center;gap:10px;margin:0;font-weight:900;font-size:17px;line-height:1.35}
+.num{width:28px;height:28px;border-radius:50%;background:var(--orange);color:#2A1700;display:grid;place-items:center;font-weight:900;font-size:15px;flex:none}
+.num.p{background:var(--purple-soft);color:var(--purple-ink)}
+.pic{display:block;width:100%;max-width:300px;height:auto;margin:12px auto 6px}
+.how{margin:4px 0 0;padding-inline-start:22px}
+.how li{margin:3px 0;font-weight:700}
+html[lang="fa"] .how{list-style:persian}
+.nw{white-space:nowrap}
+.dots{display:inline-block;font-weight:900;letter-spacing:1px;background:var(--orange-soft);color:var(--orange-ink);border-radius:8px;padding:0 6px;line-height:1.5}
+.why{margin:8px 0 0;color:var(--muted);font-size:14px}
+.copy{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:inherit;font-weight:800;font-size:15px;color:var(--purple-ink);background:var(--card);border:0;border-radius:99px;padding:9px 18px;box-shadow:inset 0 0 0 2px var(--line);cursor:pointer}
+.copied{display:inline-block;margin:8px 8px 0;font-size:14px;font-weight:700;color:#1F7A55}
+.linkbox{display:block;width:100%;margin-top:8px;font:13px/1.4 ui-monospace,monospace;direction:ltr;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.step2{display:flex;align-items:center;gap:10px;margin:16px 4px 0;font-weight:900;font-size:16px}
+.side{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;margin-top:12px;box-shadow:var(--shadow)}
+.side-k{display:flex;align-items:center;gap:9px;margin:0;font-weight:900;font-size:16px}
+.side-k svg{width:26px;height:18px;border-radius:4px;flex:none;box-shadow:0 0 0 1px rgba(26,20,16,.08)}
+.side-k small{margin-inline-start:auto;font-size:13px;font-weight:700;color:var(--muted)}
+.btn{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin-top:10px;padding:9px 10px 9px 18px;border-radius:99px;text-decoration:none;color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 2px var(--line);text-align:start}
+html[dir="rtl"] .btn{padding:9px 18px 9px 10px}
+.btn b{display:block;font-weight:900;font-size:16px;line-height:1.25}
+.btn small{display:block;font-size:13px;line-height:1.3;font-weight:700;color:var(--muted)}
+.btn .ar{margin-inline-start:auto;width:38px;height:38px;border-radius:50%;background:var(--orange-soft);color:var(--orange-ink);display:grid;place-items:center;flex:none;font-weight:900;font-size:18px}
+.btn.go{background:var(--orange);color:#2A1700;box-shadow:0 4px 0 var(--orange-deep)}
+.btn.go small{color:#6B3D00}
+.btn.go .ar{background:#fff}
+.alt{margin:10px 6px 0;font-size:14px;font-weight:700}
+.alt a{color:var(--purple-ink);text-decoration:none;border-bottom:2px solid #D9CFFE}
+.tip{margin:14px 4px 0;font-size:14px;color:var(--muted)}
 .tip b{color:var(--ink)}
-.tip p+p{margin-top:6px}
-.foot{margin-top:24px; font-size:13px; color:var(--ink-soft)}
-.foot a{color:var(--teal-deep); font-weight:600; text-decoration:none}
+.tip a{color:var(--purple-ink);font-weight:700;text-decoration:none;border-bottom:2px solid #D9CFFE}
+.foot{margin:22px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+.foot a{color:var(--purple-ink);font-weight:800;text-decoration:none}
+bdi{unicode-bidi:isolate}
+/* consent.js puts its "Cookie preferences" button in .footer-bottom with margin-left; on the Persian page the gap goes on the start side */
+.foot .fe-cookie-link{margin-left:0!important;margin-inline-start:14px!important}
+/* the cookie banner (consent.js) sits in the page flow at the end, so on a small phone it never covers a button (P8 check at 390x660) */
+.fe-consent{position:static!important;width:calc(100% - 32px)!important;max-width:408px!important;margin:16px auto 24px!important;box-shadow:none!important;font-family:inherit!important;animation:none!important}
 </style>
 </head>
 <body>
 <main class="wrap" data-loc="get">
-  <img class="logo" src="/assets/app-icon.png" alt="FE App">
-  <h1>Your goal.<br><span>Your roadmap.</span></h1>
-  <p class="sub">English 🇬🇧 + Spanish 🇪🇸 · 100% personalized<br><span id="pick">Pick your phone 👇</span></p>
-  <p class="course-k" id="course-k" hidden></p>
-
-  <div id="en-side">
-  <p class="sides-k" id="en-k" hidden>English? · İngilizce mi? · انگلیسی؟</p>
-  <a class="btn android" id="android" href="https://farinrasuli.github.io/farin-english-app/farin-english.apk?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=get&amp;utm_content=get">
-    <span class="ic">🤖</span><span><b>Android</b><small>Download the app · Uygulamayı indir · دانلود اپ</small></span>
-  </a>
-  <a class="btn iphone" id="iphone" href="https://farinrasuli.github.io/farin-english-app/farin-english-app.html?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=get&amp;utm_content=get">
-    <span class="ic">🍏</span><span><b>iPhone</b><small>Open the app · Uygulamayı aç · باز کردن اپ</small></span>
-  </a>
-  </div>
-  <div id="es-side">
-  <p class="sides-k" id="es-k">Spanish? · İspanyolca mı? · اسپانیایی؟</p>
-  <a class="btn spanish" id="spanish" href="https://farinrasuli.github.io/farin-spanish/app/farin-spanish-app.html?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=get&amp;utm_content=get-es" data-loc="get-es">
-    <span class="ic">🇪🇸</span><span><b>Español</b><small>Learn Spanish · İspanyolca öğren · اسپانیایی یاد بگیر</small></span>
-  </a>
+  <div class="top">
+    <a class="logo" id="home" href="/"><img src="/assets/app-icon-128.png" alt="" width="34" height="34"><span class="wm" dir="ltr">FE<i>School</i></span></a>
+    <nav class="langs" id="langs" aria-label="Language"><a data-l="tr" lang="tr" href="?lang=tr">TR</a><a data-l="en" lang="en" href="?lang=en">EN</a><a data-l="fa" lang="fa" href="?lang=fa">فا</a></nav>
   </div>
 
-  <div class="tip">
-    <p><b>🍏 iPhone:</b> open in Safari → Share → <b>Add to Home Screen</b> ✨</p>
-    <p>Safari'de aç → Paylaş → <b>Ana Ekrana Ekle</b></p>
-    <p dir="rtl">تو Safari بازش کن ← Share ← <b>Add to Home Screen</b></p>
+  <section class="hero">
+    <h1><span data-t="h1">Get the FE App</span><span class="dot">.</span></h1>
+    <p class="sub" data-t="sub">English and Spanish, built around your goal. Free to start.</p>
+    <p class="course-k" id="course-k" data-t="course" hidden>Your free lesson is waiting in the app ↓</p>
+  </section>
+
+  <!-- iPhone inside Instagram / Facebook / Telegram: step 1 is "Open in Safari" (the in-app browser can't add the app to the Home Screen) -->
+  <section class="step" id="inapp" hidden>
+    <p class="step-h"><span class="num" data-n="1">1</span><span data-t="s1">First, open this page in Safari</span></p>
+    <svg class="pic" viewBox="0 0 300 132" role="img" aria-labelledby="pic-t" dir="ltr">
+      <title id="pic-t">The ••• button at the top right of the screen, then the menu item that opens the page in your browser</title>
+      <rect x="4" y="6" width="292" height="40" rx="12" fill="#fff" stroke="#E9E2D3" stroke-width="2"/>
+      <path d="M20 19l12 12M32 19L20 31" stroke="#6B5F55" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="62" y="16" width="150" height="20" rx="10" fill="#F3EEE2"/>
+      <text x="137" y="30.5" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#6B5F55">thefeschool.com</text>
+      <circle cx="262" cy="26" r="17" fill="#FFF0DA" stroke="#FFA53D" stroke-width="2.5"/>
+      <circle cx="254" cy="26" r="2.6" fill="#1A1410"/><circle cx="262" cy="26" r="2.6" fill="#1A1410"/><circle cx="270" cy="26" r="2.6" fill="#1A1410"/>
+      <path d="M262 47v8" stroke="#FFA53D" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="112" y="58" width="184" height="70" rx="14" fill="#fff" stroke="#E9E2D3" stroke-width="2"/>
+      <rect x="126" y="70" width="96" height="9" rx="4.5" fill="#E9E2D3"/>
+      <rect x="120" y="90" width="168" height="30" rx="10" fill="#EEE9FF"/>
+      <circle cx="137" cy="105" r="8" fill="none" stroke="#5A3FD6" stroke-width="2"/>
+      <path d="M140 102l-2 5-4 1 2-5z" fill="#5A3FD6"/>
+      <rect x="152" y="100" width="118" height="10" rx="5" fill="#5A3FD6"/>
+    </svg>
+    <ol class="how">
+      <li data-t="s1a">Tap <span class="dots">•••</span> at the top of the screen.</li>
+      <li data-t="s1b">Tap “Open in external browser” (or “Open in Safari”).</li>
+    </ol>
+    <p class="why" data-t="s1why">In Safari you can add the app to your Home Screen and open it like any other app.</p>
+    <button type="button" class="copy" id="copy" data-t="copy">Copy the link</button><span class="copied" id="copied" data-t="copied" hidden>Copied. Paste it into Safari.</span>
+    <input class="linkbox" id="linkbox" type="text" readonly hidden aria-label="Link">
+  </section>
+  <p class="step2" id="step2" hidden><span class="num p" data-n="2">2</span><span data-t="s2">Then pick your app</span></p>
+
+  <!-- Both sides of the app on one screen; ?side=es (or ?lang=es) puts Spanish first. No side picked = no button is pushed. -->
+  <div id="sides">
+    <section class="side" id="en-side" data-side="en">
+      <p class="side-k"><svg viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" fill="#012169"/><path d="M0 0l34 24M34 0L0 24" stroke="#fff" stroke-width="5"/><path d="M0 0l34 24M34 0L0 24" stroke="#C8102E" stroke-width="2"/><path d="M17 0v24M0 12h34" stroke="#fff" stroke-width="7"/><path d="M17 0v24M0 12h34" stroke="#C8102E" stroke-width="4"/></svg><span data-t="enK">Learn English</span><small lang="en" dir="ltr">English</small></p>
+      <a class="btn" id="android" data-app="en" href="https://farinrasuli.github.io/farin-english-app/farin-english.apk?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=get&amp;utm_content=get">
+        <span><b data-t="apkB">Download the app</b><small data-t="apkS">Android · free</small></span><span class="ar" aria-hidden="true">↓</span>
+      </a>
+      <p class="alt" id="chrome-k" hidden><a id="chrome" href="#" data-t="chrome">Download not starting? Open in Chrome</a></p>
+      <a class="btn" id="iphone" data-app="en" href="https://farinrasuli.github.io/farin-english-app/farin-english-app.html?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=get&amp;utm_content=get">
+        <span><b data-t="webB">Open the app</b><small data-t="webS">In your browser</small></span><span class="ar" aria-hidden="true" data-arrow>→</span>
+      </a>
+    </section>
+    <section class="side" id="es-side" data-side="es" data-loc="get-es">
+      <p class="side-k"><svg viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" fill="#AA151B"/><rect y="6" width="34" height="12" fill="#F1BF00"/></svg><span data-t="esK">Learn Spanish</span><small lang="es" dir="ltr">Español</small></p>
+      <a class="btn" id="spanish" data-app="es" href="https://farinrasuli.github.io/farin-spanish/app/farin-spanish-app.html?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=get&amp;utm_content=get-es">
+        <span><b data-t="esB">Open the Spanish app</b><small data-t="esS">In your browser</small></span><span class="ar" aria-hidden="true" data-arrow>→</span>
+      </a>
+    </section>
   </div>
 
-  <p class="foot footer-bottom">Made by <a href="/">FE School</a> 💛</p>
+  <p class="tip" id="tip-ios" data-t="tipIos" hidden><b>iPhone:</b> open the app in Safari, tap Share, then <b>Add to Home Screen</b>.</p>
+  <p class="tip" id="apk-pc" hidden><a id="apk-pc-a" href="https://farinrasuli.github.io/farin-english-app/farin-english.apk?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=get&amp;utm_content=get" data-t="apkPc">On an Android phone? Download the app (APK)</a></p>
+
+  <p class="foot footer-bottom"><span data-t="foot">Made by</span> <a href="/" id="home2">FE School</a></p>
 </main>
 <script>
 /* GA4 click tracking (website DBUCrZ9g, 2026-11-11). Same rules as the click block in /site.js,
    cut down to the links on this page (site.js itself is not loaded: its page effects would change
    this layout). GA4 only exists after "Accept" in the consent.js banner, so without consent this
-   is a no-op. iPhone = app_open (lang en), Android APK = apk_download, both with location=get.
-   UTM: a visit with ?utm_source= is saved in sessionStorage (fe_utm) and added to app_open, as on the site. */
+   is a no-op. Browser app = app_open (lang en / es), Android APK = apk_download, both with location=get.
+   UTM: a visit with ?utm_source= is saved in sessionStorage (fe_utm) and added to app_open, as on the site.
+   2026-12-03: site buttons arrive with the site's own tags (utm_source=thefeschool, campaign = page, content = button).
+   Those count for THIS visit only and are not saved to fe_utm, so a later site page in this tab keeps its own page tags;
+   a real campaign (Instagram, a QR code) is saved as before. */
 (function(){
-  /* 2026-12-03: site buttons arrive with the site's own tags (utm_source=thefeschool, campaign = page, content = button).
-     Those count for THIS visit only and are not saved to fe_utm, so a later site page in this tab keeps its own page tags;
-     a real campaign (Instagram, a QR code) is saved as before. */
   try {
     var sp = new URLSearchParams(location.search), inc = null;
     if (sp.get("utm_source")) inc = {
-      source: sp.get("utm_source") || "", medium: sp.get("utm_medium") || "", campaign: sp.get("utm_campaign") || "", content: sp.get("utm_content") || ""
+      source: sp.get("utm_source") || "", medium: sp.get("utm_medium") || "", campaign: sp.get("utm_campaign") || "", content: sp.get("utm_content") || "", term: sp.get("utm_term") || ""
     };
     if (inc && inc.source !== "thefeschool") sessionStorage.setItem("fe_utm", JSON.stringify(inc));
     window.FE_UTM = inc || JSON.parse(sessionStorage.getItem("fe_utm") || "null");
@@ -124,68 +205,177 @@ h1 span{color:var(--primary)}
     if (!name) return;
     var params = { page_path: location.pathname, link_text: (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60), transport_type: "beacon" };
     for (var k in extra) params[k] = extra[k];
-    /* 2026-12-03: every site app button now lands here first, so apk_download carries the UTMs too (utm_campaign = the site page) */
     if (window.FE_UTM){ params.utm_source = window.FE_UTM.source; params.utm_campaign = window.FE_UTM.campaign; params.utm_content = window.FE_UTM.content; }
     window.gtag("event", name, params);
   }, true);
 })();
 </script>
 <script>
+/* /get/ (2026-12-05, P8, Farin approved). Every site link to the app lands here (site-src/utm-links.mjs), and so do the Instagram tagged links.
+   (a) Instagram / Facebook / Telegram in-app browser: on iPhone step 1 is "Open in Safari" (with a picture of the ••• menu and a copy-link
+       fallback); on Android the APK stays first with "Open in Chrome" (an intent:// link) under it, and the browser buttons open in Chrome.
+       The way out carries utm_content=...inapp; a button tapped while still inside the in-app browser carries ...inapp-stay.
+   (b) The page speaks the visitor's language (head script above) and has a TR / EN / fa switch.
+   (c) Both app sides on one screen: ?side=es (or ?lang=es) puts Spanish first; the English iPhone button is no longer pushed by default.
+   (d) lang, side, course, every utm_* and the click ids go on to both apps (each app ignores a course or language it doesn't have).
+       The apps read them into their first-touch sign-up source (Claude/tools/sources/README). The APK can't take parameters. */
 (function(){
-  var ua = navigator.userAgent || "";
-  var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  var android = /Android/i.test(ua);
-  var a = document.getElementById("android"), i = document.getElementById("iphone"), s = document.getElementById("spanish");
-  /* 2026-12-03 (Farin: every site link to the app comes here, site-src/utm-links.mjs getHref):
-     ?side=es = a Spanish link -> the Spanish button goes first and is the one highlighted;
-     ?lang=tr|fa|en and ?course=<id> are handed to the browser buttons (the app reads them; the APK can't take them);
-     on a computer the browser button reads "Computer" and goes first. */
+  var G = window.FE_GET || { lang: 'en', langIn: '', langSure: false }, L = G.lang;
+  var T = {
+    en: { title: 'Get the FE App', h1: 'Get the FE App', sub: 'English and Spanish, built around your goal. Free to start.', course: 'Your free lesson is waiting in the app ↓',
+      enK: 'Learn English', esK: 'Learn Spanish', apkB: 'Download the app', apkS: 'Android · free',
+      webB: 'Open the app', webS_ios: 'iPhone · in Safari', webS_pc: 'In your browser', webB_and: 'Open in the browser', webS_and: 'No download needed',
+      esB: 'Open the Spanish app', esS_ios: 'iPhone · in Safari', esS_pc: 'In your browser', esS_and: 'In the browser', chromeS: 'Opens in Chrome',
+      chrome: 'Download not starting? Open in Chrome', s1: 'First, open this page in Safari', s1a: 'Tap <span class="dots">•••</span> at the top of the screen.',
+      s1b: 'Tap “<span class="nw">Open in external browser</span>” (or “Open in Safari”).', s1why: 'In Safari you can add the app to your Home Screen and open it like any other app.',
+      copy: 'Copy the link', copied: 'Copied. Paste it into Safari.', s2: 'Then pick your app',
+      tipIos: '<b>iPhone:</b> open the app in Safari, tap Share, then <b>Add to Home Screen</b>.', apkPc: 'On an Android phone? Download the app (APK)', foot: 'Made by', langs: 'Language' },
+    tr: { title: 'FE App\'le başla', h1: 'FE App\'le başla', sub: 'Hedefine göre kurulan İngilizce ve İspanyolca. Başlamak ücretsiz.', course: 'Ücretsiz dersin uygulamada seni bekliyor ↓',
+      enK: 'İngilizce öğren', esK: 'İspanyolca öğren', apkB: 'Uygulamayı indir', apkS: 'Android · ücretsiz',
+      webB: 'Uygulamayı aç', webS_ios: 'iPhone · Safari\'de', webS_pc: 'Tarayıcında', webB_and: 'Tarayıcıda aç', webS_and: 'İndirmeden',
+      esB: 'İspanyolca uygulamayı aç', esS_ios: 'iPhone · Safari\'de', esS_pc: 'Tarayıcında', esS_and: 'Tarayıcıda', chromeS: 'Chrome\'da açılır',
+      chrome: 'İndirme başlamadı mı? Chrome\'da aç', s1: 'Önce bu sayfayı Safari\'de aç', s1a: 'Ekranın üstündeki <span class="dots">•••</span> simgesine dokun.',
+      s1b: '“Harici tarayıcıda aç” (ya da “Safari\'de aç”) seçeneğine dokun.', s1why: 'Safari\'de uygulamayı Ana Ekran\'a ekleyip diğer uygulamalar gibi açabilirsin.',
+      copy: 'Bağlantıyı kopyala', copied: 'Kopyalandı. Safari\'ye yapıştır.', s2: 'Sonra uygulamanı seç',
+      tipIos: '<b>iPhone\'da:</b> uygulamayı Safari\'de aç, Paylaş\'a dokun, sonra <b>Ana Ekrana Ekle</b>.', apkPc: 'Android telefonun mu var? Uygulamayı indir (APK)', foot: 'Hazırlayan:', langs: 'Dil' },
+    fa: { title: 'اپ FE را بگیر', h1: 'اپ <bdi>FE</bdi> را بگیر', sub: 'انگلیسی و اسپانیایی، بر اساس هدف خودت. شروعش رایگان است.', course: 'درس رایگانت داخل اپ منتظر توست ↓',
+      enK: 'انگلیسی یاد بگیر', esK: 'اسپانیایی یاد بگیر', apkB: 'دانلود اپ', apkS: 'اندروید · رایگان',
+      webB: 'باز کردن اپ', webS_ios: 'آیفون · در <bdi>Safari</bdi>', webS_pc: 'در مرورگر', webB_and: 'باز کردن در مرورگر', webS_and: 'بدون دانلود',
+      esB: 'باز کردن اپ اسپانیایی', esS_ios: 'آیفون · در <bdi>Safari</bdi>', esS_pc: 'در مرورگر', esS_and: 'در مرورگر', chromeS: 'در <bdi>Chrome</bdi> باز می‌شود',
+      chrome: 'دانلود شروع نشد؟ در <bdi>Chrome</bdi> باز کن', s1: 'اول این صفحه را در <bdi>Safari</bdi> باز کن', s1a: 'روی <span class="dots">•••</span> بالای صفحه بزن.',
+      s1b: 'گزینه‌ی «باز کردن در مرورگر» یا «<bdi class="nw">Open in external browser</bdi>» را بزن.', s1why: 'در <bdi>Safari</bdi> می‌توانی اپ را به صفحه‌ی اصلی گوشی اضافه کنی و مثل بقیه‌ی اپ‌ها بازش کنی.',
+      copy: 'کپی لینک', copied: 'کپی شد. در <bdi>Safari</bdi> بچسبانش.', s2: 'بعد اپ خودت را انتخاب کن',
+      tipIos: '<b>آیفون:</b> اپ را در <bdi>Safari</bdi> باز کن، <bdi>Share</bdi> را بزن و بعد <b><bdi class="nw">Add to Home Screen</bdi></b> را بزن.', apkPc: 'گوشی اندروید داری؟ دانلود اپ (<bdi>APK</bdi>)', foot: 'ساخت', langs: 'زبان' }
+  }[L];
+
   var sp = new URLSearchParams(location.search);
-  var es = sp.get("side") === "es";
-  var lang = (sp.get("lang") || "").toLowerCase(), course = sp.get("course") || "";
-  function put(el, k, v){
-    var h = el.getAttribute("href") || "", q = h.indexOf("?"), p = new URLSearchParams(q >= 0 ? h.slice(q + 1) : "");
-    p.set(k, v); el.setAttribute("href", (q >= 0 ? h.slice(0, q) : h) + "?" + p.toString());
+  var side = (sp.get('side') || '').toLowerCase(), langIn = G.langIn;
+  if (!/^(en|es)$/.test(side)) side = '';
+  var es = side === 'es' || langIn === 'es', enPick = side === 'en';
+  var course = sp.get('course') || '';
+  if (!/^[a-z][a-z0-9-]{1,30}$/.test(course)) course = '';
+  /* the language the apps get: the one asked for (even es), else the phone's / time zone's when we were sure */
+  var appLang = /^(tr|fa|en|es)$/.test(langIn) ? langIn : (G.langSure ? L : '');
+
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = !ios && /Android/i.test(ua);
+  var inapp = /Instagram/i.test(ua) ? 'instagram' : /FBAN|FBAV|FB_IAB|FB4A|FBIOS|MessengerForiOS|Orca-Android/i.test(ua) ? 'facebook'
+    : (/Telegram/i.test(ua) || typeof window.TelegramWebviewProxy !== 'undefined' || typeof window.TelegramWebview !== 'undefined') ? 'telegram' : '';
+  window.FE_GET.inapp = inapp;
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---- text ---- */
+  document.title = T.title;
+  document.querySelectorAll('[data-t]').forEach(function(el){ var k = el.getAttribute('data-t'); if (T[k] != null) el.innerHTML = T[k]; });
+  if (L === 'fa') document.querySelectorAll('[data-n]').forEach(function(el){ el.textContent = '۰۱۲۳۴۵۶۷۸۹'[+el.getAttribute('data-n')]; });
+  $('langs').setAttribute('aria-label', T.langs);
+  var homeHref = L === 'fa' ? '/fa/' : L === 'en' ? '/en/' : '/';
+  $('home').setAttribute('href', homeHref); $('home2').setAttribute('href', homeHref);
+  if (L === 'fa') document.querySelectorAll('[data-arrow]').forEach(function(el){ el.textContent = '←'; });
+
+  /* ---- outgoing UTMs: this visit's utm_* (a site button or a campaign), else the saved campaign, else (inside Instagram /
+     Facebook / Telegram with no tags at all) the app the visitor is in; else the links keep the page's own site tags ---- */
+  var utm = null;
+  sp.forEach(function(v, k){ if (/^utm_/i.test(k) && v) { utm = utm || {}; utm[k.toLowerCase()] = v.slice(0, 200); } });
+  if (!utm || !utm.utm_source) {
+    var saved = null; try { saved = JSON.parse(sessionStorage.getItem('fe_utm') || 'null'); } catch (e) {}
+    if (saved && saved.source) { utm = { utm_source: saved.source }; ['medium', 'campaign', 'content', 'term'].forEach(function(k){ if (saved[k]) utm['utm_' + k] = saved[k]; }); }
+    else if (inapp) utm = { utm_source: inapp, utm_campaign: 'get' };
+    else utm = null;
   }
-  if (/^(tr|fa|en)$/.test(lang)) { put(i, "lang", lang); put(s, "lang", lang); }
-  if (/^[a-z][a-z-]{1,24}$/.test(course) && !es) {
-    put(i, "course", course);
-    var ck = document.getElementById("course-k");
-    ck.textContent = lang === "fa" ? "درس ۱.۱ رایگان در اپ منتظر توست 👇" : lang === "en" ? "Your free Lesson 1.1 is waiting in the app 👇" : "Ücretsiz Ders 1.1 uygulamada seni bekliyor 👇";
-    if (lang === "fa") ck.dir = "rtl";
-    ck.hidden = false;
+  var ids = {};
+  ['fbclid', 'igshid', 'igsh', 'gclid', 'ttclid'].forEach(function(k){ var v = sp.get(k); if (v) ids[k] = v.slice(0, 200); });
+  var mark = function(content, tag){ var base = String(content || '').replace(/-?inapp(-stay)?$/, ''); return (base ? base + '-' : '') + tag; };
+  function withUtm(u, tag){
+    var o = {}; for (var k in u) o[k] = u[k];
+    if (tag) o.utm_content = mark(o.utm_content, tag);
+    return o;
   }
-  if (ios) i.parentNode.insertBefore(i, a);
-  else if (!android) {
-    i.querySelector("b").textContent = "Computer · iPhone";
-    i.querySelector("small").textContent = "Open in the browser · Tarayıcıda aç · در مرورگر باز کن";
-    i.querySelector(".ic").textContent = "💻";
-    document.getElementById("pick").textContent = "Phone or computer 👇";
-    i.parentNode.insertBefore(i, a);
+  /* rebuild an app link: utm_* replaced as a set, then lang / side / course / click ids (not on the APK: it can't read them) */
+  function build(href, set, apk){
+    var q = href.indexOf('?'), base = q >= 0 ? href.slice(0, q) : href, p = new URLSearchParams(q >= 0 ? href.slice(q + 1) : '');
+    if (set) { Array.from(p.keys()).forEach(function(k){ if (/^utm_/i.test(k)) p.delete(k); }); for (var k in set) p.set(k, set[k]); }
+    if (!apk) {
+      if (appLang) p.set('lang', appLang);
+      if (side) p.set('side', side);
+      if (course) p.set('course', course);
+      for (var n in ids) p.set(n, ids[n]);
+    }
+    return base + '?' + p.toString();
   }
-  if (es) {
-    var en = document.getElementById("en-side"), ess = document.getElementById("es-side");
-    en.parentNode.insertBefore(ess, en);
-    document.getElementById("es-k").hidden = true;
-    document.getElementById("en-k").hidden = false;
-    s.classList.add("mine");
-  } else (ios || !android ? i : a).classList.add("mine");
-})();
-</script>
-<script>
-/* UTM pass-through (2026-12-01, for the app's sign-up source): app links carry utm_source=thefeschool etc. (site-src/utm-links.mjs);
-   a visit that arrived with its own campaign UTMs swaps them in, so the app learns the real source. Same rule as site.js.
-   2026-12-03: u = this visit's UTMs (a site button's page + button, or a campaign), else the saved campaign; see the GA4 block. */
-(function(){
-  var u = window.FE_UTM || null;
-  if (!u || !u.source) return;
-  var RE = /^https:\/\/farinrasuli\.github\.io\/(farin-english-app\/(farin-english-app\.html|farin-english\.apk)|farin-spanish\/app\/farin-spanish-app\.html)|^\/get\//;
-  document.querySelectorAll("a[href]").forEach(function(a){
-    var h = a.getAttribute("href") || "";
-    if (!RE.test(h)) return;
-    var q = h.indexOf("?"), base = q >= 0 ? h.slice(0, q) : h, p = new URLSearchParams(q >= 0 ? h.slice(q + 1) : "");
-    p.set("utm_source", u.source); if (u.medium) p.set("utm_medium", u.medium); if (u.campaign) p.set("utm_campaign", u.campaign); if (u.content) p.set("utm_content", u.content);
-    a.setAttribute("href", base + "?" + p.toString());
+  /* the page's own address with the outgoing tags (the way out of an in-app browser opens this in Safari / Chrome) */
+  function selfUrl(set){
+    var p = new URLSearchParams(location.search);
+    Array.from(p.keys()).forEach(function(k){ if (/^utm_/i.test(k)) p.delete(k); });
+    for (var k in set) p.set(k, set[k]);
+    if (appLang && !p.get('lang')) p.set('lang', appLang);
+    return location.origin + location.pathname + '?' + p.toString();
+  }
+  function chromeIntent(url){
+    var u = new URL(url, location.href);
+    return 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=' + u.protocol.replace(':', '') + ';package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(u.href) + ';end';
+  }
+
+  var stayTag = inapp ? 'inapp-stay' : '';
+  var a = $('android'), i = $('iphone'), s = $('spanish'), apkPc = $('apk-pc-a');
+  var siteTag = { utm_source: 'thefeschool', utm_medium: 'website', utm_campaign: 'get', utm_content: 'get' };
+  var setStay = utm ? withUtm(utm, stayTag) : (stayTag ? withUtm(siteTag, stayTag) : null);
+  [a, apkPc].forEach(function(el){ el.setAttribute('href', build(el.getAttribute('href'), setStay, true)); });
+  [i, s].forEach(function(el){ el.setAttribute('href', build(el.getAttribute('href'), setStay, false)); });
+
+  /* ---- course line ---- */
+  if (course) $('course-k').hidden = false;
+
+  /* ---- both sides on one screen, ordered by ?side / ?lang ---- */
+  var enSide = $('en-side'), esSide = $('es-side');
+  if (es) enSide.parentNode.insertBefore(esSide, enSide);
+
+  /* ---- device layout; one orange button at most: the APK on Android, else the side asked for (side=es / side=en) ---- */
+  if (android) {
+    i.querySelector('[data-t="webB"]').innerHTML = T.webB_and; i.querySelector('[data-t="webS"]').innerHTML = T.webS_and;
+    s.querySelector('[data-t="esS"]').innerHTML = T.esS_and;
+    (es ? s : a).classList.add('go');
+  } else {
+    a.hidden = true;
+    $('apk-pc').hidden = ios;
+    i.querySelector('[data-t="webS"]').innerHTML = ios ? T.webS_ios : T.webS_pc;
+    s.querySelector('[data-t="esS"]').innerHTML = ios ? T.esS_ios : T.esS_pc;
+    $('tip-ios').hidden = !ios;
+    if (es) s.classList.add('go'); else if (enPick) i.classList.add('go');
+  }
+
+  /* ---- in-app browsers ---- */
+  if (inapp) {
+    var out = selfUrl(withUtm(utm || siteTag, 'inapp'));
+    try { history.replaceState(null, '', out); } catch (e) {}       /* "Open in external browser" opens this address, tags included */
+    if (android) {
+      $('chrome').setAttribute('href', chromeIntent(out)); $('chrome-k').hidden = false;
+      /* the browser buttons open straight in Chrome: an app page kept inside Instagram's browser is easily lost */
+      [i, s].forEach(function(el){
+        el.setAttribute('href', chromeIntent(build(el.getAttribute('href'), withUtm(utm || siteTag, 'inapp'), false)));
+        var sm = el.querySelector('small'); if (sm) sm.innerHTML = T.chromeS;
+      });
+    } else if (ios) {
+      $('inapp').hidden = false; $('step2').hidden = false;
+      $('copy').addEventListener('click', function(){
+        var done = function(){ $('copied').hidden = false; };
+        var box = $('linkbox');
+        var fallback = function(){
+          box.value = out; box.hidden = false; box.focus(); box.select();
+          try { if (document.execCommand('copy')) done(); } catch (e) {}
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out).then(done, fallback); else fallback();
+      });
+    }
+  }
+
+  /* ---- language switch: the same address in another language ---- */
+  document.querySelectorAll('#langs a').forEach(function(el){
+    var l = el.getAttribute('data-l'), p = new URLSearchParams(location.search); p.set('lang', l);
+    el.setAttribute('href', location.pathname + '?' + p.toString());
+    if (l === L) el.setAttribute('aria-current', 'true');
   });
 })();
 </script>

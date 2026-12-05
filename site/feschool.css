@@ -753,3 +753,7 @@ html[lang="fa"] .gcard3 .gk{letter-spacing:0;font-size:.8rem}
 .wform-out .btn{flex:none}
 @media (max-width:560px){.wform{padding:18px 16px 20px;border-radius:20px}.wform-chips{gap:7px}.wform-chips span{padding:7px 13px;font-size:.86rem}.wform-out .btn{flex:1 1 100%}}
 .l1 .wform{margin-top:22px}
+
+/* 2026-12-05: ".p-top span" (fe-base.css) also matched the icon tile span.p-ico and beat ".p-ico" on specificity, so the path-card icon
+   showed grey and stuck top-left (homepage path cards, blog end panels, the inline 1-to-1 box). Keep the tile white and centred. */
+.p-top .p-ico{display:grid;color:#fff;margin-top:0}
