@@ -102,6 +102,29 @@ nav.main a[aria-current="page"]{background:var(--purple);color:#fff}
 .hero-foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;color:rgba(255,255,255,.8);font-weight:700;font-size:.9rem}
 .hero-foot span{display:inline-flex;align-items:center;gap:7px}
 .hero-foot svg{width:18px;height:18px;color:var(--orange)}
+/* 2026-12-05 home hero = the FEtown group selfie (Farin picked layout A: "a is good"). The photo is the hero: the question sits
+   in its sky, the goal cards rest on its bottom edge. The photo follows the text: its negative top margin (a % of the width)
+   slides the photo's own sky up under the text, so the faces start under the last line in every language. The stage colour
+   is the photo's top sky colour, and the photo's top edge fades into it. Computers: the wide photo; phones: the tall one. */
+.hero.hero-pic{background:none;color:var(--ink);padding:0;box-shadow:none;overflow:visible;border-radius:0}
+.hero.hero-pic::before,.hero.hero-pic::after{content:none}
+.hero-pic .hero-stage{position:relative;overflow:hidden;border-radius:36px;background:#bbd6fc;box-shadow:var(--shadow-lg);display:flex;flex-direction:column}
+.hero-pic .hero-photo{display:block;overflow:hidden;aspect-ratio:1920/1032;margin-top:-17%;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 9%);mask-image:linear-gradient(to bottom,transparent,#000 9%)}
+.hero-pic .hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.hero-pic .hero-top{position:relative;z-index:1;margin-inline:auto;text-align:center;justify-items:center;gap:12px;padding:clamp(24px,3vw,40px) 20px 10px;max-width:min(860px,78%)}
+.hero-pic .eyebrow{color:var(--purple-deep)}
+.hero-pic h1{color:var(--purple-deep);font-size:clamp(2.6rem,6vw,4.4rem);text-wrap:balance}
+.hero-pic .hero-sub{color:var(--ink);display:block;text-wrap:balance}
+.hero-pic .hero-sub b{color:var(--ink);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero-pic .goals{position:relative;z-index:2;margin-top:max(-92px,-8vw);padding-inline:clamp(12px,2vw,24px)}
+.hero-pic .hero-foot{color:var(--muted);justify-content:center}
+@media (max-width:640px){
+  .hero-pic .hero-stage{border-radius:28px;background:#acccfd}
+  .hero-pic .hero-photo{aspect-ratio:1080/1560;margin-top:-50%}
+  .hero-pic .hero-top{max-width:none;padding:20px 14px 8px;gap:9px}
+  .hero-pic .eyebrow{font-size:.64rem;letter-spacing:.12em}
+  .hero-pic .goals{margin-top:-24px;padding-inline:10px}
+}
 
 /* ===== RESULT ===== */
 .result{padding-block:clamp(56px,7vw,88px) clamp(72px,9vw,120px)}

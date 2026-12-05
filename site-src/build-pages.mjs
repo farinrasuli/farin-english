@@ -53,9 +53,11 @@ openApp:['Uygulamayı aç','Open the app','باز کردن اپ'],
 skip:['İçeriğe geç','Skip to content','رفتن به محتوا'],
 menu:['Menü','Menu','منو'],langLabel:['Dil','Language','زبان'],
 heroEb:['FE School · Ücretsiz İngilizce ve İspanyolca uygulaması, oyunlar ve kurslar','FE School · A free English and Spanish app, games and courses','FE School · آموزش زبان انگلیسی و اسپانیایی: اپ رایگان، بازی‌ها و دوره‌ها'],
-h1:['Neden İngilizce öğrenmek istiyorsun'+dot('?'),'Why do you want to learn English'+dot('?'),'چرا می‌خواهی انگلیسی یاد بگیری'+dot('؟')],
-heroSub:['Cevabını seç. <b>Senin kursun hazır.</b>','Pick your answer. <b>Your course is ready.</b>','جوابت را انتخاب کن. <b>دوره‌ی تو آماده است.</b>'],
-note:['birini seç','pick one','یکی را انتخاب کن'],
+// 2026-12-05 (Farin: the old "Why do you want to learn English?" "doesnt match, because its not just english ... what is your goal?"):
+// the question is the goal itself; the line under it names both languages.
+h1:['Hedefin ne'+dot('?'),'What\'s your goal'+dot('?'),'هدفت چیست'+dot('؟')],
+heroSub:['Birini seç. <b>İngilizce ya da İspanyolca, kursun hazır.</b>','Pick one. <b>English or Spanish, your course is ready.</b>','یکی را انتخاب کن. <b>انگلیسی یا اسپانیایی، دوره‌ات آماده است.</b>'],
+heroAlt:['Kasabadan altı arkadaş limanda birlikte selfie çekiyor','Six friends from the town taking a selfie together on the harbour street','شش دوست از شهر کنار بندر با هم سلفی می‌گیرند'],
 gIs:['İş ve kariyer','Work &amp; career','کار و شغل'],gIsS:['İK, toplantı, e-posta','HR, meetings, email','منابع انسانی، جلسه، ایمیل'],
 gIe:['IELTS ve yurt dışı','IELTS &amp; moving abroad','آیلتس و مهاجرت'],gIeS:['Sınav, göç, eğitim','Exam, migration, study','آزمون، مهاجرت، تحصیل'],
 gMu:['İş görüşmesi','Job interview','مصاحبه‌ی کاری'],gMuS:['Mülakata hazırlan','Get interview-ready','برای مصاحبه آماده شو'],
@@ -1039,13 +1041,18 @@ function home(l) {
   const q = (n, av, col, name, lab, sm) => `<blockquote class="q${sm ? ' sm' : ''}"><p>${S[n][i]}</p><footer><span class="av" style="background:var(${col})" aria-hidden="true">${av}</span><cite>${S[name][i]}<span>${S[lab][i]}</span></cite></footer></blockquote>`;
   return `
 <div class="wrap hero-out">
-  <section class="hero" aria-labelledby="h1">
-    <div class="hero-top">
-      <p class="eyebrow">${S.heroEb[i]}</p>
-      <h1 id="h1">${S.h1[i]}</h1>
-      <p class="hero-sub">${S.heroSub[i]}</p>
+  <section class="hero hero-pic" aria-labelledby="h1">
+    <div class="hero-stage">
+      <div class="hero-top">
+        <p class="eyebrow">${S.heroEb[i]}</p>
+        <h1 id="h1">${S.h1[i]}</h1>
+        <p class="hero-sub">${S.heroSub[i]}</p>
+      </div>
+      <picture class="hero-photo">
+        <source media="(max-width:640px)" srcset="/assets/fetown/hero-tall-720.webp 720w, /assets/fetown/hero-tall-1080.webp 1080w" sizes="calc(100vw - 40px)" width="1080" height="1910">
+        <img src="/assets/fetown/hero-wide-1280.webp" srcset="/assets/fetown/hero-wide-1280.webp 1280w, /assets/fetown/hero-wide-1920.webp 1920w" sizes="(min-width:1140px) 1100px, calc(100vw - 40px)" width="1920" height="1086" alt="${S.heroAlt[i]}" fetchpriority="high" decoding="async">
+      </picture>
     </div>
-    <div class="hero-note hand" aria-hidden="true"><span>${S.note[i]}</span><svg><use href="#i-arrow"/></svg></div>
     <div class="goals" id="program">
         ${goalCards}
     </div>

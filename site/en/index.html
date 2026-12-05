@@ -116,13 +116,18 @@
 </div></header>
 <main id="main">
 <div class="wrap hero-out">
-  <section class="hero" aria-labelledby="h1">
-    <div class="hero-top">
-      <p class="eyebrow">FE School · A free English and Spanish app, games and courses</p>
-      <h1 id="h1">Why do you want to learn English<span class="dot">?</span></h1>
-      <p class="hero-sub">Pick your answer. <b>Your course is ready.</b></p>
+  <section class="hero hero-pic" aria-labelledby="h1">
+    <div class="hero-stage">
+      <div class="hero-top">
+        <p class="eyebrow">FE School · A free English and Spanish app, games and courses</p>
+        <h1 id="h1">What's your goal<span class="dot">?</span></h1>
+        <p class="hero-sub">Pick one. <b>English or Spanish, your course is ready.</b></p>
+      </div>
+      <picture class="hero-photo">
+        <source media="(max-width:640px)" srcset="/assets/fetown/hero-tall-720.webp 720w, /assets/fetown/hero-tall-1080.webp 1080w" sizes="calc(100vw - 40px)" width="1080" height="1910">
+        <img src="/assets/fetown/hero-wide-1280.webp" srcset="/assets/fetown/hero-wide-1280.webp 1280w, /assets/fetown/hero-wide-1920.webp 1920w" sizes="(min-width:1140px) 1100px, calc(100vw - 40px)" width="1920" height="1086" alt="Six friends from the town taking a selfie together on the harbour street" fetchpriority="high" decoding="async">
+      </picture>
     </div>
-    <div class="hero-note hand" aria-hidden="true"><span>pick one</span><svg><use href="#i-arrow"/></svg></div>
     <div class="goals" id="program">
         <a class="goal" href="#kurs-is" data-goal="is" aria-current="true" style="--c:var(--g-career)"><span class="tick"><svg aria-hidden="true"><use href="#i-tick"/></svg></span><span class="art"><img src="/assets/fe/fe-laptop.webp" alt="" width="128" height="128"></span><span><strong>Work &amp; career</strong><small>HR, meetings, email</small></span></a>
         <a class="goal" href="#kurs-ielts" data-goal="ielts" style="--c:var(--g-exam)"><span class="tick"><svg aria-hidden="true"><use href="#i-tick"/></svg></span><span class="art"><img src="/assets/fe/fe-books.webp" alt="" width="128" height="128"></span><span><strong>IELTS &amp; moving abroad</strong><small>Exam, migration, study</small></span></a>
