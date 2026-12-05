@@ -149,6 +149,31 @@ for (const rel of files) {
     return `<!-- 1to1 goal="${goal}" -->\n      <aside class="offer inline-1to1" data-loc="inline" aria-label="Farin'le birebir ders" style="padding-block:6px 26px">${card}</aside>\n      <!-- /1to1 -->`;
   });
 
+  // 4c. (2026-12-05, farin-seo WP-FA1) inline FREE-APP box inside an FA guide (the Persian counterpart of 4a; the Persian
+  //     site sells no classes, so this box promotes the free app, English and Spanish sides, learning with games).
+  //     Placed by hand after the first useful section:
+  //       <!-- app-inline --> <p class="for">one line for this page</p> <!-- /app-inline -->
+  //     The card is the FA homepage's free-roadmap card (the "konusma" goal panel: same "outs" facts, e.g. the game count,
+  //     so a change on the homepage reaches the box on the next reshell) without its heading and price box, with its own
+  //     top line, the page's line, a start-free button (/get/?lang=fa), the Spanish side (/get/?side=es) and a link to the
+  //     games page. No data-loc on the links: they inherit the aside's data-loc="inline", so GA4 get_open carries
+  //     location "inline" and utm-links.mjs tags utm_content=inline. Re-running finds the same <p class="for"> line and redraws.
+  //     The games-page link appears only once that page exists (no broken link if this step ships first).
+  const gamesPage = fs.existsSync(path.join(ROOT, 'site/fa/bazi-amozesh-zaban-englisi.html'));
+  h = h.replace(/<!-- app-inline -->([\s\S]*?)<!-- \/app-inline -->/g, (m, inner) => {
+    const forLine = (inner.match(/<p class="for">([\s\S]*?)<\/p>/) || [])[1];
+    const src = T.panels.konusma && T.panels.konusma.match(/<article class="path self">[\s\S]*?<\/article>/);
+    const outs = src && src[0].match(/<ul class="outs">[\s\S]*?<\/ul>/);
+    if (lang !== 'fa' || !forLine || !outs) throw new Error(`${pagePath}: app-inline box needs an FA page, a <p class="for"> line and the FA "konusma" panel`);
+    const card = `<div class="path self">
+        <div class="p-top"><span class="p-ico"><svg aria-hidden="true"><use href="#i-game"/></svg></span><div><strong>اپ رایگان FE</strong><span>انگلیسی و اسپانیایی · یادگیری با بازی</span></div></div>
+        <div class="course"><p class="for">${forLine.trim()}</p>
+        ${outs[0]}
+        <div class="ctas"><a class="btn btn-orange" href="/get/?lang=fa" target="_blank" rel="noopener">رایگان شروع کن</a><a class="tlink" href="/get/?side=es&amp;lang=fa" target="_blank" rel="noopener">اسپانیایی یاد بگیر <span aria-hidden="true">←</span></a></div>${gamesPage ? '<a class="tlink more" href="/fa/bazi-amozesh-zaban-englisi.html">بازی‌های اپ را ببین ←</a>' : ''}</div>
+      </div>`;
+    return `<!-- app-inline -->\n      <aside class="offer inline-app" data-loc="inline" aria-label="اپ رایگان FE" style="padding-block:6px 26px">${card}</aside>\n      <!-- /app-inline -->`;
+  });
+
   // 4b. guides only (2026-12-01, farin-seo): a visible byline with the last-update date, and an optional table of contents.
   //     The date is read from the Article JSON-LD dateModified, so the visible date and the structured data can't disagree;
   //     dateModified is only moved for a real content change. Marked blocks, so re-running replaces them.
