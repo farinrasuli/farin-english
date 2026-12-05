@@ -48,7 +48,7 @@ function template(lang) {
   if (TPL[lang]) return TPL[lang];
   const f = path.join(ROOT, 'site', lang === 'fa' ? 'fa/index.html' : 'index.html');
   const h = fs.readFileSync(f, 'utf8').replace(/\r+\n/g, '\n').replace(/\r/g, '\n');
-  const head = must(h.match(/<script>document\.documentElement\.classList\.add\('js'\)<\/script>[\s\S]*?<link rel="stylesheet" href="\/feschool\.css">/), 'font/css block', f)[0];
+  const head = must(h.match(/<script>document\.documentElement\.classList\.add\('js'\)<\/script>[\s\S]*?<link rel="stylesheet" href="\/feschool\.css(?:\?v=[\w.-]+)?">/), 'font/css block', f)[0];
   const sprite = must(h.match(/<svg width="0" height="0"[\s\S]*?<\/svg>/), 'sprite', f)[0];
   const skip = must(h.match(/<a class="skip" href="#main">[^<]*<\/a>/), 'skip link', f)[0];
   const header = must(h.match(/<header class="site">[\s\S]*?<\/header>/), 'header', f)[0].replace(/ aria-current="page"/g, '');
