@@ -392,7 +392,7 @@ function gamesShow(l, full) {
     <div><b>${S2.faceH[i]}</b><p>${S2.faceP[i]}</p></div>
   </div>
   ${quick}
-  <div class="cta-row"><a class="btn btn-orange" data-loc="${full ? 'app-games' : 'home-games'}" href="${APP}" ${ext}>${S.hgBtn[i]}</a>${full ? '' : `<a class="tlink tlink-w" href="${url(l, 'app')}#oyunlar">${S.hgAll[i]}</a>`}</div>
+  <div class="cta-row"><a class="btn btn-orange" data-loc="${full ? 'app-games' : 'home-games'}" href="${APP}" ${ext}>${S.hgBtn[i]}</a>${full ? (l === 'tr' ? `<a class="tlink tlink-w" href="/blog/oyunla-ingilizce-ogrenmek.html">Oyunla İngilizce öğrenmek: hangi oyun neyi geliştirir?</a>` : '') : `<a class="tlink tlink-w" href="${url(l, 'app')}#oyunlar">${S.hgAll[i]}</a>`}</div>
 </div></div></section>
 `;
 }

@@ -19,8 +19,8 @@ export const HUBS = {
         intro: 'Puan tablosu, Writing Task 2 puanlaması, General Training mektubu ve Speaking hazırlığı; kurallar IELTS\'in resmî sayfalarından. Kursun ayrıntıları <a href="/ielts-hazirlik.html">IELTS hazırlık</a> sayfasında; dört puanından overall band\'ini bulmak için <a href="/ielts-puan-hesaplama.html">IELTS puan hesaplama</a>.',
         slugs: ['ielts-kac-puan-yeterli', 'ielts-writing-task-2-puanlama', 'ielts-general-training-mektup', 'ielts-speaking-nasil-hazirlanilir'] },
       { id: 'konusma-ve-ogrenme', pose: 'cheer', title: 'Konuşma ve öğrenme',
-        intro: 'Evde konuşma pratiği, konuşma refleksi, çalışma programı, seviyeni bulmak, ne kadar süreceği ve özel ders mi kurs mu kararı. Seviyeni birkaç dakikada görmek için: ücretsiz <a href="/ingilizce-seviye-testi.html">İngilizce seviye testi</a>. Kendi hızında: ücretsiz <a href="/uygulama.html">İngilizce öğrenme uygulaması</a>. Birebir çalışmak istersen: <a href="/english.html">online İngilizce özel ders</a>.',
-        slugs: ['ingilizce-konusma-pratigi-nasil-yapilir', 'ingilizce-konusma-refleksi', 'ingilizce-konusma-korkusu', 'ingilizce-dusunmek-nasil-olur', 'ingilizce-ogrenme-plani-nasil-olusturulur', 'ingilizce-kac-ayda-ogrenilir', 'ingilizce-seviyemi-nasil-anlarim', 'ingilizce-ogrenmek-icin-hangi-uygulama', 'ingilizce-ozel-ders-mi-kurs-mu', 'online-ingilizce-ozel-ders-fiyatlari'] },
+        intro: 'Evde konuşma pratiği, konuşma refleksi, oyunla öğrenmek, çalışma programı, seviyeni bulmak, ne kadar süreceği ve özel ders mi kurs mu kararı. Seviyeni birkaç dakikada görmek için: ücretsiz <a href="/ingilizce-seviye-testi.html">İngilizce seviye testi</a>. Kendi hızında: ücretsiz <a href="/uygulama.html">İngilizce öğrenme uygulaması</a>. Birebir çalışmak istersen: <a href="/english.html">online İngilizce özel ders</a>.',
+        slugs: ['ingilizce-konusma-pratigi-nasil-yapilir', 'ingilizce-konusma-refleksi', 'ingilizce-konusma-korkusu', 'ingilizce-dusunmek-nasil-olur', 'ingilizce-ogrenme-plani-nasil-olusturulur', 'ingilizce-kac-ayda-ogrenilir', 'ingilizce-seviyemi-nasil-anlarim', 'ingilizce-ogrenmek-icin-hangi-uygulama', 'oyunla-ingilizce-ogrenmek', 'ingilizce-ozel-ders-mi-kurs-mu', 'online-ingilizce-ozel-ders-fiyatlari'] },
       { id: 'ispanyolca', pose: 'walk', title: 'İspanyolca',
         intro: 'İspanyolcaya sıfırdan başlayanlar için ilk adımlar: sayılar, selamlaşma ve tanışma, okunuşlarıyla; bir öğretmen arıyorsan güncel ders fiyatları. Nereden başlayacağın ve haftalık plan: <a href="/ispanyolca-ogren.html">İspanyolca öğren</a>. Birebir dersler: <a href="/spanish.html">online İspanyolca özel ders</a>.',
         slugs: ['ispanyolca-selamlasma', 'ispanyolca-sayilar', 'ispanyolca-ozel-ders-fiyatlari'] },
@@ -49,6 +49,7 @@ export const HUBS = {
 };
 /* card text for a guide that has no card on the index yet: [title, one line] */
 export const CARD = {
+  'oyunla-ingilizce-ogrenmek': ['Oyunla İngilizce Öğrenmek', 'Hangi oyun kelimeyi, hangisi dinlemeyi geliştirir; yetişkinler için 15 ücretsiz oyun ve günde 15 dakikalık plan.'],
   'ispanyolca-sayilar': ['İspanyolca Sayılar', "0'dan 1000'e okunuşlar, cien ile ciento farkı, sıra sayıları ve sık yapılan hatalar."],
   'ispanyolca-selamlasma': ['İspanyolca Selamlaşma ve Tanışma', 'Merhaba, günaydın, nasılsın, memnun oldum, hoşça kal; okunuşları ve sen/siz farkı.'],
   'adad-espaniyayi': ['اعداد اسپانیایی با تلفظ فارسی', 'جدول ۰ تا ۲۰، دهگان‌ها، صدگان تا ۱۰۰۰، cien یا ciento و اعداد ترتیبی.'],
