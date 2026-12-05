@@ -18128,7 +18128,7 @@ function showPageComplete(){
     </div>
     <div class="pc-char-wrap" id="pc-char"><img src="roadmap-goal-clay.png" alt=""><span class="pc-pin" id="pc-pin">${esc(level)}</span></div>
     ${state.profile && state.profile.pathDone ? `<button class="btn" data-pc="mix" style="margin-top:10px; width:100%; max-width:320px; justify-content:center; background:var(--clay-orange); color:#fff; border:none;">${L('Keep it fresh: a review mix','Taze tut: karışık bir tekrar','تازه نگهش دار: یک مرور ترکیبی','Mantenlo fresco: un repaso variado')}</button>` : `<button class="btn" data-pc="advance" style="margin-top:10px; width:100%; max-width:320px; justify-content:center; background:var(--clay-orange); color:#fff; border:none;"><img src="icon-gradcap.png" alt="" style="width:22px; height:22px; object-fit:contain;">${continueLabel()}</button>`}
-    <button class="btn btn-ghost" data-pc="close" style="margin-top:8px; width:100%; max-width:320px; justify-content:center; color:#fff; border-color:rgba(255,255,255,.5); background:transparent;">${L('Not now','Şimdi değil','الان نه','Ahora no')}</button>
+    <button class="btn btn-ghost" data-pc="close" style="margin-top:8px; width:100%; max-width:320px; justify-content:center;">${L('Not now','Şimdi değil','الان نه','Ahora no')}</button>
   </div>`;
   document.body.appendChild(el);
   const timers = [];
