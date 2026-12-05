@@ -158,6 +158,8 @@ for (const rel of files) {
   //     top line, the page's line, a start-free button (/get/?lang=fa), the Spanish side (/get/?side=es) and a link to the
   //     games page. No data-loc on the links: they inherit the aside's data-loc="inline", so GA4 get_open carries
   //     location "inline" and utm-links.mjs tags utm_content=inline. Re-running finds the same <p class="for"> line and redraws.
+  //     content-visibility:visible inline: .offer has content-visibility:auto with a 900 px placeholder, which would make the page
+  //     jump by ~400 px when this short box scrolls into view (a layout shift); the end panel keeps the placeholder.
   //     The games-page link appears only once that page exists (no broken link if this step ships first).
   const gamesPage = fs.existsSync(path.join(ROOT, 'site/fa/bazi-amozesh-zaban-englisi.html'));
   h = h.replace(/<!-- app-inline -->([\s\S]*?)<!-- \/app-inline -->/g, (m, inner) => {
@@ -171,7 +173,7 @@ for (const rel of files) {
         ${outs[0]}
         <div class="ctas"><a class="btn btn-orange" href="/get/?lang=fa" target="_blank" rel="noopener">رایگان شروع کن</a><a class="tlink" href="/get/?side=es&amp;lang=fa" target="_blank" rel="noopener">اسپانیایی یاد بگیر <span aria-hidden="true">←</span></a></div>${gamesPage ? '<a class="tlink more" href="/fa/bazi-amozesh-zaban-englisi.html">بازی‌های اپ را ببین ←</a>' : ''}</div>
       </div>`;
-    return `<!-- app-inline -->\n      <aside class="offer inline-app" data-loc="inline" aria-label="اپ رایگان FE" style="padding-block:6px 26px">${card}</aside>\n      <!-- /app-inline -->`;
+    return `<!-- app-inline -->\n      <aside class="offer inline-app" data-loc="inline" aria-label="اپ رایگان FE" style="padding-block:6px 26px;content-visibility:visible">${card}</aside>\n      <!-- /app-inline -->`;
   });
 
   // 4b. guides only (2026-12-01, farin-seo): a visible byline with the last-update date, and an optional table of contents.

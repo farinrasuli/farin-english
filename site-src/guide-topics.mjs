@@ -34,12 +34,16 @@ export const HUBS = {
     groups: [
       { id: 'kar', pose: 'laptop', title: 'کار و کسب‌وکار',
         intro: 'ایمیل، جلسه، تلفن، نامه‌ی اداری، پیش‌فاکتور، رزومه و مصاحبه: انگلیسی‌ای که سر کار لازم داری، با ترجمه‌ی فارسی و جمله‌های آماده. دوره‌ی کاملش داخل اپ است: <a href="/fa/dore-zaban-englisi-tejari.html">دوره‌ی زبان انگلیسی تجاری</a>.',
-        slugs: ['jalase-kari-englisi', 'email-rasmi-englisi', 'email-yadavari-peygiri-englisi', 'mokaleme-telefoni-englisi', 'nameh-edari-tejari-englisi', 'pish-factor-englisi', 'estelahat-manabe-ensani-englisi', 'email-darkhast-kar-englisi', 'neveshtan-rezume-englisi', 'moarefi-khod-mosahebe-englisi', 'soalat-mosahebe-kari-englisi'] },
+        slugs: ['jalase-kari-englisi', 'email-rasmi-englisi', 'email-yadavari-peygiri-englisi', 'mokaleme-telefoni-englisi', 'nameh-edari-tejari-englisi', 'pish-factor-englisi', 'email-darkhast-kar-englisi', 'neveshtan-rezume-englisi', 'moarefi-khod-mosahebe-englisi', 'soalat-mosahebe-kari-englisi'] },
+      /* 2026-12-05 (WP-FA1): «X به انگلیسی» office words, the pattern Google already ranks the FA guides for in Iran; HR terms moved here from kar */
+      { id: 'edari', pose: 'books', title: 'واژه‌های اداری و منابع انسانی',
+        intro: 'مدیرعامل و سمت‌ها، قرارداد، مرخصی، استعفا، فیش حقوقی، سربرگ شرکت و اصطلاحات منابع انسانی به انگلیسی: معادل دقیق هر واژه، جمله‌ی نمونه و ترجمه‌ی فارسی. برای منابع انسانی دوره‌ی کامل داخل اپ است: <a href="/fa/dore-englisi-manabe-ensani.html">آموزش زبان تخصصی منابع انسانی</a>.',
+        slugs: ['modir-amel-semat-shoghli-englisi', 'gharardad-englisi', 'morakhasi-englisi', 'esteefa-englisi', 'fish-hoghoghi-englisi', 'sarbarg-sherkat-englisi', 'estelahat-manabe-ensani-englisi'] },
       { id: 'ielts', pose: 'books', title: 'آیلتس و مهاجرت',
         intro: 'جنرال یا آکادمیک، نمره‌ی لازم برای مهاجرت، نمره‌دهی رایتینگ، نامه‌نویسی و سؤال‌های اسپیکینگ، همه از منبع رسمی. ده آزمون کامل در <a href="/fa/dore-ielts-online.html">دوره‌ی آیلتس آنلاین</a>؛ نمره‌ی کلت را با <a href="/fa/mohasebe-nomre-ielts.html">محاسبه نمره آیلتس</a> حساب کن.',
         slugs: ['ielts-general-ya-academic', 'nomre-ielts-mohajerat', 'nomre-dehi-writing-task-2-ielts', 'nameh-nevisi-ielts-general', 'soalat-speaking-ielts'] },
       { id: 'yadgiri', pose: 'cheer', title: 'یادگیری',
-        intro: 'سطحت را پیدا کن، ببین یادگیری چقدر طول می‌کشد و هر روز مکالمه تمرین کن. سطحت را در چند دقیقه با <a href="/fa/azmoon-taeen-sath-englisi.html">آزمون تعیین سطح زبان انگلیسی</a> رایگان ببین. نقشه‌ی راه رایگانت در <a href="/fa/app.html">اپلیکیشن آموزش زبان انگلیسی FE</a> ساخته می‌شود؛ اسپانیایی هم در همین اپ است: <a href="/fa/amozesh-zaban-espaniyayi.html">آموزش زبان اسپانیایی</a>.',
+        intro: 'سطحت را پیدا کن، ببین یادگیری چقدر طول می‌کشد و هر روز مکالمه تمرین کن. سطحت را در چند دقیقه با <a href="/fa/azmoon-taeen-sath-englisi.html">آزمون تعیین سطح زبان انگلیسی</a> رایگان ببین. نقشه‌ی راه رایگانت در <a href="/fa/app.html">اپلیکیشن آموزش زبان انگلیسی FE</a> ساخته می‌شود و نیمی از آن بازی است: <a href="/fa/bazi-amozesh-zaban-englisi.html">بازی آموزش زبان انگلیسی</a>؛ اسپانیایی هم در همین اپ است: <a href="/fa/amozesh-zaban-espaniyayi.html">آموزش زبان اسپانیایی</a>.',
         slugs: ['taeen-sath-zaban-englisi', 'zaman-yadgiri-zaban-englisi', 'tamrin-mokaleme-englisi'] },
       { id: 'espaniyayi', pose: 'walk', title: 'اسپانیایی',
         intro: 'قدم‌های اول اسپانیایی از صفر، با تلفظ فارسی: الفبا، اعداد و سلام و احوالپرسی. از کجا شروع کنی و برنامه‌ی هفتگی: <a href="/fa/amozesh-zaban-espaniyayi.html">آموزش زبان اسپانیایی</a>؛ همه‌اش با بخش اسپانیایی اپ رایگان FE.',
@@ -70,6 +74,13 @@ export const CARD = {
   'yazilim-ingilizcesi': ['Yazılım İngilizcesi: Yazılımcılar İçin Terimler ve Kalıplar', 'Unvanlar, PR, LGTM, WIP gibi kısaltmalar, daily stand-up, code review ve bug raporu kalıpları, Türkçeden düşünürken yapılan hatalar.'],
   'muhendislik-ingilizcesi': ['Mühendislik İngilizcesi: Teknik Terimler, Unvanlar ve Kalıplar', 'Mühendis unvanları, şartname ve tolerans gibi terimler, NCR, RFI, BOM kısaltmaları, teknik mail kalıpları ve tedarikçiyle kalite görüşmesi.'],
   'otel-ingilizcesi': ['Otel ve Turizm İngilizcesi: Resepsiyon Kalıpları ve Diyaloglar', 'Otel departmanları ve unvanlar, AI, HB, DND kısaltmaları, check-in ve telefon kalıpları, resepsiyonda şikâyeti karşılama diyaloğu.'],
+  /* 2026-12-05 (WP-FA1): FA office words */
+  'modir-amel-semat-shoghli-englisi': ['مدیرعامل و سمت‌های شغلی به انگلیسی', 'CEO یا Managing Director، معاون، مدیر فروش و مالی، کارشناس، منشی و اسم واحدهای شرکت.'],
+  'gharardad-englisi': ['قرارداد به انگلیسی', 'Contract یا agreement، بستن، تمدید، فسخ و الحاقیه، بندهای رایج با ترجمه و قرارداد کاری.'],
+  'morakhasi-englisi': ['مرخصی به انگلیسی', 'Leave و time off، مرخصی استعلاجی و ساعتی، ایمیل درخواست مرخصی و اضافه‌کاری.'],
+  'esteefa-englisi': ['استعفا به انگلیسی', 'Resign و resignation، نمونه‌ی استعفانامه و ایمیل استعفا با ترجمه و تسویه حساب.'],
+  'fish-hoghoghi-englisi': ['فیش حقوقی به انگلیسی', 'بندهای فیش از حق مسکن تا پایه سنوات، و نمونه‌ی گواهی اشتغال به کار برای سفارت.'],
+  'sarbarg-sherkat-englisi': ['سربرگ شرکت به انگلیسی', 'سهامی خاص، آدرس، شماره ثبت، شناسه ملی، کد اقتصادی، شماره و تاریخ نامه و مهر و امضا.'],
   'ingilizce-konusma-refleksi': ['İngilizce Konuşma Refleksi: 6 Alıştırma, 30 Günlük Plan', 'Neden donup kalırsın? Kalıplar, shadowing, 4/3/2 tekniği, süreli cevaplar ve her gün 15–20 dakikalık 30 günlük plan.'],
 };
 

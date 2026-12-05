@@ -392,7 +392,7 @@ function gamesShow(l, full) {
     <div><b>${S2.faceH[i]}</b><p>${S2.faceP[i]}</p></div>
   </div>
   ${quick}
-  <div class="cta-row"><a class="btn btn-orange" data-loc="${full ? 'app-games' : 'home-games'}" href="${APP}" ${ext}>${S.hgBtn[i]}</a>${full ? (l === 'tr' ? `<a class="tlink tlink-w" href="/blog/oyunla-ingilizce-ogrenmek.html">Oyunla İngilizce öğrenmek: hangi oyun neyi geliştirir?</a>` : '') : `<a class="tlink tlink-w" href="${url(l, 'app')}#oyunlar">${S.hgAll[i]}</a>`}</div>
+  <div class="cta-row"><a class="btn btn-orange" data-loc="${full ? 'app-games' : 'home-games'}" href="${APP}" ${ext}>${S.hgBtn[i]}</a>${full ? (l === 'tr' ? `<a class="tlink tlink-w" href="/blog/oyunla-ingilizce-ogrenmek.html">Oyunla İngilizce öğrenmek: hangi oyun neyi geliştirir?</a>` : (l === 'fa' ? `<a class="tlink tlink-w" href="/fa/bazi-amozesh-zaban-englisi.html">هر بازی چه چیزی تمرین می‌دهد؟ <span aria-hidden="true">←</span></a>` /* 2026-12-05 (WP-FA1): the FA games page */ : '')) : `<a class="tlink tlink-w" href="${url(l, 'app')}#oyunlar">${S.hgAll[i]}</a>`}</div>
 </div></div></section>
 `;
 }
@@ -883,6 +883,7 @@ function footer(l) {
       <a href="/fa/mohasebe-nomre-ielts.html">محاسبه نمره آیلتس</a>
       <a href="/fa/azmoon-taeen-sath-englisi.html">آزمون تعیین سطح زبان انگلیسی</a>
       <a href="/fa/amozesh-zaban-espaniyayi.html">آموزش زبان اسپانیایی</a>
+      <a href="/fa/bazi-amozesh-zaban-englisi.html">بازی آموزش زبان انگلیسی</a>
       <a href="/fa/#paketler">عضویت Plus و Guided</a>
       <a href="/fa/#topluluk">باشگاه مکالمه‌ی پنجشنبه</a>
       <a href="/fa/blog/">وبلاگ فارسی</a></div>` : `<div><h4>${S.fcCourses[i]}</h4>
