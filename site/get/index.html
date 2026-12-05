@@ -92,6 +92,8 @@ html[lang="fa"] .how{list-style:persian}
 .side-k{display:flex;align-items:center;gap:9px;margin:0;font-weight:900;font-size:16px}
 .side-k svg{width:26px;height:18px;border-radius:4px;flex:none;box-shadow:0 0 0 1px rgba(26,20,16,.08)}
 .side-k small{margin-inline-start:auto;font-size:13px;font-weight:700;color:var(--muted)}
+.side-s{margin:6px 2px 2px;font-size:14px;font-weight:700;color:var(--muted);line-height:1.5}
+.side-s.es{color:#AA151B}
 .btn{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin-top:10px;padding:9px 10px 9px 18px;border-radius:99px;text-decoration:none;color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 2px var(--line);text-align:start}
 html[dir="rtl"] .btn{padding:9px 18px 9px 10px}
 .btn b{display:block;font-weight:900;font-size:16px;line-height:1.25}
@@ -156,22 +158,19 @@ bdi{unicode-bidi:isolate}
   </section>
   <p class="step2" id="step2" hidden><span class="num p" data-n="2">2</span><span data-t="s2">Then pick your app</span></p>
 
-  <!-- Both sides of the app on one screen; ?side=es (or ?lang=es) puts Spanish first. No side picked = no button is pushed. -->
+  <!-- One app, both languages (Farin 2026-12-05: "both languages are in one app"): the learner picks English or Spanish on the app's
+       first screen. Android and iPhone are always both shown, named, with the visitor's own phone first and orange. A Spanish link
+       (?side=es / ?lang=es) sends the iPhone / computer button straight to the Spanish side; on Android the hint says "choose Español". -->
   <div id="sides">
-    <section class="side" id="en-side" data-side="en">
-      <p class="side-k"><svg viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" fill="#012169"/><path d="M0 0l34 24M34 0L0 24" stroke="#fff" stroke-width="5"/><path d="M0 0l34 24M34 0L0 24" stroke="#C8102E" stroke-width="2"/><path d="M17 0v24M0 12h34" stroke="#fff" stroke-width="7"/><path d="M17 0v24M0 12h34" stroke="#C8102E" stroke-width="4"/></svg><span data-t="enK">Learn English</span><small lang="en" dir="ltr">English</small></p>
+    <section class="side" id="app-side">
+      <p class="side-k"><svg viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" fill="#012169"/><path d="M0 0l34 24M34 0L0 24" stroke="#fff" stroke-width="5"/><path d="M0 0l34 24M34 0L0 24" stroke="#C8102E" stroke-width="2"/><path d="M17 0v24M0 12h34" stroke="#fff" stroke-width="7"/><path d="M17 0v24M0 12h34" stroke="#C8102E" stroke-width="4"/></svg><svg viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" fill="#AA151B"/><rect y="6" width="34" height="12" fill="#F1BF00"/></svg><span data-t="bothK">English + Spanish · one app</span></p>
+      <p class="side-s" id="both-s" data-t="bothS">You pick English or Spanish on the app's first screen.</p>
       <a class="btn" id="android" data-app="en" href="https://farinrasuli.github.io/farin-english-app/farin-english.apk?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=get&amp;utm_content=get">
-        <span><b data-t="apkB">Download the app</b><small data-t="apkS">Android · free</small></span><span class="ar" aria-hidden="true">↓</span>
+        <span><b data-t="andB">Android</b><small data-t="andS">Download the app · free</small></span><span class="ar" aria-hidden="true">↓</span>
       </a>
       <p class="alt" id="chrome-k" hidden><a id="chrome" href="#" data-t="chrome">Download not starting? Open in Chrome</a></p>
       <a class="btn" id="iphone" data-app="en" href="https://farinrasuli.github.io/farin-english-app/farin-english-app.html?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=get&amp;utm_content=get">
-        <span><b data-t="webB">Open the app</b><small data-t="webS">In your browser</small></span><span class="ar" aria-hidden="true" data-arrow>→</span>
-      </a>
-    </section>
-    <section class="side" id="es-side" data-side="es" data-loc="get-es">
-      <p class="side-k"><svg viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" fill="#AA151B"/><rect y="6" width="34" height="12" fill="#F1BF00"/></svg><span data-t="esK">Learn Spanish</span><small lang="es" dir="ltr">Español</small></p>
-      <a class="btn" id="spanish" data-app="es" href="https://farinrasuli.github.io/farin-spanish/app/farin-spanish-app.html?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=get&amp;utm_content=get-es">
-        <span><b data-t="esB">Open the Spanish app</b><small data-t="esS">In your browser</small></span><span class="ar" aria-hidden="true" data-arrow>→</span>
+        <span><b data-t="iosB">iPhone</b><small data-t="iosS">Open the app in Safari</small></span><span class="ar" aria-hidden="true" data-arrow>→</span>
       </a>
     </section>
   </div>
@@ -236,7 +235,9 @@ bdi{unicode-bidi:isolate}
       esB: 'Open the Spanish app', esS_ios: 'iPhone · in Safari', esS_pc: 'In your browser', esS_and: 'In the browser',
       chrome: 'Download not starting? Open in Chrome', s1: 'First, open this page in Safari', s1a: 'Tap <span class="dots">•••</span> at the top of the screen.',
       s1b: 'Tap “<span class="nw">Open in external browser</span>” (or “Open in Safari”).', s1why: 'In Safari you can add the app to your Home Screen and open it like any other app.',
-      copy: 'Copy the link', copied: 'Copied. Paste it into Safari.', s2: 'Then pick your app',
+      bothK: 'English + Spanish · one app', bothS: 'You pick English or Spanish on the app\'s first screen.', bothS_es: 'On the app\'s first screen, choose Español.',
+      andB: 'Android', andS: 'Download the app · free', iosB: 'iPhone', iosS: 'Open the app in Safari', pcB: 'iPhone · Computer', pcS: 'Open the app in your browser',
+      copy: 'Copy the link', copied: 'Copied. Paste it into Safari.', s2: 'Then pick your phone',
       tipIos: '<b>iPhone:</b> open the app in Safari, tap Share, then <b>Add to Home Screen</b>.', apkPc: 'On an Android phone? Download the app (APK)', foot: 'Made by', langs: 'Language' },
     tr: { title: 'FE App\'le başla', h1: 'FE App\'le başla', sub: 'Hedefine göre kurulan İngilizce ve İspanyolca. Başlamak ücretsiz.', course: 'Ücretsiz dersin uygulamada seni bekliyor ↓',
       enK: 'İngilizce öğren', esK: 'İspanyolca öğren', apkB: 'Uygulamayı indir', apkS: 'Android · ücretsiz',
@@ -244,7 +245,9 @@ bdi{unicode-bidi:isolate}
       esB: 'İspanyolca uygulamayı aç', esS_ios: 'iPhone · Safari\'de', esS_pc: 'Tarayıcında', esS_and: 'Tarayıcıda',
       chrome: 'İndirme başlamadı mı? Chrome\'da aç', s1: 'Önce bu sayfayı Safari\'de aç', s1a: 'Ekranın üstündeki <span class="dots">•••</span> simgesine dokun.',
       s1b: '“Harici tarayıcıda aç” (ya da “Safari\'de aç”) seçeneğine dokun.', s1why: 'Safari\'de uygulamayı Ana Ekran\'a ekleyip diğer uygulamalar gibi açabilirsin.',
-      copy: 'Bağlantıyı kopyala', copied: 'Kopyalandı. Safari\'ye yapıştır.', s2: 'Sonra uygulamanı seç',
+      bothK: 'İngilizce + İspanyolca · tek uygulama', bothS: 'İngilizce mi İspanyolca mı, uygulamanın ilk ekranında sen seçersin.', bothS_es: 'Uygulamanın ilk ekranında Español\'u seç.',
+      andB: 'Android', andS: 'Uygulamayı indir · ücretsiz', iosB: 'iPhone', iosS: 'Uygulamayı Safari\'de aç', pcB: 'iPhone · Bilgisayar', pcS: 'Uygulamayı tarayıcında aç',
+      copy: 'Bağlantıyı kopyala', copied: 'Kopyalandı. Safari\'ye yapıştır.', s2: 'Sonra telefonunu seç',
       tipIos: '<b>iPhone\'da:</b> uygulamayı Safari\'de aç, Paylaş\'a dokun, sonra <b>Ana Ekrana Ekle</b>.', apkPc: 'Android telefonun mu var? Uygulamayı indir (APK)', foot: 'Hazırlayan:', langs: 'Dil' },
     fa: { title: 'اپ FE را بگیر', h1: 'اپ <bdi>FE</bdi> را بگیر', sub: 'انگلیسی و اسپانیایی، بر اساس هدف خودت. شروعش رایگان است.', course: 'درس رایگانت داخل اپ منتظر توست ↓',
       enK: 'انگلیسی یاد بگیر', esK: 'اسپانیایی یاد بگیر', apkB: 'دانلود اپ', apkS: 'اندروید · رایگان',
@@ -252,7 +255,9 @@ bdi{unicode-bidi:isolate}
       esB: 'باز کردن اپ اسپانیایی', esS_ios: 'آیفون · در <bdi>Safari</bdi>', esS_pc: 'در مرورگر', esS_and: 'در مرورگر',
       chrome: 'دانلود شروع نشد؟ در <bdi>Chrome</bdi> باز کن', s1: 'اول این صفحه را در <bdi>Safari</bdi> باز کن', s1a: 'روی <span class="dots">•••</span> بالای صفحه بزن.',
       s1b: 'گزینه‌ی «باز کردن در مرورگر» یا «<bdi class="nw">Open in external browser</bdi>» را بزن.', s1why: 'در <bdi>Safari</bdi> می‌توانی اپ را به صفحه‌ی اصلی گوشی اضافه کنی و مثل بقیه‌ی اپ‌ها بازش کنی.',
-      copy: 'کپی لینک', copied: 'کپی شد. در <bdi>Safari</bdi> بچسبانش.', s2: 'بعد اپ خودت را انتخاب کن',
+      bothK: 'انگلیسی + اسپانیایی · یک اپ', bothS: 'انگلیسی یا اسپانیایی؟ در صفحه‌ی اول اپ خودت انتخاب می‌کنی.', bothS_es: 'در صفحه‌ی اول اپ، <bdi lang="es">Español</bdi> را انتخاب کن.',
+      andB: 'اندروید', andS: 'دانلود اپ · رایگان', iosB: 'آیفون', iosS: 'باز کردن اپ در <bdi>Safari</bdi>', pcB: 'آیفون · کامپیوتر', pcS: 'باز کردن اپ در مرورگر',
+      copy: 'کپی لینک', copied: 'کپی شد. در <bdi>Safari</bdi> بچسبانش.', s2: 'بعد گوشی‌ات را انتخاب کن',
       tipIos: '<b>آیفون:</b> اپ را در <bdi>Safari</bdi> باز کن، <bdi>Share</bdi> را بزن و بعد <b><bdi class="nw">Add to Home Screen</bdi></b> را بزن.', apkPc: 'گوشی اندروید داری؟ دانلود اپ (<bdi>APK</bdi>)', foot: 'ساخت', langs: 'زبان' }
   }[L];
 
@@ -330,32 +335,26 @@ bdi{unicode-bidi:isolate}
   }
 
   var stayTag = inapp ? 'inapp-stay' : '';
-  var a = $('android'), i = $('iphone'), s = $('spanish'), apkPc = $('apk-pc-a');
+  var a = $('android'), i = $('iphone'), apkPc = $('apk-pc-a');
+  /* one app, both languages (Farin 2026-12-05): a Spanish link sends the iPhone / computer button straight to the Spanish side;
+     the APK is the same one app, where the learner picks Español on the first screen (the hint below says so) */
+  if (es) { i.setAttribute('href', 'https://farinrasuli.github.io/farin-spanish/app/farin-spanish-app.html?utm_source=thefeschool&utm_medium=website&utm_campaign=get&utm_content=get-es'); i.setAttribute('data-app', 'es'); }
   var siteTag = { utm_source: 'thefeschool', utm_medium: 'website', utm_campaign: 'get', utm_content: 'get' };
   var setStay = utm ? withUtm(utm, stayTag) : (stayTag ? withUtm(siteTag, stayTag) : null);
   [a, apkPc].forEach(function(el){ el.setAttribute('href', build(el.getAttribute('href'), setStay, true)); });
-  [i, s].forEach(function(el){ el.setAttribute('href', build(el.getAttribute('href'), setStay, false)); });
+  i.setAttribute('href', build(i.getAttribute('href'), setStay, false));
 
   /* ---- course line ---- */
   if (course) $('course-k').hidden = false;
 
-  /* ---- both sides on one screen, ordered by ?side / ?lang ---- */
-  var enSide = $('en-side'), esSide = $('es-side');
-  if (es) enSide.parentNode.insertBefore(esSide, enSide);
-
-  /* ---- device layout; one orange button at most: the APK on Android, else the side asked for (side=es / side=en) ---- */
-  if (android) {
-    i.querySelector('[data-t="webB"]').innerHTML = T.webB_and; i.querySelector('[data-t="webS"]').innerHTML = T.webS_and;
-    s.querySelector('[data-t="esS"]').innerHTML = T.esS_and;
-    (es ? s : a).classList.add('go');
-  } else {
-    a.hidden = true;
-    $('apk-pc').hidden = ios;
-    i.querySelector('[data-t="webS"]').innerHTML = ios ? T.webS_ios : T.webS_pc;
-    s.querySelector('[data-t="esS"]').innerHTML = ios ? T.esS_ios : T.esS_pc;
-    $('tip-ios').hidden = !ios;
-    if (es) s.classList.add('go'); else if (enPick) i.classList.add('go');
-  }
+  /* ---- one card: Android and iPhone always both shown and named (Farin: "why it doesnt say android, iphone any more?"),
+     the visitor's own phone first and orange; on a computer the browser button reads "iPhone · Computer" and comes first ---- */
+  var pc = !android && !ios;
+  if (pc) { i.querySelector('[data-t="iosB"]').innerHTML = T.pcB; i.querySelector('[data-t="iosS"]').innerHTML = T.pcS; }
+  if (!android) a.parentNode.insertBefore(i, a);
+  if (android) a.classList.add('go'); else if (ios || es || enPick) i.classList.add('go');
+  if (es && android) { var bs = $('both-s'); bs.innerHTML = T.bothS_es; bs.classList.add('es'); }
+  $('tip-ios').hidden = !ios;
 
   /* ---- in-app browsers ---- */
   if (inapp) {
