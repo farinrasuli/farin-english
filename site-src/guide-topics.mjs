@@ -8,10 +8,10 @@ export const HUBS = {
     groups: [
       { id: 'is-ingilizcesi', pose: 'laptop', title: 'İş İngilizcesi',
         intro: 'Mail, toplantı, telefon, sunum ve fiyat teklifi: iş yerinde her gün kullandığın İngilizce, Türkçe açıklamalı hazır kalıplarla. Önemli bir maili ya da toplantıyı birlikte hazırlamak istersen <a href="/is-ingilizcesi.html">İş İngilizcesi</a> sayfasına bak.',
-        slugs: ['ingilizce-resmi-mail-kaliplari', 'ingilizce-hatirlatma-maili', 'ingilizce-toplanti-kaliplari', 'ingilizce-fiyat-teklifi', 'ingilizce-sunum-kaliplari', 'ingilizce-telefon-konusmasi-ornekleri', 'ingilizce-small-talk-ornekleri'] },
+        slugs: ['ingilizce-resmi-mail-kaliplari', 'ingilizce-hatirlatma-maili', 'ingilizce-toplanti-kaliplari', 'ingilizce-fiyat-teklifi', 'ingilizce-sunum-kaliplari', 'ingilizce-telefon-konusmasi-ornekleri', 'ingilizce-small-talk-ornekleri', 'plaza-dili-kelimeleri'] },
       { id: 'meslek-ingilizcesi', pose: 'books', title: 'Meslek İngilizcesi',
-        intro: 'Kendi alanının İngilizcesi: İK, muhasebe, lojistik, yazılım, mühendislik ve otelcilik için unvanlar, kısaltmalar, örnek cümleli terim tabloları ve hazır mail kalıpları. Kendi işinden örneklerle çalışmak istersen <a href="/is-ingilizcesi.html#ders">birebir iş İngilizcesi dersleri</a>.',
-        slugs: ['insan-kaynaklari-ingilizcesi', 'ingilizce-departman-isimleri', 'muhasebe-ingilizcesi', 'lojistik-ingilizcesi', 'yazilim-ingilizcesi', 'muhendislik-ingilizcesi', 'otel-ingilizcesi'] },
+        intro: 'Kendi alanının İngilizcesi: İK, muhasebe, lojistik, yazılım, mühendislik, otelcilik, çağrı merkezi, tekstil ve emlak için unvanlar, kısaltmalar, örnek cümleli terim tabloları ve hazır mail kalıpları. Kendi işinden örneklerle çalışmak istersen <a href="/is-ingilizcesi.html#ders">birebir iş İngilizcesi dersleri</a>.',
+        slugs: ['insan-kaynaklari-ingilizcesi', 'ingilizce-departman-isimleri', 'muhasebe-ingilizcesi', 'lojistik-ingilizcesi', 'yazilim-ingilizcesi', 'muhendislik-ingilizcesi', 'otel-ingilizcesi', 'cagri-merkezi-ingilizcesi', 'tekstil-ingilizcesi', 'emlak-ingilizcesi'] },
       { id: 'mulakat-ve-kariyer', pose: 'idea', title: 'Mülakat ve kariyer',
         intro: 'İlana başvurudan mülakatın son sorusuna kadar: CV, ön yazı, başvuru maili, kendini tanıtma ve en sık sorulan sorular. Adım adım hazırlanmak için <a href="/ingilizce-mulakat-hazirligi.html">İngilizce mülakat hazırlığı</a>.',
         slugs: ['is-ingilizcesi-mulakat-sorulari', 'ingilizce-kendini-tanitma-mulakat', 'ingilizce-cv-nasil-yazilir', 'ingilizce-on-yazi-cover-letter', 'ingilizce-is-basvurusu-maili'] },
@@ -49,6 +49,10 @@ export const HUBS = {
 };
 /* card text for a guide that has no card on the index yet: [title, one line] */
 export const CARD = {
+  'cagri-merkezi-ingilizcesi': ['Çağrı Merkezi İngilizcesi', 'Bir çağrının 6 adımı, öfkeli müşteri kalıpları, AHT, FCR gibi kısaltmalar, İngilizce test ve mülakat.'],
+  'tekstil-ingilizcesi': ['Tekstil İngilizcesi', "Lab dip'ten PP sample'a numune süreci, kumaş ve aksesuar terimleri, alıcıya mail kalıpları."],
+  'emlak-ingilizcesi': ['Emlak İngilizcesi', "Tapu, iskân, aidat, site ve 3+1'i yabancıya anlatmak; ev gezdirme ve teklif kalıpları."],
+  'plaza-dili-kelimeleri': ['Plaza Dili Kelimeleri', 'Deadline, follow-up, FYI, ASAP: ofiste kullanılan İngilizce kelimeler ve İngilizcede doğru kullanımı.'],
   'oyunla-ingilizce-ogrenmek': ['Oyunla İngilizce Öğrenmek', 'Hangi oyun kelimeyi, hangisi dinlemeyi geliştirir; yetişkinler için 15 ücretsiz oyun ve günde 15 dakikalık plan.'],
   'ispanyolca-sayilar': ['İspanyolca Sayılar', "0'dan 1000'e okunuşlar, cien ile ciento farkı, sıra sayıları ve sık yapılan hatalar."],
   'ispanyolca-selamlasma': ['İspanyolca Selamlaşma ve Tanışma', 'Merhaba, günaydın, nasılsın, memnun oldum, hoşça kal; okunuşları ve sen/siz farkı.'],
