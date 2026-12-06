@@ -70,6 +70,7 @@ oneWay:['Bu hedef için hazır bir kurs var.','There is a ready-made course for 
 twoWays:['İki yol var. Sana uyanı seç.','Two ways in. Pick what suits you.','دو راه هست. هر کدام که به تو می‌خورد را انتخاب کن.'],
 selfT:['Kendi hızında kurs','Self-paced course','دوره با سرعت خودت'],
 selfS:['Uygulamada · Plus üyeliğiyle','In the app · with Plus','داخل اپ · با عضویت Plus'],
+freeRoadmapS:['Uygulamada · ücretsiz','In the app · free','داخل اپ · رایگان'],
 liveT:['Birebir canlı ders','Live 1-to-1 lessons','کلاس آنلاین با فرین'],
 liveS:['Farin\'le online · İngilizce, İspanyolca, Almanca','Online with Farin · English, Spanish, German',''],  /* 2026-12-01: the FA site has no live classes (Farin: "in persian just the app and premium courses and the rest") */
 /* 2026-12-01 (farin-seo): cmpL (app page, "Made for you") links the system page of its language too: /en/system.html was still "unknown to Google" on 12-01 with one in-body link. */
@@ -1031,7 +1032,7 @@ function home(l) {
     </div>
     <div class="paths${lv ? '' : ' one'}">
       <article class="path self">
-        <div class="p-top"><span class="p-ico">${ic('play')}</span><div><strong>${S.selfT[i]}</strong><span>${S.selfS[i]}</span></div></div>
+        <div class="p-top"><span class="p-ico">${ic('play')}</span><div><strong>${S.selfT[i]}</strong><span>${g.self.key === 'roadmap' ? S.freeRoadmapS[i] : S.selfS[i]}</span></div></div>
         ${card(l, g.self, false, g.also)}
       </article>${lv ? `
       <article class="path live">
