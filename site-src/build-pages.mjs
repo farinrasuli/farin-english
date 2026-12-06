@@ -55,7 +55,7 @@ menu:['Menü','Menu','منو'],langLabel:['Dil','Language','زبان'],
 heroEb:['FE School · Ücretsiz İngilizce ve İspanyolca uygulaması, oyunlar ve kurslar','FE School · A free English and Spanish app, games and courses','FE School · آموزش زبان انگلیسی و اسپانیایی: اپ رایگان، بازی‌ها و دوره‌ها'],
 // 2026-12-05 (Farin: the old "Why do you want to learn English?" "doesnt match, because its not just english ... what is your goal?"):
 // the question is the goal itself; the line under it names both languages.
-h1:['Hedefin ne'+dot('?'),'What\'s your goal'+dot('?'),'هدفت چیست'+dot('؟')],
+h1:['Hedefin ne'+dot('?'),'What\'s your goal'+dot('?'),'هدفت چیه'+dot('؟')],
 heroSub:['Birini seç. <b>İngilizce ya da İspanyolca, kursun hazır.</b>','Pick one. <b>English or Spanish, your course is ready.</b>','یکی را انتخاب کن. <b>انگلیسی یا اسپانیایی، دوره‌ات آماده است.</b>'],
 heroAlt:['Kasabadan altı arkadaş limanda birlikte selfie çekiyor','Six friends from the town taking a selfie together on the harbour street','شش دوست از شهر کنار بندر با هم سلفی می‌گیرند'],
 gIs:['İş ve kariyer','Work &amp; career','کار و شغل'],gIsS:['İK, toplantı, e-posta','HR, meetings, email','منابع انسانی، جلسه، ایمیل'],
