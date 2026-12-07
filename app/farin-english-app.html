@@ -5306,6 +5306,7 @@
     var self = this;
     var merge = opts && opts.merge;
     var qs = merge ? Object.keys(data || {}).map(function(k){ return 'updateMask.fieldPaths=' + encodeURIComponent(k); }).join('&') : '';
+    if(opts && opts.createOnly) qs += (qs ? '&' : '') + 'currentDocument.exists=false';
     var url = self.url + (qs ? '?' + qs : '');
     return authHeaders().then(function(h){
       h = Object.assign({'Content-Type': 'application/json'}, h);
@@ -48547,8 +48548,234 @@ function adminMkAnalysisPage(){
         <p class="ins-note">Opens are counted per message on the notification server (a tap on the notification or the pop-up), never per person.</p></section></div>`;
 }
 
+/* P3: Ready to send */
+const ADMIN_P3_COURSES = {
+  'settle-in': { title:'Settle In', level:'A1', app:'en',
+    en:"{name}, for everyday English in a new country, try Settle In. Practise talking about your home, appointments and daily errands. Try the first lesson for free. Plus gives you the full course.",
+    tr:"{name}, yeni bir ülkede gündelik İngilizce için Settle In’i dene. Ev, randevu ve günlük işlerle ilgili konuşmaları pratiğe dök. İlk dersi ücretsiz deneyebilirsin. Kursun tamamı Plus’ta.",
+    fa:"{name} جان، برای انگلیسیِ زندگی روزمره توی یه کشور جدید، Settle In رو امتحان کن. درباره‌ی خونه، وقت گرفتن و کارهای روزمره تمرین می‌کنی. درس اول رایگانه و کل دوره توی Plus هست." },
+  vivir: { title:'Vivir en España', level:'A1', app:'es',
+    en:"{name}, for everyday Spanish in Spain, try Vivir en España. Practise talking about housing, appointments and daily errands. Try the first lesson for free. Plus gives you the full course.",
+    tr:"{name}, İspanya’da gündelik İspanyolca için Vivir en España’yı dene. Ev, randevu ve günlük işlerle ilgili konuşmaları pratiğe dök. İlk dersi ücretsiz deneyebilirsin. Kursun tamamı Plus’ta.",
+    fa:"{name} جان، برای اسپانیاییِ زندگی روزمره توی اسپانیا، Vivir en España رو امتحان کن. درباره‌ی خونه، وقت گرفتن و کارهای روزمره تمرین می‌کنی. درس اول رایگانه و کل دوره توی Plus هست.",
+    es:"{name}, si quieres desenvolverte en España, prueba Vivir en España. Practica cómo hablar sobre la vivienda, pedir cita y hacer recados. Puedes probar la primera lección gratis. El curso completo está en Plus." },
+  dele: { title:'DELE A2', level:'A2', app:'es',
+    en:"{name}, if you’re preparing for DELE A2, try the practice exams in the app. You can try the first five lessons for free. Plus gives you the full course.",
+    tr:"{name}, DELE A2’ye hazırlanıyorsan uygulamadaki deneme sınavlarını dene. İlk beş dersi ücretsiz deneyebilirsin. Kursun tamamı Plus’ta.",
+    fa:"{name} جان، اگه برای DELE A2 آماده می‌شی، آزمون‌های تمرینی توی اپ رو امتحان کن. پنج درس اول رایگانه و کل دوره توی Plus هست.",
+    es:"{name}, si te estás preparando para el DELE A2, prueba los simulacros de la app. Puedes probar gratis las cinco primeras lecciones. El curso completo está en Plus." }
+};
+const adminP3 = { auto:false, timer:null, busy:false, loadingMembers:false, confirm:false, note:'' };
+const ADMIN_P3_LANGS = Object.assign({es:'Spanish'}, ADMIN_MK_LANGS);
+function adminP3Off(profile){
+  const n = profile.notif || {};
+  return (profile.promoOk === false && profile.promoSource === 'settings') ||
+    n.promoOff === true || (n.promo === false && n.promoSource === 'settings');
+}
+function adminP3Course(person){
+  const tier = adminInsTier(person), goal = adminInsPrimary(person), level = adminInsLevel(person);
+  if(person.hidden || !['regular', 'returning'].includes(tier) || !level) return null;
+  let id;
+  if(person.app === 'es'){
+    if(goal === 'exam' || (goal === 'immigration' && level !== 'A1')) id = 'dele';
+    else if(['immigration', 'everyday', 'travel'].includes(goal)) id = 'vivir';
+  } else if(goal === 'career' || goal === 'exam'){
+    id = adminMkCourse(goal);
+  } else if(['immigration', 'everyday', 'travel'].includes(goal) && ['A1', 'A2'].includes(level)){
+    id = 'settle-in';
+  } else return null;
+  if(!id) return null;
+  const novel = ADMIN_P3_COURSES[id];
+  const course = COURSES.find(c=>c.id === id && c.status !== 'soon');
+  if((person.app !== 'es' && !course) || (novel && novel.app !== person.app)) return null;
+  const minLevel = novel ? novel.level : adminMkCourseEntry(id);
+  if(LEVELS.indexOf(level) < LEVELS.indexOf(minLevel)) return null;
+  const accounts = person.accounts.filter(a=>a.id && a.hash && !a.hidden);
+  if(!accounts.length || person.accounts.some(a=>adminP3Off(a.profile || {}))) return null;
+  if(adminMkOwns(person, id) || accounts.some(a=>adminMbActiveOf(a.hash)) || adminMkPersonLog(person, id).length) return null;
+  const ui = adminInsLang(person) || 'en';
+  const lang = ui === 'es' ? 'es' : adminMkLangOf(person);
+  const draft = novel ? novel[lang] || novel.en : adminMkOfferText(goal, id, lang);
+  const name = person.profile.name || (lang === 'es' ? 'Hola' : '');
+  const message = adminMkFillOffer(draft, name, id, lang).trim().slice(0, MSG_TEXT_MAX);
+  if(!message) return null;
+  return {person, id, goal, title:novel ? novel.title : adminMkCourseName(id), accounts, ui, lang, message};
+}
+function adminP3Loaded(){
+  return !!(adminPeople && adminMk.offers && adminMbMembers && adminAccessList && !adminUsersLoading && !adminMk.offersLoading &&
+    !adminAccessLoading && !adminP3.loadingMembers && !adminUsersError && !adminMk.offersErr && !adminAccessError && !adminMbErr);
+}
+function adminP3Rows(){
+  return !adminP3Loaded() ? [] : adminPeople.map(adminP3Course).filter(Boolean).sort((a,b)=>b.person.lastSeen - a.person.lastSeen);
+}
+function adminP3Open(){
+  return location.hash === '#admin' && firebase.auth().currentUser && adminTab === 'marketing' && adminMk.view === 'p3';
+}
+async function adminP3Send(row){
+  // Recheck the live profiles before touching a mailbox. A failed read cannot be treated as consent.
+  const db = firebase.firestore().collection('progress');
+  const current = await Promise.all(row.accounts.map(a=>db.doc(a.id).get()));
+  if(current.some(doc=>!doc.exists || !doc.data() || !doc.data().profile || adminP3Off(doc.data().profile))) return false;
+  const recent = current.map((doc, i)=>{
+    const data = doc.data();
+    const profile = data.profile;
+    return Object.assign({}, row.accounts[i], {
+      profile, progress:data.progress || {}, savedAt:Number(data.savedAt) || 0,
+      lastSeen:Math.max(Number(data.savedAt) || 0, Number((profile.activity || {}).last) || 0),
+      joined:Number(profile.joinedAt) || 0
+    });
+  }).sort((a,b)=>b.lastSeen - a.lastSeen);
+  const latest = adminP3Course(adminMergePerson(row.person.key, recent));
+  if(!latest || latest.id !== row.id) return false;
+  row = latest;
+  const hash = await adminSha256('feschool-p3|' + row.person.key + '|' + row.id);
+  const id = 'ch-' + hash.slice(0, 22);
+  const logKey = 'o_p3_' + hash;
+  const logRef = db.doc(ADMIN_MK_OFFERS_DOC);
+  const logDoc = await logRef.get();
+  if(logDoc.exists){
+    const log = logDoc.data(), accounts = row.accounts.map(a=>a.hash);
+    if(log[logKey] || Object.entries(log).some(([key, record])=>key.startsWith('o_') &&
+        record && record.c === row.id && Array.isArray(record.h) && record.h.some(h=>accounts.includes(h)))) return false;
+  }
+  const now = Date.now(), chatRef = db.doc(id);
+  const offer = {g:row.goal, c:row.id, lang:row.lang, source:'p3'};
+  const message = {id:id.slice(3), at:now, text:row.message, card:{type:'offer', c:row.id}};
+  const topic = {t:'course', c:row.id};
+  const hashes = row.accounts.map(a=>a.hash);
+  let snapshot = await chatRef.get();
+  const person = row.person;
+  if(!snapshot.exists){
+    const chat = {kind:'chat', v:1, app:person.app, topic, type:'offer', req:null, status:null,
+      learner:{name:String(person.profile.name || '').slice(0, 80), uiLang:row.ui, level:person.profile.level || '', phone:null, accountHash:hashes[0], device:null},
+      createdAt:now, lm:[], lAt:0, lSeen:0, fm:[message], fAt:now, aSeen:now, statusAt:now, gone:[], offer};
+    try {
+      await chatRef.set(chat, {createOnly:true});
+      snapshot = {exists:true, data:()=>chat};
+    } catch (error) {
+      // The write may have succeeded on a different tab, or succeeded before its response was lost.
+      snapshot = await chatRef.get();
+      if(!snapshot.exists) throw error;
+    }
+  }
+  const saved = snapshot.data();
+  if(!saved || saved.kind !== 'chat' || saved.app !== person.app || !saved.offer || saved.offer.source !== 'p3' ||
+      saved.offer.c !== row.id || !saved.learner || !hashes.includes(saved.learner.accountHash)){
+    throw new Error('Offer record did not match the learner.');
+  }
+  const sentAt = saved.createdAt || now;
+  await Promise.all(row.accounts.map(async a=>{
+    const inbound = await adminSha256('farin-inbox-v1|' + a.id);
+    return db.doc('inb-' + inbound).set({kind:'inbox', v:1, app:person.app,
+      ['c_' + id.slice(3)]:{at:sentAt, t:topic, ty:'offer'}, savedAt:now}, {merge:true});
+  }));
+  const record = {h:hashes, g:row.goal, c:row.id, ch:'app', lang:row.lang, at:sentAt};
+  await logRef.set({kind:'admin', [logKey]:record, savedAt:now}, {merge:true});
+  adminMk.offers = Object.assign(adminMk.offers || {}, {[logKey]:record});
+  return true;
+}
+async function adminP3Run(key, isAuto){
+  if(adminP3.busy || !adminP3Open()) return;
+  const rows = adminP3Rows().filter(row=>!key || row.person.key === key);
+  if(!rows.length) return;
+  adminP3.busy = true;
+  adminP3.confirm = false;
+  let sent = 0, failed = 0, skipped = 0;
+  renderAdminPage();
+  try {
+    for(const row of rows){
+      if(!adminP3Open() || (isAuto && (!adminP3.auto || document.hidden))) break;
+      try {
+        if(await adminP3Send(row)) sent++;
+        else skipped++;
+      } catch (error) {
+        failed++;
+      }
+    }
+    adminP3.note = sent + ' sent in the app.' + (skipped ? ' ' + skipped + ' skipped.' : '') +
+      (failed ? ' ' + failed + ' could not be completed. Retry from Ready to send.' : '');
+  } finally {
+    adminP3.busy = false;
+    if(adminP3Open()) renderAdminPage();
+  }
+}
+function adminP3Box(){
+  return '<button class="ins-box mk-gbox" data-admin-action="mk-p3-open"><span class="ins-be">In-app course offers</span><b class="ins-bn mk-bn">Ready to send</b><small>Matched learners and ready messages</small></button>';
+}
+function adminP3Page(){
+  const rows = adminP3Rows();
+  const list = rows.map(r=>'<div class="mk-orow"><b dir="auto">' + esc(r.person.profile.name || 'Learner') +
+    '</b><p class="ins-note">' + esc(adminAppName(r.person.app)) + ' · ' + esc(r.title) + ' · ' + esc(ADMIN_P3_LANGS[r.lang] || 'English') +
+    '</p><p dir="auto">' + esc(r.message) + '</p><button class="ap-link" data-admin-action="mk-p3-send" data-id="' +
+    esc(r.person.key) + '"' + (adminP3.busy ? ' disabled' : '') + '>Send in app</button></div>').join('');
+  return '<div class="ins"><button class="ap-link" data-admin-action="mk-view" data-v="">All groups</button>' +
+    '<section class="ap-card ins-card"><h3 class="ins-h">Ready to send</h3>' +
+    '<p class="ins-note">Course offers appear in Messages. Auto sends to eligible learners and checks for newly eligible learners while this page is open in this signed-in Admin tab.</p>' +
+    (adminP3.note ? '<p role="status" class="ins-note">' + esc(adminP3.note) + '</p>' : '') +
+    '<div class="ap-btns"><button class="btn btn-ghost btn-sm" data-admin-action="mk-p3-refresh"' + (adminP3.busy ? ' disabled' : '') + '>Refresh</button>' +
+    '<button class="btn btn-ghost btn-sm" data-admin-action="mk-p3-auto" aria-pressed="' + adminP3.auto +
+    '"' + (!adminP3Loaded() && !adminP3.auto ? ' disabled' : '') + '>Auto ' + (adminP3.auto ? 'on' : 'off') + '</button>' +
+    '<button class="ap-cta" data-admin-action="mk-p3-all"' + (!rows.length || adminP3.busy ? ' disabled' : '') + '>Send to all ready (' + rows.length + ')</button></div>' +
+    (adminP3.confirm ? '<div class="nt-confirm"><p>Send the matched course offers to ' + rows.length +
+      ' eligible learners?</p><button class="ap-cta" data-admin-action="mk-p3-all-go">Yes, send in app</button> ' +
+      '<button class="ap-link" data-admin-action="mk-p3-cancel">Cancel</button></div>' : '') +
+    (adminP3Loaded() ? list || '<p class="ap-empty">No eligible learners are ready for a new offer.</p>' :
+      '<p class="ap-empty">Waiting for the learner and offer records. Use Refresh if needed.</p>') + '</section></div>';
+}
+function adminP3Refresh(){
+  if(!adminMk.offersLoading) adminMkOffersLoad();
+  if(!adminUsersLoading) loadAdminUsers();
+  if(!adminAccessLoading) adminAccessLoad();
+  if(!adminP3.loadingMembers){
+    adminP3.loadingMembers = true;
+    Promise.resolve(adminMbLoad()).finally(()=>{
+      adminP3.loadingMembers = false;
+      if(adminP3Open()) renderAdminPage();
+    });
+  }
+}
+function adminP3AutoCheck(){
+  if(!adminP3.auto || !adminP3Open() || document.hidden || adminP3.busy) return;
+  adminP3Refresh();
+  const wait = setInterval(()=>{
+    if(!adminP3.auto || !adminP3Open() || document.hidden){
+      clearInterval(wait);
+    } else if(!adminMk.offersLoading && !adminUsersLoading && !adminAccessLoading && !adminP3.loadingMembers){
+      clearInterval(wait);
+      if(adminP3Loaded()) adminP3Run(null, true);
+    }
+  }, 1000);
+  setTimeout(()=>clearInterval(wait), 35000);
+}
+function adminP3Action(action, el){
+  if(action === 'mk-p3-open'){
+    adminMk.view = 'p3';
+    adminP3.confirm = false;
+    renderAdminPage();
+    adminP3Refresh();
+    return true;
+  }
+  if(!action.startsWith('mk-p3-') || !adminP3Open()) return false;
+  if(action === 'mk-p3-refresh') adminP3Refresh();
+  if(action === 'mk-p3-send') adminP3Run(el.dataset.id, false);
+  if(action === 'mk-p3-all') adminP3.confirm = true;
+  if(action === 'mk-p3-cancel') adminP3.confirm = false;
+  if(action === 'mk-p3-all-go' && adminP3.confirm) adminP3Run(null, false);
+  if(action === 'mk-p3-auto'){
+    adminP3.auto = !adminP3.auto;
+    clearInterval(adminP3.timer);
+    if(adminP3.auto){
+      adminP3AutoCheck();
+      adminP3.timer = setInterval(adminP3AutoCheck, 180000);
+    }
+  }
+  renderAdminPage();
+  return true;
+}
+
 /* ---------- the page ---------- */
 function renderAdminMarketingTab(){
+  if(adminMk.view === 'p3') return adminP3Page();
   adminMkEnsure();
   if(!adminMkLive()) return `<div class="ap-card"><b>Not switched on yet.</b> <span class="nt-faint">Marketing sends phone notifications; it starts when the notification server is online.</span></div>`;
   // v3: offers need only Firestore, so a notification-server outage shows a banner and the page still works (with an empty plan)
@@ -48585,6 +48812,7 @@ function renderAdminMarketingTab(){
       </div>
       <section class="ap-sec"><div class="ap-sh"><span class="ap-eb">By main goal</span><h2 class="display">Groups<span class="dot">.</span></h2></div>
         <div class="ins-boxes">${ADMIN_MK_GROUPS.map(box).join('')}
+          ${adminP3Box()}
           ${adminMkL1Box()}
           <button class="ins-box mk-gbox" data-admin-action="mk-view" data-v="analysis" style="--c:#7C93FF;"><span class="fs-ico" style="--c:#7C93FF;">${ICONS.chart}</span><span class="ins-be">All groups</span><b class="ins-bn mk-bn">Analysis</b><small>${s30.sent} sent in 30 days · ${adminMkPct(s30.opened, s30.sent)} opened</small></button>
         </div></section>
@@ -48649,6 +48877,7 @@ function adminMkPayload(key){
   return {title:d.t.trim(), body:d.b.trim(), lang:k.lang, filter:adminMkFilter(k.g, k.it, k.lang), btn:k.it.btn, ck:k.it.btn === 'course' ? k.it.ck : '', ch:k.it.ch || k.G.ch, grp:k.g, item:k.it.id};
 }
 function adminMkAction(action, el){
+  if(adminP3Action(action, el)) return;
   if(adminMk.view === 'l1' && adminMkL1Action(action, el)) return;   // 1-to-1 lessons (2026-12-02)
   const re = ()=>renderAdminPage(), done = msg=>{ adminMk.note = msg; adminMk.open = ''; adminMk.confirm = ''; adminMkEnsure(true); };
   if(adminMkOfferAction(action, el)) return;
@@ -51731,7 +51960,7 @@ const adminMbImgs = {}, adminMbImgLoading = {}, adminMbOfferCt = {}, adminMbHw =
 function adminMbLoad(){
   if(typeof firebase === 'undefined') return;
   const db = firebase.firestore().collection('progress');
-  Promise.all([db.where('kind', '==', 'payment').get(), db.where('kind', '==', 'membership').get()]).then(r=>{
+  return Promise.all([db.where('kind', '==', 'payment').get(), db.where('kind', '==', 'membership').get()]).then(r=>{
     adminMbPays = r[0].docs.filter(d=>d.id.indexOf(MB_PAY_PREFIX) === 0).map(d=>Object.assign({id:d.id, _ct:mbTime(d.createTime)}, d.data()))
       .sort((a, b)=>(Number(b.submittedAt) || Number(b.createdAt) || 0) - (Number(a.submittedAt) || Number(a.createdAt) || 0));
     adminMbMembers = r[1].docs.filter(d=>d.id.indexOf(MB_DOC_PREFIX) === 0).map(d=>Object.assign({id:d.id}, d.data()));
