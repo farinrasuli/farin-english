@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>At the Hotel Desk ? Homework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    color-scheme: light;
+    --paper: #F5F7F5; --paper-raised: #FFFFFF;
+    --ink: #1B2430; --ink-soft: #4B5768; --ink-faint: #7C8894;
+    --primary: #1E5F74; --primary-strong: #164A5B; --primary-soft: #DCEAEE; --primary-soft-line: #BFDBE2;
+    --accent: #A85C1B; --accent-strong: #874A15; --accent-soft: #F3E0C7; --accent-soft-line: #E7C99B;
+    --success: #3F7A5C; --success-soft: #DCEEE2; --success-line: #BFDECB;
+    --line: #D7DED9; --line-soft: #E6EAE7;
+    --shadow: 0 1px 2px rgba(27,36,48,0.04), 0 8px 24px -12px rgba(27,36,48,0.12);
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper: #10161C; --paper-raised: #161E25;
+      --ink: #E9EEF0; --ink-soft: #AAB6BE; --ink-faint: #79868E;
+      --primary: #7BC1D2; --primary-strong: #9CD3E1; --primary-soft: rgba(123,193,210,0.12); --primary-soft-line: rgba(123,193,210,0.3);
+      --accent: #E9A857; --accent-strong: #F0BC7B; --accent-soft: rgba(233,168,87,0.12); --accent-soft-line: rgba(233,168,87,0.32);
+      --success: #82C69C; --success-soft: rgba(130,198,156,0.12); --success-line: rgba(130,198,156,0.3);
+      --line: rgba(255,255,255,0.12); --line-soft: rgba(255,255,255,0.07);
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper: #10161C; --paper-raised: #161E25;
+    --ink: #E9EEF0; --ink-soft: #AAB6BE; --ink-faint: #79868E;
+    --primary: #7BC1D2; --primary-strong: #9CD3E1; --primary-soft: rgba(123,193,210,0.12); --primary-soft-line: rgba(123,193,210,0.3);
+    --accent: #E9A857; --accent-strong: #F0BC7B; --accent-soft: rgba(233,168,87,0.12); --accent-soft-line: rgba(233,168,87,0.32);
+    --success: #82C69C; --success-soft: rgba(130,198,156,0.12); --success-line: rgba(130,198,156,0.3);
+    --line: rgba(255,255,255,0.12); --line-soft: rgba(255,255,255,0.07);
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+  }
+  *,*::before,*::after{ box-sizing: border-box; }
+  body{ margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1,h2{ font-family: var(--font-display); color: var(--ink); margin: 0; text-wrap: balance; }
+  p{ margin: 0; }
+  .container{ max-width: 620px; margin: 0 auto; padding: 32px 22px 56px; }
+  .letterhead{ display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+  .letterhead .mark{ font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--primary); background: var(--primary-soft); border: 1px solid var(--primary-soft-line); padding: 4px 10px; border-radius: 100px; }
+  .header-card{ background: var(--paper-raised); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; box-shadow: var(--shadow); margin-bottom: 20px; }
+  .header-card h1{ font-size: 1.7rem; font-weight: 600; }
+  .header-meta{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .meta-chip{ font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-soft); background: var(--paper); border: 1px solid var(--line); padding: 5px 11px; border-radius: 100px; }
+
+  .reminder-card{ background: var(--primary-soft); border: 1px solid var(--primary-soft-line); border-radius: 14px; padding: 18px 20px; margin-bottom: 22px; }
+  .reminder-card .rlabel{ font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary-strong); margin-bottom: 8px; }
+  .reminder-card p{ font-size: 0.93rem; color: var(--ink); line-height: 1.6; }
+  .reminder-card p + p{ margin-top: 6px; }
+
+  h2.sec{ font-size: 1.1rem; font-weight: 600; margin: 28px 0 14px; }
+  .ex-card{ background: var(--paper-raised); border: 1px solid var(--line); border-radius: 12px; padding: 15px 17px; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .ex-card .qn{ font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); margin-bottom: 4px; }
+  .ex-card .qtext{ font-size: 0.95rem; line-height: 1.55; }
+  .ex-card ol{ margin: 8px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; }
+  .ex-card ol li::marker{ font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-faint); }
+
+  .task-card{ background: var(--accent-soft); border: 1px solid var(--accent-soft-line); border-radius: 12px; padding: 15px 17px; margin-bottom: 10px; display: flex; gap: 10px; align-items: flex-start; }
+  .task-card .skill-tag{ font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent-strong); flex: none; padding-top: 3px; }
+  .task-card p{ font-size: 0.93rem; line-height: 1.55; color: var(--ink); min-width: 0; }
+
+  .spacing-note{ margin: 22px 0; text-align: center; font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-faint); padding: 12px; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); }
+
+  details.answerkey{ margin-top: 34px; padding-top: 18px; border-top: 2px solid var(--line); }
+  details.answerkey summary{ font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; cursor: pointer; margin-bottom: 14px; }
+  details.answerkey summary:focus-visible{ outline: 2px solid var(--primary); outline-offset: 3px; }
+  .ak-item{ background: var(--success-soft); border: 1px solid var(--success-line); border-radius: 12px; padding: 13px 16px; margin-bottom: 8px; font-size: 0.9rem; line-height: 1.55; }
+  .ak-item b{ font-family: var(--font-mono); color: var(--success); }
+
+  footer{ text-align: center; margin-top: 30px; font-size: 11.5px; color: var(--ink-faint); }
+  @media (max-width: 480px){ .container{ padding: 24px 16px 48px; } }
+</style>
+
+<!-- Homework shell (unchanged since 2026-09-19). Keep the CSS above as it is; replace only the content below.
+     Speaking-first students (Tuğba, Pınar): one speaking / "use it" task first, then at most 5 grammar items.
+     Others: 3-4 exercises (gap-fill, transformation or matching, error correction, short writing) tagged by skill.
+     Never put the student's name anywhere except the footer line. -->
+</head>
+<body>
+<div class="container">
+  <div class="letterhead"><span class="mark">FARIN ENGLISH</span></div>
+  <div class="header-card">
+    <h1>At the Hotel Desk — Homework</h1>
+    <div class="header-meta"><span class="meta-chip">A1.2</span><span class="meta-chip">Session 6</span><span class="meta-chip">Possessive adjectives</span></div>
+  </div>
+  <div class="reminder-card">
+    <div class="rlabel">Reminder · Hatırlatma</div>
+    <p>I → my · you → your · he → his · she → her · it → its · we → our · they → their.</p>
+    <p>Choose the word for the owner. Put it before the noun: her tag, our bags.</p>
+  </div>
+  <h2 class="sec">Your main task · Ana görevin</h2>
+  <div class="task-card"><span class="skill-tag">Speaking</span><p>Record both sides of a short hotel check-in. As the guest, give your group’s booking name and describe two bags. As the receptionist, ask for the group’s passports and check one bag’s tag. Use at least five possessive adjectives in total. (Otel misafiri ve resepsiyon görevlisi olarak kısa bir konuşma kaydet. Toplamda en az beş iyelik sıfatı kullan.)</p></div>
+  <h2 class="sec">Exercises · Alıştırmalar</h2>
+  <div class="ex-card"><div class="qn">1 · Match the owner</div><div class="qtext">Use the owner in brackets. Write my, your, his, her, its, our or their.</div>
+    <ol>
+      <li>(I) Here is ______ passport.</li>
+      <li>(you) Is this ______ suitcase?</li>
+      <li>(Can) ______ bag has a blue tag.</li>
+      <li>(Ece) ______ card works.</li>
+      <li>(the bag) ______ tag is green.</li>
+      <li>(we) ______ booking is under the name Kaya.</li>
+      <li>(the guests) Those are ______ bags.</li>
+    </ol>
+  </div>
+  <div class="ex-card"><div class="qn">2 · Fix one mistake</div><div class="qtext">Rewrite each whole sentence.</div>
+    <ol>
+      <li>He passport is on the desk.</li>
+      <li>This is the our room.</li>
+      <li>Its a black suitcase.</li>
+      <li>Look at it’s tag.</li>
+    </ol>
+  </div>
+  <div class="ex-card"><div class="qn">3 · Email the hotel</div><div class="qtext">You and Ece are in room 301. Your card works. Ece’s card doesn’t open the door. Ask reception to check her card. Use our, my and her. (Oda numarasını yaz. Hangi kartın çalıştığını söyle ve Ece’nin kartını kontrol etmelerini iste.)</div></div>
+  <div class="spacing-note">Answer the lesson’s “Learn by heart” questions out loud on days 1, 3 and 6. Change the names and colours when you repeat the answers.</div>
+  <details class="answerkey">
+    <summary>Answer key · Cevap anahtarı</summary>
+    <div class="ak-item"><b>1.</b> my · your · his · her · its · our · their</div>
+    <div class="ak-item"><b>2.</b> His passport is on the desk. · This is our room. · It’s a black suitcase. · Look at its tag.</div>
+    <div class="ak-item"><b>3. Model</b><br>Subject: Room card for 301<br>Dear Reception Team,<br>Our room number is 301. My room card works, but Ece can’t open the door with her card. Could you check her card, please?<br>Kind regards,<br>Can Kaya</div>
+  </details>
+  <footer>At the Hotel Desk · Homework · Farin English</footer>
+</div>
+
+</body>
+</html>
