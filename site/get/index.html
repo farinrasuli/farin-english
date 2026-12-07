@@ -267,6 +267,7 @@ bdi{unicode-bidi:isolate}
   var es = side === 'es' || langIn === 'es';
   var course = sp.get('course') || '';
   if (!/^[a-z][a-z0-9-]{1,30}$/.test(course)) course = '';
+  var startLesson = !!course && sp.get('start') === 'lesson';
   var plan = sp.get('plan');
   if (plan !== 'plus' && plan !== 'guided') plan = '';
   /* side=en, or a course link with no side=es (the site's English-course buttons): the English browser button is the one asked for */
@@ -319,6 +320,7 @@ bdi{unicode-bidi:isolate}
       if (appLang) p.set('lang', appLang);
       if (side) p.set('side', side);
       if (course) p.set('course', course);
+      if (startLesson) p.set('start', 'lesson');
       if (plan) p.set('plan', plan);
       for (var n in ids) p.set(n, ids[n]);
     }
@@ -349,6 +351,9 @@ bdi{unicode-bidi:isolate}
 
   /* Paid package buttons already express a choice. Open that checkout on the app's own origin. */
   if (plan) { location.replace(i.href); return; }
+
+  /* Explicit free-lesson buttons go to the web app, not an APK that cannot carry the course. */
+  if (startLesson) { location.replace(i.href); return; }
 
   /* ---- course line ---- */
   if (course) $('course-k').hidden = false;

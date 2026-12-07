@@ -136,9 +136,12 @@
     /* 2026-11-07: Persian sale pages (/fa/c/<course>.html) for courses on sale */
     else if (href.indexOf('/fa/c/') === 0) { name = 'sale_page_open'; extra.course = (href.match(/\/fa\/c\/([^./?#]+)/) || [])[1] || ''; extra.location = loc; }
     else if (href.indexOf('mailto:') === 0) name = 'email_click';
-    /* App links use /get/. A plan link immediately opens the app; download links still show the device picker. */
+    /* Plan and explicit free-lesson links open the app; download links still show the device picker. */
     else if (href.indexOf('/get/') === 0) {
-      name = /[?&]plan=(plus|guided)(&|#|$)/.test(href) ? 'app_open' : 'get_open';
+      var getParams = new URLSearchParams(href.split('?')[1] || '');
+      var explicitLesson = getParams.get('start') === 'lesson' && /^[a-z][a-z0-9-]{1,30}$/.test(getParams.get('course') || '');
+      name = /^(plus|guided)$/.test(getParams.get('plan') || '') || explicitLesson ? 'app_open' : 'get_open';
+      if (explicitLesson) extra.course = getParams.get('course');
       extra.lang = /[?&]side=es(&|#|$)/.test(href) ? 'es' : 'en'; extra.location = loc;
     }
     else if (href.indexOf('farin-english.apk') !== -1) { name = 'apk_download'; extra.location = loc; }
