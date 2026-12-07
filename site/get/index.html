@@ -267,6 +267,8 @@ bdi{unicode-bidi:isolate}
   var es = side === 'es' || langIn === 'es';
   var course = sp.get('course') || '';
   if (!/^[a-z][a-z0-9-]{1,30}$/.test(course)) course = '';
+  var plan = sp.get('plan');
+  if (plan !== 'plus' && plan !== 'guided') plan = '';
   /* side=en, or a course link with no side=es (the site's English-course buttons): the English browser button is the one asked for */
   var enPick = side === 'en' || (!!course && !es);
   /* the language the apps get: only the one in the link (even es). A guessed language (referrer, phone, time zone) only sets this
@@ -317,6 +319,7 @@ bdi{unicode-bidi:isolate}
       if (appLang) p.set('lang', appLang);
       if (side) p.set('side', side);
       if (course) p.set('course', course);
+      if (plan) p.set('plan', plan);
       for (var n in ids) p.set(n, ids[n]);
     }
     return base + '?' + p.toString();
@@ -343,6 +346,9 @@ bdi{unicode-bidi:isolate}
   var setStay = utm ? withUtm(utm, stayTag) : (stayTag ? withUtm(siteTag, stayTag) : null);
   [a, apkPc].forEach(function(el){ el.setAttribute('href', build(el.getAttribute('href'), setStay, true)); });
   i.setAttribute('href', build(i.getAttribute('href'), setStay, false));
+
+  /* Paid package buttons already express a choice. Open that checkout on the app's own origin. */
+  if (plan) { location.replace(i.href); return; }
 
   /* ---- course line ---- */
   if (course) $('course-k').hidden = false;

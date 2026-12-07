@@ -552,14 +552,14 @@ function packagesBand(l) {
       ${ul(S2.pkP)}
       <p class="pk-courses">${S2.pkCourses[i]}</p>
       <p class="pk-courses">${ES2.plusEs[i]}</p>
-      <a class="btn btn-orange" data-loc="pk-plus" href="${APP}" ${ext}>${S2.pkBtnP[i]} <span aria-hidden="true">${arrow}</span></a>
+      <a class="btn btn-orange" data-loc="pk-plus" href="${APP}?plan=plus&amp;lang=${l}" ${ext}>${S2.pkBtnP[i]} <span aria-hidden="true">${arrow}</span></a>
     </article>
     <article class="pk-card pk-guided">
       <p class="pk-name" lang="en">Guided</p><p class="pk-blurb">${S2.pkGuidB[i]}</p>
       ${price('guided')}
       <p class="pk-in">${S2.pkInPlus[i]}</p>
       ${ul(S2.pkG)}
-      <a class="btn btn-ghost" data-loc="pk-guided" href="${APP}" ${ext}>${S2.pkBtnG[i]}</a>
+      <a class="btn btn-ghost" data-loc="pk-guided" href="${APP}?plan=guided&amp;lang=${l}" ${ext}>${S2.pkBtnG[i]}</a>
     </article>
   </div>
   <p class="pk-note">${S2.pkNote[i]}</p>
