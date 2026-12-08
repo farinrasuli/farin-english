@@ -6,9 +6,17 @@
   <link rel="self" type="application/atom+xml" href="https://thefeschool.com/blog/feed.xml"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/"/>
-  <updated>2026-12-05T00:00:00Z</updated>
+  <updated>2026-12-08T00:00:00Z</updated>
   <author><name>Farin</name><uri>https://thefeschool.com/</uri></author>
   <icon>https://thefeschool.com/icon-180.png</icon>
+  <entry>
+    <title>İngilizce Mail Örnekleri: 6 Kısa E-posta ve Türkçeleri</title>
+    <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/ingilizce-mail-ornekleri.html"/>
+    <id>https://thefeschool.com/blog/ingilizce-mail-ornekleri.html</id>
+    <published>2026-12-08T00:00:00Z</published>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>Toplantıyı erteleme, eksik ek isteme, teslim tarihini teyit etme ve daha fazlası için 6 kısa İngilizce mail örneği. Konu satırları, Türkçeleri ve pratik.</summary>
+  </entry>
   <entry>
     <title>Çağrı Merkezi İngilizcesi: Müşteri Temsilcisi Kalıpları, Diyalog ve İngilizce Test</title>
     <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/cagri-merkezi-ingilizcesi.html"/>
@@ -240,13 +248,5 @@
     <published>2026-11-11T00:00:00Z</published>
     <updated>2026-12-01T00:00:00Z</updated>
     <summary>İngilizce kaç ayda öğrenilir? Cambridge'in saat tahminleriyle A1'den C1'e gerçekçi süreler, haftada kaç saat gerektiği ve kendi süreni hesaplamanın yolu.</summary>
-  </entry>
-  <entry>
-    <title>İngilizce İş Başvurusu Maili: CV Gönderme, Takip ve Teşekkür İçin 6 Örnek</title>
-    <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/ingilizce-is-basvurusu-maili.html"/>
-    <id>https://thefeschool.com/blog/ingilizce-is-basvurusu-maili.html</id>
-    <published>2026-11-10T00:00:00Z</published>
-    <updated>2026-12-01T00:00:00Z</updated>
-    <summary>İngilizce iş başvurusu maili nasıl yazılır? Konu satırı, kalıplar ve 6 örnek: CV gönderme, ilansız başvuru, takip, mülakat sonrası teşekkür, teklif kabulü.</summary>
   </entry>
 </feed>

@@ -8,7 +8,7 @@ export const HUBS = {
     groups: [
       { id: 'is-ingilizcesi', pose: 'laptop', title: 'İş İngilizcesi',
         intro: 'Mail, toplantı, telefon, sunum ve fiyat teklifi: iş yerinde her gün kullandığın İngilizce, Türkçe açıklamalı hazır kalıplarla. Önemli bir maili ya da toplantıyı birlikte hazırlamak istersen <a href="/is-ingilizcesi.html">İş İngilizcesi</a> sayfasına bak.',
-        slugs: ['ingilizce-resmi-mail-kaliplari', 'ingilizce-hatirlatma-maili', 'ingilizce-toplanti-kaliplari', 'ingilizce-fiyat-teklifi', 'ingilizce-sunum-kaliplari', 'ingilizce-telefon-konusmasi-ornekleri', 'ingilizce-small-talk-ornekleri', 'plaza-dili-kelimeleri'] },
+        slugs: ['ingilizce-mail-ornekleri', 'ingilizce-resmi-mail-kaliplari', 'ingilizce-hatirlatma-maili', 'ingilizce-toplanti-kaliplari', 'ingilizce-fiyat-teklifi', 'ingilizce-sunum-kaliplari', 'ingilizce-telefon-konusmasi-ornekleri', 'ingilizce-small-talk-ornekleri', 'plaza-dili-kelimeleri'] },
       { id: 'meslek-ingilizcesi', pose: 'books', title: 'Meslek İngilizcesi',
         intro: 'Kendi alanının İngilizcesi: İK, muhasebe, lojistik, yazılım, mühendislik, otelcilik, çağrı merkezi, tekstil ve emlak için unvanlar, kısaltmalar, örnek cümleli terim tabloları ve hazır mail kalıpları. Kendi işinden örneklerle çalışmak istersen <a href="/is-ingilizcesi.html#ders">birebir iş İngilizcesi dersleri</a>.',
         slugs: ['insan-kaynaklari-ingilizcesi', 'ingilizce-departman-isimleri', 'muhasebe-ingilizcesi', 'lojistik-ingilizcesi', 'yazilim-ingilizcesi', 'muhendislik-ingilizcesi', 'otel-ingilizcesi', 'cagri-merkezi-ingilizcesi', 'tekstil-ingilizcesi', 'emlak-ingilizcesi'] },
@@ -53,6 +53,7 @@ export const HUBS = {
 };
 /* card text for a guide that has no card on the index yet: [title, one line] */
 export const CARD = {
+  'ingilizce-mail-ornekleri': ['İngilizce Mail Örnekleri', 'Toplantıyı erteleme, eksik ek isteme ve teslim tarihini teyit etme dahil 6 kısa e-posta.'],
   'cagri-merkezi-ingilizcesi': ['Çağrı Merkezi İngilizcesi', 'Bir çağrının 6 adımı, öfkeli müşteri kalıpları, AHT, FCR gibi kısaltmalar, İngilizce test ve mülakat.'],
   'tekstil-ingilizcesi': ['Tekstil İngilizcesi', "Lab dip'ten PP sample'a numune süreci, kumaş ve aksesuar terimleri, alıcıya mail kalıpları."],
   'emlak-ingilizcesi': ['Emlak İngilizcesi', "Tapu, iskân, aidat, site ve 3+1'i yabancıya anlatmak; ev gezdirme ve teklif kalıpları."],
