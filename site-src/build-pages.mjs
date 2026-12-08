@@ -1023,7 +1023,7 @@ function radioBand(l) {
   const intro = [
     'Ahtapotlar insanları tanıyabilir mi? Kitapsız bir kütüphane nasıl olur? Seviyene uygun İngilizce ve İspanyolca bölümlerle dünyayı keşfederken dinleme pratiği yap.',
     'Can an octopus recognize you? What can you borrow from a library with no books? Explore curious stories while practising your listening with level-labelled English and Spanish episodes.',
-    'اختاپوس‌ها آدم‌ها رو می‌شناسن؟ توی یه کتابخونه‌ی بدون کتاب چی می‌شه امانت گرفت؟ با قسمت‌های انگلیسی و اسپانیایی، موضوع‌های تازه رو کشف کن و در سطح خودت مهارت شنیداری‌ت رو تمرین کن.',
+    'از سطح مبتدی تا پیشرفته، پادکست انگلیسی یا اسپانیایی مناسب سطح خودت رو انتخاب کن. از شنیدن داستان‌ها و گفت‌وگوها لذت ببر و توی هر قسمت، واژه‌های تازه رو در جمله یاد بگیر.',
   ];
   const eyebrow = ['Dinleme pratiği', 'Listening practice', 'تمرین شنیداری'];
   const channel = ['YouTube kanalını aç', 'Visit the YouTube channel', 'کانال یوتیوب رو ببین'];
