@@ -1017,6 +1017,38 @@ function guidesBand(l) {
 `;
 }
 
+/* Homepage podcast introduction. FEschool Radio is distinct from the Mini Radio app game. */
+function radioBand(l) {
+  const i = LANGS[l].i;
+  const intro = [
+    'Ahtapotlar insanları tanıyabilir mi? Kitapsız bir kütüphane nasıl olur? Seviyene uygun İngilizce ve İspanyolca bölümlerle dünyayı keşfederken dinleme pratiği yap.',
+    'Can an octopus recognize you? What can you borrow from a library with no books? Explore curious stories while practising your listening with level-labelled English and Spanish episodes.',
+    'اختاپوس‌ها آدم‌ها رو می‌شناسن؟ توی یه کتابخونه‌ی بدون کتاب چی می‌شه امانت گرفت؟ با قسمت‌های انگلیسی و اسپانیایی، موضوع‌های تازه رو کشف کن و در سطح خودت مهارت شنیداری‌ت رو تمرین کن.',
+  ];
+  const eyebrow = ['Dinleme pratiği', 'Listening practice', 'تمرین شنیداری'];
+  const channel = ['YouTube kanalını aç', 'Visit the YouTube channel', 'کانال یوتیوب رو ببین'];
+  const english = ['İngilizce Radyo', 'English Radio', 'رادیوی انگلیسی'];
+  const spanish = ['İspanyolca Radyo', 'Spanish Radio', 'رادیوی اسپانیایی'];
+  const levels = ['Bölüm seviyeleri:', 'Episode levels:', 'سطح قسمت‌ها:'];
+  return `
+<section class="sec" id="feschool-radio" aria-labelledby="feschool-radio-title">
+  <div class="wrap">
+    <div class="sec-head c">
+      <p class="eyebrow">${eyebrow[i]}</p>
+      <h2 id="feschool-radio-title" dir="ltr">FEschool Radio</h2>
+      <p class="lead">${intro[i]}</p>
+      <p>${levels[i]} <bdi dir="ltr">A1–A2 · B1 · B2 · C1</bdi></p>
+    </div>
+    <div class="cta-row c">
+      <a class="btn btn-purple" href="https://www.youtube.com/playlist?list=PLQ5ibd_rXDDI" ${ext}>${english[i]}</a>
+      <a class="btn btn-ghost" href="https://www.youtube.com/playlist?list=PLAsZHeQDhjus" ${ext}>${spanish[i]}</a>
+      <a class="tlink" href="https://www.youtube.com/@feschoolradio" ${ext}>${channel[i]}</a>
+    </div>
+  </div>
+</section>
+`;
+}
+
 function home(l) {
   const i = LANGS[l].i;
   const goalCards = Object.entries(GOALS).map(([k, g]) =>
@@ -1073,7 +1105,7 @@ function home(l) {
   <div class="freebar">${ic('gift')}<span>${S.freebar[i]}</span><a class="tlink" href="${url(l, 'app')}">${S.seeApp[i]}</a></div>
 </div></section>
 
-${liveBand(l)}${gamesShow(l)}${communityBand(l)}
+${liveBand(l)}${gamesShow(l)}${radioBand(l)}${communityBand(l)}
 <div class="wrap" id="uygulama">
   <section class="appband">
     <div class="copy">
