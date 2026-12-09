@@ -128,7 +128,13 @@ b2:['Yolun kurulur','Your path is built','مسیرت ساخته می‌شود'],
 andA:['Android\'e indir','Download for Android','دانلود نسخه‌ی اندروید'],andB:['iPhone\'da tarayıcıdan açılır','opens in the browser on iPhone','در آیفون از مرورگر باز می‌شود'],
 pmH:['Premium kurslar Plus\'ta'+dot('.'),'The premium courses are in Plus'+dot('.'),'دوره‌های ویژه در Plus هستند'+dot('.')],
 /* 2026-12-03: DELE A2 (the Spanish side's first premium course) named next to IELTS */
-pmP:['İş İngilizcesi, IELTS, mülakat, yurt dışında yaşam için İngilizce (A1–A2) ve daha fazlası uygulamanın içinde; İspanyolca tarafında da DELE A2 ve İspanya\'da Yaşam (A1–A2) var. Her kursun Ders 1.1\'i ücretsiz; tam kurslar Plus üyeliğiyle açılır.','Business English, IELTS, job interviews, English for your new life abroad (A1–A2) and more, inside the app, and DELE A2 and Living in Spain (A1–A2) on the Spanish side. Lesson 1.1 of every course is free; the full courses open with a Plus membership.','انگلیسی تجاری، آیلتس، مصاحبه، انگلیسی برای زندگی در خارج از کشور (<bdi dir="ltr">A1–A2</bdi>) و دوره‌های دیگر داخل اپ هستند و در بخش اسپانیایی هم <bdi dir="ltr">DELE A2</bdi> و «زندگی در اسپانیا» (<bdi dir="ltr">A1–A2</bdi>) هست. درس ۱.۱ هر دوره رایگان است و دوره‌های کامل با عضویت Plus باز می‌شوند.'],
+pmP:['İngilizce tarafında İş İngilizcesi, IELTS, Mülakat ve Yurt Dışında Yaşam (A1–A2) kursları var. İspanyolca tarafında DELE A2 ve İspanya’da Yaşam (A1–A2) kurslarını bulabilirsin. Uygulamada ücretsiz örnek dersleri dene. Tam kurslar Plus üyeliğiyle açılır.','Explore Business English, IELTS, Job Interviews and New Life Abroad (A1–A2) on the English side, or DELE A2 and Living in Spain (A1–A2) on the Spanish side. Try the free sample lessons in the app. Plus unlocks the full courses.','در بخش انگلیسی، دوره‌های انگلیسی تجاری، آیلتس، مصاحبه و زندگی در خارج از کشور (<bdi dir="ltr">A1–A2</bdi>) را پیدا می‌کنی. بخش اسپانیایی هم دوره‌های <bdi dir="ltr">DELE A2</bdi> و زندگی در اسپانیا (<bdi dir="ltr">A1–A2</bdi>) را دارد. درس‌های نمونه را در اپ رایگان امتحان کن. دوره‌های کامل با عضویت Plus باز می‌شوند.'],
+firstAppH:['İlk derse nasıl başlarsın?','How do I start my first lesson?','درس اول را چطور شروع کنی؟'],
+firstAppP:[
+  'İngilizce veya İspanyolcayı aç, hedefini seç ve seviye adımını tamamla. Yol haritandaki ilk derse gir, örneği dinle ve alıştırmayı yap. Bir sonraki girişinde aynı hesabı kullanarak kaldığın yerden devam et. Uygulama seçiyorsan <a href="/blog/ingilizce-ogrenmek-icin-hangi-uygulama.html">hangi uygulamanın sana uyduğunu anlamak için altı soruya</a> bak.',
+  'Open the English or Spanish app, choose your goal and complete the level step. Open the first lesson on your roadmap, listen to the example and try the exercise. Sign in with the same account next time to pick up where you left off. You can start in your browser.',
+  'اپ انگلیسی یا اسپانیایی را باز کن، هدفت را انتخاب کن و مرحلهٔ تعیین سطح را انجام بده. درس اول را در مسیرت باز کن، به نمونه گوش بده و تمرینش را انجام بده. دفعهٔ بعد با همان حساب برگرد و از همان‌جا ادامه بده. اگر هنوز داری مقایسه می‌کنی، <a href="/fa/blog/entekhab-app-amozesh-zaban-englisi.html">راهنمای انتخاب اپ انگلیسی برای فارسی‌زبان‌ها</a> را ببین.'
+],
 pmBtn:['Üyelikleri gör','See the plans','عضویت‌ها را ببین'],
 gamesEb:['Oyunlar','Games','بازی‌ها'],
 gamesH:['Yol haritanın yarısı oyun'+dot('.'),'Half your roadmap is games'+dot('.'),'نیمی از نقشه‌ی راهت بازی است'+dot('.')],  /* 2026-11-12: app rot:5 'Learn, then play' puts a game between every two lessons, at least half of every roadmap page (was 'A game at every stop') */
@@ -1194,6 +1200,10 @@ function appPage(l) {
   </div>
   ${twoSides(l, 'app-page')}
 </div>
+
+<section class="sec" id="first-lesson"><div class="wrap">
+  <div class="sec-head c"><h2>${S.firstAppH[i]}</h2><p class="lead">${S.firstAppP[i]}</p></div>
+</div></section>
 
 <section class="sec" id="sana-gore"><div class="wrap">
   <div class="sec-head c"><p class="eyebrow">${S.cmpEb[i]}</p><h2>${S.cmpH[i]}</h2><p class="lead">${S.cmpL[i]}</p></div>

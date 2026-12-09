@@ -44,7 +44,7 @@ export const HUBS = {
         slugs: ['ielts-general-ya-academic', 'nomre-ielts-mohajerat', 'nomre-dehi-writing-task-2-ielts', 'nameh-nevisi-ielts-general', 'soalat-speaking-ielts'] },
       { id: 'yadgiri', pose: 'cheer', title: 'یادگیری',
         intro: 'سطحت را پیدا کن، ببین یادگیری چقدر طول می‌کشد و هر روز مکالمه تمرین کن. سطحت را در چند دقیقه با <a href="/fa/azmoon-taeen-sath-englisi.html">آزمون تعیین سطح زبان انگلیسی</a> رایگان ببین. نقشه‌ی راه رایگانت در <a href="/fa/app.html">اپلیکیشن آموزش زبان انگلیسی FE</a> ساخته می‌شود و نیمی از آن بازی است: <a href="/fa/bazi-amozesh-zaban-englisi.html">بازی آموزش زبان انگلیسی</a>؛ اسپانیایی هم در همین اپ است: <a href="/fa/amozesh-zaban-espaniyayi.html">آموزش زبان اسپانیایی</a>.',
-        slugs: ['taeen-sath-zaban-englisi', 'zaman-yadgiri-zaban-englisi', 'tamrin-mokaleme-englisi'] },
+        slugs: ['entekhab-app-amozesh-zaban-englisi', 'taeen-sath-zaban-englisi', 'zaman-yadgiri-zaban-englisi', 'tamrin-mokaleme-englisi'] },
       { id: 'espaniyayi', pose: 'walk', title: 'اسپانیایی',
         intro: 'قدم‌های اول اسپانیایی از صفر، با تلفظ فارسی: الفبا، اعداد و سلام و احوالپرسی. از کجا شروع کنی و برنامه‌ی هفتگی: <a href="/fa/amozesh-zaban-espaniyayi.html">آموزش زبان اسپانیایی</a>؛ همه‌اش با بخش اسپانیایی اپ رایگان FE.',
         slugs: ['alefba-espaniyayi', 'adad-espaniyayi', 'salam-ahvalporsi-espaniyayi'] },
@@ -53,6 +53,7 @@ export const HUBS = {
 };
 /* card text for a guide that has no card on the index yet: [title, one line] */
 export const CARD = {
+  'entekhab-app-amozesh-zaban-englisi': ['بهترین اپ آموزش زبان انگلیسی برای فارسی‌زبان‌ها', 'با یک آزمون هفت‌روزه توضیح فارسی، تعیین سطح، مکالمه و امکانات رایگان را روی گوشی خودت بسنج.'],
   'ingilizce-mail-ornekleri': ['İngilizce Mail Örnekleri', 'Toplantıyı erteleme, eksik ek isteme ve teslim tarihini teyit etme dahil 6 kısa e-posta.'],
   'cagri-merkezi-ingilizcesi': ['Çağrı Merkezi İngilizcesi', 'Bir çağrının 6 adımı, öfkeli müşteri kalıpları, AHT, FCR gibi kısaltmalar, İngilizce test ve mülakat.'],
   'tekstil-ingilizcesi': ['Tekstil İngilizcesi', "Lab dip'ten PP sample'a numune süreci, kumaş ve aksesuar terimleri, alıcıya mail kalıpları."],
