@@ -356,9 +356,17 @@ bdi{unicode-bidi:isolate}
   /* ---- one card: Android and iPhone always both shown and named (Farin: "why it doesnt say android, iphone any more?"),
      the visitor's own phone first and orange; on a computer the browser button reads "iPhone · Computer" and comes first ---- */
   var pc = !android && !ios;
+  // APK downloads cannot carry the Turkish interview course. Keep the
+  // download available, but lead with the browser for this exact route.
+  var interviewBrowserFirst = android && !es && appLang === 'tr' && course === 'interview';
+  if (interviewBrowserFirst) {
+    $('course-k').textContent = 'Ücretsiz derse ulaşmak için kursu tarayıcıda aç.';
+    i.querySelector('[data-t="iosB"]').textContent = 'Mülakat kursunu aç';
+    i.querySelector('[data-t="iosS"]').textContent = 'Tarayıcıda · indirme gerekmez';
+  }
   if (pc) { i.querySelector('[data-t="iosB"]').innerHTML = T.pcB; i.querySelector('[data-t="iosS"]').innerHTML = T.pcS; }
-  if (!android) a.parentNode.insertBefore(i, a);
-  if (android) a.classList.add('go'); else if (ios || es || enPick) i.classList.add('go');
+  if (!android || interviewBrowserFirst) a.parentNode.insertBefore(i, a);
+  if (android && !interviewBrowserFirst) a.classList.add('go'); else if (interviewBrowserFirst || ios || es || enPick) i.classList.add('go');
   if (es && android) { var bs = $('both-s'); bs.innerHTML = T.bothS_es; bs.classList.add('es'); }
   $('tip-ios').hidden = !ios;
 
@@ -370,6 +378,7 @@ bdi{unicode-bidi:isolate}
       /* "Open in Chrome" (an intent:// link) sits under the APK button. The browser buttons stay plain https links that also work inside
          the in-app browser: if Instagram ever refuses intent:// links, only this extra link fails, never the main buttons (Farin's P8e test). */
       $('chrome').setAttribute('href', chromeIntent(out)); $('chrome-k').hidden = false;
+      if (interviewBrowserFirst) $('chrome').textContent = 'Bu sayfayı Chrome’da aç';
     } else if (ios) {
       $('inapp').hidden = false; $('step2').hidden = false;
       $('copy').addEventListener('click', function(){
