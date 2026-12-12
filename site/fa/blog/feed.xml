@@ -6,9 +6,17 @@
   <link rel="self" type="application/atom+xml" href="https://thefeschool.com/fa/blog/feed.xml"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://thefeschool.com/fa/blog/"/>
-  <updated>2026-12-09T00:00:00Z</updated>
+  <updated>2026-12-12T00:00:00Z</updated>
   <author><name>Farin</name><uri>https://thefeschool.com/</uri></author>
   <icon>https://thefeschool.com/icon-180.png</icon>
+  <entry>
+    <title>جلسه کاری به انگلیسی: واژه‌ها و جمله‌های آماده از شروع تا پایان جلسه</title>
+    <link rel="alternate" type="text/html" href="https://thefeschool.com/fa/blog/jalase-kari-englisi.html"/>
+    <id>https://thefeschool.com/fa/blog/jalase-kari-englisi.html</id>
+    <published>2026-11-10T00:00:00Z</published>
+    <updated>2026-12-12T00:00:00Z</updated>
+    <summary>جلسه‌ی کاری به انگلیسی meeting است و جلسه‌ی کلاس session. جلسه‌ی اول، قبل و بعد، «جلسه‌ی بعد می‌بینمتون»، تکلیف جلسه‌ی بعد و جمله‌های جلسه‌ی کاری.</summary>
+  </entry>
   <entry>
     <title>بهترین اپ آموزش زبان انگلیسی برای فارسی‌زبان‌ها</title>
     <link rel="alternate" type="text/html" href="https://thefeschool.com/fa/blog/entekhab-app-amozesh-zaban-englisi.html"/>
@@ -144,14 +152,6 @@
     <published>2026-11-11T00:00:00Z</published>
     <updated>2026-12-01T00:00:00Z</updated>
     <summary>یادگیری زبان انگلیسی چقدر طول می‌کشد؟ مدت زمان رسیدن از صفر به هر سطح با ساعت‌های Cambridge، روزی چند ساعت بخوانی و کلاس خصوصی یا عمومی.</summary>
-  </entry>
-  <entry>
-    <title>جلسه کاری به انگلیسی: واژه‌ها و جمله‌های آماده از شروع تا پایان جلسه</title>
-    <link rel="alternate" type="text/html" href="https://thefeschool.com/fa/blog/jalase-kari-englisi.html"/>
-    <id>https://thefeschool.com/fa/blog/jalase-kari-englisi.html</id>
-    <published>2026-11-10T00:00:00Z</published>
-    <updated>2026-12-01T00:00:00Z</updated>
-    <summary>جلسه‌ی کاری به انگلیسی meeting است و جلسه‌ی کلاس session. جلسه‌ی اول، قبل و بعد، «جلسه‌ی بعد می‌بینمتون»، تکلیف جلسه‌ی بعد و جمله‌های جلسه‌ی کاری.</summary>
   </entry>
   <entry>
     <title>ایمیل رسمی به انگلیسی: شروع، پایان و نمونه‌های آماده</title>
