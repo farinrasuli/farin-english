@@ -13,16 +13,53 @@ var KEY = 'fe_analytics_consent';           // 'granted' | 'denied'
 /* 2026-10-29: banner text follows <html lang> (tr default; en and fa pages exist since the redesign). */
 var LANG = (document.documentElement.lang || 'tr').slice(0,2);
 var T = {
-  tr: { aria:'Çerez tercihleri', title:'Çerezler ve gizlilik.', body:'Bu site, ziyaretçi istatistiklerini anlamak için Google Analytics çerezleri kullanır. Kabul etmezsen hiçbir analitik çerez kullanılmaz ve site aynı şekilde çalışır.', policy:'Gizlilik politikası', accept:'Kabul et', reject:'Reddet', link:'Çerez tercihleri' },
-  en: { aria:'Cookie preferences', title:'Cookies and privacy.', body:'This site uses Google Analytics cookies to understand visitor statistics. If you decline, no analytics cookies are used and the site works the same.', policy:'Privacy policy', accept:'Accept', reject:'Decline', link:'Cookie preferences' },
-  fa: { aria:'تنظیمات کوکی', title:'کوکی‌ها و حریم خصوصی.', body:'این سایت برای فهم آمار بازدیدکننده‌ها از کوکی‌های Google Analytics استفاده می‌کند. اگر قبول نکنی، هیچ کوکی تحلیلی استفاده نمی‌شود و سایت همان‌طور کار می‌کند.', policy:'سیاست حریم خصوصی', accept:'قبول', reject:'رد', link:'تنظیمات کوکی' }
+  tr: { aria:'Çerez tercihleri', title:'Çerezler ve gizlilik.', body:'Bu site, ziyaretçi istatistiklerini anlamak için Google Analytics çerezleri kullanır. Kabul edersen, tarayıcıda kayıt olduğunda siteye genel olarak nereden geldiğin de hesabına kaydedilebilir. Reddedersen site aynı şekilde çalışır.', policy:'Gizlilik politikası', accept:'Kabul et', reject:'Reddet', link:'Çerez tercihleri' },
+  en: { aria:'Cookie preferences', title:'Cookies and privacy.', body:'This site uses Google Analytics cookies to understand visitor statistics. If you accept and sign up in the browser app, how you arrived at the site can also be saved with your app account. If you decline, the site works the same.', policy:'Privacy policy', accept:'Accept', reject:'Decline', link:'Cookie preferences' },
+  fa: { aria:'تنظیمات کوکی', title:'کوکی‌ها و حریم خصوصی.', body:'این سایت برای فهم آمار بازدیدکننده‌ها از کوکی‌های Google Analytics استفاده می‌کند. اگه قبول کنی و توی مرورگر ثبت‌نام کنی، ممکنه راه کلی‌ای که ازش به سایت رسیدی هم همراه حسابت ذخیره بشه. اگه رد کنی، سایت همون‌طور کار می‌کنه.', policy:'سیاست حریم خصوصی', accept:'قبول', reject:'رد', link:'تنظیمات کوکی' }
 }[LANG] || null;
-if (!T) T = { aria:'Çerez tercihleri', title:'Çerezler ve gizlilik.', body:'Bu site, ziyaretçi istatistiklerini anlamak için Google Analytics çerezleri kullanır. Kabul etmezsen hiçbir analitik çerez kullanılmaz ve site aynı şekilde çalışır.', policy:'Gizlilik politikası', accept:'Kabul et', reject:'Reddet', link:'Çerez tercihleri' };
+if (!T) T = { aria:'Çerez tercihleri', title:'Çerezler ve gizlilik.', body:'Bu site, ziyaretçi istatistiklerini anlamak için Google Analytics çerezleri kullanır. Kabul edersen, tarayıcıda kayıt olduğunda siteye genel olarak nereden geldiğin de hesabına kaydedilebilir. Reddedersen site aynı şekilde çalışır.', policy:'Gizlilik politikası', accept:'Kabul et', reject:'Reddet', link:'Çerez tercihleri' };
 /* 2026-11-14: each language links its own policy: FA /fa/privacy.html (Trello eDtXMaZG), EN /privacy-policy.html (I0MaSI5K), TR (and fallback) the Turkish one. */
 var POLICY_URL = LANG === 'fa' ? '/fa/privacy.html' : LANG === 'en' ? '/privacy-policy.html' : '/gizlilik-politikasi.html';
 
 function read(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
 function write(v){ try { localStorage.setItem(KEY, v); } catch(e){} }
+
+// Keep only a coarse entry channel for this visit. Page/button tags still use the existing UTMs.
+var ENTRY_KEY = 'fe_website_entry';
+var ENTRY = /^(google-organic|other-organic|paid|instagram|other-social|other-referral)$/;
+var entryQuery = new URLSearchParams(location.search);
+function entryFromVisit(){
+  var source = (entryQuery.get('utm_source') || '').toLowerCase().trim();
+  var medium = (entryQuery.get('utm_medium') || '').toLowerCase().trim();
+  var ref = '';
+  try { ref = new URL(document.referrer).hostname; } catch(e){}
+  if (['gclid','gbraid','wbraid','msclkid','dclid'].some(function(k){ return entryQuery.has(k); })
+      || /^(cpc|ppc|cpm|display|retargeting|paid(?:[-_ ]?\w+)?)$/.test(medium)) return 'paid';
+  if (source && source !== 'thefeschool') {
+    if (/^(ig|instagram)$/.test(source)) return 'instagram';
+    if (medium === 'organic') return source === 'google' ? 'google-organic' : 'other-organic';
+    if (/^(social|social-media)$/.test(medium)) return 'other-social';
+    return 'other-referral';
+  }
+  if (/(^|\.)google\.(?:com|[a-z]{2}|(?:com|co)\.[a-z]{2})$/.test(ref)) return 'google-organic';
+  if (/(^|\.)(bing\.com|duckduckgo\.com|yandex\.(?:com|ru|tr)|search\.yahoo\.com|ecosia\.org|search\.brave\.com)$/.test(ref)) return 'other-organic';
+  if (/(^|\.)instagram\.com$/.test(ref)) return 'instagram';
+  if (/(^|\.)(facebook\.com|linkedin\.com|tiktok\.com|t\.me|youtube\.com|youtu\.be)$/.test(ref)) return 'other-social';
+  return ref && !/(^|\.)thefeschool\.com$/.test(ref) && ref !== location.hostname ? 'other-referral' : '';
+}
+window.FE_websiteEntry = function(){
+  if (read() !== 'granted') return '';
+  // The download page can carry the channel when the visitor opens it in Safari or Chrome.
+  var carried = location.pathname === '/get/' ? entryQuery.get('fe_entry') : '';
+  var entry = ENTRY.test(carried || '') ? carried : entryFromVisit();
+  try {
+    var remembered = sessionStorage.getItem(ENTRY_KEY);
+    if (ENTRY.test(remembered || '')) return remembered;
+    if (entry) sessionStorage.setItem(ENTRY_KEY, entry);
+  } catch(e){}
+  return entry;
+};
+window.FE_websiteEntry();
 
 function loadGA(){
   if (window.__feGA) return;
@@ -39,6 +76,7 @@ function loadGA(){
 }
 
 function clearGACookies(){
+  try { sessionStorage.removeItem(ENTRY_KEY); } catch(e){}
   window['ga-disable-' + GA_ID] = true;
   var host = location.hostname.split('.');
   var domains = [location.hostname];
@@ -98,8 +136,8 @@ function showBanner(){
       '<button type="button" class="fe-accept">' + T.accept + '</button>' +
       '<button type="button" class="fe-reject">' + T.reject + '</button>' +
     '</div>';
-  el.querySelector('.fe-accept').addEventListener('click', function(){ write('granted'); closeBanner(); loadGA(); });
-  el.querySelector('.fe-reject').addEventListener('click', function(){ write('denied'); closeBanner(); clearGACookies(); });
+  el.querySelector('.fe-accept').addEventListener('click', function(){ write('granted'); closeBanner(); loadGA(); window.dispatchEvent(new Event('fe-consent-change')); });
+  el.querySelector('.fe-reject').addEventListener('click', function(){ write('denied'); closeBanner(); clearGACookies(); window.dispatchEvent(new Event('fe-consent-change')); });
   document.body.appendChild(el);
 }
 

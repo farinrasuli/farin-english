@@ -139,13 +139,14 @@ for (const rel of files) {
     const msg = (goal === 'is'
       ? 'Merhaba Farin! İş İngilizcesi için birebir derslerle ilgileniyorum. Ücretsiz seviye görüşmesi ayarlamak istiyorum.'
       : 'Merhaba Farin! İngilizce konuşmam için birebir derslerle ilgileniyorum. Ücretsiz seviye görüşmesi ayarlamak istiyorum.') + ` [${tag} · inline]`;
+    const label = tag === 'blog-insan-kaynaklari-ingilizcesi' ? 'WhatsApp’ta ücretsiz görüşme iste' : 'Ücretsiz seviye görüşmesi ayarla';
     const card = src[0]
       .replace(/^<article class="path live">/, '<div class="path live">').replace(/<\/article>$/, '</div>')
       .replace(/<h3>[\s\S]*?<\/h3>/, '')
       .replace(/<p class="for">[\s\S]*?<\/p>/, () => `<p class="for">${forLine.trim()}</p>`)
       .replace(/\s*<ul class="outs">[\s\S]*?<\/ul>/, '')
       .replace('<div class="off3">', '<div class="off3 sm">')
-      .replace(/<div class="ctas">[\s\S]*?<\/div>/, () => `<div class="ctas"><a class="btn btn-purple" data-lead="private" href="https://wa.me/905467615951?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Ücretsiz seviye görüşmesi ayarla <span aria-hidden="true">→</span></a></div>`);
+      .replace(/<div class="ctas">[\s\S]*?<\/div>/, () => `<div class="ctas"><a class="btn btn-purple" data-lead="private" href="https://wa.me/905467615951?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${label} <span aria-hidden="true">→</span></a></div>`);
     return `<!-- 1to1 goal="${goal}" -->\n      <aside class="offer inline-1to1" data-loc="inline" aria-label="Farin'le birebir ders" style="padding-block:6px 26px">${card}</aside>\n      <!-- /1to1 -->`;
   });
 

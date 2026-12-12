@@ -19,7 +19,7 @@
   var KEY = 'fe_utm';
   try {
     var sp = new URLSearchParams(location.search);
-    if (sp.get('utm_source')) sessionStorage.setItem(KEY, JSON.stringify({
+    if (sp.get('utm_source') && sp.get('utm_source') !== 'thefeschool') sessionStorage.setItem(KEY, JSON.stringify({
       source: sp.get('utm_source') || '', medium: sp.get('utm_medium') || '', campaign: sp.get('utm_campaign') || '', content: sp.get('utm_content') || ''
     }));
     window.FE_UTM = JSON.parse(sessionStorage.getItem(KEY) || 'null');
@@ -69,14 +69,19 @@
     var u = window.FE_UTM;
     if (u && u.source){ t.utm_source = u.source; t.utm_medium = u.medium || t.utm_medium; t.utm_campaign = u.campaign || t.utm_campaign; t.utm_content = u.content || t.utm_content; }
     for (var k in t) sp.set(k, t[k]);
+    var entry = window.FE_websiteEntry ? window.FE_websiteEntry() : '';
+    sp.delete('fe_entry');
+    if (entry && !/\.apk$/i.test(path)) sp.set('fe_entry', entry);
     var n = path + '?' + sp.toString() + hash;
     if (n !== href) a.setAttribute('href', n);
   }
   function tagAll(){
     document.querySelectorAll('a[href*="wa.me/"]').forEach(fix);
-    if (window.FE_UTM) document.querySelectorAll('a[href]').forEach(appFix);
+    if (window.FE_UTM || (window.FE_websiteEntry && window.FE_websiteEntry())) document.querySelectorAll('a[href]').forEach(appFix);
+    else document.querySelectorAll('a[href*="fe_entry="]').forEach(appFix);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tagAll); else tagAll();
+  window.addEventListener('fe-consent-change', tagAll);
   /* links built later (wizard result, story game) are tagged at click time */
   document.addEventListener('click', function(e){
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
@@ -113,14 +118,14 @@
     /* 2026-10-22 (website YMn1axz5): every WhatsApp click is typed so GA4 can tell lead kinds apart.
        data-lead on the link wins: "course" = app-course request -> course_lead (course: data-course);
        "private" = private/trial lesson or package -> private_lesson_lead (package: ilk-adim/macera/kahraman/ozel; the 4-a-month "kesif" pack ended 2026-12-01);
-       "contact" = general question -> no lead event. Untagged links (blog CTAs, wizard result, story game
-       built in JS) count as private_lesson_lead when they carry a prefilled ?text=, plain contact when bare.
+       "contact" = general question -> no lead event. Preserve legacy prefilled lead links on the Turkish and English sites.
+       The Persian site doesn't offer private lessons, so its unlabelled WhatsApp links are contact clicks.
        whatsapp_click still fires for every WhatsApp click (lead_type param) so older reports keep working.
        2026-11-02: course requests moved to /waitlist/. A click there is waitlist_open; course_lead with via=waitlist
        fires from that page only after the entry is saved. Never send the name or phone number to analytics. */
     var isWa = href.indexOf('wa.me/') !== -1;
     var lead = a.getAttribute('data-lead');
-    if (isWa && !lead) lead = /[?&]text=/.test(href) ? 'private' : 'contact';
+    if (isWa && !lead) lead = document.documentElement.lang !== 'fa' && /[?&]text=/.test(href) ? 'private' : 'contact';
     if (isWa){
       var leadName = lead === 'course' ? 'course_lead' : (lead === 'private' ? 'private_lesson_lead' : null);
       if (leadName){

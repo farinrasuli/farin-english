@@ -40,7 +40,6 @@
 </script>
 <link rel="stylesheet" href="/fonts/tr.css">
 <link rel="stylesheet" href="/fonts/fa.css">
-<script src="/consent.js" defer></script>
 <style>
 /* FEschool brand (app design guide): warm paper, purple hero with orange dots, white rounded cards, one orange pill CTA, Fredoka + Nunito, Vazirmatn for Persian. Calm: no motion. */
 :root{
@@ -180,6 +179,7 @@ bdi{unicode-bidi:isolate}
 
   <p class="foot footer-bottom"><span data-t="foot">Made by</span> <a href="/" id="home2">FE School</a></p>
 </main>
+<script src="/consent.js?v=20261212"></script>
 <script>
 /* GA4 click tracking (website DBUCrZ9g, 2026-11-11). Same rules as the click block in /site.js,
    cut down to the links on this page (site.js itself is not loaded: its page effects would change
@@ -311,6 +311,11 @@ bdi{unicode-bidi:isolate}
     if (tag) o.utm_content = mark(o.utm_content, tag);
     return o;
   }
+  function setEntry(p){
+    var entry = window.FE_websiteEntry ? window.FE_websiteEntry() : '';
+    p.delete('fe_entry');
+    if (entry) p.set('fe_entry', entry);
+  }
   /* rebuild an app link: utm_* replaced as a set, then lang / side / course / click ids (not on the APK: it can't read them) */
   function build(href, set, apk){
     var q = href.indexOf('?'), base = q >= 0 ? href.slice(0, q) : href, p = new URLSearchParams(q >= 0 ? href.slice(q + 1) : '');
@@ -321,6 +326,7 @@ bdi{unicode-bidi:isolate}
       if (course) p.set('course', course);
       if (plan) p.set('plan', plan);
       for (var n in ids) p.set(n, ids[n]);
+      setEntry(p);
     }
     return base + '?' + p.toString();
   }
@@ -330,6 +336,7 @@ bdi{unicode-bidi:isolate}
     Array.from(p.keys()).forEach(function(k){ if (/^utm_/i.test(k)) p.delete(k); });
     for (var k in set) p.set(k, set[k]);
     if (appLang && !p.get('lang')) p.set('lang', appLang);
+    setEntry(p);
     return location.origin + location.pathname + '?' + p.toString();
   }
   function chromeIntent(url){
@@ -357,19 +364,34 @@ bdi{unicode-bidi:isolate}
      the visitor's own phone first and orange; on a computer the browser button reads "iPhone · Computer" and comes first ---- */
   var pc = !android && !ios;
   if (pc) { i.querySelector('[data-t="iosB"]').innerHTML = T.pcB; i.querySelector('[data-t="iosS"]').innerHTML = T.pcS; }
+  if (android) {
+    i.querySelector('[data-t="iosB"]').textContent = {tr:'Tarayıcıda başla', en:'Start in browser', fa:'شروع در مرورگر'}[L];
+    i.querySelector('[data-t="iosS"]').textContent = {tr:'İndirmeden ücretsiz aç', en:'Open free without downloading', fa:'رایگان و بدون دانلود باز کن'}[L];
+  }
   if (!android) a.parentNode.insertBefore(i, a);
   if (android) a.classList.add('go'); else if (ios || es || enPick) i.classList.add('go');
   if (es && android) { var bs = $('both-s'); bs.innerHTML = T.bothS_es; bs.classList.add('es'); }
   $('tip-ios').hidden = !ios;
 
+  var appLink = new URL(i.href);
+  var out = '';
+  function updateEntry(){
+    setEntry(appLink.searchParams);
+    i.href = appLink.href;
+    if (!inapp) return;
+    out = selfUrl(withUtm(utm || siteTag, 'inapp'));
+    try { history.replaceState(null, '', out); } catch (e) {}
+    if (android) $('chrome').setAttribute('href', chromeIntent(out));
+  }
+  updateEntry();
+  window.addEventListener('fe-consent-change', updateEntry);
+
   /* ---- in-app browsers ---- */
   if (inapp) {
-    var out = selfUrl(withUtm(utm || siteTag, 'inapp'));
-    try { history.replaceState(null, '', out); } catch (e) {}       /* "Open in external browser" opens this address, tags included */
     if (android) {
       /* "Open in Chrome" (an intent:// link) sits under the APK button. The browser buttons stay plain https links that also work inside
          the in-app browser: if Instagram ever refuses intent:// links, only this extra link fails, never the main buttons (Farin's P8e test). */
-      $('chrome').setAttribute('href', chromeIntent(out)); $('chrome-k').hidden = false;
+      $('chrome-k').hidden = false;
     } else if (ios) {
       $('inapp').hidden = false; $('step2').hidden = false;
       $('copy').addEventListener('click', function(){
