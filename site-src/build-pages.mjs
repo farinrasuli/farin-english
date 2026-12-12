@@ -381,7 +381,7 @@ function gamesShow(l, full) {
     : `<p class="qchips"><b>${S2.quickL[i]}</b>${QUICK.map(([n]) => `<span>${esc(n[i])}</span>`).join('')}</p>`;
   return `
 <section class="gshow" id="oyunlar"><div class="wrap"><div class="gshow-in">
-  <div class="sec-head c"><p class="eyebrow">${S.gamesEb[i]}</p><h2>${S.gamesH[i]}</h2><p class="lead">${S2.gsL[i]}</p></div>
+  <div class="sec-head c"><p class="eyebrow">${S.gamesEb[i]}</p><h2>${S.gamesH[i]}</h2><p class="lead">${S2.gsL[i]}</p>${full && l === 'tr' ? '<p class="lead">Dinleme, kelime veya konuşma çalışmak için <a class="tlink tlink-w" href="/blog/oyunla-ingilizce-ogrenmek.html#hangi-oyun-neyi-gelistirir">hedefine uygun İngilizce oyununu seç</a>.</p>' : ''}</div>
   <article class="rs">
     <div class="rs-art"><img src="/assets/game/rs-whitby.webp" alt="${esc(['Kırmızı Bavul, 1. albüm The Camera: Whitby limanında kırmızı bavullu kahraman', 'The Red Suitcase, album 1 The Camera: the hero with the red suitcase on the Whitby harbour', 'چمدان قرمز، آلبوم اول The Camera: قهرمان با چمدان قرمز در بندر ویتبی'][i])}" width="560" height="700" loading="lazy" decoding="async"></div>
     <div class="rs-txt">
@@ -401,7 +401,7 @@ function gamesShow(l, full) {
     <div><b>${S2.faceH[i]}</b><p>${S2.faceP[i]}</p></div>
   </div>
   ${quick}
-  <div class="cta-row"><a class="btn btn-orange" data-loc="${full ? 'app-games' : 'home-games'}" href="${APP}" ${ext}>${S.hgBtn[i]}</a>${full ? (l === 'tr' ? `<a class="tlink tlink-w" href="/blog/oyunla-ingilizce-ogrenmek.html">Oyunla İngilizce öğrenmek: hangi oyun neyi geliştirir?</a>` : (l === 'fa' ? `<a class="tlink tlink-w" href="/fa/bazi-amozesh-zaban-englisi.html">هر بازی چه چیزی تمرین می‌دهد؟ <span aria-hidden="true">←</span></a>` /* 2026-12-05 (WP-FA1): the FA games page */ : '')) : `<a class="tlink tlink-w" href="${url(l, 'app')}#oyunlar">${S.hgAll[i]}</a>`}</div>
+  <div class="cta-row"><a class="btn btn-orange" data-loc="${full ? 'app-games' : 'home-games'}" href="${APP}" ${ext}>${S.hgBtn[i]}</a>${full ? (l === 'fa' ? `<a class="tlink tlink-w" href="/fa/bazi-amozesh-zaban-englisi.html">هر بازی چه چیزی تمرین می‌دهد؟ <span aria-hidden="true">←</span></a>` : '') : `<a class="tlink tlink-w" href="${url(l, 'app')}#oyunlar">${S.hgAll[i]}</a>`}</div>
 </div></div></section>
 `;
 }
