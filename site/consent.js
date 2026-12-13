@@ -31,8 +31,8 @@ var entryQuery = new URLSearchParams(location.search);
 function entryFromVisit(){
   var source = (entryQuery.get('utm_source') || '').toLowerCase().trim();
   var medium = (entryQuery.get('utm_medium') || '').toLowerCase().trim();
-  var ref = '';
-  try { ref = new URL(document.referrer).hostname; } catch(e){}
+  var ref = '', refPath = '';
+  try { var parsedRef = new URL(document.referrer); ref = parsedRef.hostname; refPath = parsedRef.pathname; } catch(e){}
   if (['gclid','gbraid','wbraid','msclkid','dclid'].some(function(k){ return entryQuery.has(k); })
       || /^(cpc|ppc|cpm|display|retargeting|paid(?:[-_ ]?\w+)?)$/.test(medium)) return 'paid';
   if (source && source !== 'thefeschool') {
@@ -41,7 +41,10 @@ function entryFromVisit(){
     if (/^(social|social-media)$/.test(medium)) return 'other-social';
     return 'other-referral';
   }
-  if (/(^|\.)google\.(?:com|[a-z]{2}|(?:com|co)\.[a-z]{2})$/.test(ref)) return 'google-organic';
+  // Search-shaped Google refs only. A reduced referrer may only contain the origin;
+  // even a matching origin is not independently verified as a Web Search click.
+  if (/^(?:www\.)?google\.(?:com|[a-z]{2}|(?:com|co)\.[a-z]{2})$/.test(ref)
+      && /^(?:\/|\/(?:search|url|webhp)\/?)$/.test(refPath)) return 'google-organic';
   if (/(^|\.)(bing\.com|duckduckgo\.com|yandex\.(?:com|ru|tr)|search\.yahoo\.com|ecosia\.org|search\.brave\.com)$/.test(ref)) return 'other-organic';
   if (/(^|\.)instagram\.com$/.test(ref)) return 'instagram';
   if (/(^|\.)(facebook\.com|linkedin\.com|tiktok\.com|t\.me|youtube\.com|youtu\.be)$/.test(ref)) return 'other-social';

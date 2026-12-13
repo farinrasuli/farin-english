@@ -44,7 +44,7 @@ export const HUBS = {
         slugs: ['ielts-general-ya-academic', 'nomre-ielts-mohajerat', 'nomre-dehi-writing-task-2-ielts', 'nameh-nevisi-ielts-general', 'soalat-speaking-ielts'] },
       { id: 'yadgiri', pose: 'cheer', title: 'یادگیری',
         intro: 'سطحت را پیدا کن، ببین یادگیری چقدر طول می‌کشد و هر روز مکالمه تمرین کن. سطحت را در چند دقیقه با <a href="/fa/azmoon-taeen-sath-englisi.html">آزمون تعیین سطح زبان انگلیسی</a> رایگان ببین. نقشه‌ی راه رایگانت در <a href="/fa/app.html">اپلیکیشن آموزش زبان انگلیسی FE</a> ساخته می‌شود و نیمی از آن بازی است: <a href="/fa/bazi-amozesh-zaban-englisi.html">بازی آموزش زبان انگلیسی</a>؛ اسپانیایی هم در همین اپ است: <a href="/fa/amozesh-zaban-espaniyayi.html">آموزش زبان اسپانیایی</a>.',
-        slugs: ['entekhab-app-amozesh-zaban-englisi', 'taeen-sath-zaban-englisi', 'zaman-yadgiri-zaban-englisi', 'tamrin-mokaleme-englisi'] },
+        slugs: ['tamrin-listening-englisi-b1-saat-zangdar', 'entekhab-app-amozesh-zaban-englisi', 'taeen-sath-zaban-englisi', 'zaman-yadgiri-zaban-englisi', 'tamrin-mokaleme-englisi'] },
       { id: 'espaniyayi', pose: 'walk', title: 'اسپانیایی',
         intro: 'قدم‌های اول اسپانیایی از صفر، با تلفظ فارسی: الفبا، اعداد و سلام و احوالپرسی. از کجا شروع کنی و برنامه‌ی هفتگی: <a href="/fa/amozesh-zaban-espaniyayi.html">آموزش زبان اسپانیایی</a>؛ همه‌اش با بخش اسپانیایی اپ رایگان FE.',
         slugs: ['alefba-espaniyayi', 'adad-espaniyayi', 'salam-ahvalporsi-espaniyayi'] },
