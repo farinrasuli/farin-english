@@ -14,7 +14,7 @@ export const HUBS = {
         slugs: ['insan-kaynaklari-ingilizcesi', 'ingilizce-departman-isimleri', 'muhasebe-ingilizcesi', 'lojistik-ingilizcesi', 'yazilim-ingilizcesi', 'muhendislik-ingilizcesi', 'otel-ingilizcesi', 'cagri-merkezi-ingilizcesi', 'tekstil-ingilizcesi', 'emlak-ingilizcesi'] },
       { id: 'mulakat-ve-kariyer', pose: 'idea', title: 'Mülakat ve kariyer',
         intro: 'İlana başvurudan mülakatın son sorusuna kadar: CV, ön yazı, başvuru maili, kendini tanıtma ve en sık sorulan sorular. Adım adım hazırlanmak için <a href="/ingilizce-mulakat-hazirligi.html">İngilizce mülakat hazırlığı</a>.',
-        slugs: ['is-ingilizcesi-mulakat-sorulari', 'ingilizce-kendini-tanitma-mulakat', 'ingilizce-cv-nasil-yazilir', 'ingilizce-on-yazi-cover-letter', 'ingilizce-is-basvurusu-maili'] },
+        slugs: ['is-ingilizcesi-mulakat-sorulari', 'ingilizce-kendini-tanitma-mulakat', 'ingilizce-cv-nasil-yazilir', 'ingilizce-on-yazi-cover-letter', 'ingilizce-is-basvurusu-maili', 'ingilizce-referans-isteme-maili'] },
       { id: 'ielts', pose: 'books', title: 'IELTS',
         intro: 'Puan tablosu, Writing Task 2 puanlaması, General Training mektubu ve Speaking hazırlığı; kurallar IELTS\'in resmî sayfalarından. Kursun ayrıntıları <a href="/ielts-hazirlik.html">IELTS hazırlık</a> sayfasında; dört puanından overall band\'ini bulmak için <a href="/ielts-puan-hesaplama.html">IELTS puan hesaplama</a>.',
         slugs: ['ielts-kac-puan-yeterli', 'ielts-writing-task-2-puanlama', 'ielts-general-training-mektup', 'ielts-speaking-nasil-hazirlanilir'] },
@@ -47,12 +47,14 @@ export const HUBS = {
         slugs: ['tamrin-listening-englisi-b1-saat-zangdar', 'entekhab-app-amozesh-zaban-englisi', 'taeen-sath-zaban-englisi', 'zaman-yadgiri-zaban-englisi', 'tamrin-mokaleme-englisi'] },
       { id: 'espaniyayi', pose: 'walk', title: 'اسپانیایی',
         intro: 'قدم‌های اول اسپانیایی از صفر، با تلفظ فارسی: الفبا، اعداد و سلام و احوالپرسی. از کجا شروع کنی و برنامه‌ی هفتگی: <a href="/fa/amozesh-zaban-espaniyayi.html">آموزش زبان اسپانیایی</a>؛ همه‌اش با بخش اسپانیایی اپ رایگان FE.',
-        slugs: ['alefba-espaniyayi', 'adad-espaniyayi', 'salam-ahvalporsi-espaniyayi'] },
+        slugs: ['alefba-espaniyayi', 'adad-espaniyayi', 'salam-ahvalporsi-espaniyayi', 'tamrin-listening-espaniyayi-boye-khak-baran'] },
     ],
   },
 };
 /* card text for a guide that has no card on the index yet: [title, one line] */
 export const CARD = {
+  "tamrin-listening-espaniyayi-boye-khak-baran": ["تمرین شنیداری اسپانیایی A2–B1: بوی خاک بعد از باران", "با داستان بوی خاک خیس، شنیدن و گفتن یک خاطره رو تمرین کن."],
+  "ingilizce-referans-isteme-maili": ["İngilizce referans isteme maili: İki örnek", "Referans kişisi için izin ve yazılı referans mektubu: iki ayrı e-posta."],
   'entekhab-app-amozesh-zaban-englisi': ['بهترین اپ آموزش زبان انگلیسی برای فارسی‌زبان‌ها', 'با یک آزمون هفت‌روزه توضیح فارسی، تعیین سطح، مکالمه و امکانات رایگان را روی گوشی خودت بسنج.'],
   'ingilizce-mail-ornekleri': ['İngilizce Mail Örnekleri', 'Toplantıyı erteleme, eksik ek isteme ve teslim tarihini teyit etme dahil 6 kısa e-posta.'],
   'cagri-merkezi-ingilizcesi': ['Çağrı Merkezi İngilizcesi', 'Bir çağrının 6 adımı, öfkeli müşteri kalıpları, AHT, FCR gibi kısaltmalar, İngilizce test ve mülakat.'],

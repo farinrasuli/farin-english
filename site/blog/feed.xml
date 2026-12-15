@@ -6,9 +6,17 @@
   <link rel="self" type="application/atom+xml" href="https://thefeschool.com/blog/feed.xml"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/"/>
-  <updated>2026-12-12T00:00:00Z</updated>
+  <updated>2026-12-15T00:00:00Z</updated>
   <author><name>Farin</name><uri>https://thefeschool.com/</uri></author>
   <icon>https://thefeschool.com/icon-180.png</icon>
+  <entry>
+    <title>İngilizce referans isteme maili: İki örnek</title>
+    <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/ingilizce-referans-isteme-maili.html"/>
+    <id>https://thefeschool.com/blog/ingilizce-referans-isteme-maili.html</id>
+    <published>2026-12-15T00:00:00Z</published>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>Eski yöneticinden İngilizce referans iste: iletişim bilgilerini paylaşma izni ve yazılı referans mektubu için iki ayrı örnek.</summary>
+  </entry>
   <entry>
     <title>Çağrı Merkezi İngilizcesi: Müşteri Temsilcisi Kalıpları, Diyalog ve İngilizce Test</title>
     <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/cagri-merkezi-ingilizcesi.html"/>
