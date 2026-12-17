@@ -1,0 +1,1221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- TITLE = the lesson topic only, 2-4 words (e.g. "Must, Have to, Should"). Never a student name. -->
+<title>Inversion for Emphasis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* ===== FARIN LESSON SHELL v2 — derived from the "Adım Adım Türkçe" design. Do NOT restyle per lesson. ===== */
+:root{
+  color-scheme:light dark;
+  --ground:#EEF3F2; --surface:#FFFFFF; --sunk:#E3EBEA; --ink:#13212A; --muted:#566A72; --line:#D2DEDD;
+  --cobalt:#1B4F8C; --teal:#0C8584; --tulip:#C23A2E; --gold:#B7862A;
+  --ok:#1D7A46; --okbg:#DDF1E4; --bad:#B3261E; --badbg:#FBE3E0;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --read:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --recap-a:#1B4F8C; --recap-b:#0C8584; --recap-ink:#FFFFFF;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0C1418; --surface:#142027; --sunk:#1A2A32; --ink:#E4EDEF; --muted:#93A8B0; --line:#26363E;
+    --cobalt:#79A8E6; --teal:#3FC3C0; --tulip:#EE7466; --gold:#E0B25A;
+    --ok:#6FD39A; --okbg:#133325; --bad:#FF8F85; --badbg:#3A1C1A;
+    --recap-a:#1F3B63; --recap-b:#0E4A49; --recap-ink:#E4EDEF;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0C1418; --surface:#142027; --sunk:#1A2A32; --ink:#E4EDEF; --muted:#93A8B0; --line:#26363E;
+  --cobalt:#79A8E6; --teal:#3FC3C0; --tulip:#EE7466; --gold:#E0B25A;
+  --ok:#6FD39A; --okbg:#133325; --bad:#FF8F85; --badbg:#3A1C1A;
+  --recap-a:#1F3B63; --recap-b:#0E4A49; --recap-ink:#E4EDEF;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.55;padding-bottom:env(safe-area-inset-bottom,0px)}
+img{max-width:100%}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+a{color:var(--cobalt)}
+.hide-tl .tl{display:none!important}
+.tl{color:var(--muted);font-size:.9em}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 20px;padding-top:calc(10px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px;margin-right:auto}
+.brand b{font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:-.01em}
+.brand b i{font-style:normal;color:var(--tulip)}
+.brand span{font-size:.8rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.prog{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.prog .bar{width:110px;height:6px;border-radius:3px;background:var(--sunk);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.tog{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600}
+.tog[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+
+.wrap{max-width:880px;margin:0 auto;padding:24px 20px 40px}
+
+/* lesson head */
+.lhead{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;align-items:end;padding-bottom:18px}
+.bignum{grid-row:span 2;font-family:var(--display);font-weight:800;font-size:4.6rem;line-height:.85;color:var(--tulip);font-variant-numeric:tabular-nums}
+.lhead .kick{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.lhead h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.05;margin:2px 0 0;text-wrap:balance;letter-spacing:-.015em}
+.lhead .sub{grid-column:2;color:var(--muted);margin:0}
+.gram-pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.8rem;background:var(--sunk);padding:3px 10px;border-radius:6px;color:var(--ink);margin-top:6px}
+
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto;scrollbar-width:none}
+.tab{border:0;background:none;padding:10px 14px;font-weight:600;color:var(--muted);border-bottom:2.5px solid transparent;margin-bottom:-1px;white-space:nowrap;text-align:left}
+.tab small{display:block;font-weight:400;font-size:.72rem}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--tulip)}
+.tab .ck{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-left:6px;vertical-align:middle}
+
+.panel{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.card h2{font-family:var(--display);font-size:1.25rem;margin:0 0 8px;font-weight:700}
+.card h4{margin:14px 0 6px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+p{margin:0 0 8px;max-width:68ch}
+.sx{font-family:var(--mono);font-weight:700;color:var(--tulip);font-size:.95em}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;color:var(--muted);font-weight:700}
+.ex{display:flex;flex-direction:column;gap:0;border-left:3px solid var(--teal);padding:6px 0 6px 14px;margin:8px 0}
+.ex .sent{font-family:var(--read);font-size:1.08rem}
+.tip{background:var(--sunk);border-radius:8px;padding:12px 14px;font-size:.94rem;margin-top:12px}
+.tip b.lbl{color:var(--cobalt)}
+.hint{font-size:.84rem;color:var(--muted);font-family:var(--body)}
+
+/* warm-up */
+.prompts{margin:6px 0 0;padding-left:20px}
+.prompts li{margin:6px 0;font-family:var(--read);font-size:1.05rem}
+
+/* vocab groups */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.vc{background:var(--sunk);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.vc strong{font-family:var(--display);font-size:1.02rem}
+.vc .m{font-size:.9rem;color:var(--muted)}
+.vc .e{font-family:var(--read);font-size:.92rem;font-style:italic}
+
+/* common mix-ups */
+.mixgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.mix{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.mix .w{background:var(--badbg);color:var(--bad);border-radius:6px;padding:4px 9px;text-decoration:line-through;font-family:var(--read)}
+.mix .r{background:var(--okbg);color:var(--ok);border-radius:6px;padding:4px 9px;font-weight:600;font-family:var(--read)}
+.mix .why{font-size:.86rem;color:var(--muted)}
+
+/* reading */
+.reading{font-family:var(--read);font-size:1.12rem;line-height:1.75}
+.reading p{max-width:62ch;margin-bottom:12px}
+.reading .tl{font-family:var(--body);font-size:.88rem;line-height:1.5;margin:-6px 0 14px;padding-left:12px;border-left:2px solid var(--line)}
+.gloss{display:flex;flex-wrap:wrap;gap:6px}
+.gloss span{background:var(--sunk);border-radius:6px;padding:3px 9px;font-size:.88rem}
+.gloss span em{font-style:normal;color:var(--muted)}
+
+/* questions */
+.q{padding:12px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q .qt{font-weight:600;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;text-align:left}
+.opt:hover{border-color:var(--teal)}
+.opt.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.fb{font-size:.88rem;margin-top:6px;min-height:1.2em}
+.fb.good{color:var(--ok)} .fb.no{color:var(--bad)}
+
+/* flashcards */
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.fc{perspective:900px;border:0;background:none;padding:0;min-height:130px;text-align:left}
+.fc .in{position:relative;width:100%;height:100%;min-height:130px;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);padding:16px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line)}
+.fc .f{background:var(--surface)}
+.fc .f strong{font-family:var(--display);font-size:1.15rem;line-height:1.2}
+.fc .b{background:var(--cobalt);color:var(--surface);transform:rotateY(180deg);border-color:var(--cobalt)}
+.fc .b strong{font-size:1rem}
+.fc .b span{font-size:.84rem;opacity:.9;font-family:var(--read)}
+.fc small{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--surface);border-radius:8px;padding:8px 14px;font-weight:600}
+.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.done{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+
+/* practice */
+.pi{padding:14px 0;border-top:1px solid var(--line)}
+.pi:first-of-type{border-top:0}
+.ptype{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.fill{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--read);font-size:1.08rem;margin:6px 0}
+.fill input{font-family:var(--mono);font-size:.95rem;border:0;border-bottom:2px solid var(--cobalt);background:var(--sunk);padding:4px 8px;width:170px;border-radius:4px 4px 0 0}
+.fill input.good{border-color:var(--ok);background:var(--okbg)}
+.fill input.no{border-color:var(--bad);background:var(--badbg)}
+.fill .btn{font-family:var(--body);font-size:.88rem;padding:5px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;padding:6px;border-radius:8px}
+.chips.ans{background:var(--sunk);border:1px dashed var(--line)}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:5px 10px;font-family:var(--read);font-size:1rem}
+.chip:hover{border-color:var(--cobalt)}
+.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.score .big{font-family:var(--display);font-weight:800;font-size:2rem;font-variant-numeric:tabular-nums}
+
+/* speak */
+.sq{padding:10px 0;border-top:1px solid var(--line)}
+.sq:first-of-type{border-top:0}
+.sq .main{font-family:var(--read);font-size:1.1rem}
+.sq .follow{font-size:.9rem;color:var(--muted);margin-top:2px}
+.act{border-left:3px solid var(--gold);padding:6px 0 6px 14px;margin:10px 0}
+.act strong{font-family:var(--display)}
+
+/* watch */
+.ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.lcard:hover{border-color:var(--tulip)}
+.lcard .k{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.lcard .k .yt{background:var(--tulip);color:#fff;border-radius:4px;padding:2px 7px;letter-spacing:.04em}
+.lcard strong{font-family:var(--display);font-size:1.08rem;line-height:1.2}
+.lcard p{font-size:.88rem;color:var(--muted);margin:0}
+.lcard .go{margin-top:auto;font-size:.82rem;font-weight:600;color:var(--cobalt)}
+.kind-series .k span:first-child{color:var(--gold)}
+
+/* guided path */
+.tab .n{font-family:var(--mono);font-size:.72rem;color:var(--tulip);margin-right:6px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.stat{font-family:var(--mono);font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted);background:var(--surface)}
+.partbar{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:.86rem;margin:-8px 0 18px}
+.partbar b{font-family:var(--display);color:var(--ink);font-size:1.05rem}
+
+/* play (sentence builder) */
+.play-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.play-grid label{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px}
+.play-grid select{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 11px}
+.play-out{font-family:var(--read);font-size:1.5rem;line-height:1.3;margin:14px 0 6px;padding:14px 16px;background:var(--sunk);border-radius:8px;border-left:3px solid var(--tulip)}
+.play-note{font-size:.9rem;color:var(--muted);min-height:1.3em}
+.play-note b{color:var(--ink)}
+
+/* recap */
+.card.recap{background:linear-gradient(135deg,var(--recap-a),var(--recap-b));color:var(--recap-ink);border:0}
+.recap h2{color:inherit}
+.recap .sx{color:inherit;background:rgba(255,255,255,.18);padding:0 4px;border-radius:4px}
+.recap .tl{color:inherit;opacity:.8}
+
+/* speaking-session mode (mode:"speaking") */
+.goals{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.goals li{display:flex;gap:10px;align-items:flex-start;font-family:var(--read);font-size:1.05rem}
+.goals li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:50%;border:2px solid var(--teal)}
+.dlg{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.line{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:8px 10px;border-radius:8px;background:var(--sunk)}
+.line.b{background:var(--surface);border:1px solid var(--line)}
+.line .who{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--cobalt);padding-top:5px;min-width:72px}
+.line.b .who{color:var(--tulip)}
+.line .say{font-family:var(--read);font-size:1.08rem;line-height:1.5}
+.ear{border:1px solid var(--line);background:var(--surface);border-radius:999px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;flex:none}
+.ear:hover{border-color:var(--teal)}
+.ear.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.drill{border-top:1px solid var(--line);padding:12px 0}
+.drill:first-of-type{border-top:0}
+.frame{font-family:var(--mono);font-size:.9rem;background:var(--sunk);border-radius:6px;padding:6px 10px;display:inline-block;margin:4px 0 8px}
+.cue{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:6px 0}
+.cue .c{font-family:var(--read);font-size:1.02rem}
+.cue .m{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-family:var(--read);color:var(--ok);background:var(--okbg);border-radius:6px;padding:5px 10px}
+.role{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.role h3{margin:0;padding:10px 14px;background:var(--sunk);font-family:var(--display);font-size:1.05rem}
+.role .sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.role .side{padding:12px 14px}
+.role .side+.side{border-left:1px dashed var(--line)}
+.role .side b{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.role .use{padding:0 14px 12px;display:flex;flex-wrap:wrap;gap:6px}
+.role .use span{font-size:.86rem;background:var(--okbg);color:var(--ok);border-radius:6px;padding:2px 8px}
+.cando{display:flex;flex-direction:column;gap:6px}
+.cando label{display:flex;gap:10px;align-items:flex-start;font-family:var(--read);font-size:1.03rem;cursor:pointer}
+.cando input{width:18px;height:18px;margin-top:4px;accent-color:var(--teal)}
+@media (max-width:560px){ .role .side+.side{border-left:0;border-top:1px dashed var(--line)} .line{grid-template-columns:1fr auto} .line .who{grid-column:1/-1;padding:0} }
+/* learn-by-heart questions & answers (Phrases tab; Toolkit tab in speaking mode) */
+.qa{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.qa-i{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--surface)}
+.qa-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start}
+.qa-row+.qa-row{margin-top:8px}
+.qa-tag{font-family:var(--mono);font-size:.72rem;font-weight:700;border-radius:6px;padding:3px 7px;margin-top:4px;min-width:34px;text-align:center}
+.qa-q .qa-tag{background:var(--sunk);color:var(--cobalt)}
+.qa-a .qa-tag{background:var(--okbg);color:var(--ok)}
+.qa-t{font-family:var(--read);font-size:1.08rem;line-height:1.5}
+.qa-q .qa-t{font-weight:600}
+.qa-q .tl{font-family:var(--body);font-weight:400;margin:2px 0 0}
+.qa-a .sx{font-family:inherit;font-size:1em;font-weight:600;color:var(--tulip);border-bottom:2px dotted currentColor}
+.qa-f{margin:8px 0 0 44px;font-family:var(--mono);font-size:.82rem;color:var(--muted);background:var(--sunk);border-radius:6px;padding:5px 10px;display:inline-block}
+.qa-cover{display:none;width:100%;margin-top:8px;border:1.5px dashed var(--line);background:var(--sunk);border-radius:8px;padding:10px 12px;color:var(--muted);font-weight:600;text-align:left}
+.qa-cover:hover{border-color:var(--teal);color:var(--ink)}
+.qa-card.testing .qa-i:not(.shown) .qa-a,.qa-card.testing .qa-i:not(.shown) .qa-f{display:none}
+.qa-card.testing .qa-i:not(.shown) .qa-cover{display:block}
+@media (max-width:560px){ .qa-f{margin-left:0} }
+
+.nav{justify-content:space-between;margin-top:26px}
+.credit{max-width:880px;margin:0 auto;padding:0 20px 36px;font-size:.78rem;color:var(--muted)}
+
+@media (max-width:860px){
+  .wrap{padding:16px 16px 32px}
+  .credit{padding:0 16px 32px}
+  .top{padding-left:16px;padding-right:16px}
+  .prog .bar{width:70px}
+  .bignum{font-size:3.2rem}
+  .card{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){ .fc .in,.prog .bar i{transition:none} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Farin <i>English</i></b><span id="meta"></span></div>
+  <div class="prog" id="prog"></div>
+  <button class="tog" id="trTog" aria-pressed="true">Türkçe: açık</button>
+</header>
+<main class="wrap" id="main"></main>
+<footer class="credit" id="credit"></footer>
+
+<script>
+/* =====================================================================
+   LESSON DATA — the ONLY part that changes per lesson. Replace this whole
+   object; leave the engine below untouched. See LESSON-ENGINE.md
+   ("Lesson design v2") for the field-by-field spec and content targets.
+   Markup: {curly braces} = highlight the target form inside any string.
+   Optional fields can be deleted (speak, watchTask, titleTr, gramTr…).
+   THE CONTENT BELOW IS A FULL-DENSITY SAMPLE (~40 min) — copy its shape and
+   item counts; replace all of it. Turkish is optional everywhere.
+   ===================================================================== */
+const LESSON = {
+  "num": 1,
+  "course": "Course 4 · B2.2 · Travel focus",
+  "level": "B2.2",
+  "minutes": 43,
+  "showTr": false,
+  "title": "Inversion for Emphasis",
+  "titleTr": "Vurgu için devrik yapı",
+  "gram": "Never have I … · Only then did I … · Not only did she …",
+  "gramTr": "Bir hikâyede şaşırtıcı bir anı vurgulamak",
+  "timing": {
+    "l": 12,
+    "r": 7,
+    "m": 4,
+    "p": 5,
+    "s": 8,
+    "q": 5,
+    "w": 2
+  },
+  "learn": [
+    {
+      "k": "warmup",
+      "h": "From last session · Answer from memory",
+      "items": [
+        "Where would you be now if you hadn’t chosen your current job?",
+        "What’s one decision from your past that still affects your life today?",
+        "Is there something about your personality that changed a past result?",
+        "Who made a big difference to your career?",
+        "What makes your job possible today?",
+        "What would you do if a colleague took credit for your work?",
+        "Suppose you had two job offers. How would you decide?",
+        "Your team is behind schedule. How would you suggest a change in a meeting?",
+        "If the company were to cut your budget by half, what would you do?",
+        "Imagine you were the CEO of your company for a day. What would you change?"
+      ]
+    },
+    {
+      "k": "text",
+      "h": "A suitcase full of lemons",
+      "p": [
+        "Deniz asks Merve how her trip to London went. “I opened my suitcase at the hotel,” she says. “There were twelve lemons inside.”",
+        "“Was it the wrong case?” “Yes. Both cases were black. They even had the same orange ribbon. {Only when I saw the lemons did I realise} I’d taken someone else’s bag.”",
+        "Try the last line two ways. “I only realised I had the wrong bag when I saw the lemons.” Then try Merve’s version. Which one makes Deniz wait for the discovery?",
+        "Today you’ll tell a short travel story. Use {one strong opening} to make the surprise stand out, then switch back to everyday English."
+      ]
+    },
+    {
+      "k": "text",
+      "h": "What moves?",
+      "p": [
+        "Start with “I {have} never {seen} so many lemons.” Move {never} to the front for emphasis. Now move the helping verb {have} in front of {I}. You get “{Never have I seen} so many lemons.” The order looks like a question, but you’re making a statement. Let your voice fall at the end.",
+        "No helping verb? Borrow {do}, {does} or {did}. “I realised it only then” becomes “{Only then did I realise} it.” The past tense is already in {did}, so use {realise} in its basic form.",
+        "With a longer opening, say the whole opening first. “{Only when I saw the lemons} | {did I realise} my mistake.” Keep {I saw} together. The change comes in the main clause, after the pause."
+      ]
+    },
+    {
+      "k": "table",
+      "h": "Choose the detail to emphasise",
+      "rows": [
+        [
+          "Meaning",
+          "Everyday English",
+          "With emphasis"
+        ],
+        [
+          "A first",
+          "I’ve never felt so relieved.",
+          "{Never have I felt} so relieved."
+        ],
+        [
+          "Something unusual",
+          "She rarely travels alone.",
+          "{Rarely does she travel} alone."
+        ],
+        [
+          "A turning point",
+          "I understood only then.",
+          "{Only then did I understand}."
+        ],
+        [
+          "A delay",
+          "I didn’t notice until I unpacked.",
+          "{Not until I unpacked did I notice}."
+        ],
+        [
+          "An extra surprise",
+          "She called and paid for a taxi too.",
+          "{Not only did she call}, but she also paid for a taxi."
+        ]
+      ]
+    },
+    {
+      "k": "text",
+      "h": "Keep the second half simple",
+      "p": [
+        "With {not only}, put the extra surprise after {but}. “{Not only did he find} my bag, {but he also brought} it to the hotel.” Only the first half changes order.",
+        "If {only} tells you who did something, keep the subject first. “{Only Merve} noticed the ribbon” means nobody else noticed. Compare “{Only then did Merve notice} the ribbon.” That tells you when.",
+        "An ordinary time phrase works normally too. Say “{After lunch we left}.” Add {only} to stress the delay and you get “{Only after lunch did we leave}.”"
+      ]
+    },
+    {
+      "k": "examples",
+      "h": "Say each line, then make it less dramatic",
+      "items": [
+        [
+          "{Never before had I seen} two bags so alike."
+        ],
+        [
+          "{Rarely do I check} a luggage tag twice."
+        ],
+        [
+          "{Only after I called the hotel did I learn} her name."
+        ],
+        [
+          "{Not until the phone rang did I relax}."
+        ],
+        [
+          "{Not only was the case black}, but it also had an orange ribbon."
+        ],
+        [
+          "{Only then could I see} why she was worried."
+        ]
+      ]
+    },
+    {
+      "k": "tip",
+      "t": "Türkçe köprüsü",
+      "en": "“Daha önce hiç böyle bir şey görmedim.” Turkish uses {hiç} with a negative verb. In English, {never} already carries the negative meaning. Say “{Never have I seen} anything like it.”",
+      "tr": "Türkçede “hiç” ile fiili olumsuz yaparız. İngilizcede “never” olumsuzluğu zaten verir. Cümleye “Never” ile başlarsan yardımcı fiili özneden önce getir. “Ancak o zaman anladım” demek için “Only then did I understand” diyebilirsin."
+    },
+    {
+      "k": "text",
+      "h": "Culture note · At the desk and over dinner",
+      "p": [
+        "At a British hotel desk, “I’m afraid I’ve picked up the wrong case” is a polite way to introduce a problem. Here {I’m afraid} softens the news. It doesn’t mean you’re scared. You may hear {luggage} or {baggage}. One item is {a bag} or {a suitcase}.",
+        "Over dinner, give your friends the punchline. “Never in my life have I been so surprised to see a lemon.” One dramatic line is enough. Try saying it with a perfectly serious face."
+      ]
+    }
+  ],
+  "mixups": [
+    [
+      "Never I have seen a bag like that.",
+      "Never have I seen a bag like that.",
+      "Move have in front of I after fronted never.",
+      "Never baştaysa have özneden önce gelir."
+    ],
+    [
+      "Never haven’t I felt so lost.",
+      "Never have I felt so lost.",
+      "Never already makes the statement negative.",
+      "Never zaten olumsuzluk bildirir."
+    ],
+    [
+      "Only then did she noticed the tag.",
+      "Only then did she notice the tag.",
+      "Did carries the past tense.",
+      "Did’den sonra fiilin yalın hâlini kullan."
+    ],
+    [
+      "Only when did I open it I realised my mistake.",
+      "Only when I opened it did I realise my mistake.",
+      "Finish the when clause first. Invert the main clause.",
+      "When ile başlayan bölümün sırası değişmez. Devrik yapı ana cümlede kurulur."
+    ],
+    [
+      "Not until we arrived we saw the damage.",
+      "Not until we arrived did we see the damage.",
+      "Add did before we in the main clause.",
+      "Ana cümlede we’den önce did getir."
+    ],
+    [
+      "Not only did she call, but also did she come back.",
+      "Not only did she call, but she also came back.",
+      "The clause after but has ordinary word order.",
+      "But’tan sonra normal söz dizimine dön."
+    ],
+    [
+      "Only did the driver notice the tag. (Meaning: nobody else noticed.)",
+      "Only the driver noticed the tag.",
+      "Only tells us who noticed. The driver is the subject, so keep ordinary word order.",
+      "Only özneyi vurguluyor. Normal söz dizimi yeterli."
+    ],
+    [
+      "Rarely does he checks his bag.",
+      "Rarely does he check his bag.",
+      "Does already shows third person singular.",
+      "Does’tan sonra fiile -s ekleme."
+    ]
+  ],
+  "play": {
+    "h": "Build the moment of discovery",
+    "intro": "Choose one part from each column. Say the sentence, then retell it with “I didn’t … until …”. Which version would you use at the hotel desk?",
+    "slots": [
+      {
+        "label": "Opening",
+        "options": [
+          "Only then",
+          "Only after dinner",
+          "Not until I opened the case",
+          "Only when I saw the tag"
+        ]
+      },
+      {
+        "label": "Main clause",
+        "options": [
+          "did I realise",
+          "did I discover",
+          "did I notice"
+        ]
+      },
+      {
+        "label": "Discovery",
+        "options": [
+          "the bag wasn’t mine.",
+          "my passport was missing.",
+          "the lock was broken.",
+          "there was a note inside."
+        ]
+      }
+    ],
+    "end": ""
+  },
+  "read": {
+    "title": "The twelfth lemon",
+    "note": "Read as Merve. What does the owner want back most? Then find the one sentence you would keep if you had just twenty seconds to tell this story.",
+    "en": [
+      "On my first trip to London after starting my new job, I took the train from the airport to Paddington. A woman helped me lift my black case onto the luggage rack. At the station I grabbed the handle with the orange ribbon and got off. I was halfway to my hotel when I realised I’d forgotten to thank her. By then, of course, she was gone.",
+      "At the hotel I opened the case to get my jacket. Inside were twelve lemons, each wrapped in a sheet of newspaper. {Only when I saw the lemons did I realise} I had the wrong bag. My first thought was about my meeting. My second was about the woman on the train. What if she had my case and couldn’t find me?",
+      "I found a phone number on the tag. “I’m afraid I’ve got your suitcase,” I said. “Do you have mine?” There was a pause. “Yes,” she said. “Are the lemons all right?” I laughed. She didn’t.",
+      "“My dad used to wrap the fruit from his garden in newspaper,” she explained. “My sister and I always fought over who got to unwrap it. We sold his house last week. These are the last lemons from his tree.” {Only then did I understand} why she sounded so worried.",
+      "We agreed to meet in the hotel lobby. {Not only did she bring} my suitcase back, {but she also brought} a photo of the tree. We counted eleven lemons. My stomach turned. Then I spotted a small yellow shape under the chair. It must have rolled out when I opened the bag.",
+      "“If I hadn’t found it, I’d still be looking for it now,” I told Deniz later. “Did you make it to the meeting?” he asked. “Yes. But do you know what I remember about that day? The way she smoothed out the newspaper before she wrapped the last lemon.”"
+    ],
+    "gloss": [
+      [
+        "luggage rack",
+        "bagaj rafı"
+      ],
+      [
+        "ribbon",
+        "kurdele"
+      ],
+      [
+        "grab",
+        "kapmak"
+      ],
+      [
+        "tag",
+        "etiket"
+      ],
+      [
+        "unwrap",
+        "ambalajını açmak"
+      ],
+      [
+        "my stomach turned",
+        "içim bir tuhaf oldu"
+      ],
+      [
+        "spot",
+        "fark etmek"
+      ],
+      [
+        "smooth out",
+        "düzeltmek"
+      ]
+    ],
+    "qs": [
+      [
+        "Why did Merve take the wrong case?",
+        [
+          "The woman offered it to her.",
+          "It had the same colour and ribbon as hers.",
+          "Her own case had no handle."
+        ],
+        1
+      ],
+      [
+        "Why did the woman care so much about the lemons?",
+        [
+          "They were the last lemons her family picked from her dad’s tree.",
+          "She needed them for a hotel dinner.",
+          "They belonged to a client."
+        ],
+        0
+      ],
+      [
+        "What does “Only then did I understand” refer to?",
+        [
+          "Getting off the train",
+          "Finding the phone number",
+          "Hearing about the garden and the sisters"
+        ],
+        2
+      ],
+      [
+        "What was the extra surprise after the woman returned the case?",
+        [
+          "She offered Merve a job.",
+          "She brought a picture of the tree.",
+          "She gave Merve all the lemons."
+        ],
+        1
+      ],
+      [
+        "What probably happened to the twelfth lemon?",
+        [
+          "It rolled under a chair.",
+          "It stayed on the train.",
+          "The woman took it home earlier."
+        ],
+        0
+      ],
+      [
+        "Which detail means the most to Merve at the end?",
+        [
+          "Her jacket was clean.",
+          "The hotel was close to the station.",
+          "The care the woman took with the paper."
+        ],
+        2
+      ]
+    ]
+  },
+  "phrases": [
+    [
+      "Never have I been so…",
+      "Hiç bu kadar … olmamıştım.",
+      "Express a strong reaction. Never have I been so relieved."
+    ],
+    [
+      "Rarely do I…",
+      "Nadiren … yaparım.",
+      "Describe an exception. Rarely do I travel this light."
+    ],
+    [
+      "Only then did I realise…",
+      "Ancak o zaman fark ettim ki…",
+      "Reveal a turning point."
+    ],
+    [
+      "Only when I… did I…",
+      "Ancak … yaptığımda …",
+      "Name the moment that changed everything."
+    ],
+    [
+      "Not until later did I…",
+      "Ancak daha sonra …",
+      "Delay the discovery."
+    ],
+    [
+      "Not only did she…, but she also…",
+      "Sadece … yapmakla kalmadı, aynı zamanda …",
+      "Add an unexpected second action."
+    ],
+    [
+      "I’m afraid I’ve…",
+      "Korkarım …",
+      "Introduce a problem politely at a hotel."
+    ],
+    [
+      "If I hadn’t…, I’d still be…",
+      "… yapmasaydım hâlâ … olurdum.",
+      "Connect a past decision to the present."
+    ]
+  ],
+  "qa": [
+    [
+      "What surprised you most on the trip?",
+      "Never have I seen {two cases that looked so alike}.",
+      "Never + have I + past participle …"
+    ],
+    [
+      "When did you realise the case wasn’t yours?",
+      "Only when I {opened it} did I realise {I had the wrong bag}.",
+      "Only when + subject + past verb, then did I + base verb"
+    ],
+    [
+      "What did you understand after the phone call?",
+      "Only then did I understand {why she was so upset}.",
+      "Only then + did I + base verb"
+    ],
+    [
+      "When did you finally relax?",
+      "Not until {we counted all twelve lemons} did I relax.",
+      "Not until + event, then did I + base verb"
+    ],
+    [
+      "How did the woman surprise you?",
+      "Not only did she {bring my bag back}, but she also {showed me a family photo}.",
+      "Not only did she + verb, but she also + past verb"
+    ],
+    [
+      "What do you rarely do when you travel?",
+      "Rarely do I {put valuables in my suitcase}.",
+      "Rarely + do I + base verb"
+    ],
+    [
+      "How would you tell the receptionist about a mix-up?",
+      "I’m afraid I’ve {picked up someone else’s bag}. Could you {help me call the owner}?",
+      "I’m afraid I’ve … Could you …?"
+    ],
+    [
+      "When could you finally see the missing lemon?",
+      "Only after I {moved the chair} could I see {the last lemon}.",
+      "Only after + event, then could I + verb"
+    ],
+    [
+      "How did you feel when you got your bag back?",
+      "Never have I been so {glad to see an old suitcase}.",
+      "Never + have I been so + adjective …"
+    ],
+    [
+      "What would be different now if you hadn’t called?",
+      "If I hadn’t {called her}, I’d still be {looking for my bag} now.",
+      "If I hadn’t + past participle, I’d still be + -ing now."
+    ]
+  ],
+  "speak": {
+    "questions": [
+      [
+        "What’s the oddest thing you’ve ever packed?",
+        "Make it a surprise with “Never before have I…”"
+      ],
+      [
+        "When did a trip suddenly go wrong?",
+        "Describe the exact moment with “Only when…”"
+      ],
+      [
+        "Have you ever misunderstood a stranger?",
+        "What did you learn later?"
+      ],
+      [
+        "What’s one thing you rarely do on holiday?",
+        "Does “Rarely do I…” sound playful or serious when you say it?"
+      ],
+      [
+        "Has a stranger ever helped you twice?",
+        "Join the two actions with “Not only…”"
+      ],
+      [
+        "What did you miss most when you were away from home?",
+        "Start with “Not until I left home…”"
+      ],
+      [
+        "Imagine you’re the woman on the phone. Why did Merve’s laugh hurt?",
+        "Explain what the lemons mean to you in two sentences."
+      ],
+      [
+        "What if Merve had an important meeting in ten minutes?",
+        "Would you go straight back or arrange to meet later? Explain your choice."
+      ],
+      [
+        "Have you ever lost something with little cash value?",
+        "When did you realise how important it was?"
+      ],
+      [
+        "Which line from the story would you use as a caption for a photo?",
+        "Say it without inversion. Which version would you keep?"
+      ]
+    ],
+    "activities": [
+      [
+        "Listen for the turn",
+        "Look away while your teacher reads this twice. “I thought I’d lost my passport. Only when the train pulled away did I remember where I’d put it. It was in my jacket all along.” First say what happened. Then repeat the words after “pulled away”. Tell your version with a different object and place."
+      ],
+      [
+        "Two voices, one incident",
+        "Choose a lost bag or a missed train. First tell the receptionist what happened in two calm sentences. Then tell a friend over dinner. Give the second version one dramatic line. Your partner guesses which detail you wanted them to remember."
+      ],
+      [
+        "The call",
+        "You are Merve. Your partner owns the other bag. Offer to exchange the bags now or after your meeting. Your partner explains why waiting is hard. Agree on a time and place. Finish with “Only when you told me … did I understand …”"
+      ],
+      [
+        "One minute, one surprise",
+        "Pick a travel memory. Give the setting, one clue, the discovery and the ending. Use inversion only for the discovery. Your partner repeats the line they remember. Did they pick yours?"
+      ],
+      [
+        "Change the ending",
+        "Imagine you found only eleven lemons. Say what you’d do, then give a new ending with “Not only did we …, but we also …”"
+      ]
+    ],
+    "exit": [
+      "Tell a friend what surprised you most. Start with “Never…”",
+      "Turn “I saw the mistake only then” into an emphatic statement.",
+      "Finish “Only when I got home…” with the right word order.",
+      "Describe two kind actions in one sentence with “Not only…”",
+      "Which line would you use at the hotel desk? Say it out loud."
+    ]
+  },
+  "practice": [
+    {
+      "t": "fill",
+      "pre": "Never",
+      "post": "I seen two cases so alike.",
+      "hint": "present perfect",
+      "a": [
+        "have"
+      ],
+      "why": "Move have before I. Seen stays in place."
+    },
+    {
+      "t": "fill",
+      "pre": "Only then did I",
+      "post": "the mistake.",
+      "hint": "notice, noticed or noticing",
+      "a": [
+        "notice"
+      ],
+      "why": "Did carries the past tense. Use the base verb notice."
+    },
+    {
+      "t": "fill",
+      "pre": "Rarely",
+      "post": "she travel alone.",
+      "hint": "present simple",
+      "a": [
+        "does"
+      ],
+      "why": "She takes does. Travel stays in the base form."
+    },
+    {
+      "t": "mcq",
+      "q": "Which sentence emphasises when you realised the mistake?",
+      "o": [
+        "Only when did I unpack I realised it.",
+        "Only when I unpacked did I realise it.",
+        "Only when I unpacked did I realised it."
+      ],
+      "a": 1,
+      "why": "Keep I unpacked together. The main clause starts with did I realise."
+    },
+    {
+      "t": "mcq",
+      "q": "Nobody except Merve noticed the ribbon. Which sentence keeps that meaning?",
+      "o": [
+        "Only then did Merve notice the ribbon.",
+        "Merve noticed only the ribbon.",
+        "Only Merve noticed the ribbon."
+      ],
+      "a": 2,
+      "why": "Only modifies the subject Merve. The word order stays ordinary."
+    },
+    {
+      "t": "mcq",
+      "q": "Not only did he find my case, but …",
+      "o": [
+        "he also brought it back.",
+        "also did he bring it back.",
+        "he also bring it back."
+      ],
+      "a": 0,
+      "why": "After but, use the subject followed by also and the past verb."
+    },
+    {
+      "t": "mcq",
+      "q": "Which sentence sounds most natural for a routine request at reception?",
+      "o": [
+        "Never have I needed your help so much!",
+        "I’m afraid I’ve lost my key. Could you help me?",
+        "Rarely do I ask for a key."
+      ],
+      "a": 1,
+      "why": "A polite, direct request lets the receptionist know what you need."
+    },
+    {
+      "t": "fill",
+      "pre": "Not until I saw the photo",
+      "post": "I understand her reaction.",
+      "hint": "past simple helper",
+      "a": [
+        "did"
+      ],
+      "why": "The opening ends at photo. Did goes before I in the main clause."
+    },
+    {
+      "t": "order",
+      "w": [
+        "Only",
+        "then",
+        "could",
+        "I",
+        "see",
+        "the",
+        "lemon."
+      ],
+      "a": "Only then could I see the lemon."
+    },
+    {
+      "t": "order",
+      "w": [
+        "Never",
+        "have",
+        "I",
+        "been",
+        "so",
+        "relieved."
+      ],
+      "a": "Never have I been so relieved."
+    }
+  ],
+  "recap": [
+    "For a first or a surprise, try {Never have I …}.",
+    "For a turning point, try {Only then did I …}. Use the base verb after did.",
+    "Finish the time clause first. {Only when I looked} | {did I see it}.",
+    "For two surprises, try {Not only did she …, but she also …}.",
+    "Choose one line to emphasise. Tell the rest in everyday English."
+  ],
+  "watch": [
+    [
+      "Video",
+      "Inversion in stories",
+      "Look for a statement beginning with Never or Rarely.",
+      "inversion negative adverbials never rarely English grammar BBC Learning English"
+    ],
+    [
+      "Video",
+      "Only when and not until",
+      "Find the pause before the main clause.",
+      "English inversion only when not until examples"
+    ],
+    [
+      "Video",
+      "Lost luggage",
+      "Compare a traveller’s polite request with your own.",
+      "English conversation lost luggage airport role play"
+    ]
+  ],
+  "watchTask": "Optional in class. Choose a clip and pause after one sentence. If the speaker uses everyday word order, make it dramatic. If you hear inversion, say the ordinary version. Which sounds better in that situation?",
+  "preparedFor": ""
+};</script>
+
+<script>
+/* ============================ ENGINE — do not edit per lesson ============================ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const plain = s => esc(String(s).replace(/[{}]/g,""));
+const fmt = s => esc(s).replace(/\{([^}]*)\}/g, '<b class="sx">$1</b>');
+const norm = s => String(s).trim().toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?,;:“”"]/g,"").replace(/\s+/g," ");
+const pad = n => String(n).padStart(2,"0");
+const pair = x => Array.isArray(x) ? x : [x,""];
+const tl = s => s ? `<p class="tl" lang="tr">${plain(s)}</p>` : "";
+
+const L = LESSON;
+document.documentElement.lang = "en";
+const SPK = L.mode === "speaking";   // speaking-session mode: a different, talk-first path
+const TABS = () => SPK
+  ? [["k","Start","Başla"],["t","Toolkit","Araçlar"]]
+    .concat(L.model ? [["d","Model","Örnek"]] : [])
+    .concat(L.drills ? [["g","Guided","Adım adım"]] : [])
+    .concat([["s","Role-play","Canlandır"],["x","Wrap-up","Kapanış"]])
+    .concat(L.watch ? [["w","Listen","Dinle"]] : [])
+  : [["l","Learn","Öğren"],["r","Read","Oku"]]
+  .concat((L.mixups||L.play) ? [["m","Fix & Play","Düzelt"]] : [])
+  .concat([["p","Phrases","İfadeler"]])
+  .concat(L.speak ? [["s","Speak","Konuş"]] : [])
+  .concat([["q","Practice","Alıştırma"],["w","Watch","İzle"]]);
+// natural voice clips (George / Bella), rendered by Claude/tts/lesson-clips.mjs; the key must match the app's ttsKey()
+const CLIP_BASE = "audio/", CLIPS = {};
+let clipAudio = null;
+
+function clipKey(t){
+  const s = String(t||'').toLowerCase().replace(/[‘’ʼ`]/g,"'").replace(/[^a-z0-9áéíóúüñ']+/g,' ').trim(); let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for(let i=0;i<s.length;i++){ const c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1>>>16), 2246822507) ^ Math.imul(h2 ^ (h2>>>13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2>>>16), 2246822507) ^ Math.imul(h1 ^ (h1>>>13), 3266489909);
+  return (h2>>>0).toString(16).padStart(8,'0') + (h1>>>0).toString(16).padStart(8,'0');
+}
+const CAN_SAY = false;   // the clips play on every phone; the device voice is only the last resort
+let SAYS = [];
+function ear(text){ if(!CAN_SAY) return ""; SAYS.push(String(text).replace(/[{}]/g,"")); return `<button class="ear" data-say="${SAYS.length-1}" aria-label="Listen">▶</button>`; }
+function sayIt(i, btn, next){
+  try{
+    try{ speechSynthesis.cancel(); }catch(e){} document.querySelectorAll(".ear.on").forEach(b=>b.classList.remove("on"));
+    if(clipAudio){ clipAudio.onended = clipAudio.onerror = null; clipAudio.pause(); clipAudio = null; }
+    const k = clipKey(SAYS[i]);
+    if(CLIPS[k]){
+      const a = clipAudio = new Audio(CLIP_BASE + k + ".mp3"); if(btn) btn.classList.add("on");
+      const end = () => { if(clipAudio !== a) return; clipAudio = null; if(btn) btn.classList.remove("on"); if(next) next(); };
+      a.onended = end; a.onerror = end;
+      const p = a.play(); if(p && p.catch) p.catch(end);
+      return;
+    }
+    if(!("speechSynthesis" in window)) return;
+    const u = new SpeechSynthesisUtterance(SAYS[i]); u.lang = L.accent || "en-GB"; u.rate = L.rate || 0.92;
+    const v = speechSynthesis.getVoices().find(v => v.lang === u.lang) || speechSynthesis.getVoices().find(v => /^en/.test(v.lang)); if(v) u.voice = v;
+    if(btn) btn.classList.add("on");
+    u.onend = () => { if(btn) btn.classList.remove("on"); if(next) next(); };
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+const KEY = "fe-lesson-v2";
+const S = {tab:"l", tl:L.showTr!==false, seen:{}, best:0, pdone:false};
+try{ Object.assign(S, JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){}
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+let cur = {};
+const PURPOSE = SPK
+  ? {k:"Warm up and see today’s goals",t:"Get the words you need",d:"Hear it, then say it with the model",g:"Say it step by step",s:"Use it in a real conversation",x:"Check what you can do now",w:"Keep listening at home"}
+  : {l:"Understand the rule",r:"See it in a story",m:"Fix common mistakes, then play with the pattern",p:"Learn phrases people really say",s:"Say it out loud",q:"Test yourself",w:"Hear it in real life"};
+
+function renderTop(){
+  const tabs = TABS(), n = tabs.filter(t => t[0]==="q" ? S.pdone : S.seen[t[0]]).length;
+  $("#meta").textContent = `${L.level} · ${L.minutes} min`;
+  $("#prog").innerHTML = `<span>${n}/${tabs.length}</span><span class="bar"><i style="width:${n/tabs.length*100}%"></i></span>`;
+  const t = $("#trTog"); t.setAttribute("aria-pressed", S.tl); t.textContent = S.tl ? "Türkçe: açık" : "Türkçe: kapalı";
+  document.body.classList.toggle("hide-tl", !S.tl);
+  $("#credit").textContent = L.preparedFor ? `Prepared for ${L.preparedFor} · Farin English` : "Farin English";
+}
+function render(){
+  const tabs = TABS();
+  if(!tabs.some(t => t[0]===S.tab)) S.tab = tabs[0][0];
+  S.seen[S.tab] = true; save();
+  const i = tabs.findIndex(t => t[0]===S.tab);
+  $("#main").innerHTML = `
+   <div class="lhead"><div class="bignum">${pad(L.num)}</div>
+    <div><div class="kick">${esc(L.course)}</div><h1>${esc(L.title)}</h1>${L.titleTr?`<div class="tl">${esc(L.titleTr)}</div>`:""}</div>
+    <p class="sub"><span class="gram-pill">${esc(L.gram)}</span> ${L.gramTr?`<span class="tl">— ${esc(L.gramTr)}</span>`:""}</p>
+    <div class="stats" style="grid-column:1/-1"><span class="stat">${L.minutes} min</span><span class="stat">${esc(L.level)}</span><span class="stat">${tabs.length} parts</span></div></div>
+   <div class="tabs" role="tablist">${tabs.map(t=>`<button class="tab" role="tab" data-tab="${t[0]}" aria-selected="${S.tab===t[0]}"><span class="n">${tabs.indexOf(t)+1}</span>${t[1]}${(t[0]==="q"?S.pdone:S.seen[t[0]]&&S.tab!==t[0])?'<span class="ck" aria-label="done"></span>':""}<small>${t[2]}</small></button>`).join("")}</div>
+   <div class="partbar">Part ${i+1} of ${tabs.length} · <b>${tabs[i][1]}</b> · ${PURPOSE[S.tab]}${L.timing&&L.timing[S.tab]?` · about ${L.timing[S.tab]} min`:""}</div>
+   <div class="panel" id="panel"></div>
+   <div class="row nav">
+     <button class="btn ghost" data-step="-1" ${i===0?"disabled":""}>← ${i>0?tabs[i-1][1]:"Back"}</button>
+     <button class="btn ${i===tabs.length-1?"":"ghost"}" data-step="1" ${i===tabs.length-1?"disabled":""}>${i<tabs.length-1?tabs[i+1][1]+" →":"Finished ✓"}</button>
+   </div>`;
+  renderTop(); renderPanel();
+}
+function block(b){
+  const h = b.h ? `<h2>${esc(b.h)}</h2>` : "";
+  switch(b.k){
+    case "warmup": return `<section class="card">${h}<ol class="prompts">${b.items.map(x=>{const p=pair(x);return `<li>${fmt(p[0])}${tl(p[1])}</li>`;}).join("")}</ol></section>`;
+    case "text": return `<section class="card">${h}${b.p.map(x=>{const p=pair(x);return `<p>${fmt(p[0])}</p>${tl(p[1])}`;}).join("")}</section>`;
+    case "table": return `<section class="card">${h}<div class="tw"><table><thead><tr>${b.rows[0].map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
+    case "examples": return `<section class="card">${h}${b.items.map(x=>`<div class="ex"><span class="sent">${fmt(x[0])}</span>${x[1]?`<span class="tl">${plain(x[1])}</span>`:""}</div>`).join("")}</section>`;
+    case "tip": return `<div class="tip"><b class="lbl">${esc(b.t)}:</b> ${fmt(b.en)}${tl(b.tr)}</div>`;
+    case "mixups": return `<section class="card">${h||"<h2>Common mix-ups</h2>"}<div class="mixgrid">${b.items.map(x=>`<div class="mix"><span class="w">${esc(x[0])}</span><span class="r">${esc(x[1])}</span><span class="why">${plain(x[2]||"")}</span>${tl(x[3])}</div>`).join("")}</div></section>`;
+    case "vocab": return `<section class="card">${h}<div class="vgrid">${b.items.map(x=>`<div class="vc"><strong>${esc(x[0])}</strong><span class="m tl" lang="tr">${esc(x[1]||"")}</span>${x[2]?`<span class="e">${fmt(x[2])}</span>`:""}</div>`).join("")}</div></section>`;
+  }
+  return "";
+}
+function phraseCard(){
+  return `<section class="card"><div class="row" style="justify-content:space-between"><div><h2>Phrases</h2><p class="hint">Tap a card to see the meaning and when to use it. Try to guess first!</p></div>
+      <div class="row"><button class="btn ghost" id="shuf">Shuffle</button><button class="btn ghost" id="flipAll">Flip all</button></div></div>
+      <div class="fc-grid" id="fcg" style="margin-top:14px">${L.phrases.map(x=>`<button class="fc"><div class="in"><div class="f"><small>Phrase</small><strong>${esc(x[0])}</strong><small>flip ↺</small></div><div class="b"><small>Meaning</small><strong>${esc(x[1])}</strong><span>${esc(x[2]||"")}</span></div></div></button>`).join("")}</div></section>`;
+}
+/* learn-by-heart Q&A: [question, model answer ({swap} = the part they change to make it true for them), pattern, Turkish (optional)] */
+function qaCard(){
+  if(!L.qa || !L.qa.length) return "";
+  return `<section class="card qa-card" id="qaCard"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="flex:1 1 280px"><h2>Learn by heart: questions &amp; answers</h2>
+      <p class="hint">${L.qaNote ? fmt(L.qaNote) : "Learn these answers by heart. Your teacher will ask you these questions next session. Then change the highlighted words to make the answers true for you."}</p></div>
+      <div class="row">${CAN_SAY?`<button class="btn ghost" id="qaPlay">▶ Play all</button>`:""}<button class="btn ghost" id="qaTest" aria-pressed="false">Test me</button></div></div>
+    <ol class="qa">${L.qa.map((x,i)=>`<li class="qa-i">
+      <div class="qa-row qa-q"><span class="qa-tag">Q${i+1}</span><div class="qa-t">${fmt(x[0])}${tl(x[3])}</div>${ear(x[0])}</div>
+      <div class="qa-row qa-a"><span class="qa-tag">A</span><div class="qa-t">${fmt(x[1])}</div>${ear(x[1])}</div>
+      ${x[2]?`<div class="qa-f">${fmt(x[2])}</div>`:""}
+      <button class="qa-cover" data-qa="${i}">Say your answer out loud, then tap to check</button></li>`).join("")}</ol></section>`;
+}
+function renderSpeaking(p){
+  const s = L.speak || {};
+  if(S.tab==="k"){
+    p.innerHTML = (L.goals ? `<section class="card"><h2>By the end of this session you can…</h2><ul class="goals">${L.goals.map(g=>{const q=pair(g);return `<li><span>${fmt(q[0])}${tl(q[1])}</span></li>`;}).join("")}</ul></section>` : "") + L.learn.map(block).join("");
+  }
+  else if(S.tab==="t"){
+    p.innerHTML = (L.toolkit||[]).map(block).join("") + (L.phrases ? phraseCard() : "") + qaCard();
+  }
+  else if(S.tab==="d"){
+    const m = L.model;
+    p.innerHTML = `<section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(m.title)}</h2>${CAN_SAY?`<button class="btn ghost" id="playAll">▶ Play the whole dialogue</button>`:""}</div>
+      ${m.note?`<p class="hint" style="margin-top:6px">${fmt(m.note)}</p>`:""}
+      <div class="dlg">${m.lines.map(l=>`<div class="line ${l[0]===m.lines[0][0]?"":"b"}"><span class="who">${esc((m.speakers||{})[l[0]]||l[0])}</span><span class="say">${fmt(l[1])}</span>${ear(l[1])}</div>`).join("")}</div>
+      ${m.task?`<div class="tip"><b class="lbl">Say it:</b> ${fmt(m.task)}${tl(m.taskTr)}</div>`:""}</section>
+      ${m.qs&&m.qs.length?`<section class="card"><h2>Did you catch it?</h2>${m.qs.map((q,k)=>mcq("r"+k,q[0],q[1],q[2])).join("")}</section>`:""}`;
+  }
+  else if(S.tab==="g"){
+    p.innerHTML = L.drills.map((d,i)=>`<section class="card"><h2>${esc(d.h)}</h2>${d.how?`<p class="hint">${fmt(d.how)}</p>`:""}${d.frame?`<div class="frame">${fmt(d.frame)}</div>`:""}
+      ${d.items.map((c,j)=>`<div class="cue"><span class="c">${fmt(c[0])}</span>${c[1]?`<button class="btn ghost" data-reveal="m${i}-${j}">Show a model</button><span class="m" id="m${i}-${j}" hidden><span>${fmt(c[1])}</span>${ear(c[1])}</span>`:""}</div>`).join("")}</section>`).join("");
+  }
+  else if(S.tab==="s"){
+    p.innerHTML = (L.roles||[]).map(r=>`<div class="role"><h3>${esc(r.h)}</h3><div class="sides"><div class="side"><b>You</b>${fmt(r.you)}</div><div class="side"><b>Your teacher</b>${fmt(r.teacher)}</div></div>${r.use?`<div class="use">${r.use.map(u=>`<span>${esc(u)}</span>`).join("")}</div>`:""}</div>`).join("")
+      + (s.questions ? `<section class="card"><h2>Free talk: question bank</h2><p class="hint">Answer out loud and keep going: give a reason, an example, then ask your teacher a question back.</p>
+      ${s.questions.map(q=>`<div class="sq"><div class="main">${fmt(q[0])}</div>${q[1]?`<div class="follow">Follow-up: ${fmt(q[1])}</div>`:""}</div>`).join("")}</section>` : "")
+      + (s.activities ? `<section class="card"><h2>Speaking games</h2>${s.activities.map(a=>`<div class="act"><strong>${esc(a[0])}</strong><p>${fmt(a[1])}</p></div>`).join("")}</section>` : "");
+    if(L.roles) p.insertAdjacentHTML("afterbegin", `<section class="card"><h2>Role-plays</h2><p class="hint">Read your card, take 30 seconds to plan, then speak. Swap roles and do it again.</p></section>`);
+  }
+  else if(S.tab==="x"){
+    p.innerHTML = (s.exit ? `<section class="card"><h2>Exit check</h2><p class="hint">Answer each one out loud, in one or two sentences.</p><ol class="prompts">${s.exit.map(x=>`<li>${fmt(x)}</li>`).join("")}</ol></section>` : "")
+      + (L.goals ? `<section class="card"><h2>What can you do now?</h2><p class="hint">Tick what you can really do. Untick ones are next time’s warm-up.</p><div class="cando">${L.goals.map((g,k)=>`<label><input type="checkbox" data-cando="${k}" ${(S.cando||{})[k]?"checked":""}><span>${fmt(pair(g)[0])}</span></label>`).join("")}</div></section>` : "")
+      + (L.mixups ? block({k:"mixups",h:"Watch out: mistakes to avoid",items:L.mixups}) : "")
+      + (L.recap&&L.recap.length ? `<section class="card recap"><h2>Recap</h2><ul class="prompts">${L.recap.map(x=>{const q=pair(x);return `<li>${fmt(q[0])}${tl(q[1])}</li>`;}).join("")}</ul></section>` : "");
+  }
+  else return false;
+  return true;
+}
+function renderPanel(){
+  const p = $("#panel");
+  SAYS = []; try{ speechSynthesis.cancel(); if(clipAudio){ clipAudio.pause(); clipAudio = null; } }catch(e){}
+  if(SPK && renderSpeaking(p)) return;
+  if(S.tab==="l"){ p.innerHTML = L.learn.map(block).join(""); }
+  else if(S.tab==="r"){
+    const r = L.read;
+    p.innerHTML = `<section class="card"><h2>${esc(r.title)}</h2>${r.note?`<p class="hint">${esc(r.note)}</p>`:""}
+      <div class="reading">${r.en.map((t,k)=>`<p>${fmt(t)}</p>${tl(r.tr&&r.tr[k])}`).join("")}</div>
+      <h4>Words</h4><div class="gloss">${r.gloss.map(g=>`<span>${esc(g[0])} <em class="tl">· ${esc(g[1])}</em></span>`).join("")}</div></section>
+      <section class="card"><h2>Check your understanding</h2>${r.qs.map((q,k)=>mcq("r"+k,q[0],q[1],q[2])).join("")}</section>`;
+  }
+  else if(S.tab==="m"){
+    p.innerHTML = (L.mixups ? block({k:"mixups",items:L.mixups}) : "") + (L.play ? playCard() : "");
+    if(L.play) drawPlay();
+  }
+  else if(S.tab==="p"){
+    p.innerHTML = (L.phrases ? phraseCard() : "") + qaCard();
+  }
+  else if(S.tab==="s"){
+    const s = L.speak;
+    p.innerHTML = `<section class="card"><h2>Question bank</h2><p class="hint">Answer out loud. Your teacher will ask the follow-ups.</p>
+      ${s.questions.map(q=>`<div class="sq"><div class="main">${fmt(q[0])}</div>${q[1]?`<div class="follow">Follow-up: ${fmt(q[1])}</div>`:""}</div>`).join("")}</section>
+      <section class="card"><h2>Talking activities</h2>${s.activities.map(a=>`<div class="act"><strong>${esc(a[0])}</strong><p>${fmt(a[1])}</p></div>`).join("")}</section>
+      ${s.exit?`<section class="card"><h2>Exit check</h2><ol class="prompts">${s.exit.map(x=>`<li>${fmt(x)}</li>`).join("")}</ol></section>`:""}`;
+  }
+  else if(S.tab==="q"){
+    cur = {ok:{}};
+    p.innerHTML = `<section class="card"><h2>Practice</h2><p class="hint">Type the missing words and press Enter. Contractions are fine (doesn’t = does not).</p>
+      ${L.practice.map((q,k)=>practiceItem(q,k)).join("")}</section>
+      <section class="card score"><span class="big" id="scoreBig">0/${L.practice.length}</span><span class="hint" id="scoreTxt">Correct answers are counted here.${S.best?` Your best score: ${S.best}/${L.practice.length}`:""}</span></section>
+      ${L.recap&&L.recap.length?`<section class="card recap"><h2>Recap</h2><ul class="prompts">${L.recap.map(x=>{const p=pair(x);return `<li>${fmt(p[0])}${tl(p[1])}</li>`;}).join("")}</ul></section>`:""}`;
+    L.practice.forEach((q,k)=>{ if(q.t==="order") setupOrder(k,q); });
+  }
+  else if(S.tab==="w"){
+    p.innerHTML = `<section class="card"><h2>Watch &amp; listen</h2>
+      <p>${L.watchTask ? fmt(L.watchTask) : `1. First watch: just get the general idea. 2. Second watch: listen for <span class="gram-pill">${esc(L.gram)}</span> and write down three sentences you hear. 3. If you hear a phrase from this lesson’s cards, go back and review it.`}</p>
+      <p class="tl">${L.watchTaskTr ? plain(L.watchTaskTr) : "Önce genel konuyu anla, sonra dersin yapısını “avla” ve duyduğun üç cümleyi yaz. Bağlantılar YouTube araması açar; böylece her zaman güncel videolara ulaşırsın."}</p></section>
+      <div class="ls">${L.watch.map(x=>{const direct=x[4];const href=direct||`https://www.youtube.com/results?search_query=${encodeURIComponent(x[3])}`;
+        return `<a class="lcard ${x[0]==="Series"?"kind-series":""}" href="${esc(href)}" target="_blank" rel="noopener"><span class="k"><span>${esc(x[0])}</span><span class="yt">YouTube</span></span><strong>${esc(x[1])}</strong><p>${esc(x[2])}</p><span class="go">${direct?"Watch":"Search: “"+esc(x[3])+"”"} ↗</span></a>`;}).join("")}</div>`;
+  }
+}
+function playCard(){
+  const p = L.play;
+  return `<section class="card"><h2>${esc(p.h||"Play with the pattern")}</h2>${p.intro?`<p class="hint">${fmt(p.intro)}</p>`:""}
+    <div class="play-grid">${p.slots.map((s,i)=>`<div><label for="pl${i}">${esc(s.label)}</label><select id="pl${i}" data-pl="${i}">${s.options.map((o,j)=>`<option value="${j}">${esc(pair(o)[0])}</option>`).join("")}</select></div>`).join("")}</div>
+    <div class="play-out" id="plOut" aria-live="polite"></div><div class="play-note" id="plNote"></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost" id="plRand">Surprise me</button></div></section>`;
+}
+function drawPlay(){
+  const p = L.play, parts = [], notes = [];
+  p.slots.forEach((s,i)=>{ const o = pair(s.options[+$("#pl"+i).value]); parts.push(o[0]); if(o[1]) notes.push(`<b>${esc(o[0])}</b> = ${esc(o[1])}`); });
+  let t = parts.join(" ") + (p.end||"."); t = t[0].toUpperCase() + t.slice(1);
+  $("#plOut").textContent = t; $("#plNote").innerHTML = notes.join(" · ");
+}
+function mcq(id,q,opts,a,why){
+  return `<div class="q" data-q="${id}" data-a="${a}"><div class="qt">${fmt(q)}</div><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><div class="fb"></div>${why?`<span hidden class="why">${esc(why)}</span>`:""}</div>`;
+}
+function practiceItem(q,k){
+  if(q.t==="fill") return `<div class="pi"><div class="ptype">Fill the gap</div>
+    <div class="fill">${q.pre?`<span>${esc(q.pre)}</span>`:""}<input id="f${k}" data-f="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer ${k+1}">${q.post?`<span>${esc(q.post)}</span>`:""}
+    <button class="btn ghost" data-chk="${k}">Check</button></div><div class="hint">(${esc(q.hint||"")})</div><div class="fb" id="fb${k}"></div></div>`;
+  if(q.t==="mcq") return `<div class="pi"><div class="ptype">Choose the correct answer</div>${mcq("p"+k,q.q,q.o,q.a,q.why)}</div>`;
+  return `<div class="pi"><div class="ptype">Build the sentence</div><p class="hint">Tap the words in order.</p>
+    <div class="chips ans" id="oa${k}"></div><div class="chips" id="op${k}"></div>
+    <div class="row"><button class="btn ghost" data-ochk="${k}">Check</button><button class="btn ghost" data-oreset="${k}">Reset</button></div><div class="fb" id="fb${k}"></div></div>`;
+}
+function setupOrder(k,q){ cur["o"+k] = {pool:q.w.slice().sort(()=>Math.random()-.5), ans:[]}; drawOrder(k); }
+function drawOrder(k){
+  const st = cur["o"+k];
+  $("#oa"+k).innerHTML = st.ans.map((w,j)=>`<button class="chip" data-oback="${k}:${j}">${esc(w)}</button>`).join("");
+  $("#op"+k).innerHTML = st.pool.map((w,j)=>`<button class="chip" data-opick="${k}:${j}">${esc(w)}</button>`).join("");
+}
+function mark(k, good, msg){
+  const fb = $("#fb"+k); fb.className = "fb " + (good?"good":"no"); fb.textContent = msg;
+  if(good) cur.ok[k] = true;
+  updScore();
+}
+function updScore(){
+  const n = Object.keys(cur.ok).length, tot = L.practice.length;
+  $("#scoreBig").textContent = `${n}/${tot}`;
+  if(n > (S.best||0)) S.best = n;
+  if(n === tot){ $("#scoreTxt").textContent = "Great work! Everything is correct."; S.pdone = true; renderTop(); }
+  else $("#scoreTxt").textContent = "Keep going. You can retry the wrong ones.";
+  save();
+}
+function checkFill(k){
+  const q = L.practice[k], inp = $("#f"+k), v = norm(inp.value);
+  if(!v) return;
+  const good = q.a.some(a => norm(a) === v);
+  inp.classList.toggle("good", good); inp.classList.toggle("no", !good);
+  inp.dataset.tries = String((+inp.dataset.tries||0)+1);
+  mark(k, good, good ? ("Correct!" + (q.why ? " " + q.why : "")) : `Try again. Hint: starts with “${q.a[0][0]}”, ${q.a[0].length} characters.`);
+  if(!good && +inp.dataset.tries >= 3){ $("#fb"+k).textContent = `Answer: ${q.a[0]}` + (q.why ? " — " + q.why : ""); }
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button, a"); if(!t) return;
+  if(t.id==="trTog"){ S.tl=!S.tl; save(); renderTop(); return; }
+  if(t.dataset.say!==undefined){ sayIt(+t.dataset.say, t); return; }
+  if(t.id==="playAll"){ const bs=[...document.querySelectorAll(".dlg .ear")]; const go=i=>{ if(bs[i]) sayIt(+bs[i].dataset.say, bs[i], ()=>setTimeout(()=>go(i+1),350)); }; go(0); return; }
+  if(t.id==="qaPlay"){ const bs=[...document.querySelectorAll(".qa .ear")].filter(b=>b.offsetParent); const go=i=>{ if(bs[i]) sayIt(+bs[i].dataset.say, bs[i], ()=>setTimeout(()=>go(i+1), i%2 ? 900 : 400)); }; go(0); return; }
+  if(t.id==="qaTest"){ const c=$("#qaCard"), on=!c.classList.contains("testing"); c.classList.toggle("testing",on); c.querySelectorAll(".qa-i").forEach(x=>x.classList.remove("shown")); t.setAttribute("aria-pressed",on); t.textContent=on?"Show all answers":"Test me"; return; }
+  if(t.dataset.qa!==undefined){ t.closest(".qa-i").classList.add("shown"); return; }
+  if(t.dataset.reveal){ const m=$("#"+t.dataset.reveal); m.hidden=!m.hidden; t.textContent=m.hidden?"Show a model":"Hide"; return; }
+  if(t.dataset.tab){ S.tab=t.dataset.tab; render(); window.scrollTo({top:0}); return; }
+  if(t.dataset.step){ const tabs=TABS(), i=tabs.findIndex(x=>x[0]===S.tab)+ +t.dataset.step; if(tabs[i]){ S.tab=tabs[i][0]; render(); window.scrollTo({top:0}); } return; }
+  if(t.classList.contains("opt")){
+    const q = t.closest(".q"); if(q.dataset.solved) return;
+    const good = +t.dataset.k === +q.dataset.a;
+    t.classList.add(good?"right":"wrong");
+    const fb = q.querySelector(".fb"), w = q.querySelector(".why");
+    fb.className = "fb "+(good?"good":"no"); fb.textContent = good ? "Correct!" + (w ? " " + w.textContent : "") : "Not quite. Try again.";
+    if(good){ q.dataset.solved="1"; const id=q.dataset.q; if(id[0]==="p"){ cur.ok[+id.slice(1)]=true; updScore(); } }
+    return;
+  }
+  if(t.classList.contains("fc")){ t.classList.toggle("flip"); return; }
+  if(t.id==="plRand"){ L.play.slots.forEach((s,i)=>{ $("#pl"+i).value = Math.floor(Math.random()*s.options.length); }); drawPlay(); return; }
+  if(t.id==="flipAll"){ const all=[...document.querySelectorAll(".fc")]; const anyUn = all.some(c=>!c.classList.contains("flip")); all.forEach(c=>c.classList.toggle("flip",anyUn)); return; }
+  if(t.id==="shuf"){ const g=$("#fcg"); [...g.children].sort(()=>Math.random()-.5).forEach(c=>{c.classList.remove("flip");g.appendChild(c);}); return; }
+  if(t.dataset.chk!==undefined){ checkFill(+t.dataset.chk); return; }
+  if(t.dataset.opick){ const [k,j]=t.dataset.opick.split(":").map(Number); const st=cur["o"+k]; st.ans.push(st.pool.splice(j,1)[0]); drawOrder(k); return; }
+  if(t.dataset.oback){ const [k,j]=t.dataset.oback.split(":").map(Number); const st=cur["o"+k]; st.pool.push(st.ans.splice(j,1)[0]); drawOrder(k); return; }
+  if(t.dataset.oreset!==undefined){ const k=+t.dataset.oreset; setupOrder(k, L.practice[k]); $("#fb"+k).textContent=""; return; }
+  if(t.dataset.ochk!==undefined){ const k=+t.dataset.ochk, st=cur["o"+k], q=L.practice[k];
+    if(st.pool.length){ mark(k,false,"Use all the words first."); return; }
+    const good = norm(st.ans.join(" "))===norm(q.a); mark(k,good, good?"Perfect sentence!":"Not the right order. Check the word order and try again."); return; }
+});
+document.addEventListener("change", e => {
+  if(e.target.dataset && e.target.dataset.pl!==undefined) drawPlay();
+  if(e.target.dataset && e.target.dataset.cando!==undefined){ S.cando = S.cando||{}; S.cando[e.target.dataset.cando] = e.target.checked; save(); }
+});
+document.addEventListener("keydown", e => { if(e.key==="Enter" && e.target.dataset && e.target.dataset.f!==undefined){ checkFill(+e.target.dataset.f); } });
+render();
+</script>
+</body>
+</html>
