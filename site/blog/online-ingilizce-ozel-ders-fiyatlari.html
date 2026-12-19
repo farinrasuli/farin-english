@@ -46,6 +46,8 @@
 <link rel="stylesheet" href="/feschool.css?v=20261205">
 <link rel="stylesheet" href="/article.css">
 <!-- /shell:head -->
+<link rel="stylesheet" href="/blog/practice.css">
+<script src="/blog/practice.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -57,7 +59,7 @@
       "description": "2026'da online birebir İngilizce dersi kaç TL? Pazar yerlerindeki fiyat aralıkları, paketler, haftada kaç ders gerektiği ve fiyat dışında neye bakmalı.",
       "inLanguage": "tr",
       "datePublished": "2026-09-28",
-      "dateModified": "2026-12-04",
+      "dateModified": "2026-12-19",
       "author": { "@type": "Person", "@id": "https://thefeschool.com/#farin", "name": "Farin", "url": "https://thefeschool.com/" },
       "publisher": { "@type": "EducationalOrganization", "@id": "https://thefeschool.com/#fe-school", "name": "FE School", "url": "https://thefeschool.com/", "logo": { "@type": "ImageObject", "url": "https://thefeschool.com/icon-512.png", "width": 512, "height": 512 } },
       "mainEntityOfPage": { "@type": "WebPage", "@id": "https://thefeschool.com/blog/online-ingilizce-ozel-ders-fiyatlari.html" },
@@ -143,8 +145,30 @@
     <div class="wrap" style="max-width:760px">
       <p class="eyebrow" style="text-align:left">FE School Blog</p>
       <h1>Online İngilizce Özel Ders Fiyatları (2026): Ders Başı Kaç TL, Neye Bakmalı?</h1>
-      <!-- byline --><p class="post-meta">Farin · Son güncelleme: <time datetime="2026-12-04">4 Aralık 2026</time></p><!-- /byline -->
-      <p class="lead" style="text-align:left; margin-bottom:32px">Kısa cevap: armut'un yayımladığı rakamlara göre online İngilizce özel derste ders başı fiyat 2026'da genelde ₺500 ile ₺1.500 arasında, yetişkinler için ₺700 ile ₺1.500 arası (1 Aralık 2026'da bakıldı). Yalnız bu rakamları olduğu gibi yan yana koyamazsın: biri 60, öbürü 45 dakikalık bir dersin fiyatı olabilir. Aşağıda fiyatları dakikaya ve aylık bütçeye çevirdim, grup ile birebir arasındaki farkı gerçek rakamlarla gösterdim ve ödemeden önce her öğretmene gönderebileceğin hazır bir soru mesajı ekledim.</p>
+      <!-- byline --><p class="post-meta">Farin · Son güncelleme: <time datetime="2026-12-19">19 Aralık 2026</time></p><!-- /byline -->
+      <p class="lead" style="text-align:left">Armut’un 1 Aralık 2026 tarihli verilerine göre yetişkinler için online İngilizce özel ders fiyatları genelde ₺700 ile ₺1.500 arasında. FE School’da Farin’le 50 dakikalık birebir ders ₺950. Aşağıda önce kendi bütçeni hesaplayabilir, ardından farklı sürelerdeki derslerin dakika başına ücretini karşılaştırabilirsin.</p>
+
+      <section class="fe-practice" id="ders-ucreti-hesapla" aria-labelledby="ucret-baslik">
+        <p class="eyebrow">FE School · 50 dakikalık birebir ders</p>
+        <h2 id="ucret-baslik">İngilizce ders bütçeni hesapla</h2>
+        <div class="fe-options" hidden>
+          <label>Haftalık ders sayısı
+            <select id="ders-sayisi"><option value="2">Haftada 2 ders</option><option value="3">Haftada 3 ders</option></select>
+          </label>
+          <label>Ödeme planı
+            <select id="odeme-plani"><option value="1">Aylık</option><option value="3">3 ay peşin (%20 indirim)</option></select>
+          </label>
+        </div>
+        <div class="fe-total" role="status" aria-atomic="true">
+          <span id="odeme-donemi">1 ay için toplam ödeme</span>
+          <strong id="odeme-tutari">₺7.600</strong>
+          <span id="odeme-detayi">Haftada 2 ders · 8 ders × ₺950</span>
+          <span id="odeme-farki">3 ayı peşin ödersen ders başına ₺190 daha az ödersin.</span>
+        </div>
+        <p>İlk adım, WhatsApp’ta 15–20 dakikalık ücretsiz bir seviye görüşmesi. Mesajı açıp sana uygun günleri ekleyerek gönderebilirsin.</p>
+        <a class="btn btn-orange" data-lead="private" data-loc="price-calculator" href="https://wa.me/905467615951?text=Merhaba%20Farin!%20Birebir%20%C4%B0ngilizce%20dersleri%20i%C3%A7in%20%C3%BCcretsiz%20seviye%20g%C3%B6r%C3%BC%C5%9Fmesi%20planlamak%20istiyorum.%20%5Bblog-online-ingilizce-ozel-ders-fiyatlari%20%C2%B7%20price-calculator%5D" target="_blank" rel="noopener">WhatsApp’tan görüşme iste →</a>
+      </section>
+      <script src="/blog/lesson-budget.js" defer></script>
 
       <h2>2026'da online İngilizce özel ders kaç TL? Güncel fiyat aralıkları</h2>
       <p>Tablodaki aralıklar armut ve italki'nin kendi sayfalarından. Fiyatı her öğretmen kendisi koyduğu için bunlar bir tarife değil, 1 Aralık 2026'daki durumun fotoğrafı.</p>

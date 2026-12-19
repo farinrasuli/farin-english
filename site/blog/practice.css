@@ -1,0 +1,48 @@
+/* Exercise and cost comparison blocks in hand-written guides. */
+main.article .fe-practice {
+  margin: 28px 0;
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 104px;
+  overflow-wrap: anywhere;
+}
+main.article .fe-practice .eyebrow {
+  color: var(--purple-ink);
+  font-size: .9rem;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+main.article .fe-practice :is(h2,h3) {margin: 0 0 14px; font-size: clamp(1.35rem, 4vw, 1.75rem)}
+main.article .fe-practice p {margin-bottom: 14px}
+main.article .fe-practice > :last-child, main.article .fe-practice details p:last-child {margin-bottom: 0}
+main.article .fe-practice .btn {white-space: normal; text-align: center; line-height: 1.4; padding: 13px 20px; max-width: 100%}
+main.article .fe-practice .fe-more {margin-top: 18px; font-size: 1rem}
+main.article .fe-practice details {
+  background: var(--purple-soft);
+  border-radius: 16px;
+  padding: 0 16px;
+  margin-block: 14px 20px;
+}
+main.article .fe-practice details[open] {padding-bottom: 16px}
+main.article .fe-practice summary {cursor: pointer; color: var(--purple-deep); padding-block: 14px; font-weight: 800; line-height: 1.5}
+main.article .fe-practice :focus-visible {outline: 3px solid var(--purple); outline-offset: 3px}
+main.article .fe-practice [dir="ltr"] {text-align: left; font-family: Nunito, sans-serif}
+.fe-options:not([hidden]) {display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px}
+.fe-options label {min-width: 0; font-weight: 800}
+.fe-options select {
+  width: 100%; min-height: 48px; margin-top: 5px; border-radius: 12px; padding: 8px;
+  font: 700 1rem var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--muted);
+}
+.fe-total {display: grid; gap: 4px; margin-block: 18px; padding: 18px; border-radius: 16px; background: var(--purple-soft); font-weight: 700}
+main.article .fe-total strong {color: var(--purple-deep); font: 600 clamp(2rem, 6vw, 2.65rem)/1.15 var(--display)}
+#odeme-farki {font-size: .95rem; font-weight: 600}
+@media (max-width: 600px) {
+  .fe-options:not([hidden]) {grid-template-columns: 1fr}
+  main.article .fe-practice .btn {width: 100%}
+}
+@media (max-width: 960px) {
+  .fab-whatsapp.fe-practising:not(:focus) {visibility: hidden}
+}
