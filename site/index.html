@@ -206,6 +206,7 @@
 <script src="/consent.js" defer></script>
 <style>
 .fe-choice{margin-top:20px;margin-bottom:20px}.fe-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fe-choice-card{min-width:0;padding:clamp(18px,3vw,28px);border:1px solid var(--surface-border,#cfc6e7);border-radius:22px;background:var(--surface,#fffaf4);overflow-wrap:anywhere}.fe-choice-card h3{margin:4px 0 8px;font-size:clamp(22px,3vw,30px);line-height:1.18}.fe-choice-card p{margin:0 0 10px}.fe-choice-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.fe-choice-links a{line-height:1.35;white-space:normal}.fe-choice-links a:focus-visible{outline:3px solid currentColor;outline-offset:4px}@media(max-width:680px){.fe-choice-grid{grid-template-columns:1fr}}
+.fe-live-catalog{margin:24px auto}.fe-live-catalog .fe-choice-card{position:relative}.fe-live-art{display:block;width:112px;height:112px;object-fit:contain;margin:0 0 8px}.fe-live-catalog ul{padding-inline-start:1.2em;margin:10px 0 15px;line-height:1.55}.fe-live-catalog li+li{margin-top:.25em}.fe-live-duration{font-weight:700}.fe-live-catalog .tlink{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -250,20 +251,13 @@
     <div class="hero-stage">
       <div class="hero-top">
         <p class="eyebrow">FE School · Ücretsiz İngilizce ve İspanyolca uygulaması, oyunlar ve kurslar</p>
-        <h1 id="h1">Hedefin ne<span class="dot">?</span></h1>
-        <p class="hero-sub">Birini seç. <b>İngilizce ya da İspanyolca, kursun hazır.</b></p>
+        <h1 id="h1">İngilizce ve İspanyolca öğren<span class="dot">.</span></h1>
+        <p class="hero-sub">Farin’le canlı birebir ders al ya da FEschool uygulamasında kendi hızında ilerle.</p>
       </div>
       <picture class="hero-photo">
         <source media="(max-width:640px)" srcset="/assets/fetown/hero-tall-720.webp 720w, /assets/fetown/hero-tall-1080.webp 1080w" sizes="calc(100vw - 40px)" width="1080" height="1910">
         <img src="/assets/fetown/hero-wide-1280.webp" srcset="/assets/fetown/hero-wide-1280.webp 1280w, /assets/fetown/hero-wide-1920.webp 1920w" sizes="(min-width:1140px) 1100px, calc(100vw - 40px)" width="1920" height="1086" alt="Kasabadan altı arkadaş limanda birlikte selfie çekiyor" fetchpriority="high" decoding="async">
       </picture>
-    </div>
-    <div class="goals" id="program">
-        <a class="goal" href="#kurs-is" data-goal="is" aria-current="true" style="--c:var(--g-career)"><span class="tick"><svg aria-hidden="true"><use href="#i-tick"/></svg></span><span class="art"><img src="/assets/fe/fe-laptop.webp" alt="" width="128" height="128"></span><span><strong>İş ve kariyer</strong><small>İK, toplantı, e-posta</small></span></a>
-        <a class="goal" href="#kurs-ielts" data-goal="ielts" style="--c:var(--g-exam)"><span class="tick"><svg aria-hidden="true"><use href="#i-tick"/></svg></span><span class="art"><img src="/assets/fe/fe-books.webp" alt="" width="128" height="128"></span><span><strong>IELTS ve yurt dışı</strong><small>Sınav, göç, eğitim</small></span></a>
-        <a class="goal" href="#kurs-mulakat" data-goal="mulakat" style="--c:var(--g-imm)"><span class="tick"><svg aria-hidden="true"><use href="#i-tick"/></svg></span><span class="art"><img src="/assets/fe/fe-idea.webp" alt="" width="128" height="128"></span><span><strong>İş görüşmesi</strong><small>Mülakata hazırlan</small></span></a>
-        <a class="goal" href="#kurs-konusma" data-goal="konusma" style="--c:var(--g-every)"><span class="tick"><svg aria-hidden="true"><use href="#i-tick"/></svg></span><span class="art"><img src="/assets/fe/fe-cheer.webp" alt="" width="128" height="128"></span><span><strong>Rahat konuşmak</strong><small>Kişisel, kendi hedefin</small></span></a>
-        <a class="goal goal-co" href="#kurs-sirket" data-goal="sirket"><span class="co-ico"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span><strong>Şirketin için profesyonel kurslar mı istiyorsun?</strong><small>Çalışanların için Plus üyelikleri: bütün iş İngilizcesi kursları</small></span><span class="co-arrow" aria-hidden="true">→</span></a>
     </div>
     <div class="hero-foot">
       <span><svg aria-hidden="true"><use href="#i-star"/></svg><b style="font-weight:700">%97 öğrenci hedefine ulaştı</b></span>
@@ -273,138 +267,48 @@
   </section>
 </div>
 
-<section class="wrap fe-choice" aria-labelledby="fe-choice-title">
+<section class="wrap fe-choice" id="dersler" aria-labelledby="fe-choice-title">
+  <span id="program" aria-hidden="true"></span><span id="kurs-is" aria-hidden="true"></span><span id="kurs-ielts" aria-hidden="true"></span><span id="kurs-mulakat" aria-hidden="true"></span><span id="kurs-konusma" aria-hidden="true"></span>
   <div class="sec-head"><h2 id="fe-choice-title">Nasıl öğrenmek istersin<span class="dot">?</span></h2></div>
   <div class="fe-choice-grid">
     <article class="fe-choice-card">
-      <p class="eyebrow">Canlı ve birebir</p><h3>Farin’le özel ders</h3>
-      <p>Gerçek konuşmaları prova et. İngilizce iş mülakatına hazırlan veya taşınma sonrası günlük hayat için sıfırdan İspanyolca öğren.</p>
-      <div class="fe-choice-links"><a class="tlink" href="/ingilizce-mulakat-hazirlik-paketi.html">İngilizce mülakat paketi →</a><a class="tlink" href="/tasinmak-icin-sifirdan-ispanyolca.html">Taşınmak için İspanyolca →</a><a class="tlink" href="#birebir">Tüm birebir dersler →</a></div>
+      <p class="eyebrow">Canlı dersler ve uygulama kursları</p><h3>Kurslar</h3>
+      <p>Hedefine uygun bir kurs seç. Farin’le birebir ders al ya da uygulamada kendi hızında çalış. Premium kursların tamamına Plus veya Guided ile eriş.</p>
+      <div class="fe-choice-links"><a class="btn btn-orange" href="#birebir">Canlı kursları gör →</a><a class="tlink" href="/uygulama.html#kisisel-kurs">Uygulama kurslarını gör →</a></div>
     </article>
     <article class="fe-choice-card">
-      <p class="eyebrow">FEschool uygulamasında</p><h3>Kendi hızında öğren</h3>
-      <p>İş İngilizcesi, IELTS ve DELE A2 gibi premium kursların ücretsiz örnek derslerini dene. Tam kurslara Plus veya Guided ile eriş; Guided, birebir koçluk ve ödev geri bildirimi de sunar. Canlı özel ders paketleri üyelikten ayrıdır.</p>
-      <div class="fe-choice-links"><a class="btn btn-orange" href="/uygulama.html#premium-kurslar">Premium kursları keşfet →</a><a class="tlink" href="#paketler">Üyelikleri karşılaştır →</a></div>
+      <p class="eyebrow">Rota, oyun ve günlük pratik</p><h3>FEschool uygulaması</h3>
+      <p>Kişisel yol haritası, etkileşimli oyunlar, dinleme ve konuşma pratikleriyle uygulamayı keşfet. İngilizce ve İspanyolcaya ücretsiz başlayabilirsin.</p>
+      <div class="fe-choice-links"><a class="btn btn-orange" href="/uygulama.html">Uygulamanın özelliklerini gör →</a><a class="tlink" href="#paketler">Üyelikleri karşılaştır →</a></div>
     </article>
   </div>
+  <p>Şirketler için: <a id="kurs-sirket" class="tlink" data-lead="course" data-course="company" href="https://wa.me/905467615951?text=Merhaba%20Farin!%20%C5%9Eirketimiz%20i%C3%A7in%20kurslarla%20ilgileniyoruz.%20%5Bhome-tr%20%C2%B7%20kurs-sirket%5D" target="_blank" rel="noopener">Şirketim için teklif al <span aria-hidden="true">→</span></a></p>
 </section>
-
-<section class="result" id="dersler"><div class="wrap">
-  <div class="gres on" id="kurs-is" data-goal="is">
-    <div class="r-head">
-      <div class="r-who"><span class="r-badge" style="--c:var(--g-career)"><img src="/assets/fe/fe-laptop.webp" alt="" width="56" height="56" loading="lazy"></span>
-        <div><p class="eyebrow">Senin için</p><h2>İş ve kariyer<span class="dot">.</span></h2></div></div>
-      <p>İki yol var. Sana uyanı seç.</p>
-    </div>
-    <div class="paths">
-      <article class="path self">
-        <div class="p-top"><span class="p-ico"><svg aria-hidden="true"><use href="#i-play"/></svg></span><div><strong>Kendi hızında kurs</strong><span>Uygulamada · Plus üyeliğiyle</span></div></div>
-        <div class="course"><h3>İK ve İş İngilizcesi</h3><p class="for">Toplantı, e-posta, sunum ve İK yazışmaları için hazır bir yol.</p>
-        <ul class="outs"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Gerçek iş senaryoları</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Hazır cümle kalıpları</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Kendi hızında, uygulamada</li></ul>
-        <div class="pricebox"><span class="price"><span class="inplus"><svg aria-hidden="true"><use href="#i-star"/></svg>Tam kurs Plus ile</span></span><span class="pills"><span class="pill free"><i></i>Ders 1.1 ücretsiz</span></span></div>
-        <div class="ctas"><a class="btn btn-orange" data-loc="course-hr" href="/get/?course=hr&amp;lang=tr&amp;utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=home-tr&amp;utm_content=course-hr" target="_blank" rel="noopener">Ücretsiz Ders 1.1'e başla</a><a class="tlink" data-loc="course-plus" href="/#paketler">Plus'ı gör <span aria-hidden="true">→</span></a></div><a class="tlink more" href="/is-ingilizcesi.html">İş İngilizcesi sayfası →</a></div><div class="also"><b class="al">Ayrıca</b><div class="arow"><b><a href="#kurs-mulakat">İngilizce İş Mülakatı</a></b><span>Ders 1.1 ücretsiz · tam kurs Plus ile</span></div><div class="arow"><b><a href="/ingilizce-metin-yazarligi.html">Metin Yazarlığı ve İçerik İngilizcesi</a></b><span>Ders 1.1 ücretsiz · tam kurs Plus ile</span><div class="alinks"><a data-loc="course-marketing" href="/get/?course=marketing&amp;lang=tr&amp;utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=home-tr&amp;utm_content=course-marketing" target="_blank" rel="noopener">Ücretsiz Ders 1.1'e başla</a></div></div><div class="arow"><b><a href="/dis-ticaret-ingilizcesi.html">Satış ve Dış Ticaret İngilizcesi</a></b><span>Ders 1.1 ücretsiz · tam kurs Plus ile</span><div class="alinks"><a data-loc="course-sales" href="/get/?course=sales&amp;lang=tr&amp;utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=home-tr&amp;utm_content=course-sales" target="_blank" rel="noopener">Ücretsiz Ders 1.1'e başla</a></div></div><div class="arow"><b><a href="/ingilizce-prompt-yazma.html">Yapay Zekâ ve İnternet için İngilizce</a></b><span>Ders 1.1 ücretsiz · tam kurs Plus ile</span><div class="alinks"><a data-loc="course-ai-internet" href="/get/?course=ai-internet&amp;lang=tr&amp;utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=home-tr&amp;utm_content=course-ai-internet" target="_blank" rel="noopener">Ücretsiz Ders 1.1'e başla</a></div></div><div class="arow"><b><a href="/is-ingilizcesi.html#kapsamli-kurs">Kapsamlı İş İngilizcesi</a></b><span>Ders 1.1 ücretsiz · tam kurs Plus ile</span><div class="alinks"><a data-loc="course-business" href="/get/?course=business&amp;lang=tr&amp;utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=home-tr&amp;utm_content=course-business" target="_blank" rel="noopener">Ücretsiz Ders 1.1'e başla</a></div></div></div>
-      </article>
-      <article class="path live">
-        <div class="p-top"><span class="p-ico"><svg aria-hidden="true"><use href="#i-live"/></svg></span><div><strong>Birebir canlı ders</strong><span>Farin'le online · İngilizce, İspanyolca, Almanca</span></div></div>
-        <div class="course"><h3>Birebir İş İngilizcesi</h3><p class="for">Senin işin ve senin toplantıların üzerine kurulur.</p>
-        <ul class="outs"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Konuşma ağırlıklı</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Sektörüne göre içerik, mülakat provası dahil</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Esnek saatler</li></ul>
-        <div class="pricebox"><span class="price">₺950<small> / ders</small></span><span class="pills"><span class="pill free"><i></i>Ücretsiz seviye görüşmesi</span></span></div><ul class="lnotes"><li><svg aria-hidden="true"><use href="#i-cal"/></svg><span>50 dk · haftada 2 ders: ayda ₺7.600 · haftada 3 ders: ayda ₺11.400</span></li></ul><div class="off3"><span class="off3-badge"><b>%20</b><small>indirim</small></span><div class="off3-txt"><span class="off3-h">3 ayı tek seferde öde</span><span class="off3-sum"><span>Haftada 2 · 3 ay <b>₺18.240</b></span><span>Haftada 3 · 3 ay <b>₺27.360</b></span></span><span class="off3-per">Ders başı ₺760'a düşer.</span></div></div><ul class="lnotes"><li><svg aria-hidden="true"><use href="#i-chat"/></svg><span><b>Ödemeden önce:</b> WhatsApp'ta 15–20 dakikalık ücretsiz seviye görüşmesi. Tanışırız, sana haftada 2 ders mi 3 ders mi uygun, önerimi söylerim.</span></li><li class="g"><svg aria-hidden="true"><use href="#i-gift"/></svg><span><b>Katılınca hediye:</b> ayrıntılı bir analiz seansı (seviye tespiti, hedef belirleme, sana özel yol haritası). Paketinin dışında, ek olarak.</span></li></ul>
-        <div class="ctas"><a class="btn btn-purple" data-lead="private" href="https://wa.me/905467615951?text=Merhaba%20Farin!%20%22Birebir%20%C4%B0%C5%9F%20%C4%B0ngilizcesi%22%20ile%20ilgileniyorum.%20%5Bhome-tr%20%C2%B7%20kurs-is%5D" target="_blank" rel="noopener">Dersini ayarla</a></div><a class="tlink more" href="/is-ingilizcesi.html#ders">İş İngilizcesi dersleri →</a></div>
-      </article>
-    </div>
-  </div>
-  <div class="gres" id="kurs-ielts" data-goal="ielts">
-    <div class="r-head">
-      <div class="r-who"><span class="r-badge" style="--c:var(--g-exam)"><img src="/assets/fe/fe-books.webp" alt="" width="56" height="56" loading="lazy"></span>
-        <div><p class="eyebrow">Senin için</p><h2>IELTS ve yurt dışı<span class="dot">.</span></h2></div></div>
-      <p>Bu hedef için hazır bir kurs var.</p>
-    </div>
-    <div class="paths one">
-      <article class="path self">
-        <div class="p-top"><span class="p-ico"><svg aria-hidden="true"><use href="#i-play"/></svg></span><div><strong>Kendi hızında kurs</strong><span>Uygulamada · Plus üyeliğiyle</span></div></div>
-        <div class="course"><h3>IELTS: 10 tam sınav</h3><p class="for">Gerçek sınava yakın 10 deneme, bölüm bölüm teknik.</p>
-        <ul class="outs"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Listening, Reading, Writing, Speaking</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Her sınav 10 ders</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Kendi hızında, uygulamada</li></ul>
-        <div class="pricebox"><span class="price"><span class="inplus"><svg aria-hidden="true"><use href="#i-star"/></svg>Tam kurs Plus ile</span></span><span class="pills"><span class="pill free"><i></i>Ders 1.1 ücretsiz</span></span></div>
-        <div class="ctas"><a class="btn btn-orange" data-loc="course-ielts" href="/get/?course=ielts&amp;lang=tr&amp;utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=home-tr&amp;utm_content=course-ielts" target="_blank" rel="noopener">Ücretsiz Ders 1.1'e başla</a><a class="tlink" data-loc="course-plus" href="/#paketler">Plus'ı gör <span aria-hidden="true">→</span></a></div><a class="tlink more" href="/ielts-hazirlik.html#ielts-kursu">IELTS kursunun detayları →</a></div><div class="also"><b class="al">Ayrıca</b><div class="arow"><b><a href="/yurt-disinda-yasam-ingilizcesi.html">Yeni Ülkene Yerleş: yurt dışında yaşam İngilizcesi (A1–A2)</a></b><span>Ders 1.1 ücretsiz · tam kurs Plus ile</span><div class="alinks"><a data-loc="course-settle-in" href="/get/?course=settle-in&amp;lang=tr&amp;utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=home-tr&amp;utm_content=course-settle-in" target="_blank" rel="noopener">Ücretsiz Ders 1.1'e başla</a></div></div><div class="arow"><b>İspanya'da Yaşam: yeni hayatın için İspanyolca (A1–A2)</b><span>İspanyolca uygulamada · ders 1 ücretsiz · tam kurs Plus ile</span><div class="alinks"><a data-loc="course-vivir" href="/get/?side=es&amp;course=vivir&amp;lang=tr&amp;utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=home-tr&amp;utm_content=course-vivir-es" target="_blank" rel="noopener">İspanyolca uygulamada ücretsiz başla</a></div></div><div class="arow"><b>DELE A2: 6 tam sınav</b><span>İspanyolca uygulamada · ilk 5 ders ücretsiz · tam kurs Plus ile</span><div class="alinks"><a data-loc="course-dele" href="/get/?side=es&amp;course=dele&amp;lang=tr&amp;utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=home-tr&amp;utm_content=course-dele-es" target="_blank" rel="noopener">İspanyolca uygulamada ücretsiz başla</a></div></div></div>
-      </article>
-    </div>
-  </div>
-  <div class="gres" id="kurs-mulakat" data-goal="mulakat">
-    <div class="r-head">
-      <div class="r-who"><span class="r-badge" style="--c:var(--g-imm)"><img src="/assets/fe/fe-idea.webp" alt="" width="56" height="56" loading="lazy"></span>
-        <div><p class="eyebrow">Senin için</p><h2>İş görüşmesi<span class="dot">.</span></h2></div></div>
-      <p>İki yol var. Sana uyanı seç.</p>
-    </div>
-    <div class="paths">
-      <article class="path self">
-        <div class="p-top"><span class="p-ico"><svg aria-hidden="true"><use href="#i-play"/></svg></span><div><strong>Kendi hızında kurs</strong><span>Uygulamada · Plus üyeliğiyle</span></div></div>
-        <div class="course"><h3>İngilizce İş Mülakatı</h3><p class="for">En sık sorulan sorular ve güçlü cevaplar.</p>
-        <ul class="outs"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Hazır cevap kalıpları</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Kendini tanıtma, CV ve ön yazı</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Kendi hızında, uygulamada</li></ul>
-        <div class="pricebox"><span class="price"><span class="inplus"><svg aria-hidden="true"><use href="#i-star"/></svg>Tam kurs Plus ile</span></span><span class="pills"><span class="pill free"><i></i>Ders 1.1 ücretsiz</span></span></div>
-        <div class="ctas"><a class="btn btn-orange" data-loc="course-interview" href="/get/?course=interview&amp;lang=tr&amp;utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=home-tr&amp;utm_content=course-interview" target="_blank" rel="noopener">Ücretsiz Ders 1.1'e başla</a><a class="tlink" data-loc="course-plus" href="/#paketler">Plus'ı gör <span aria-hidden="true">→</span></a></div><a class="tlink more" href="/ingilizce-mulakat-hazirligi.html">Kurs detayları →</a><a class="tlink more" href="/blog/is-ingilizcesi-mulakat-sorulari.html">Mülakat soruları rehberi →</a></div><div class="also"><b class="al">Ayrıca</b><div class="arow"><b><a href="#kurs-is">İK ve İş İngilizcesi</a></b><span>Ders 1.1 ücretsiz · tam kurs Plus ile</span></div></div>
-      </article>
-      <article class="path live">
-        <div class="p-top"><span class="p-ico"><svg aria-hidden="true"><use href="#i-live"/></svg></span><div><strong>Birebir canlı ders</strong><span>Farin'le online · İngilizce, İspanyolca, Almanca</span></div></div>
-        <div class="course"><h3>Birebir İş İngilizcesi</h3><p class="for">Senin işin ve senin toplantıların üzerine kurulur.</p>
-        <ul class="outs"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Konuşma ağırlıklı</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Sektörüne göre içerik, mülakat provası dahil</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Esnek saatler</li></ul>
-        <div class="pricebox"><span class="price">₺950<small> / ders</small></span><span class="pills"><span class="pill free"><i></i>Ücretsiz seviye görüşmesi</span></span></div><ul class="lnotes"><li><svg aria-hidden="true"><use href="#i-cal"/></svg><span>50 dk · haftada 2 ders: ayda ₺7.600 · haftada 3 ders: ayda ₺11.400</span></li></ul><div class="off3"><span class="off3-badge"><b>%20</b><small>indirim</small></span><div class="off3-txt"><span class="off3-h">3 ayı tek seferde öde</span><span class="off3-sum"><span>Haftada 2 · 3 ay <b>₺18.240</b></span><span>Haftada 3 · 3 ay <b>₺27.360</b></span></span><span class="off3-per">Ders başı ₺760'a düşer.</span></div></div><ul class="lnotes"><li><svg aria-hidden="true"><use href="#i-chat"/></svg><span><b>Ödemeden önce:</b> WhatsApp'ta 15–20 dakikalık ücretsiz seviye görüşmesi. Tanışırız, sana haftada 2 ders mi 3 ders mi uygun, önerimi söylerim.</span></li><li class="g"><svg aria-hidden="true"><use href="#i-gift"/></svg><span><b>Katılınca hediye:</b> ayrıntılı bir analiz seansı (seviye tespiti, hedef belirleme, sana özel yol haritası). Paketinin dışında, ek olarak.</span></li></ul>
-        <div class="ctas"><a class="btn btn-purple" data-lead="private" href="https://wa.me/905467615951?text=Merhaba%20Farin!%20%22Birebir%20%C4%B0%C5%9F%20%C4%B0ngilizcesi%22%20ile%20ilgileniyorum.%20%5Bhome-tr%20%C2%B7%20kurs-mulakat%5D" target="_blank" rel="noopener">Dersini ayarla</a></div><a class="tlink more" href="/is-ingilizcesi.html#ders">İş İngilizcesi dersleri →</a></div>
-      </article>
-    </div>
-  </div>
-  <div class="gres" id="kurs-konusma" data-goal="konusma">
-    <div class="r-head">
-      <div class="r-who"><span class="r-badge" style="--c:var(--g-every)"><img src="/assets/fe/fe-cheer.webp" alt="" width="56" height="56" loading="lazy"></span>
-        <div><p class="eyebrow">Senin için</p><h2>Rahat konuşmak<span class="dot">.</span></h2></div></div>
-      <p>İki yol var. Sana uyanı seç.</p>
-    </div>
-    <div class="paths">
-      <article class="path self">
-        <div class="p-top"><span class="p-ico"><svg aria-hidden="true"><use href="#i-play"/></svg></span><div><strong>Kendi hızında kurs</strong><span>Uygulamada · ücretsiz</span></div></div>
-        <div class="course"><h3>Ücretsiz yol haritası</h3><p class="for">Hedefini ve seviyeni seç, uygulama yolunu kursun.</p>
-        <ul class="outs"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Hikaye, kelime, dilbilgisi</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>15 oyun</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Tamamen ücretsiz</li></ul>
-        <div class="pricebox"><span class="price">Ücretsiz</span><span class="pills"><span class="pill free"><i></i>Her zaman ücretsiz</span></span></div>
-        <div class="ctas"><a class="btn btn-orange" data-loc="course-roadmap" href="/get/?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=home-tr&amp;utm_content=course-roadmap" target="_blank" rel="noopener">Yol haritamı kur</a></div><a class="tlink more" href="/blog/ingilizce-konusma-pratigi-nasil-yapilir.html">Konuşma pratiği rehberi →</a></div>
-      </article>
-      <article class="path live">
-        <div class="p-top"><span class="p-ico"><svg aria-hidden="true"><use href="#i-live"/></svg></span><div><strong>Birebir canlı ders</strong><span>Farin'le online · İngilizce, İspanyolca, Almanca</span></div></div>
-        <div class="course"><h3>Birebir genel İngilizce</h3><p class="for">Ders tamamen senin hedefine ve ilgi alanına göre.</p>
-        <ul class="outs"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Konuşma odaklı</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Senin konuların</li><li><svg aria-hidden="true"><use href="#i-check"/></svg><a href="/spanish.html">İspanyolca</a> ve <a href="/german.html">Almanca</a> da var</li></ul>
-        <div class="pricebox"><span class="price">₺950<small> / ders</small></span><span class="pills"><span class="pill free"><i></i>Ücretsiz seviye görüşmesi</span></span></div><ul class="lnotes"><li><svg aria-hidden="true"><use href="#i-cal"/></svg><span>50 dk · haftada 2 ders: ayda ₺7.600 · haftada 3 ders: ayda ₺11.400</span></li></ul><div class="off3"><span class="off3-badge"><b>%20</b><small>indirim</small></span><div class="off3-txt"><span class="off3-h">3 ayı tek seferde öde</span><span class="off3-sum"><span>Haftada 2 · 3 ay <b>₺18.240</b></span><span>Haftada 3 · 3 ay <b>₺27.360</b></span></span><span class="off3-per">Ders başı ₺760'a düşer.</span></div></div><ul class="lnotes"><li><svg aria-hidden="true"><use href="#i-chat"/></svg><span><b>Ödemeden önce:</b> WhatsApp'ta 15–20 dakikalık ücretsiz seviye görüşmesi. Tanışırız, sana haftada 2 ders mi 3 ders mi uygun, önerimi söylerim.</span></li><li class="g"><svg aria-hidden="true"><use href="#i-gift"/></svg><span><b>Katılınca hediye:</b> ayrıntılı bir analiz seansı (seviye tespiti, hedef belirleme, sana özel yol haritası). Paketinin dışında, ek olarak.</span></li></ul>
-        <div class="ctas"><a class="btn btn-purple" data-lead="private" href="https://wa.me/905467615951?text=Merhaba%20Farin!%20%22Birebir%20genel%20%C4%B0ngilizce%22%20ile%20ilgileniyorum.%20%5Bhome-tr%20%C2%B7%20kurs-konusma%5D" target="_blank" rel="noopener">Dersini ayarla</a></div><a class="tlink more" href="/english.html#paketler">Online İngilizce özel ders →</a></div>
-      </article>
-    </div>
-  </div>
-  <div class="gres" id="kurs-sirket" data-goal="sirket">
-    <div class="r-head">
-      <div class="r-who"><span class="r-badge co-badge"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
-        <div><p class="eyebrow">Şirketler için</p><h2>Şirketin için profesyonel kurslar mı istiyorsun<span class="dot">?</span></h2></div></div>
-      <p>Her çalışana bir Plus üyeliği: bütün premium kurslar, ayda 1 konuşma kulübü, sayfa karneleri ve seviye sertifikaları. Herkes kendi hızında, kendi rolüne uyan kursla başlar.</p>
-    </div>
-    <div class="co-seat"><b>Plus üyeliği</b><span><strong>₺319</strong> / ay · ya da yıllık ₺2.290, çalışan başına</span></div>
-    <p class="co-in">Her Plus üyeliğinde</p>
-    <div class="co-grid">
-      <article class="co-card" style="--c:var(--orange-deep)"><p class="co-pkg">Satış ve Dış Ticaret</p><h3>Satış ve Dış Ticaret İngilizcesi</h3><p class="for">Satış, ihracat ve müşteri hizmetleri ekipleri</p><div class="co-foot"><span class="pill free"><i></i>Ders 1.1 ücretsiz</span></div></article>
-      <article class="co-card" style="--c:var(--g-career)"><p class="co-pkg">İK</p><h3>İK ve İş İngilizcesi</h3><p class="for">İK ekipleri, işe alım uzmanları, ekip liderleri</p><div class="co-foot"><span class="pill free"><i></i>Ders 1.1 ücretsiz</span></div></article>
-      <article class="co-card" style="--c:var(--purple)"><p class="co-pkg">İçerik</p><h3>Metin Yazarlığı ve İçerik İngilizcesi</h3><p class="for">İçerik, metin yazarlığı ve sosyal medya ekipleri</p><div class="co-foot"><span class="pill free"><i></i>Ders 1.1 ücretsiz</span></div></article>
-      <article class="co-card" style="--c:var(--g-imm)"><p class="co-pkg">Mülakat</p><h3>İngilizce İş Mülakatı</h3><p class="for">İç geçişler ve uluslararası projeler için</p><div class="co-foot"><span class="pill free"><i></i>Ders 1.1 ücretsiz</span></div></article>
-      <article class="co-card" style="--c:var(--g-exam)"><p class="co-pkg">Yapay Zekâ</p><h3>Yapay Zekâ ve İnternet için İngilizce</h3><p class="for">Yapay zekâ araçları kullanan her ekip</p><div class="co-foot"><span class="pill free"><i></i>Ders 1.1 ücretsiz</span></div></article>
-      <article class="co-card" style="--c:var(--purple-ink)"><p class="co-pkg">Kapsamlı İş</p><h3>Kapsamlı İş İngilizcesi</h3><p class="for">Yöneticiler, şirket sahipleri ve karma ofis ekipleri</p><div class="co-foot"><span class="pill free"><i></i>Ders 1.1 ücretsiz</span></div></article>
-      <article class="co-card" style="--c:var(--orange-deep)"><p class="co-pkg">Pazarlama</p><h3>Pazarlama İngilizcesi</h3><p class="for">Pazarlama ekipleri ve yöneticileri</p><div class="co-foot"><span class="pill soon"><i></i>Planlanıyor</span></div></article>
-      <article class="co-card" style="--c:var(--g-imm)"><p class="co-pkg">İleri Mülakat</p><h3>İngilizce İş Mülakatı Pro</h3><p class="for">Üst düzey roller ve zor mülakatlar için</p><div class="co-foot"><span class="pill soon"><i></i>Planlanıyor</span></div></article>
-      <article class="co-card" style="--c:var(--g-exam)"><p class="co-pkg">Toplantı</p><h3>Toplantı ve Sunum İngilizcesi</h3><p class="for">Uluslararası ve uzaktan çalışan ekipler</p><div class="co-foot"><span class="pill soon"><i></i>Planlanıyor</span></div></article>
-      <article class="co-card" style="--c:var(--g-career)"><p class="co-pkg">E-posta</p><h3>Profesyonel E-posta ve Yazışma</h3><p class="for">İngilizce yazan ofis çalışanları</p><div class="co-foot"><span class="pill soon"><i></i>Planlanıyor</span></div></article>
-    </div>
-    
-    <p class="co-note">Ekibinin büyüklüğüne göre sana yazılı bir teklif hazırlarım. Analiz seansı ve Kurs Raporu her çalışan için ücretsiz. Canlı dersler isteğe bağlıdır ve ayrıca konuşulur.</p>
-    <div class="ctas co-ctas"><a class="btn btn-orange" data-lead="course" data-course="company" href="https://wa.me/905467615951?text=Merhaba%20Farin!%20%C5%9Eirketimiz%20i%C3%A7in%20kurslarla%20ilgileniyoruz.%20%5Bhome-tr%20%C2%B7%20kurs-sirket%5D" target="_blank" rel="noopener">Şirketim için teklif al <span aria-hidden="true">→</span></a></div>
-  </div>
-  <div class="freebar"><svg aria-hidden="true"><use href="#i-gift"/></svg><span>Kurslar <a href="/uygulama.html">FE App</a>'in içinde ve Plus ile açılır. Uygulamanın kendisi her zaman ücretsiz.</span><a class="tlink" href="/uygulama.html">Uygulamayı gör →</a></div>
-</div></section>
 
 
 <section class="sec l1" id="birebir"><div class="wrap">
   <div class="sec-head c"><p class="eyebrow">Birebir dersler</p><h2>Farin'le birebir: İngilizce, İspanyolca, Almanca<span class="dot">.</span></h2><p class="lead">Online, 50 dakikalık, konuşma ağırlıklı dersler. Her ders senin hedefine, seviyene ve hatalarına göre hazırlanır. Haftada 2 ya da 3 ders seçersin, saatleri birlikte ayarlarız.</p></div>
+  <section class="fe-live-catalog" aria-labelledby="fe-live-courses">
+    <h3 id="fe-live-courses">Hedefe özel canlı ders paketleri</h3>
+    <div class="fe-choice-grid">
+      <article class="fe-choice-card" aria-labelledby="fe-live-interview">
+        <img class="fe-live-art" src="/assets/fe/fe-idea.webp" alt="" width="112" height="112" loading="lazy" decoding="async">
+        <p class="eyebrow">İş ve kariyer</p>
+        <h3 id="fe-live-interview">İngilizce Mülakat Hazırlığı</h3>
+        <p class="fe-live-duration">3 birebir ders · Her ders 50 dakika</p>
+        <ul><li>Kendini başvurduğun pozisyona göre tanıt.</li><li>İki gerçek deneyimini STAR yöntemiyle anlat.</li><li>Deneme mülakatı yap, kişisel geri bildirim al.</li></ul>
+        <a class="tlink" href="/ingilizce-mulakat-hazirlik-paketi.html">Mülakat paketini incele →</a>
+      </article>
+      <article class="fe-choice-card" aria-labelledby="fe-live-moving">
+        <img class="fe-live-art" src="/assets/fe/fe-explorer.webp" alt="" width="112" height="112" loading="lazy" decoding="async">
+        <p class="eyebrow">Yurt dışında yaşam</p>
+        <h3 id="fe-live-moving">Taşınmak İçin Sıfırdan İspanyolca</h3>
+        <p class="fe-live-duration">3 ay · haftada 2 birebir ders · 50 dakika</p>
+        <ul><li>Kendini tanıt, yol sor ve yardım iste.</li><li>Ev görme saati ve randevu ayarla.</li><li>Alışverişte ve günlük konuşmalarda pratik yap.</li></ul>
+        <a class="tlink" href="/tasinmak-icin-sifirdan-ispanyolca.html">İspanyolca paketini incele →</a>
+      </article>
+    </div>
+  </section>
   <div class="l1-top">
     <div class="l1-who"><img src="/assets/farin-portrait.webp" alt="Farin, FE School kurucu eğitmeni" width="88" height="88" loading="lazy" decoding="async"><div><span class="pill dark">Canlı · online · 50 dk</span><p>Dersleri Farin veriyor: 11 yıllık öğretmen, beş dil konuşuyor. Her dersten sonra sana özel bir ödev sayfası gelir; aradaki günler için ücretsiz FE App yanında.</p></div></div>
     <ul class="l1-langs"><li><h3><a href="/english.html">Online İngilizce özel ders</a></h3><span>Genel İngilizce ya da iş İngilizcesi</span><i aria-hidden="true">Paketler, fiyatlar ve sorular →</i></li><li><h3><a href="/spanish.html">Online İspanyolca özel ders</a></h3><span>Günlük hayat, seyahat ve iş</span><i aria-hidden="true">Paketler, fiyatlar ve sorular →</i></li><li><h3><a href="/german.html">Online Almanca özel ders</a></h3><span>Günlük hayat, iş ve yeni bir şehir</span><i aria-hidden="true">Paketler, fiyatlar ve sorular →</i></li></ul>
@@ -664,7 +568,7 @@
   <section class="close">
     <h2>Yolun burada başlıyor<span class="dot">.</span></h2>
     <p>Soruların mı var? WhatsApp'tan yaz, aynı gün dönüyorum.</p>
-    <div class="row"><a class="btn btn-orange" href="#program">Cevabını seç ↑</a><a class="btn btn-ghost" href="/iletisim.html">İletişim</a></div>
+    <div class="row"><a class="btn btn-orange" href="#dersler">Öğrenme seçeneklerini gör ↑</a><a class="btn btn-ghost" href="/iletisim.html">İletişim</a></div>
   </section>
 </div>
 </main>

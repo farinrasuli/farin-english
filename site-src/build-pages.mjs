@@ -56,7 +56,7 @@ heroEb:['FE School · Ücretsiz İngilizce ve İspanyolca uygulaması, oyunlar v
 // 2026-12-05 (Farin: the old "Why do you want to learn English?" "doesnt match, because its not just english ... what is your goal?"):
 // the question is the goal itself; the line under it names both languages.
 h1:['Hedefin ne'+dot('?'),'What\'s your goal'+dot('?'),'هدفت چیه'+dot('؟')],
-heroSub:['Birini seç. <b>İngilizce ya da İspanyolca, kursun hazır.</b>','Pick one. <b>English or Spanish, your course is ready.</b>','یکی را انتخاب کن. <b>انگلیسی یا اسپانیایی، دوره‌ات آماده است.</b>'],
+heroSub:['Farin’le canlı birebir ders al ya da FEschool uygulamasında kendi hızında ilerle.','Pick one. <b>English or Spanish, your course is ready.</b>','با اپ و نقشه‌ی راه شخصی رایگان شروع کن. <b>برای دوره‌های ویژه، Plus و Guided را مقایسه کن.</b>'],
 heroAlt:['Kasabadan altı arkadaş limanda birlikte selfie çekiyor','Six friends from the town taking a selfie together on the harbour street','شش دوست از شهر کنار بندر با هم سلفی می‌گیرند'],
 gIs:['İş ve kariyer','Work &amp; career','کار و شغل'],gIsS:['İK, toplantı, e-posta','HR, meetings, email','منابع انسانی، جلسه، ایمیل'],
 gIe:['IELTS ve yurt dışı','IELTS &amp; moving abroad','آیلتس و مهاجرت'],gIeS:['Sınav, göç, eğitim','Exam, migration, study','آزمون، مهاجرت، تحصیل'],
@@ -120,7 +120,7 @@ s3:['İlerlemeni gör','See your progress','پیشرفتت را ببین'],s3s:[
 howSys:['Sistemimiz nasıl çalışır? →','How does our system work? →','روش ما چطور کار می‌کند؟ ←'],
 cH:['Yolun burada başlıyor'+dot('.'),'Your path starts here'+dot('.'),'مسیرت از همین‌جا شروع می‌شود'+dot('.')],
 cP:['Soruların mı var? WhatsApp\'tan yaz, aynı gün dönüyorum.','Got questions? Message me on WhatsApp. I reply the same day.','سؤالی داری؟ در واتس‌اپ پیام بده، همان روز جواب می‌دهم.'],
-cBtn:['Cevabını seç ↑','Pick your answer ↑','جوابت را انتخاب کن ↑'],
+cBtn:['Öğrenme seçeneklerini gör ↑','Pick your answer ↑','راه‌های شروع را ببین ↑'],
 apH:['İngilizceni oynayarak kur'+dot('.'),'Build your English by playing'+dot('.'),'انگلیسی‌ات را با بازی بساز'+dot('.')],
 apL:['Hedefini seç, yol haritan kurulsun, durak durak ilerle. Başlamak ücretsiz, kart gerekmez.','Pick your goal, get your roadmap and move forward stop by stop. Starting is free and needs no card.','هدفت را انتخاب کن، نقشه‌ی راهت ساخته شود و ایستگاه به ایستگاه جلو برو. شروع رایگان است و کارت بانکی لازم نیست.'],
 k1:['Adım 1','Step 1','قدم ۱'],k2:['Adım 2','Step 2','قدم ۲'],k3:['Kırmızı Bavul','The Red Suitcase','چمدان قرمز'],k4:['15 oyun','15 games','۱۵ بازی'],
@@ -491,7 +491,28 @@ function liveBand(l) {
   return `
 <section class="sec l1" id="birebir"><div class="wrap">
   <div class="sec-head c"><p class="eyebrow">${L1S.eb[i]}</p><h2>${L1S.h[i]}</h2><p class="lead">${L1S.lead[i]}</p></div>
-  <div class="l1-top">
+  ${l === 'tr' ? `<section class="fe-live-catalog" aria-labelledby="fe-live-courses">
+    <h3 id="fe-live-courses">Hedefe özel canlı ders paketleri</h3>
+    <div class="fe-choice-grid">
+      <article class="fe-choice-card" aria-labelledby="fe-live-interview">
+        <img class="fe-live-art" src="/assets/fe/fe-idea.webp" alt="" width="112" height="112" loading="lazy" decoding="async">
+        <p class="eyebrow">İş ve kariyer</p>
+        <h3 id="fe-live-interview">İngilizce Mülakat Hazırlığı</h3>
+        <p class="fe-live-duration">3 birebir ders · Her ders 50 dakika</p>
+        <ul><li>Kendini başvurduğun pozisyona göre tanıt.</li><li>İki gerçek deneyimini STAR yöntemiyle anlat.</li><li>Deneme mülakatı yap, kişisel geri bildirim al.</li></ul>
+        <a class="tlink" href="/ingilizce-mulakat-hazirlik-paketi.html">Mülakat paketini incele →</a>
+      </article>
+      <article class="fe-choice-card" aria-labelledby="fe-live-moving">
+        <img class="fe-live-art" src="/assets/fe/fe-explorer.webp" alt="" width="112" height="112" loading="lazy" decoding="async">
+        <p class="eyebrow">Yurt dışında yaşam</p>
+        <h3 id="fe-live-moving">Taşınmak İçin Sıfırdan İspanyolca</h3>
+        <p class="fe-live-duration">3 ay · haftada 2 birebir ders · 50 dakika</p>
+        <ul><li>Kendini tanıt, yol sor ve yardım iste.</li><li>Ev görme saati ve randevu ayarla.</li><li>Alışverişte ve günlük konuşmalarda pratik yap.</li></ul>
+        <a class="tlink" href="/tasinmak-icin-sifirdan-ispanyolca.html">İspanyolca paketini incele →</a>
+      </article>
+    </div>
+  </section>
+  ` : ''}<div class="l1-top">
     <div class="l1-who"><img src="/assets/farin-portrait.webp" alt="${esc(L1S.pic[i])}" width="88" height="88" loading="lazy" decoding="async"><div><span class="pill dark">${L1S.pill[i]}</span><p>${L1S.who[i]}</p></div></div>
     <ul class="l1-langs">${L1S.langs.map(([href, n, s]) => `<li><h3><a href="${href}"${tr}>${n[i]}</a></h3><span>${s[i]}</span><i aria-hidden="true">${L1S.more[i]} →</i></li>`).join('')}</ul>
   </div>
@@ -784,6 +805,7 @@ ${JSON.stringify(schema(l, page), null, 1)}
 <script src="/consent.js" defer></script>
 ${l === 'tr' && page === 'home' ? `<style>
 .fe-choice{margin-top:20px;margin-bottom:20px}.fe-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fe-choice-card{min-width:0;padding:clamp(18px,3vw,28px);border:1px solid var(--surface-border,#cfc6e7);border-radius:22px;background:var(--surface,#fffaf4);overflow-wrap:anywhere}.fe-choice-card h3{margin:4px 0 8px;font-size:clamp(22px,3vw,30px);line-height:1.18}.fe-choice-card p{margin:0 0 10px}.fe-choice-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.fe-choice-links a{line-height:1.35;white-space:normal}.fe-choice-links a:focus-visible{outline:3px solid currentColor;outline-offset:4px}@media(max-width:680px){.fe-choice-grid{grid-template-columns:1fr}}
+.fe-live-catalog{margin:24px auto}.fe-live-catalog .fe-choice-card{position:relative}.fe-live-art{display:block;width:112px;height:112px;object-fit:contain;margin:0 0 8px}.fe-live-catalog ul{padding-inline-start:1.2em;margin:10px 0 15px;line-height:1.55}.fe-live-catalog li+li{margin-top:.25em}.fe-live-duration{font-weight:700}.fe-live-catalog .tlink{overflow-wrap:anywhere}
 </style>
 ` : ''}</head>`;
 }
@@ -1090,7 +1112,7 @@ function home(l) {
     <div class="hero-stage">
       <div class="hero-top">
         <p class="eyebrow">${S.heroEb[i]}</p>
-        <h1 id="h1">${S.h1[i]}</h1>
+        <h1 id="h1">${l === 'tr' ? 'İngilizce ve İspanyolca öğren'+dot('.') : l === 'fa' ? 'انگلیسی و اسپانیایی، به روش تو'+dot('.') : S.h1[i]}</h1>
         <p class="hero-sub">${S.heroSub[i]}</p>
       </div>
       <picture class="hero-photo">
@@ -1098,10 +1120,10 @@ function home(l) {
         <img src="/assets/fetown/hero-wide-1280.webp" srcset="/assets/fetown/hero-wide-1280.webp 1280w, /assets/fetown/hero-wide-1920.webp 1920w" sizes="(min-width:1140px) 1100px, calc(100vw - 40px)" width="1920" height="1086" alt="${S.heroAlt[i]}" fetchpriority="high" decoding="async">
       </picture>
     </div>
-    <div class="goals" id="program">
+${l === 'en' ? `    <div class="goals" id="program">
         ${goalCards}
     </div>
-    <div class="hero-foot">
+` : ''}    <div class="hero-foot">
       <span>${ic('star')}<b style="font-weight:700">${S.f1[i]}</b></span>
       <span>${ic('game')}<b style="font-weight:700">${S.f2[i]}</b></span>
       <span>${ic('card')}<b style="font-weight:700">${S.f3[i]}</b></span>
@@ -1109,28 +1131,30 @@ function home(l) {
   </section>
 </div>
 
-${l === 'tr' ? `<section class="wrap fe-choice" aria-labelledby="fe-choice-title">
+${l === 'tr' ? `<section class="wrap fe-choice" id="dersler" aria-labelledby="fe-choice-title">
+  <span id="program" aria-hidden="true"></span><span id="kurs-is" aria-hidden="true"></span><span id="kurs-ielts" aria-hidden="true"></span><span id="kurs-mulakat" aria-hidden="true"></span><span id="kurs-konusma" aria-hidden="true"></span>
   <div class="sec-head"><h2 id="fe-choice-title">Nasıl öğrenmek istersin<span class="dot">?</span></h2></div>
   <div class="fe-choice-grid">
     <article class="fe-choice-card">
-      <p class="eyebrow">Canlı ve birebir</p><h3>Farin’le özel ders</h3>
-      <p>Gerçek konuşmaları prova et. İngilizce iş mülakatına hazırlan veya taşınma sonrası günlük hayat için sıfırdan İspanyolca öğren.</p>
-      <div class="fe-choice-links"><a class="tlink" href="/ingilizce-mulakat-hazirlik-paketi.html">İngilizce mülakat paketi →</a><a class="tlink" href="/tasinmak-icin-sifirdan-ispanyolca.html">Taşınmak için İspanyolca →</a><a class="tlink" href="#birebir">Tüm birebir dersler →</a></div>
+      <p class="eyebrow">Canlı dersler ve uygulama kursları</p><h3>Kurslar</h3>
+      <p>Hedefine uygun bir kurs seç. Farin’le birebir ders al ya da uygulamada kendi hızında çalış. Premium kursların tamamına Plus veya Guided ile eriş.</p>
+      <div class="fe-choice-links"><a class="btn btn-orange" href="#birebir">Canlı kursları gör →</a><a class="tlink" href="/uygulama.html#kisisel-kurs">Uygulama kurslarını gör →</a></div>
     </article>
     <article class="fe-choice-card">
-      <p class="eyebrow">FEschool uygulamasında</p><h3>Kendi hızında öğren</h3>
-      <p>İş İngilizcesi, IELTS ve DELE A2 gibi premium kursların ücretsiz örnek derslerini dene. Tam kurslara Plus veya Guided ile eriş; Guided, birebir koçluk ve ödev geri bildirimi de sunar. Canlı özel ders paketleri üyelikten ayrıdır.</p>
-      <div class="fe-choice-links"><a class="btn btn-orange" href="/uygulama.html#premium-kurslar">Premium kursları keşfet →</a><a class="tlink" href="#paketler">Üyelikleri karşılaştır →</a></div>
+      <p class="eyebrow">Rota, oyun ve günlük pratik</p><h3>FEschool uygulaması</h3>
+      <p>Kişisel yol haritası, etkileşimli oyunlar, dinleme ve konuşma pratikleriyle uygulamayı keşfet. İngilizce ve İspanyolcaya ücretsiz başlayabilirsin.</p>
+      <div class="fe-choice-links"><a class="btn btn-orange" href="/uygulama.html">Uygulamanın özelliklerini gör →</a><a class="tlink" href="#paketler">Üyelikleri karşılaştır →</a></div>
     </article>
   </div>
+  <p>Şirketler için: <a id="kurs-sirket" class="tlink" data-lead="course" data-course="company" href="${WA(S.coWaMsg[i])}" ${ext}>${S.coWa[i]} <span aria-hidden="true">→</span></a></p>
 </section>
 
-` : ''}<section class="result" id="dersler"><div class="wrap">
+` : ''}${l === 'en' ? `<section class="result" id="dersler"><div class="wrap">
   ${panels}
   <div class="freebar">${ic('gift')}<span>${S.freebar[i]}</span><a class="tlink" href="${url(l, 'app')}">${S.seeApp[i]}</a></div>
 </div></section>
 
-${liveBand(l)}${gamesShow(l)}${radioBand(l)}${communityBand(l)}
+` : ''}${liveBand(l)}${gamesShow(l)}${radioBand(l)}${communityBand(l)}
 <div class="wrap" id="uygulama">
   <section class="appband">
     <div class="copy">
@@ -1190,7 +1214,7 @@ ${guidesBand(l)}
   <section class="close">
     <h2>${S.cH[i]}</h2>
     <p>${S.cP[i]}</p>
-    <div class="row"><a class="btn btn-orange" href="#program">${S.cBtn[i]}</a><a class="btn btn-ghost" href="${url(l, 'contact')}">${S.nav4[i]}</a></div>
+    <div class="row"><a class="btn btn-orange" href="${l === 'en' ? '#program' : '#dersler'}">${S.cBtn[i]}</a><a class="btn btn-ghost" href="${url(l, 'contact')}">${S.nav4[i]}</a></div>
   </section>
 </div>
 `;
@@ -1237,11 +1261,116 @@ ${gamesShow(l, true)}${communityBand(l)}
 </div></section>
 
 <div class="wrap">
-  <div class="premium-strip"${l === 'tr' ? ' id="premium-kurslar"' : ''}>
+${l === 'tr' ? `
+  <section id="kisisel-kurs" class="card" aria-labelledby="kisisel-kurs-baslik" style="margin-block:32px;padding:22px;scroll-margin-top:100px">
+    <img src="/assets/fe/fe-explorer.webp" width="96" height="96" decoding="async" loading="lazy" alt="">
+    <p class="eyebrow">Ücretsiz başlangıç · Kendi hızında</p>
+    <h2 id="kisisel-kurs-baslik">Ana kurs: Sana özel öğrenme yol haritası</h2>
+    <ul style="padding-inline-start:1.25rem">
+      <li>Senin için önemli olan en fazla üç hedefi seç.</li>
+      <li>Seviyene ve hedeflerine göre hangi dersten başlayacağını gör.</li>
+      <li>Oyun ve alıştırmalarla ilerle, sıradaki adımını takip et.</li>
+    </ul>
+    <a class="btn btn-orange btn-sm" href="/get/?lang=tr">Kendi yol haritanı oluştur →</a>
+  </section>
+  <section id="premium-kurslar" aria-labelledby="premium-kurslar-baslik" style="margin-block:40px;scroll-margin-top:100px">
+    <div class="sec-head"><p class="eyebrow">Uygulamada · Kendi hızında</p><h2 id="premium-kurslar-baslik">Premium kurslar</h2>
+    <p class="lead">Hedefine uygun kursu seç. Ücretsiz örnek dersleri uygulamada <strong>Sana özel → Premium kurslar</strong> bölümünde dene. Tam kurslar Plus ve Guided üyelikleriyle açılır; ayrı satın aldığın kurslara mevcut erişimin devam eder. Guided, Plus’a birebir koçluk ve ödev geri bildirimi ekler.</p>
+    <p>Bunlar kendi hızında ilerlediğin uygulama kursları. <a class="tlink" href="/ingilizce-mulakat-hazirlik-paketi.html">Farin’le 3 Seans Mülakat Provası</a> ayrı bir canlı ders paketidir.</p></div>
+    <section aria-label="Kariyer ve iş" style="margin-block:28px">
+      <h3 style="font-size:1.4rem;margin-bottom:14px">Kariyer ve iş</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:16px">
+        <article class="card" style="min-width:0;padding:20px">
+          <img src="/assets/fe/fe-laptop.webp" width="72" height="72" loading="lazy" decoding="async" alt="">
+          <p class="eyebrow">İngilizce · 32 ders</p>
+          <h4 style="font-size:1.25rem">İK ve İş İngilizcesi</h4>
+          <ul style="padding-inline-start:1.2rem"><li>İş ilanı yaz</li><li>Adayla mülakat yürüt</li><li>Geri bildirim görüşmesini yönet</li></ul>
+          <a class="tlink" href="/get/?course=hr&amp;lang=tr">İlk dersi ücretsiz dene →</a> <a class="tlink" href="/is-ingilizcesi.html#ik-kursu">Kursu incele →</a>
+        </article>
+        <article class="card" style="min-width:0;padding:20px">
+          <img src="/assets/fe/fe-laptop.webp" width="72" height="72" loading="lazy" decoding="async" alt="">
+          <p class="eyebrow">İngilizce · 40 ders</p>
+          <h4 style="font-size:1.25rem">Kapsamlı İş İngilizcesi</h4>
+          <ul style="padding-inline-start:1.2rem"><li>İş e-postalarını yaz</li><li>Toplantıda fikrini net aktar</li><li>Sunum ve rapor hazırla</li></ul>
+          <a class="tlink" href="/get/?course=business&amp;lang=tr">İlk dersi ücretsiz dene →</a> <a class="tlink" href="/is-ingilizcesi.html#kapsamli-kurs">Kursu incele →</a>
+        </article>
+        <article class="card" style="min-width:0;padding:20px">
+          <img src="/assets/fe/fe-idea.webp" width="72" height="72" loading="lazy" decoding="async" alt="">
+          <p class="eyebrow">İngilizce · 11 ders</p>
+          <h4 style="font-size:1.25rem">İngilizce İş Mülakatı</h4>
+          <ul style="padding-inline-start:1.2rem"><li>Kendini tanıt</li><li>Deneyimini örneklerle anlat</li><li>Zor sorulara cevap ver</li></ul>
+          <a class="tlink" href="/get/?course=interview&amp;lang=tr">İlk dersi ücretsiz dene →</a> <a class="tlink" href="/ingilizce-mulakat-hazirligi.html">Kursu incele →</a>
+        </article>
+        <article class="card" style="min-width:0;padding:20px">
+          <img src="/assets/fe/fe-idea.webp" width="72" height="72" loading="lazy" decoding="async" alt="">
+          <p class="eyebrow">İngilizce · 16 ders</p>
+          <h4 style="font-size:1.25rem">Metin Yazarlığı ve İçerik İngilizcesi</h4>
+          <ul style="padding-inline-start:1.2rem"><li>Dikkat çeken başlık yaz</li><li>Ürün metnini müşteriye göre düzenle</li><li>Yapay zekâ taslağını iyileştir</li></ul>
+          <a class="tlink" href="/get/?course=marketing&amp;lang=tr">İlk dersi ücretsiz dene →</a> <a class="tlink" href="/ingilizce-metin-yazarligi.html">Kursu incele →</a>
+        </article>
+        <article class="card" style="min-width:0;padding:20px">
+          <img src="/assets/fe/fe-laptop.webp" width="72" height="72" loading="lazy" decoding="async" alt="">
+          <p class="eyebrow">İngilizce · 12 ders</p>
+          <h4 style="font-size:1.25rem">Satış ve Dış Ticaret İngilizcesi</h4>
+          <ul style="padding-inline-start:1.2rem"><li>Satış e-postası yaz</li><li>Teklifini İngilizce sun</li><li>Alıcı itirazına yanıt ver</li></ul>
+          <a class="tlink" href="/get/?course=sales&amp;lang=tr">İlk dersi ücretsiz dene →</a> <a class="tlink" href="/dis-ticaret-ingilizcesi.html">Kursu incele →</a>
+        </article>
+        <article class="card" style="min-width:0;padding:20px">
+          <img src="/assets/fe/fe-idea.webp" width="72" height="72" loading="lazy" decoding="async" alt="">
+          <p class="eyebrow">İngilizce · 16 ders</p>
+          <h4 style="font-size:1.25rem">Yapay Zekâ ve İnternet için İngilizce</h4>
+          <ul style="padding-inline-start:1.2rem"><li>Net bir prompt yaz</li><li>Yapay zekâ çıktısını kontrol et</li><li>İngilizce araştırma yap</li></ul>
+          <a class="tlink" href="/get/?course=ai-internet&amp;lang=tr">İlk dersi ücretsiz dene →</a> <a class="tlink" href="/ingilizce-prompt-yazma.html">Kursu incele →</a>
+        </article>
+      </div>
+    </section>
+    <section aria-label="Sınav hazırlığı" style="margin-block:28px">
+      <h3 style="font-size:1.4rem;margin-bottom:14px">Sınav hazırlığı</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:16px">
+        <article class="card" style="min-width:0;padding:20px">
+          <img src="/assets/fe/fe-books.webp" width="72" height="72" loading="lazy" decoding="async" alt="">
+          <p class="eyebrow">İngilizce · 10 tam sınav</p>
+          <h4 style="font-size:1.25rem">IELTS Hazırlık</h4>
+          <ul style="padding-inline-start:1.2rem"><li>Listening ve Reading sorularını çöz</li><li>Writing yanıtları yaz</li><li>Speaking sorularını prova et</li></ul>
+          <a class="tlink" href="/get/?course=ielts&amp;lang=tr">İlk dersi ücretsiz dene →</a> <a class="tlink" href="/ielts-hazirlik.html#ielts-kursu">Kursu incele →</a>
+        </article>
+        <article class="card" style="min-width:0;padding:20px">
+          <img src="/assets/fe/fe-books.webp" width="72" height="72" loading="lazy" decoding="async" alt="">
+          <p class="eyebrow">İspanyolca · 6 tam sınav</p>
+          <h4 style="font-size:1.25rem">DELE A2 Hazırlık</h4>
+          <ul style="padding-inline-start:1.2rem"><li>Okuma ve dinleme sorularını çöz</li><li>Yazma ve konuşma görevlerini prova et</li><li>Süreli denemelerde zamanını yönet</li></ul>
+          <a class="tlink" href="/get/?course=dele&amp;lang=tr&amp;side=es">İlk 5 dersi ücretsiz dene →</a>
+        </article>
+      </div>
+    </section>
+    <section aria-label="Yurt dışında yaşam" style="margin-block:28px">
+      <h3 style="font-size:1.4rem;margin-bottom:14px">Yurt dışında yaşam</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:16px">
+        <article class="card" style="min-width:0;padding:20px">
+          <img src="/assets/fe/fe-cheer.webp" width="72" height="72" loading="lazy" decoding="async" alt="">
+          <p class="eyebrow">İngilizce · 20 ders</p>
+          <h4 style="font-size:1.25rem">Yurt Dışında Yaşam İngilizcesi (A1–A2)</h4>
+          <ul style="padding-inline-start:1.2rem"><li>Ev ve ulaşım hakkında soru sor</li><li>Doktor randevusunu canlandır</li><li>Günlük form ve mesajları hazırla</li></ul>
+          <a class="tlink" href="/get/?course=settle-in&amp;lang=tr">İlk dersi ücretsiz dene →</a> <a class="tlink" href="/yurt-disinda-yasam-ingilizcesi.html">Kursu incele →</a>
+        </article>
+        <article class="card" style="min-width:0;padding:20px">
+          <img src="/assets/fe/fe-cheer.webp" width="72" height="72" loading="lazy" decoding="async" alt="">
+          <p class="eyebrow">İspanyolca · 20 ders</p>
+          <h4 style="font-size:1.25rem">İspanya’da Yaşam (A1–A2)</h4>
+          <ul style="padding-inline-start:1.2rem"><li>Ev kiralama konuşmasını prova et</li><li>NIE ve padrón işlemleri için soru sor</li><li>Doktor randevusunda ihtiyacını anlat</li></ul>
+          <a class="tlink" href="/get/?course=vivir&amp;lang=tr&amp;side=es">İlk dersi ücretsiz dene →</a>
+        </article>
+      </div>
+    </section>
+    <a class="btn btn-orange btn-sm" href="/#paketler">Plus ve Guided’ı karşılaştır →</a>
+  </section>
+` : `
+  <div class="premium-strip">
     <span class="p-ico"><svg style="width:30px;height:30px" aria-hidden="true"><use href="#i-star"/></svg></span>
     <div><h2 style="font-size:1.6rem">${S.pmH[i]}</h2><p>${S.pmP[i]}</p></div>
     <a class="btn btn-orange btn-sm" href="${url(l, 'home')}#paketler">${S.pmBtn[i]}</a>
   </div>
+`}
 </div>
 `;
 }
@@ -1343,26 +1472,21 @@ for (const l of Object.keys(LANGS)) {
     if (rel === 'fa/index.html') {
       const faPremiumHomeEdits = [
         {
-          "old": "<section class=\"result\" id=\"dersler\"><div class=\"wrap\">",
-          "new": "<section class=\"wrap\" aria-labelledby=\"fa-study-paths\" style=\"margin-block:2rem\">\n  <div class=\"sec-head\"><h2 id=\"fa-study-paths\">رایگان شروع کن، یا یک دوره‌ی کامل بردار</h2></div>\n  <div style=\"display:flex;flex-wrap:wrap;gap:1rem\">\n    <article class=\"pk-card\" style=\"flex:1 1 17rem;min-inline-size:0\">\n      <h3>اپ رایگان FEschool</h3>\n      <p>انگلیسی یا اسپانیایی را با نقشه‌ی راه شخصی، بازی و تمرین شروع کن. می‌توانی درس‌های نمونه‌ی دوره‌های ویژه را هم رایگان امتحان کنی.</p>\n      <a class=\"btn btn-ghost\" href=\"/get/?lang=fa\">رایگان شروع کن <span aria-hidden=\"true\">←</span></a>\n    </article>\n    <article class=\"pk-card pk-plus\" style=\"flex:1 1 17rem;min-inline-size:0\">\n      <h3>دوره‌های ویژه با <bdi lang=\"en\">Plus</bdi> و <bdi lang=\"en\">Guided</bdi></h3>\n      <p>با هر دو عضویت به نسخه‌ی کامل دوره‌های ویژه‌ی داخل اپ دسترسی داری. <bdi lang=\"en\">Guided</bdi> علاوه بر امکانات <bdi lang=\"en\">Plus</bdi>، کوچینگ و بازخورد معلم هم دارد. کلاس‌های خصوصی جداگانه رزرو می‌شوند.</p>\n      <p><a class=\"btn btn-orange\" href=\"#paketler\">مقایسه‌ی عضویت‌ها <span aria-hidden=\"true\">←</span></a></p>\n      <a class=\"tlink\" href=\"/fa/dore-haye-zaban-englisi.html\">دوره‌های ویژه‌ی انگلیسی را ببین <span aria-hidden=\"true\">←</span></a>\n    </article>\n  </div>\n</section>\n\n<section class=\"result\" id=\"dersler\"><div class=\"wrap\">",
-          "count": 1
+                "old": "<section class=\"gshow\" id=\"oyunlar\">",
+                "new": "<section id=\"dersler\" class=\"wrap\" aria-labelledby=\"fa-study-paths\" style=\"margin-block:2rem\">\n  <span id=\"program\" aria-hidden=\"true\"></span><span id=\"kurs-konusma\" aria-hidden=\"true\"></span>\n  <div class=\"sec-head\"><h2 id=\"fa-study-paths\">رایگان شروع کن، یا یک دوره‌ی کامل بردار</h2></div>\n  <div style=\"display:flex;flex-wrap:wrap;gap:1rem\">\n    <article class=\"pk-card pk-plus\" style=\"flex:1 1 17rem;min-inline-size:0\">\n      <span id=\"kurs-is\" aria-hidden=\"true\"></span><span id=\"kurs-ielts\" aria-hidden=\"true\"></span><span id=\"kurs-mulakat\" aria-hidden=\"true\"></span>\n      <h3>دوره‌ها</h3>\n      <p>از دوره‌ی اصلی و نقشه‌ی راه شخصی شروع کن، یا دوره‌های ویژه را ببین. با هر دو عضویت <bdi lang=\"en\">Plus</bdi> و <bdi lang=\"en\">Guided</bdi> به دوره‌های ویژه‌ی کامل دسترسی داری؛ <bdi lang=\"en\">Guided</bdi> کوچینگ و بازخورد معلم هم دارد.</p>\n      <p><a class=\"btn btn-orange\" href=\"/fa/dore-haye-zaban-englisi.html\">دیدن دوره‌ها <span aria-hidden=\"true\">←</span></a></p>\n      <a class=\"tlink\" href=\"#paketler\">مقایسه‌ی عضویت‌ها <span aria-hidden=\"true\">←</span></a>\n    </article>\n    <article class=\"pk-card\" style=\"flex:1 1 17rem;min-inline-size:0\">\n      <h3>اپلیکیشن FEschool</h3>\n      <p>بازی‌ها، تمرین‌های شنیداری و گفتاری و نقشه‌ی راه شخصی اپ را بشناس. یادگیری انگلیسی یا اسپانیایی را می‌توانی رایگان شروع کنی.</p>\n      <a class=\"btn btn-ghost\" href=\"/fa/app.html\">دیدن امکانات اپ <span aria-hidden=\"true\">←</span></a>\n    </article>\n  </div>\n</section>\n\n<section class=\"gshow\" id=\"oyunlar\">",
+                "count": 1
         },
         {
-          "old": "داخل اپ · با عضویت Plus",
-          "new": "داخل اپ · با عضویت Plus یا Guided",
-          "count": 3
+                "old": "خود اپ رایگان است. دوره‌های ویژه در Plus هستند و Guided یک معلم هم کنارت می‌گذارد.",
+                "new": "خود اپ و درس‌های نمونه رایگان‌اند. دوره‌های ویژه‌ی کامل داخل اپ در هر دو عضویت Plus و Guided در دسترس‌اند؛ Guided کوچینگ و بازخورد معلم هم دارد.",
+                "count": 1
         },
         {
-          "old": "دوره‌ی کامل با Plus</span>",
-          "new": "دوره‌ی کامل با Plus یا Guided</span>",
-          "count": 12
-        },
-        {
-          "old": "خود اپ رایگان است. دوره‌های ویژه در Plus هستند و Guided یک معلم هم کنارت می‌گذارد.",
-          "new": "خود اپ و درس‌های نمونه رایگان‌اند. دوره‌های ویژه‌ی کامل داخل اپ در هر دو عضویت Plus و Guided در دسترس‌اند؛ Guided کوچینگ و بازخورد معلم هم دارد.",
-          "count": 1
+                "old": "<a href=\"/fa/#kurs-sirket\">برای شرکت‌ها</a>",
+                "new": "<a id=\"kurs-sirket\" href=\"/companies/\">برای شرکت‌ها</a>",
+                "count": 1
         }
-      ];
+];
       for (const { old, new: replacement, count } of faPremiumHomeEdits) {
         if (html.split(old).length - 1 !== count) throw new Error('Persian homepage copy changed; review premium entry points');
         html = html.replaceAll(old, () => replacement);
