@@ -627,11 +627,15 @@ if (storyEl && LANG && LANG.story){
   var HINT_EN = 'Emin değil misin? <a href="/ingilizce-seviye-testi.html">Ücretsiz İngilizce seviye testi</a> 6–12 soruda tahmini seviyeni söyler.';
   var HINT_X = 'Emin değilsen “Bilmiyorum”u seç; görüşmede birlikte bakarız.';
   function val(f, n){ var e = f.querySelector('input[name$="-' + n + '"]:checked'); return e ? e.value : ''; }
+  function chosenGoals(f){
+    var choices = [].map.call(f.querySelectorAll('input[name$="-goal"]:checked'), function(e){ return e.value; });
+    return choices.filter(function(v,i){ return v in GOAL && choices.indexOf(v) === i; }).slice(0, f.getAttribute('data-goal-max') === '3' ? 3 : 1);
+  }
   function message(f){
-    var lang = val(f, 'lang'), goal = val(f, 'goal'), level = val(f, 'level'), week = val(f, 'week');
+    var lang = val(f, 'lang'), level = val(f, 'level'), week = val(f, 'week');
     var times = [].map.call(f.querySelectorAll('input[name$="-time"]:checked'), function(e){ return TIME[e.value]; });
     var s = ['Merhaba Farin! ' + (lang ? NAME[lang] + ' birebir' : 'Birebir') + ' ders için ücretsiz seviye görüşmesi ayarlamak istiyorum.'];
-    if (goal) s.push(GOAL[goal]);
+    chosenGoals(f).forEach(function(goal){ s.push(GOAL[goal]); });
     if (level) s.push(level === '?' ? 'Seviyemi bilmiyorum.' : 'Seviyem sanırım ' + level + '.');
     if (week) s.push('Haftada ' + week + ' ders düşünüyorum.');
     if (times.length) s.push('Benim için uygun zaman: ' + (times.length > 1 ? times.slice(0, -1).join(', ') + ' ya da ' + times[times.length - 1] : times[0]) + '.');
@@ -647,7 +651,20 @@ if (storyEl && LANG && LANG.story){
       a.setAttribute('href', window.FE_tagWa ? window.FE_tagWa(u) : u);
       if (hint && lang !== lastLang){ hint.innerHTML = (!lang || lang === 'en') ? HINT_EN : HINT_X; lastLang = lang; }
     }
-    f.addEventListener('change', update);
+    var goalStatus = f.querySelector('.wform-goal-status');
+    function updateGoals(e){
+      if (!goalStatus) return;
+      var changed = e && e.target, reached = false;
+      if (changed && changed.matches('input[name$="-goal"]') && changed.checked && f.querySelectorAll('input[name$="-goal"]:checked').length > 3){
+        changed.checked = false;
+        reached = true;
+      }
+      [].slice.call(f.querySelectorAll('input[name$="-goal"]:checked'), 3).forEach(function(e){ e.checked = false; });
+      var status = reached ? 'En fazla 3 hedef seçebilirsin. Birini kaldırıp yeniden seç.' : chosenGoals(f).length + ' / 3 hedef seçildi.';
+      if (goalStatus.textContent !== status) goalStatus.textContent = status;
+    }
+    f.addEventListener('change', function(e){ updateGoals(e); update(); });
+    updateGoals();
     update();
   });
 })();

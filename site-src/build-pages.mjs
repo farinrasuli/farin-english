@@ -491,7 +491,15 @@ function liveBand(l) {
   return `
 <section class="sec l1" id="birebir"><div class="wrap">
   <div class="sec-head c"><p class="eyebrow">${L1S.eb[i]}</p><h2>${L1S.h[i]}</h2><p class="lead">${L1S.lead[i]}</p></div>
-  ${l === 'tr' ? `<section class="fe-live-catalog" aria-labelledby="fe-live-courses">
+  ${l === 'tr' ? `<section class="fe-choice-card l1-personal" id="kisisel-ders" aria-labelledby="kisisel-ders-baslik" style="margin-block:24px">
+  <img class="fe-live-art" src="/assets/fe/fe-laptop.webp" alt="" width="112" height="112" loading="lazy" decoding="async">
+  <p class="eyebrow">Farin’le canlı birebir · 50 dk / ders</p>
+  <h3 id="kisisel-ders-baslik">Sana özel ders planı</h3>
+  <p>Canlı birebir dersler, uygulamadaki ücretsiz yol haritasından ayrı planlanır.</p>
+  <ul><li>Seviyeni ve öncelikli konuşma hedeflerini netleştir.</li><li>İhtiyacına göre seçilen gerçek konuşmaları prova et.</li><li>Geri bildirimle bir sonraki pratik adımını belirle.</li></ul>
+  ${waForm('', 'home-tr', { goalMax: 3 })}
+</section>
+  ` : ''}  ${l === 'tr' ? `<section class="fe-live-catalog" aria-labelledby="fe-live-courses">
     <h3 id="fe-live-courses">Hedefe özel canlı ders paketleri</h3>
     <div class="fe-choice-grid">
       <article class="fe-choice-card" aria-labelledby="fe-live-interview">
@@ -529,7 +537,7 @@ function liveBand(l) {
   ${off3Box(l, true)}
   <p class="pk-note">${L1S.note[i]}</p>
   <div class="cta-row l1-cta"><a class="btn btn-orange" data-lead="private" data-loc="home-1to1" href="${WA(L1S.wa[i])}" ${ext}>${L1S.cta[i]} <span aria-hidden="true">→</span></a>${waQr(L1S.qr[i], l === 'tr' ? 'home-tr' : 'home-en', l)}</div>
-  <p class="l1-reply">${L1S.reply[i]}</p>${l === 'tr' ? '\n  ' + waForm('', 'home-tr') : ''}
+  <p class="l1-reply">${L1S.reply[i]}</p>
 </div></section>
 `;
 }
@@ -902,7 +910,7 @@ const shortTitle = t => { const q = t.search(/[?؟]/); const c = t.search(/\s[:�
 // rewrites it and injects a parser-blocking email-decode.min.js before site.js on every page (~180 ms of main
 // thread on a slow phone). The address is public in the JSON-LD anyway, so the obfuscation protected nothing.
 // Privacy link per language (2026-11-14): TR -> /gizlilik-politikasi.html, EN -> /privacy-policy.html (Trello I0MaSI5K), FA -> /fa/privacy.html (eDtXMaZG).
-function footer(l) {
+function footer(l, page) {
   const i = LANGS[l].i, tr = l === 'tr' ? '' : ' hreflang="tr"';
   const P = posts(l).slice(0, 5);
   const guide = P.length ? `<div><h4>${S.fcGuide[i]}</h4>
@@ -946,7 +954,7 @@ function footer(l) {
   </div>
   <div class="footer-bottom"><span>© 2026 ${S.rights[i]}</span></div>
 </div></footer>
-<script src="/site.js"></script>
+<script src="/site.js${l === 'tr' && page === 'home' ? '?v=20261220-wa3' : ''}"></script>
 <script src="/feschool.js"></script>
 </body>
 </html>
@@ -1467,7 +1475,7 @@ for (const l of Object.keys(LANGS)) {
     const rel = (LANGS[l].base + (LANGS[l].pages[p] || 'index.html')).replace(/^\//, '');
     const out = path.join(SITE, rel);
     fs.mkdirSync(path.dirname(out), { recursive: true });
-    let html = tagAppLinks(dropUnusedExt(head(l, p) + '\n' + header(l, p) + BODY[p](l) + footer(l)), '/' + rel).html;
+    let html = tagAppLinks(dropUnusedExt(head(l, p) + '\n' + header(l, p) + BODY[p](l) + footer(l, p)), '/' + rel).html;
     // Keep the Persian home app-first and show that both memberships include the full courses.
     if (rel === 'fa/index.html') {
       const faPremiumHomeEdits = [

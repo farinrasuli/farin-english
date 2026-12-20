@@ -37,16 +37,17 @@ export const firstLine = (lang) => lang
 const href = (lang, tag) => `https://wa.me/${WAN}?text=${encodeURIComponent(`${firstLine(lang)} [${tag} · form]`)}`;
 
 /* lang = the page's language ('' on the TR home: nothing preselected); tag = page slug for the WhatsApp tag */
-export function waForm(lang, tag) {
+export function waForm(lang, tag, { goalMax = 1 } = {}) {
   const id = `wf-${tag}`;
+  const multiGoal = goalMax === 3;
   const chips = (name, list, type, pick) => `<div class="wform-chips">${list.map(([v, t]) =>
     `<label><input type="${type}" name="${id}-${name}" value="${v}"${v === pick ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>`;
-  const row = (legend, name, list, type = 'radio', pick = '', extra = '') =>
-    `<fieldset class="wform-row"><legend>${legend}</legend>${chips(name, list, type, pick)}${extra}</fieldset>`;
-  return `<div class="wform" id="seviye-gorusmesi-mesaji" data-wa-form data-tag="${tag}">
-  <div class="wform-head"><span class="pill dark">30 saniye</span><h3>Seviye görüşmesi mesajını birlikte yazalım</h3><p>Birkaçını seç, WhatsApp'ta hazır bir mesaj açılsın. Hiçbir şey kaydedilmez; göndermeden önce mesajı değiştirebilirsin.</p></div>
+  const row = (legend, name, list, type = 'radio', pick = '', extra = '', attrs = '') =>
+    `<fieldset class="wform-row"${attrs}><legend>${legend}</legend>${chips(name, list, type, pick)}${extra}</fieldset>`;
+  return `<div class="wform" id="seviye-gorusmesi-mesaji" data-wa-form data-tag="${tag}"${multiGoal ? ' data-goal-max="3"' : ''}>
+  <div class="wform-head"><span class="pill dark">30 saniye</span><h3>Seviye görüşmesi mesajını birlikte yazalım</h3><p>${multiGoal ? 'Seçimlerin bu sitede kaydedilmez; WhatsApp taslağını göndermeden önce düzenleyebilirsin.' : "Birkaçını seç, WhatsApp'ta hazır bir mesaj açılsın. Hiçbir şey kaydedilmez; göndermeden önce mesajı değiştirebilirsin."}</p></div>
   ${row('Dil', 'lang', LANGS, 'radio', lang)}
-  ${row('Hedefin', 'goal', GOALS)}
+  ${multiGoal ? row('Hedeflerin <small>(en fazla 3)</small>', 'goal', GOALS, 'checkbox', '', `<p class="wform-goal-status" id="${id}-goal-status" role="status">0 / 3 hedef seçildi.</p>`, ` aria-describedby="${id}-goal-status"`) : row('Hedefin', 'goal', GOALS)}
   ${row('Seviyen', 'level', LEVELS, 'radio', '', `<p class="wform-hint">${levelHint(lang)}</p>`)}
   ${row('Haftada kaç ders?', 'week', PER_WEEK)}
   ${row('Sana uygun zaman <small>(birden fazla seçebilirsin)</small>', 'time', TIMES, 'checkbox')}
