@@ -74,9 +74,8 @@
   ]
 }</script>
 <script src="/consent.js" defer></script>
-<style>
-.fe-doors{width:min(1130px,calc(100% - 40px));margin:clamp(18px,5vw,68px) auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,34px)}.fe-door{min-width:0;display:grid;grid-template-rows:1fr auto;text-decoration:none;color:var(--ink,#27213a);overflow:hidden;background:var(--surface-solid,#fff);border:1px solid var(--surface-border,#ded6ed);border-radius:clamp(18px,4vw,36px);box-shadow:0 12px 38px #49346613}.fe-door img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#eee8f7}.fe-door strong{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:clamp(16px,2.8vw,32px);font-size:clamp(1.27rem,2.9vw,2.05rem);line-height:1.2}.fe-door strong i{font-style:normal;color:var(--purple,#6b43ce)}.fe-door:hover,.fe-door:focus-visible{border-color:var(--purple,#6b43ce)}.fe-door:focus-visible{outline:3px solid var(--purple,#6b43ce);outline-offset:4px}.fe-door-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.fe-short-footer{padding:10px 20px 24px;text-align:center;font-size:.85rem;color:inherit}.fe-short-footer a{display:inline-block;margin:5px 8px;scroll-margin-top:115px}.fe-short-footer span[id]{scroll-margin-top:115px}@media(max-width:680px){.fe-doors{grid-template-columns:1fr;width:calc(100% - 30px);gap:16px}.fe-door img{aspect-ratio:16/10}}
-</style>
+
+<style id="fe-home-choice-style">.fe-doors{width:min(1130px,calc(100% - 40px));margin:clamp(22px,4vw,56px) auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,34px);scroll-margin-top:110px}.fe-door{min-width:0;display:grid;grid-template-rows:1fr auto;text-decoration:none;color:var(--ink,#27213a);overflow:hidden;background:var(--surface-solid,#fff);border:1px solid var(--surface-border,#ded6ed);border-radius:clamp(18px,4vw,36px);box-shadow:0 12px 38px #49346613;scroll-margin-top:110px}.fe-door img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#eee8f7}.fe-door strong{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:clamp(16px,2.8vw,32px);font-size:clamp(1.27rem,2.9vw,2.05rem);line-height:1.2}.fe-door strong i{font-style:normal;color:var(--purple,#6b43ce)}.fe-door:hover,.fe-door:focus-visible{border-color:var(--purple,#6b43ce)}.fe-door:focus-visible{outline:3px solid var(--purple,#6b43ce);outline-offset:4px}.fe-short-footer{padding:10px 20px 24px;text-align:center;font-size:.85rem;color:inherit}.fe-short-footer a{display:inline-block;margin:5px 8px;scroll-margin-top:115px}@media(max-width:680px){.fe-doors{grid-template-columns:1fr;width:calc(100% - 30px);gap:16px}.fe-door img{aspect-ratio:16/10}}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -113,8 +112,22 @@
   <nav class="langs" aria-label="زبان"><a href="/" hreflang="tr" lang="tr">TR</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/fa/" hreflang="fa" lang="fa" aria-current="true">فا</a></nav>
   <a class="btn btn-orange btn-sm" data-loc="nav" href="/get/?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=home-fa&amp;utm_content=nav" target="_blank" rel="noopener">باز کردن اپ</a>
 </div></header>
-<main id="main"><h1 class="fe-door-heading">روش یادگیری را انتخاب کن</h1><div class="fe-doors" id="program"><a class="fe-door" href="/fa/kelas-khosoosi-online.html" id="birebir"><img src="/assets/courses/fe-private-classes-home.webp" alt="" width="960" height="640" fetchpriority="high" decoding="async"><strong>کلاس‌های خصوصی آنلاین<i aria-hidden="true">←</i></strong></a><a class="fe-door" href="/fa/app.html"><img src="/assets/courses/fe-application-home.webp" alt="" width="960" height="640" decoding="async"><strong>اپلیکیشن<i aria-hidden="true">←</i></strong></a></div></main>
-<footer class="fe-short-footer"><nav aria-label="پیوندهای سایت"><a id="dersler" href="/fa/rahnamaye-yadgiri.html"><span id="kurs-is"></span><span id="kurs-ielts"></span><span id="kurs-mulakat"></span><span id="kurs-konusma"></span><span id="oyunlar"></span><span id="topluluk"></span><span id="ogrenciler"></span>راهنمای یادگیری</a><a id="paketler" href="/fa/rahnamaye-yadgiri.html#paketler">عضویت Plus و Guided</a><a id="feschool-radio" href="/fa/rahnamaye-yadgiri.html#feschool-radio">رادیو FEschool</a><a id="seviye-gorusmesi-mesaji" href="/fa/kelas-khosoosi-online.html#seviye-gorusmesi-mesaji"><span id="kisisel-ders"></span>کلاس‌های خصوصی آنلاین</a><a id="kurs-sirket" href="/companies/">شرکت‌ها</a><a href="/fa/privacy.html">حریم خصوصی</a></nav></footer>
+<main id="main"><div class="wrap hero-out">
+  <section class="hero hero-pic" aria-labelledby="h1">
+    <div class="hero-stage">
+      <div class="hero-top">
+        <p class="eyebrow">FE School · آموزش زبان انگلیسی و اسپانیایی: اپ رایگان، بازی‌ها و دوره‌ها</p>
+        <h1 id="h1">انگلیسی و اسپانیایی، به روش تو<span class="dot">.</span></h1>
+        <p class="hero-sub">با نقشه‌ی راه شخصی، بازی و تمرین شروع کن. دوره‌های کامل در <bdi lang="en">Plus</bdi> و <bdi lang="en">Guided</bdi> در دسترس‌اند.</p>
+      </div>
+      <picture class="hero-photo">
+        <source media="(max-width:640px)" srcset="/assets/fetown/hero-tall-720.webp 720w, /assets/fetown/hero-tall-1080.webp 1080w" sizes="calc(100vw - 40px)" width="1080" height="1910">
+        <img src="/assets/fetown/hero-wide-1280.webp" srcset="/assets/fetown/hero-wide-1280.webp 1280w, /assets/fetown/hero-wide-1920.webp 1920w" sizes="(min-width:1140px) 1100px, calc(100vw - 40px)" width="1920" height="1086" alt="شش دوست از شهر کنار بندر با هم سلفی می‌گیرند" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+</section>
+</div><section class="fe-doors" id="program" aria-label="روش‌های یادگیری"><a class="fe-door" href="/fa/app.html" id="uygulama"><img src="/assets/courses/fe-application-home.webp" alt="" width="960" height="640" loading="lazy" decoding="async"><strong>اپلیکیشن<i aria-hidden="true">←</i></strong></a><a class="fe-door" href="/fa/rahnamaye-yadgiri.html#paketler" id="paketler"><img src="/assets/fe/fe-books.webp" alt="" width="960" height="640" loading="lazy" decoding="async"><strong>عضویت Plus و Guided<i aria-hidden="true">←</i></strong></a></section></main>
+<footer class="fe-short-footer"><nav aria-label="پیوندهای سایت"><a id="dersler" href="/fa/rahnamaye-yadgiri.html"><span id="kurs-is"></span><span id="kurs-ielts"></span><span id="kurs-mulakat"></span><span id="kurs-konusma"></span><span id="oyunlar"></span><span id="topluluk"></span><span id="ogrenciler"></span><span id="hakkimda"></span>راهنمای یادگیری</a><a id="feschool-radio" href="/fa/rahnamaye-yadgiri.html#feschool-radio">رادیو FEschool</a><a id="kurs-sirket" href="/companies/">شرکت‌ها</a><a href="/fa/privacy.html">حریم خصوصی</a></nav></footer>
 <script src="/site.js"></script>
 <script src="/feschool.js"></script>
 </body>
