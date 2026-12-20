@@ -931,7 +931,7 @@ function footer(l, page) {
       <a href="/fa/amozesh-zaban-espaniyayi.html">آموزش زبان اسپانیایی</a>
       <a href="/fa/bazi-amozesh-zaban-englisi.html">بازی آموزش زبان انگلیسی</a>
       <a href="/fa/membership.html">عضویت Plus و Guided</a>
-      <a href="/fa/#topluluk">باشگاه مکالمه‌ی پنجشنبه</a>
+      <a href="/fa/app-details.html#topluluk">باشگاه مکالمه‌ی پنجشنبه</a>
       <a href="/fa/blog/">وبلاگ فارسی</a></div>` : `<div><h4>${S.fcCourses[i]}</h4>
       <a href="/is-ingilizcesi.html"${tr}>${S.fBiz[i]}</a>
       <a href="/ielts-hazirlik.html"${tr}>${S.fIelts[i]}</a>
