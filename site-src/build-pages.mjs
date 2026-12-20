@@ -1500,6 +1500,26 @@ for (const l of Object.keys(LANGS)) {
         html = html.replaceAll(old, () => replacement);
       }
     }
+    if (rel === 'index.html' || rel === 'fa/index.html') {
+      function compactHome(html,l){
+       const c={"tr":{"class":"Online Özel Dersler","app":"Uygulama","slug":"/online-ozel-dersler.html","appUrl":"/uygulama.html","archive":"/ogrenme-rehberi.html","archiveText":"Öğrenme rehberi","privacy":"/gizlilik-politikasi.html","privacyText":"Gizlilik","label":"Öğrenme seçenekleri","compare":"Plus ve Guided","radio":"FEschool Radio"},"fa":{"class":"کلاس‌های خصوصی آنلاین","app":"اپلیکیشن","slug":"/fa/kelas-khosoosi-online.html","appUrl":"/fa/app.html","archive":"/fa/rahnamaye-yadgiri.html","archiveText":"راهنمای یادگیری","privacy":"/fa/privacy.html","privacyText":"حریم خصوصی","label":"روش یادگیری را انتخاب کن","compare":"عضویت Plus و Guided","radio":"رادیو FEschool"}}[l];
+       const css=`<style>
+      .fe-doors{width:min(1130px,calc(100% - 40px));margin:clamp(18px,5vw,68px) auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,34px)}.fe-door{min-width:0;display:grid;grid-template-rows:1fr auto;text-decoration:none;color:var(--ink,#27213a);overflow:hidden;background:var(--surface-solid,#fff);border:1px solid var(--surface-border,#ded6ed);border-radius:clamp(18px,4vw,36px);box-shadow:0 12px 38px #49346613}.fe-door img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#eee8f7}.fe-door strong{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:clamp(16px,2.8vw,32px);font-size:clamp(1.27rem,2.9vw,2.05rem);line-height:1.2}.fe-door strong i{font-style:normal;color:var(--purple,#6b43ce)}.fe-door:hover,.fe-door:focus-visible{border-color:var(--purple,#6b43ce)}.fe-door:focus-visible{outline:3px solid var(--purple,#6b43ce);outline-offset:4px}.fe-door-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.fe-short-footer{padding:10px 20px 24px;text-align:center;font-size:.85rem;color:inherit}.fe-short-footer a{display:inline-block;margin:5px 8px;scroll-margin-top:115px}.fe-short-footer span[id]{scroll-margin-top:115px}@media(max-width:680px){.fe-doors{grid-template-columns:1fr;width:calc(100% - 30px);gap:16px}.fe-door img{aspect-ratio:16/10}}
+      </style>`;
+       const arrow=l==='fa'?'←':'→';
+       const main=`<main id="main"><h1 class="fe-door-heading">${c.label}</h1><div class="fe-doors" id="program"><a class="fe-door" href="${c.slug}" id="birebir"><img src="/assets/courses/fe-private-classes-home.webp" alt="" width="960" height="640" fetchpriority="high" decoding="async"><strong>${c.class}<i aria-hidden="true">${arrow}</i></strong></a><a class="fe-door" href="${c.appUrl}"><img src="/assets/courses/fe-application-home.webp" alt="" width="960" height="640" decoding="async"><strong>${c.app}<i aria-hidden="true">${arrow}</i></strong></a></div></main>`;
+       const footer=`<footer class="fe-short-footer"><nav aria-label="${l==='fa'?'پیوندهای سایت':'Site bağlantıları'}"><a id="dersler" href="${c.archive}"><span id="kurs-is"></span><span id="kurs-ielts"></span><span id="kurs-mulakat"></span><span id="kurs-konusma"></span><span id="oyunlar"></span><span id="topluluk"></span><span id="ogrenciler"></span>${c.archiveText}</a><a id="paketler" href="${c.archive}#paketler">${c.compare}</a><a id="feschool-radio" href="${c.archive}#feschool-radio">${c.radio}</a><a id="seviye-gorusmesi-mesaji" href="${c.slug}#seviye-gorusmesi-mesaji"><span id="kisisel-ders"></span>${c.class}</a><a id="kurs-sirket" href="/companies/">${l==='fa'?'شرکت‌ها':'Şirketler'}</a><a href="${c.privacy}">${c.privacyText}</a></nav></footer>`;
+       if(!/<main id="main">[\s\S]*?<\/main>/.test(html)||!/<footer class="site">[\s\S]*?<\/footer>/.test(html))throw Error('Homepage shell changed');
+       return html.replace('</head>',()=>css+'\n</head>').replace(/<main id="main">[\s\S]*?<\/main>/,()=>main).replace(/<footer class="site">[\s\S]*?<\/footer>/,()=>footer);
+      }
+      html = compactHome(html, l);
+      html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(block, raw)=>{
+        const schema=JSON.parse(raw);
+        if(!schema['@graph'])return block;
+        schema['@graph']=schema['@graph'].filter(n=>!['ItemList','SoftwareApplication','FAQPage'].includes(n['@type']));
+        return '<script type="application/ld+json">'+JSON.stringify(schema,null,2)+'</script>';
+      });
+    }
     fs.writeFileSync(out, html);
     const i = LANGS[l].i;
     report.push(`${rel.padEnd(20)} title ${META[p].t[i].length}  desc ${META[p].d[i].length}`);
