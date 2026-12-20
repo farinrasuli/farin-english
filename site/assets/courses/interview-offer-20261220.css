@@ -1,0 +1,7 @@
+.interview-promo { margin: .8rem 0; }
+.interview-promo .interview-box { border: 1px solid #d6c8f0; background: #f5f0ff; color: #322454; border-radius: 14px; padding: .65rem .8rem; }
+.interview-promo p { margin: .2rem 0; color: inherit; }
+.interview-promo .interview-discount { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .65rem; }
+.interview-promo .interview-clock { color: #4f348c; font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.interview-promo .interview-terms { font-size: .85rem; line-height: 1.45; }
+.interview-promo [hidden] { display: none !important; }
