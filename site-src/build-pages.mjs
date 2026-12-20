@@ -930,7 +930,7 @@ function footer(l, page) {
       <a href="/fa/azmoon-taeen-sath-englisi.html">آزمون تعیین سطح زبان انگلیسی</a>
       <a href="/fa/amozesh-zaban-espaniyayi.html">آموزش زبان اسپانیایی</a>
       <a href="/fa/bazi-amozesh-zaban-englisi.html">بازی آموزش زبان انگلیسی</a>
-      <a href="/fa/#paketler">عضویت Plus و Guided</a>
+      <a href="/fa/membership.html">عضویت Plus و Guided</a>
       <a href="/fa/#topluluk">باشگاه مکالمه‌ی پنجشنبه</a>
       <a href="/fa/blog/">وبلاگ فارسی</a></div>` : `<div><h4>${S.fcCourses[i]}</h4>
       <a href="/is-ingilizcesi.html"${tr}>${S.fBiz[i]}</a>
@@ -1460,9 +1460,9 @@ function compactHome(html,l,source=html){
  const c={
  tr:{one:"Online Özel Dersler",two:"Uygulama",oneUrl:"/online-ozel-dersler.html",twoUrl:"/uygulama.html",guide:"/ogrenme-rehberi.html",guideText:"Öğrenme rehberi",plans:"Plus ve Guided",radio:"FEschool Radio",privacy:"Gizlilik",privacyUrl:"/gizlilik-politikasi.html",companies:"Şirketler",footer:"Site bağlantıları",choices:"Öğrenme seçenekleri"},
  en:{one:"Private Online Classes",two:"Application",oneUrl:"/en/private-online-classes.html",twoUrl:"/en/app.html",guide:"/en/learning-guide.html",guideText:"Learning guide",plans:"Plus and Guided",radio:"FEschool Radio",privacy:"Privacy",privacyUrl:"/privacy-policy.html",companies:"Companies",footer:"Site links",choices:"Learning options"},
- fa:{one:"اپلیکیشن",two:"عضویت Plus و Guided",oneUrl:"/fa/app.html",twoUrl:"/fa/rahnamaye-yadgiri.html#paketler",guide:"/fa/rahnamaye-yadgiri.html",guideText:"راهنمای یادگیری",plans:"عضویت Plus و Guided",radio:"رادیو FEschool",privacy:"حریم خصوصی",privacyUrl:"/fa/privacy.html",companies:"شرکت‌ها",footer:"پیوندهای سایت",choices:"روش‌های یادگیری"}
+ fa:{one:"اپلیکیشن",two:"عضویت Plus و Guided",oneUrl:"/fa/app.html",twoUrl:"/fa/membership.html",guide:"/fa/rahnamaye-yadgiri.html",guideText:"راهنمای یادگیری",plans:"عضویت Plus و Guided",radio:"رادیو FEschool",privacy:"حریم خصوصی",privacyUrl:"/fa/privacy.html",companies:"شرکت‌ها",footer:"پیوندهای سایت",choices:"روش‌های یادگیری"}
  }[l];
- const css='<style id="fe-home-choice-style">.fe-doors{width:min(1130px,calc(100% - 40px));margin:clamp(22px,4vw,56px) auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,34px);scroll-margin-top:110px}.fe-door{min-width:0;display:grid;grid-template-rows:1fr auto;text-decoration:none;color:var(--ink,#27213a);overflow:hidden;background:var(--surface-solid,#fff);border:1px solid var(--surface-border,#ded6ed);border-radius:clamp(18px,4vw,36px);box-shadow:0 12px 38px #49346613;scroll-margin-top:110px}.fe-door img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#eee8f7}.fe-door strong{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:clamp(16px,2.8vw,32px);font-size:clamp(1.27rem,2.9vw,2.05rem);line-height:1.2}.fe-door strong i{font-style:normal;color:var(--purple,#6b43ce)}.fe-door:hover,.fe-door:focus-visible{border-color:var(--purple,#6b43ce)}.fe-door:focus-visible{outline:3px solid var(--purple,#6b43ce);outline-offset:4px}.fe-short-footer{padding:10px 20px 24px;text-align:center;font-size:.85rem;color:inherit}.fe-short-footer a{display:inline-block;margin:5px 8px;scroll-margin-top:115px}@media(max-width:680px){.fe-doors{grid-template-columns:1fr;width:calc(100% - 30px);gap:16px}.fe-door img{aspect-ratio:16/10}}</style>';
+ const css='<style id="fe-home-choice-style">.fe-doors{width:min(1130px,calc(100% - 40px));margin:clamp(22px,4vw,56px) auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,34px);scroll-margin-top:110px}.fe-door{min-width:0;display:grid;grid-template-rows:1fr auto;text-decoration:none;color:var(--ink,#27213a);overflow:hidden;background:var(--surface-solid,#fff);border:1px solid var(--surface-border,#ded6ed);border-radius:clamp(18px,4vw,36px);box-shadow:0 12px 38px #49346613;scroll-margin-top:110px}.fe-door img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#eee8f7}.fe-door strong{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:clamp(16px,2.8vw,32px);font-size:clamp(1.27rem,2.9vw,2.05rem);line-height:1.2}.fe-door strong i{font-style:normal;color:var(--purple,#6b43ce)}.fe-door:hover,.fe-door:focus-visible{border-color:var(--purple,#6b43ce)}.fe-door:focus-visible{outline:3px solid var(--purple,#6b43ce);outline-offset:4px}.fe-short-footer{padding:10px 20px 24px;text-align:center;font-size:.85rem;color:inherit}.fe-short-footer a{display:inline-block;margin:5px 8px;scroll-margin-top:115px}@media(max-width:680px){html[lang="fa"] .fe-door img{object-fit:contain}.fe-doors{grid-template-columns:1fr;width:calc(100% - 30px);gap:16px}.fe-door img{aspect-ratio:16/10}}</style>';
  const arrow=l==='fa'?'←':'→';
  const intro=source.match(/<div class="wrap hero-out">\s*<section class="hero hero-pic" aria-labelledby="h1">[\s\S]*?<\/picture>\s*<\/div>/);
  if(!intro)throw Error('Homepage brand intro changed: '+l);
@@ -1475,7 +1475,7 @@ function compactHome(html,l,source=html){
  const archiveIds=['kurs-is','kurs-ielts','kurs-mulakat','kurs-konusma','oyunlar','topluluk','ogrenciler','hakkimda'].map(id=>'<span id="'+id+'"></span>').join('');
  const booking=l==='fa'?'':'<a id="seviye-gorusmesi-mesaji" href="'+c.oneUrl+'#seviye-gorusmesi-mesaji"><span id="kisisel-ders"></span>'+c.one+'</a>';
  const plans=l==='fa'?'':'<a id="paketler" href="'+c.guide+'#paketler">'+c.plans+'</a>';
- const footer='<footer class="fe-short-footer"><nav aria-label="'+c.footer+'"><a id="dersler" href="'+c.guide+'">'+archiveIds+c.guideText+'</a>'+plans+'<a id="feschool-radio" href="'+c.guide+'#feschool-radio">'+c.radio+'</a>'+booking+'<a id="kurs-sirket" href="/companies/">'+c.companies+'</a><a href="'+c.privacyUrl+'">'+c.privacy+'</a></nav></footer>';
+ const footer='<footer class="fe-short-footer"><nav aria-label="'+c.footer+'"><a id="dersler" href="'+c.guide+'">'+archiveIds+c.guideText+'</a>'+plans+'<a id="feschool-radio" href="'+(l==='fa'?'/fa/radio.html':c.guide+'#feschool-radio')+'">'+c.radio+'</a>'+booking+'<a id="kurs-sirket" href="/companies/">'+c.companies+'</a><a href="'+c.privacyUrl+'">'+c.privacy+'</a></nav></footer>';
  if(!/<main id="main">[\s\S]*?<\/main>/.test(html)||!/<footer class="(?:site|fe-short-footer)">[\s\S]*?<\/footer>/.test(html))throw Error('Homepage shell changed: '+l);
  return html.replace(/<style>\s*\.fe-doors\{[\s\S]*?<\/style>/,'').replace('</head>',()=>css+'\n</head>').replace(/<main id="main">[\s\S]*?<\/main>/,()=>main).replace(/<footer class="(?:site|fe-short-footer)">[\s\S]*?<\/footer>/,()=>footer).replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(block,raw)=>{
   const schema=JSON.parse(raw);
@@ -1590,7 +1590,7 @@ for (const l of Object.keys(LANGS)) {
     }
     if (p === 'app') {
       const compareFrom = {tr:'/#paketler',en:'/en/#paketler',fa:'/fa/#paketler'}[l];
-      const compareTo = {tr:'/ogrenme-rehberi.html#paketler',en:'/en/learning-guide.html#paketler',fa:'/fa/rahnamaye-yadgiri.html#paketler'}[l];
+      const compareTo = {tr:'/ogrenme-rehberi.html#paketler',en:'/en/learning-guide.html#paketler',fa:'/fa/membership.html'}[l];
       html = html.replaceAll('href="' + compareFrom + '"','href="' + compareTo + '"');
     }
     if (p === 'app') {
