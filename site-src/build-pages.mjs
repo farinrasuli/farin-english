@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { simplifyAppLanding } from './simplify-app-landing.mjs';
 import { tagAppLinks } from './utm-links.mjs';   /* 2026-12-01: UTM tags on every app link (page slug + button location) */
 import { waQr } from './wa-qr.mjs';   /* 2026-12-01 (farin-seo): desktop QR beside the 1-to-1 level-talk button, same text tagged [home-tr · qr] */
 import { waForm } from './wa-form.mjs';   /* 2026-12-02 (farin-seo WP6): level-talk helper under the TR band's button, writes the WhatsApp message */
@@ -1591,6 +1592,11 @@ for (const l of Object.keys(LANGS)) {
       const compareFrom = {tr:'/#paketler',en:'/en/#paketler',fa:'/fa/#paketler'}[l];
       const compareTo = {tr:'/ogrenme-rehberi.html#paketler',en:'/en/learning-guide.html#paketler',fa:'/fa/rahnamaye-yadgiri.html#paketler'}[l];
       html = html.replaceAll('href="' + compareFrom + '"','href="' + compareTo + '"');
+    }
+    if (p === 'app') {
+      const app = simplifyAppLanding(html, l);
+      html = app.landing;
+      fs.writeFileSync(path.join(path.dirname(out), path.basename(app.detailsPath)), app.details);
     }
     fs.writeFileSync(out, html);
     const i = LANGS[l].i;
