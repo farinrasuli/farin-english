@@ -204,6 +204,9 @@
 }
 </script>
 <script src="/consent.js" defer></script>
+<style>
+.fe-choice{margin-top:20px;margin-bottom:20px}.fe-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fe-choice-card{min-width:0;padding:clamp(18px,3vw,28px);border:1px solid var(--surface-border,#cfc6e7);border-radius:22px;background:var(--surface,#fffaf4);overflow-wrap:anywhere}.fe-choice-card h3{margin:4px 0 8px;font-size:clamp(22px,3vw,30px);line-height:1.18}.fe-choice-card p{margin:0 0 10px}.fe-choice-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.fe-choice-links a{line-height:1.35;white-space:normal}.fe-choice-links a:focus-visible{outline:3px solid currentColor;outline-offset:4px}@media(max-width:680px){.fe-choice-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -269,6 +272,22 @@
     </div>
   </section>
 </div>
+
+<section class="wrap fe-choice" aria-labelledby="fe-choice-title">
+  <div class="sec-head"><h2 id="fe-choice-title">Nasıl öğrenmek istersin<span class="dot">?</span></h2></div>
+  <div class="fe-choice-grid">
+    <article class="fe-choice-card">
+      <p class="eyebrow">Canlı ve birebir</p><h3>Farin’le özel ders</h3>
+      <p>Gerçek konuşmaları prova et. İngilizce iş mülakatına hazırlan veya taşınma sonrası günlük hayat için sıfırdan İspanyolca öğren.</p>
+      <div class="fe-choice-links"><a class="tlink" href="/ingilizce-mulakat-hazirlik-paketi.html">İngilizce mülakat paketi →</a><a class="tlink" href="/tasinmak-icin-sifirdan-ispanyolca.html">Taşınmak için İspanyolca →</a><a class="tlink" href="#birebir">Tüm birebir dersler →</a></div>
+    </article>
+    <article class="fe-choice-card">
+      <p class="eyebrow">FEschool uygulamasında</p><h3>Kendi hızında öğren</h3>
+      <p>İş İngilizcesi, IELTS ve DELE A2 gibi premium kursların ücretsiz örnek derslerini dene. Tam kurslara Plus veya Guided ile eriş; Guided, birebir koçluk ve ödev geri bildirimi de sunar. Canlı özel ders paketleri üyelikten ayrıdır.</p>
+      <div class="fe-choice-links"><a class="btn btn-orange" href="/uygulama.html#premium-kurslar">Premium kursları keşfet →</a><a class="tlink" href="#paketler">Üyelikleri karşılaştır →</a></div>
+    </article>
+  </div>
+</section>
 
 <section class="result" id="dersler"><div class="wrap">
   <div class="gres on" id="kurs-is" data-goal="is">
@@ -523,12 +542,12 @@
 </div>
 
 <section class="sec pk" id="paketler"><div class="wrap">
-  <div class="sec-head c"><p class="eyebrow">Üyelik</p><h2>Ücretsiz başla. İstediğinde büyüt<span class="dot">.</span></h2><p class="lead">Uygulamanın kendisi ücretsiz. Premium kurslar Plus'ta; Guided'da yanında bir öğretmen de var.</p></div>
+  <div class="sec-head c"><p class="eyebrow">Üyelik</p><h2>Ücretsiz başla. İstediğinde büyüt<span class="dot">.</span></h2><p class="lead">Uygulamada ücretsiz başla. Premium kursların tamamı Plus ve Guided üyeliklerine dahil; Guided’da öğretmen desteği de var.</p></div>
   <div class="pk-grid">
     <article class="pk-card">
       <p class="pk-name" lang="en">Free</p><p class="pk-blurb">Sana özel İngilizce yolun.</p>
       <div class="pk-price"><b>Ücretsiz</b><span>her zaman</span></div>
-      <ul class="pk-feats"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Kişisel seviye testi ve yol haritası</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Bütün öğrenme hedefleri</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Oyunlar, dersler, alıştırmalar ve pratik</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Her premium kursun ilk dersi</span></li></ul>
+      <ul class="pk-feats"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Kişisel seviye testi ve yol haritası</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Bütün öğrenme hedefleri</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Oyunlar, dersler, alıştırmalar ve pratik</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Premium kursların ücretsiz örnek dersleri</span></li></ul>
       <a class="btn btn-ghost" data-loc="pk-free" href="/get/?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=home-tr&amp;utm_content=pk-free" target="_blank" rel="noopener">Ücretsiz başla</a>
     </article>
     <article class="pk-card pk-plus">
@@ -549,7 +568,7 @@
       <a class="btn btn-ghost" data-loc="pk-guided" href="/get/?plan=guided&amp;lang=tr&amp;utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=home-tr&amp;utm_content=pk-guided" target="_blank" rel="noopener">Guided'ı uygulamada seç</a>
     </article>
   </div>
-  <p class="pk-note">Üyeliği uygulamadan alırsın: Ana Sayfa'daki üyelik kutusuna dokun, planını seç ve ödemeni yap; ödemen onaylanınca üyeliğin başlar. Uygulamada, üyelik sayfasını ilk açtığında 48 saatlik bir tanışma fiyatı var.</p>
+  <p class="pk-note">Üyeliği uygulamadan alırsın: Profilin → Üyeliğin bölümünü aç, planını seç ve ödemeni yap; ödemen onaylanınca üyeliğin başlar. Uygulamada, üyelik sayfasını ilk açtığında 48 saatlik bir tanışma fiyatı var.</p>
 </div></section>
 <section class="sec" id="ogrenciler"><div class="wrap">
   <div class="sec-head c"><p class="eyebrow">Öğrencilerimiz</p><h2>Hedeflerine ulaşanlar konuşuyor<span class="dot">.</span></h2></div>

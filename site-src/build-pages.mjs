@@ -126,9 +126,9 @@ apL:['Hedefini seç, yol haritan kurulsun, durak durak ilerle. Başlamak ücrets
 k1:['Adım 1','Step 1','قدم ۱'],k2:['Adım 2','Step 2','قدم ۲'],k3:['Kırmızı Bavul','The Red Suitcase','چمدان قرمز'],k4:['15 oyun','15 games','۱۵ بازی'],
 b2:['Yolun kurulur','Your path is built','مسیرت ساخته می‌شود'],b3:['Senin seçimin, senin hikâyen','Your choices, your story','انتخاب با تو، داستان مال تو'],b4:['Oyunla pekiştir','Lock it in with games','با بازی تثبیتش کن'],
 andA:['Android\'e indir','Download for Android','دانلود نسخه‌ی اندروید'],andB:['iPhone\'da tarayıcıdan açılır','opens in the browser on iPhone','در آیفون از مرورگر باز می‌شود'],
-pmH:['Premium kurslar Plus\'ta'+dot('.'),'The premium courses are in Plus'+dot('.'),'دوره‌های ویژه در Plus هستند'+dot('.')],
+pmH:['Premium kurslar Plus ve Guided’da'+dot('.'),'The premium courses are in Plus'+dot('.'),'دوره‌های ویژه در Plus هستند'+dot('.')],
 /* 2026-12-03: DELE A2 (the Spanish side's first premium course) named next to IELTS */
-pmP:['İngilizce tarafında İş İngilizcesi, IELTS, Mülakat ve Yurt Dışında Yaşam (A1–A2) kursları var. İspanyolca tarafında DELE A2 ve İspanya’da Yaşam (A1–A2) kurslarını bulabilirsin. Uygulamada ücretsiz örnek dersleri dene. Tam kurslar Plus üyeliğiyle açılır.','Explore Business English, IELTS, Job Interviews and New Life Abroad (A1–A2) on the English side, or DELE A2 and Living in Spain (A1–A2) on the Spanish side. Try the free sample lessons in the app. Plus unlocks the full courses.','در بخش انگلیسی، دوره‌های انگلیسی تجاری، آیلتس، مصاحبه و زندگی در خارج از کشور (<bdi dir="ltr">A1–A2</bdi>) را پیدا می‌کنی. بخش اسپانیایی هم دوره‌های <bdi dir="ltr">DELE A2</bdi> و زندگی در اسپانیا (<bdi dir="ltr">A1–A2</bdi>) را دارد. درس‌های نمونه را در اپ رایگان امتحان کن. دوره‌های کامل با عضویت Plus باز می‌شوند.'],
+pmP:['İngilizce tarafında İş İngilizcesi, IELTS, Mülakat ve Yurt Dışında Yaşam (A1–A2) kursları var. İspanyolca tarafında DELE A2 ve İspanya’da Yaşam (A1–A2) kurslarını bulabilirsin. Uygulamada <strong>Sana özel → Premium kurslar</strong> bölümünde ücretsiz örnek dersleri dene. Tam kurslar Plus ve Guided üyelikleriyle açılır; Guided’da birebir koçluk ve ödev geri bildirimi de vardır. Ayrı satın aldığın kurslara mevcut erişimin devam eder.','Explore Business English, IELTS, Job Interviews and New Life Abroad (A1–A2) on the English side, or DELE A2 and Living in Spain (A1–A2) on the Spanish side. Try the free sample lessons in the app. Plus unlocks the full courses.','در بخش انگلیسی، دوره‌های انگلیسی تجاری، آیلتس، مصاحبه و زندگی در خارج از کشور (<bdi dir="ltr">A1–A2</bdi>) را پیدا می‌کنی. بخش اسپانیایی هم دوره‌های <bdi dir="ltr">DELE A2</bdi> و زندگی در اسپانیا (<bdi dir="ltr">A1–A2</bdi>) را دارد. درس‌های نمونه را در اپ رایگان امتحان کن. دوره‌های کامل با عضویت Plus باز می‌شوند.'],
 firstAppH:['İlk derse nasıl başlarsın?','How do I start my first lesson?','درس اول را چطور شروع کنی؟'],
 firstAppP:[
   'İngilizce veya İspanyolcayı aç, hedefini seç ve seviye adımını tamamla. Yol haritandaki ilk derse gir, örneği dinle ve alıştırmayı yap. Bir sonraki girişinde aynı hesabı kullanarak kaldığın yerden devam et. Uygulama seçiyorsan <a href="/blog/ingilizce-ogrenmek-icin-hangi-uygulama.html">hangi uygulamanın sana uyduğunu anlamak için altı soruya</a> bak.',
@@ -269,7 +269,7 @@ ftEb:['Uygulamada neler var','What\'s in the app','داخل اپ چه چیزها
 /* packages band */
 pkEb:['Üyelik','Membership','عضویت'],
 pkH:['Ücretsiz başla. İstediğinde büyüt'+dot('.'),'Start free. Grow when you\'re ready'+dot('.'),'رایگان شروع کن. هر وقت خواستی بیشترش کن'+dot('.')],
-pkL:['Uygulamanın kendisi ücretsiz. Premium kurslar Plus\'ta; Guided\'da yanında bir öğretmen de var.','The app itself is free. The premium courses are in Plus, and Guided adds a teacher by your side.','خود اپ رایگان است. دوره‌های ویژه در Plus هستند و Guided یک معلم هم کنارت می‌گذارد.'],
+pkL:['Uygulamada ücretsiz başla. Premium kursların tamamı Plus ve Guided üyeliklerine dahil; Guided’da öğretmen desteği de var.','The app itself is free. The premium courses are in Plus, and Guided adds a teacher by your side.','خود اپ رایگان است. دوره‌های ویژه در Plus هستند و Guided یک معلم هم کنارت می‌گذارد.'],
 pkFreeB:['Sana özel İngilizce yolun.','Your personal English path.','مسیر شخصی تو برای یادگیری انگلیسی.'],
 pkPlusB:['Bütün premium kurslar, ayda 1 konuşma kulübü, sayfa karnelerin ve sertifikaların.','Every premium course, 1 speaking club a month, your page reports and certificates.','همه‌ی دوره‌های ویژه، ماهی ۱ باشگاه مکالمه، کارنامه‌های صفحه و گواهی‌هایت.'],
 pkGuidB:['Plus\'taki her şey, yanında bir öğretmenle.','Everything in Plus, with a teacher by your side.','همه‌ی امکانات Plus، با معلمی که کنارت است.'],
@@ -277,13 +277,13 @@ pkFree:['Ücretsiz','Free','رایگان'],pkAlways:['her zaman','always','هم�
 pkMonth:['/ ay','/ month','تومان در ماه'],
 pkInFree:['Free\'deki her şey, artı:','Everything in Free, plus:','همه‌ی امکانات Free، به‌اضافه‌ی:'],
 pkInPlus:['Plus\'taki her şey, artı:','Everything in Plus, plus:','همه‌ی امکانات Plus، به‌اضافه‌ی:'],
-pkF:[['Kişisel seviye testi ve yol haritası','Personal level test and roadmap','تعیین سطح و نقشه‌ی راه شخصی'],['Bütün öğrenme hedefleri','All learning goals','همه‌ی هدف‌های یادگیری'],['Oyunlar, dersler, alıştırmalar ve pratik','Games, lessons, exercises and practice','بازی‌ها، درس‌ها، تمرین‌ها و پرکتیس'],['Her premium kursun ilk dersi','The first lesson of every premium course','درس اول همه‌ی دوره‌های ویژه']],
+pkF:[['Kişisel seviye testi ve yol haritası','Personal level test and roadmap','تعیین سطح و نقشه‌ی راه شخصی'],['Bütün öğrenme hedefleri','All learning goals','همه‌ی هدف‌های یادگیری'],['Oyunlar, dersler, alıştırmalar ve pratik','Games, lessons, exercises and practice','بازی‌ها، درس‌ها، تمرین‌ها و پرکتیس'],['Premium kursların ücretsiz örnek dersleri','The first lesson of every premium course','درس اول همه‌ی دوره‌های ویژه']],
 pkP:[['Bütün premium kurslar','All premium courses','همه‌ی دوره‌های ویژه'],['Ayda 1 ücretsiz konuşma kulübü yeri (perşembe)','1 free speaking club seat a month (Thursdays)','ماهی ۱ جای رایگان در باشگاه مکالمه‌ی پنجشنبه'],['Her yol haritası sayfasını bitirince sayfa karnen','A page report each time you finish a roadmap page','کارنامه‌ی صفحه، هر بار که یک صفحه‌ی نقشه‌ی راه را تمام می‌کنی'],['Her seviyeyi bitirdiğinde bir sertifika','A certificate each time you finish a level','یک گواهی، هر بار که یک سطح را تمام می‌کنی']],
 pkG:[['Ayda 2 birebir koçluk seansı, öğrenme yoluna göre','2 one-to-one coaching sessions a month, on your learning path','ماهی ۲ جلسه‌ی کوچینگ خصوصی، بر اساس مسیر یادگیری‌ات'],['Perşembe konuşma kulüpleri ücretsiz','Thursday speaking clubs, free','باشگاه‌های مکالمه‌ی پنجشنبه، رایگان'],['Sana özel ödevler','Homework made for you','تکلیف‌هایی که مخصوص تو طراحی می‌شوند'],['Farin ödevlerini kontrol edip geri bildirim verir','Farin checks your homework and gives you feedback','فرین تکلیف‌هایت را بررسی می‌کند و بازخورد می‌دهد'],['Farin IELTS ve DELE yazılarını inceler','Farin reviews your IELTS / DELE writing','فرین نوشته‌های آیلتس و <bdi dir="ltr">DELE</bdi> تو را بررسی می‌کند'],['Farin\'e WhatsApp\'tan yaz','Message Farin on WhatsApp','در واتس‌اپ به فرین پیام بده']],
 pkCourses:['İK ve İş İngilizcesi · IELTS · Yeni Ülkene Yerleş (A1–A2) · DELE A2 (İspanyolca) · İspanya\'da Yaşam (İspanyolca, A1–A2) · İş Mülakatı · Metin Yazarlığı · Satış ve Dış Ticaret · Yapay Zekâ ve İnternet · Kapsamlı İş İngilizcesi','HR &amp; Business · IELTS · Settle In (A1–A2) · DELE A2 (Spanish) · Living in Spain (Spanish, A1–A2) · Job Interview · Copywriting · Sales &amp; Trade · AI &amp; the Internet · Complete Business English','منابع انسانی و کسب‌وکار · آیلتس · در کشور جدید جا بیفت (<bdi dir="ltr">A1–A2</bdi>) · <bdi dir="ltr">DELE A2</bdi> (اسپانیایی) · زندگی در اسپانیا (اسپانیایی، <bdi dir="ltr">A1–A2</bdi>) · مصاحبه‌ی شغلی · کپی‌رایتینگ · فروش و بازرگانی · هوش مصنوعی و اینترنت · دوره‌ی جامع تجاری'],
 pkBtnF:['Ücretsiz başla','Start free','رایگان شروع کن'],pkBtnP:['Plus\'ı uygulamada al','Get Plus in the app','Plus را در اپ بگیر'],pkBtnG:['Guided\'ı uygulamada seç','Choose Guided in the app','Guided را در اپ انتخاب کن'],
 pkBadge:['Bütün kurslar','Every course','همه‌ی دوره‌ها'],
-pkNote:['Üyeliği uygulamadan alırsın: Ana Sayfa\'daki üyelik kutusuna dokun, planını seç ve ödemeni yap; ödemen onaylanınca üyeliğin başlar. Uygulamada, üyelik sayfasını ilk açtığında 48 saatlik bir tanışma fiyatı var.','You get a membership in the app: tap the membership box on Home, pick your plan and pay; it starts once your payment is confirmed. There is a 48-hour intro price in the app when you first open the membership page.','عضویت را داخل اپ می‌گیری: به «پروفایل تو» برو و روی «عضویت تو» بزن، پلن خودت را انتخاب کن و پرداخت را انجام بده؛ بعد از تأیید پرداخت، عضویتت شروع می‌شود. وقتی صفحه‌ی عضویت را برای اولین بار باز کنی، داخل اپ یک قیمت ۴۸ ساعته‌ی شروع می‌بینی.'],
+pkNote:['Üyeliği uygulamadan alırsın: Profilin → Üyeliğin bölümünü aç, planını seç ve ödemeni yap; ödemen onaylanınca üyeliğin başlar. Uygulamada, üyelik sayfasını ilk açtığında 48 saatlik bir tanışma fiyatı var.','You get a membership in the app: tap the membership box on Home, pick your plan and pay; it starts once your payment is confirmed. There is a 48-hour intro price in the app when you first open the membership page.','عضویت را داخل اپ می‌گیری: به «پروفایل تو» برو و روی «عضویت تو» بزن، پلن خودت را انتخاب کن و پرداخت را انجام بده؛ بعد از تأیید پرداخت، عضویتت شروع می‌شود. وقتی صفحه‌ی عضویت را برای اولین بار باز کنی، داخل اپ یک قیمت ۴۸ ساعته‌ی شروع می‌بینی.'],
 pkAlt:['FE App: premium kurslar, her kartta "Ders 1.1 ücretsiz · tam kurs Plus ile"','FE App: the premium courses, each card saying "Lesson 1.1 free · full course with Plus"','اپ FE: دوره‌های ویژه، روی هر کارت «درس ۱.۱ رایگان · دوره‌ی کامل با Plus»'],
 };
 /* the app's two sides (English + Spanish), on the home app band and the app page */
@@ -782,7 +782,10 @@ ${FEED[l] || ''}<link rel="stylesheet" href="${fonts}">
 ${JSON.stringify(schema(l, page), null, 1)}
 </script>
 <script src="/consent.js" defer></script>
-</head>`;
+${l === 'tr' && page === 'home' ? `<style>
+.fe-choice{margin-top:20px;margin-bottom:20px}.fe-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fe-choice-card{min-width:0;padding:clamp(18px,3vw,28px);border:1px solid var(--surface-border,#cfc6e7);border-radius:22px;background:var(--surface,#fffaf4);overflow-wrap:anywhere}.fe-choice-card h3{margin:4px 0 8px;font-size:clamp(22px,3vw,30px);line-height:1.18}.fe-choice-card p{margin:0 0 10px}.fe-choice-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.fe-choice-links a{line-height:1.35;white-space:normal}.fe-choice-links a:focus-visible{outline:3px solid currentColor;outline-offset:4px}@media(max-width:680px){.fe-choice-grid{grid-template-columns:1fr}}
+</style>
+` : ''}</head>`;
 }
 
 function schema(l, page) {
@@ -1106,7 +1109,23 @@ function home(l) {
   </section>
 </div>
 
-<section class="result" id="dersler"><div class="wrap">
+${l === 'tr' ? `<section class="wrap fe-choice" aria-labelledby="fe-choice-title">
+  <div class="sec-head"><h2 id="fe-choice-title">Nasıl öğrenmek istersin<span class="dot">?</span></h2></div>
+  <div class="fe-choice-grid">
+    <article class="fe-choice-card">
+      <p class="eyebrow">Canlı ve birebir</p><h3>Farin’le özel ders</h3>
+      <p>Gerçek konuşmaları prova et. İngilizce iş mülakatına hazırlan veya taşınma sonrası günlük hayat için sıfırdan İspanyolca öğren.</p>
+      <div class="fe-choice-links"><a class="tlink" href="/ingilizce-mulakat-hazirlik-paketi.html">İngilizce mülakat paketi →</a><a class="tlink" href="/tasinmak-icin-sifirdan-ispanyolca.html">Taşınmak için İspanyolca →</a><a class="tlink" href="#birebir">Tüm birebir dersler →</a></div>
+    </article>
+    <article class="fe-choice-card">
+      <p class="eyebrow">FEschool uygulamasında</p><h3>Kendi hızında öğren</h3>
+      <p>İş İngilizcesi, IELTS ve DELE A2 gibi premium kursların ücretsiz örnek derslerini dene. Tam kurslara Plus veya Guided ile eriş; Guided, birebir koçluk ve ödev geri bildirimi de sunar. Canlı özel ders paketleri üyelikten ayrıdır.</p>
+      <div class="fe-choice-links"><a class="btn btn-orange" href="/uygulama.html#premium-kurslar">Premium kursları keşfet →</a><a class="tlink" href="#paketler">Üyelikleri karşılaştır →</a></div>
+    </article>
+  </div>
+</section>
+
+` : ''}<section class="result" id="dersler"><div class="wrap">
   ${panels}
   <div class="freebar">${ic('gift')}<span>${S.freebar[i]}</span><a class="tlink" href="${url(l, 'app')}">${S.seeApp[i]}</a></div>
 </div></section>
@@ -1218,7 +1237,7 @@ ${gamesShow(l, true)}${communityBand(l)}
 </div></section>
 
 <div class="wrap">
-  <div class="premium-strip">
+  <div class="premium-strip"${l === 'tr' ? ' id="premium-kurslar"' : ''}>
     <span class="p-ico"><svg style="width:30px;height:30px" aria-hidden="true"><use href="#i-star"/></svg></span>
     <div><h2 style="font-size:1.6rem">${S.pmH[i]}</h2><p>${S.pmP[i]}</p></div>
     <a class="btn btn-orange btn-sm" href="${url(l, 'home')}#paketler">${S.pmBtn[i]}</a>
@@ -1319,7 +1338,37 @@ for (const l of Object.keys(LANGS)) {
     const rel = (LANGS[l].base + (LANGS[l].pages[p] || 'index.html')).replace(/^\//, '');
     const out = path.join(SITE, rel);
     fs.mkdirSync(path.dirname(out), { recursive: true });
-    fs.writeFileSync(out, tagAppLinks(dropUnusedExt(head(l, p) + '\n' + header(l, p) + BODY[p](l) + footer(l)), '/' + rel).html);
+    let html = tagAppLinks(dropUnusedExt(head(l, p) + '\n' + header(l, p) + BODY[p](l) + footer(l)), '/' + rel).html;
+    // Keep the Persian home app-first and show that both memberships include the full courses.
+    if (rel === 'fa/index.html') {
+      const faPremiumHomeEdits = [
+        {
+          "old": "<section class=\"result\" id=\"dersler\"><div class=\"wrap\">",
+          "new": "<section class=\"wrap\" aria-labelledby=\"fa-study-paths\" style=\"margin-block:2rem\">\n  <div class=\"sec-head\"><h2 id=\"fa-study-paths\">رایگان شروع کن، یا یک دوره‌ی کامل بردار</h2></div>\n  <div style=\"display:flex;flex-wrap:wrap;gap:1rem\">\n    <article class=\"pk-card\" style=\"flex:1 1 17rem;min-inline-size:0\">\n      <h3>اپ رایگان FEschool</h3>\n      <p>انگلیسی یا اسپانیایی را با نقشه‌ی راه شخصی، بازی و تمرین شروع کن. می‌توانی درس‌های نمونه‌ی دوره‌های ویژه را هم رایگان امتحان کنی.</p>\n      <a class=\"btn btn-ghost\" href=\"/get/?lang=fa\">رایگان شروع کن <span aria-hidden=\"true\">←</span></a>\n    </article>\n    <article class=\"pk-card pk-plus\" style=\"flex:1 1 17rem;min-inline-size:0\">\n      <h3>دوره‌های ویژه با <bdi lang=\"en\">Plus</bdi> و <bdi lang=\"en\">Guided</bdi></h3>\n      <p>با هر دو عضویت به نسخه‌ی کامل دوره‌های ویژه‌ی داخل اپ دسترسی داری. <bdi lang=\"en\">Guided</bdi> علاوه بر امکانات <bdi lang=\"en\">Plus</bdi>، کوچینگ و بازخورد معلم هم دارد. کلاس‌های خصوصی جداگانه رزرو می‌شوند.</p>\n      <p><a class=\"btn btn-orange\" href=\"#paketler\">مقایسه‌ی عضویت‌ها <span aria-hidden=\"true\">←</span></a></p>\n      <a class=\"tlink\" href=\"/fa/dore-haye-zaban-englisi.html\">دوره‌های ویژه‌ی انگلیسی را ببین <span aria-hidden=\"true\">←</span></a>\n    </article>\n  </div>\n</section>\n\n<section class=\"result\" id=\"dersler\"><div class=\"wrap\">",
+          "count": 1
+        },
+        {
+          "old": "داخل اپ · با عضویت Plus",
+          "new": "داخل اپ · با عضویت Plus یا Guided",
+          "count": 3
+        },
+        {
+          "old": "دوره‌ی کامل با Plus</span>",
+          "new": "دوره‌ی کامل با Plus یا Guided</span>",
+          "count": 12
+        },
+        {
+          "old": "خود اپ رایگان است. دوره‌های ویژه در Plus هستند و Guided یک معلم هم کنارت می‌گذارد.",
+          "new": "خود اپ و درس‌های نمونه رایگان‌اند. دوره‌های ویژه‌ی کامل داخل اپ در هر دو عضویت Plus و Guided در دسترس‌اند؛ Guided کوچینگ و بازخورد معلم هم دارد.",
+          "count": 1
+        }
+      ];
+      for (const { old, new: replacement, count } of faPremiumHomeEdits) {
+        if (html.split(old).length - 1 !== count) throw new Error('Persian homepage copy changed; review premium entry points');
+        html = html.replaceAll(old, () => replacement);
+      }
+    }
+    fs.writeFileSync(out, html);
     const i = LANGS[l].i;
     report.push(`${rel.padEnd(20)} title ${META[p].t[i].length}  desc ${META[p].d[i].length}`);
   }
