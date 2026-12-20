@@ -1471,7 +1471,7 @@ function compactHome(html,l,source=html){
  if(l==='fa')hero=hero.replace(/<p class="hero-sub">[\s\S]*?<\/p>/,'<p class="hero-sub">با نقشه‌ی راه شخصی، بازی و تمرین شروع کن. دوره‌های کامل در <bdi lang="en">Plus</bdi> و <bdi lang="en">Guided</bdi> در دسترس‌اند.</p>');
  const door=(url,txt,img,id)=>'<a class="fe-door" href="'+url+'"'+(id?' id="'+id+'"':'')+'><img src="'+img+'" alt="" width="960" height="640" loading="lazy" decoding="async"><strong>'+txt+'<i aria-hidden="true">'+arrow+'</i></strong></a>';
  const appImg='/assets/courses/fe-application-home.webp';
- const main='<main id="main">'+hero+'<section class="fe-doors" id="program" aria-label="'+c.choices+'">'+door(c.oneUrl,c.one,l==='fa'?appImg:'/assets/courses/fe-private-classes-home.webp',l==='fa'?'uygulama':'birebir')+door(c.twoUrl,c.two,l==='fa'?'/assets/fe/fe-books.webp':appImg,l==='fa'?'paketler':'uygulama')+'</section></main>';
+ const main='<main id="main">'+hero+'<section class="fe-doors" id="program" aria-label="'+c.choices+'">'+door(c.oneUrl,c.one,l==='fa'?appImg:'/assets/courses/fe-private-classes-home.webp',l==='fa'?'uygulama':'birebir')+door(c.twoUrl,c.two,l==='fa'?'/assets/courses/fe-magician-membership.webp':appImg,l==='fa'?'paketler':'uygulama')+'</section></main>';
  const archiveIds=['kurs-is','kurs-ielts','kurs-mulakat','kurs-konusma','oyunlar','topluluk','ogrenciler','hakkimda'].map(id=>'<span id="'+id+'"></span>').join('');
  const booking=l==='fa'?'':'<a id="seviye-gorusmesi-mesaji" href="'+c.oneUrl+'#seviye-gorusmesi-mesaji"><span id="kisisel-ders"></span>'+c.one+'</a>';
  const plans=l==='fa'?'':'<a id="paketler" href="'+c.guide+'#paketler">'+c.plans+'</a>';
