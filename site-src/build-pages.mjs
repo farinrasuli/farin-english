@@ -1529,6 +1529,69 @@ for (const l of Object.keys(LANGS)) {
       }
     }
     if (p === 'home') html = compactHome(html, l);
+    if (p === 'app') {
+      const appLandingCopy = {"tr":{"eye":"FEschool · Dil öğrenme uygulaması","h":"İngilizce veya İspanyolca öğren","lead":"Hedefine ve seviyene göre bir yol haritasıyla konuşma, dinleme ve günlük ifadeleri çalış. Ücretsiz başla; kart gerekmez.","en":"İngilizce öğren","es":"İspanyolca öğren","enText":"İş, seyahat veya günlük konuşma için bir hedef seç; yol haritanla gerçek cümleler kur.","esText":"İlk cümlelerinden günlük konuşmaya ilerle. Hiç bilmiyorsan başlangıç seviyesinden başla.","features":"Her iki dilde neler yapabilirsin?","cards":[["Kendine uygun bir rota izle","Hedefini ve seviyeni seç; sıradaki dersini bil."],["Oyunlarla cümle kur","Hikâyelerde seçim yap ve öğrendiğin ifadeleri kullan."],["Duyduğunu ve söylediğini geliştir","Seviyene uygun sesleri dinle; konuşma ve yazma alıştırmaları yap."]],"details":"Uygulama ekranlarına göz at","title":"İngilizce ve İspanyolca Öğrenme Uygulaması | FEschool","desc":"İngilizce veya İspanyolcaya ücretsiz başla. Sana özel yol haritası, hikâyeli oyunlar, konuşma ve yazma pratiği; premium kurslar Plus ve Guided’da.","premium":"Premium kurslara Plus veya Guided ile eriş","premiumDesc":"Her iki üyelik de uygulamadaki premium kurslara tam erişim verir. Örnek dersleri ücretsiz dene. Guided ayrıca öğretmen koçluğu ve geri bildirim sağlar."},"en":{"eye":"FEschool · Language learning app","h":"Learn English or Spanish","lead":"Get a roadmap for your level and goals, then practise the language you actually need. Start free, no card required.","en":"Learn English","es":"Learn Spanish","enText":"Practise for work, travel or everyday conversations with a roadmap built around your goal.","esText":"Build your first sentences and use them in everyday conversations. Start from zero if you need to.","features":"What can you do in either language?","cards":[["Follow a path that fits you","Choose your goal and level so you know what to practise next."],["Use new phrases in games","Make choices in story games and put your new language to work."],["Practise listening and speaking","Listen to level-matched examples, then practise speaking and writing."]],"details":"See how the app looks","title":"Free English and Spanish Learning App | FEschool","desc":"Start English or Spanish free with a personalized roadmap, story games and speaking practice. Full premium courses are included in Plus and Guided.","premium":"Premium courses with Plus or Guided","premiumDesc":"Both memberships include full access to the app’s premium courses. Try free sample lessons first. Guided adds teacher coaching and feedback."},"fa":{"eye":"اپ آموزش زبان FEschool","h":"انگلیسی یا اسپانیایی یاد بگیر","lead":"بر اساس سطح و هدفت، نقشه‌ی راه شخصی بگیر و زبان را برای موقعیت‌هایی تمرین کن که واقعاً به کارت می‌آیند. شروع رایگان است و کارت بانکی لازم نیست.","en":"انگلیسی یاد بگیر","es":"اسپانیایی یاد بگیر","enText":"هدفت را برای کار، سفر یا گفت‌وگوهای روزمره انتخاب کن و مسیر مناسب خودت را جلو برو.","esText":"از اولین جمله‌ها تا گفت‌وگوی روزمره پیش برو. اگر هنوز چیزی بلد نیستی، از سطح شروع وارد شو.","features":"در هر دو زبان چه کارهایی می‌کنی؟","cards":[["مسیر مناسب خودت را دنبال کن","سطح و هدفت را انتخاب کن تا بدانی قدم بعدی چیست."],["با بازی جمله بساز","در داستان‌ها انتخاب کن و عبارت‌های تازه را به کار ببر."],["شنیدن و حرف‌زدن را تمرین کن","به نمونه‌های متناسب با سطح خودت گوش بده و بعد صحبت‌کردن و نوشتن را تمرین کن."]],"details":"صفحه‌های اپ را ببین","title":"اپ رایگان یادگیری انگلیسی و اسپانیایی | FEschool","desc":"یادگیری انگلیسی یا اسپانیایی را رایگان شروع کن: نقشه‌ی راه شخصی، بازی داستانی و تمرین مکالمه. دوره‌های ویژه با Plus و Guided.","premium":"دوره‌های ویژه با Plus یا Guided","premiumDesc":"هر دو عضویت نسخه‌ی کامل دوره‌های ویژه‌ی اپ را در اختیارت می‌گذارند. اول درس‌های نمونه را رایگان امتحان کن. Guided کوچینگ و بازخورد معلم هم دارد."}};
+      function redesignAppLanding(html,l,c){
+ const hero=/<section class="phero"><div class="wrap">[\s\S]*?<\/div><\/section>\n<div class="wrap">([\s\S]*?)\n<\/div>\n\n<section class="sec" id="first-lesson">/;
+ const m=html.match(hero);
+ if(!m)throw Error("App hero changed for "+l);
+ const wrap=m[1],a=[...wrap.matchAll(/<a class="side side-(en|es)" [\s\S]*?<\/a>/g)];
+ if(a.length!==2)throw Error("App links changed "+l);
+ const tabs=Object.fromEntries(a.map(z=>[z[1],z[0].replace(/<b>[^<]+<\/b>/,()=>`<b>${c[z[1]]}</b>`)]));
+ const d=wrap.match(/<div class="feat" id="nasil">[\s\S]*?\n  <\/div>/)?.[0];
+ const links=wrap.match(/<div class="cta-row">[\s\S]*?\n  <\/div>/)?.[0];
+ if(!d||!links)throw Error("Existing app details changed "+l);
+ const brand=(k,src)=>`<article class="fe-app-lang fe-app-${k}"><img width="112" height="112" src="/assets/game/${src}" alt="" decoding="async"><div class="fe-app-lang-body">${tabs[k]}<p>${c[k+"Text"]}</p></div></article>`;
+ const promo=`<section class="phero fe-app-intro"><div class="wrap">
+  <p class="eyebrow">${c.eye}</p>
+  <h1>${c.h}<span class="dot">.</span></h1>
+  <p class="lead">${c.lead}</p>
+  <div class="fe-app-languages">${brand("en","rs-whitby.webp")}${brand("es","rs-cudillero.webp")}</div>
+  ${links}
+</div></section>
+<section class="sec fe-app-outcomes"><div class="wrap">
+  <h2>${c.features}</h2>
+  <div class="fe-app-outcomes-grid">${c.cards.map(([h,p],i)=>`<article><p class="eyebrow">0${i+1}</p><h3>${h}</h3><p>${p}</p></article>`).join("")}</div>
+  <details><summary>${c.details}</summary>${d}</details>
+</div></section>
+
+<section class="sec" id="first-lesson">`;
+ let v=html.replace(hero,()=>promo);
+ const title=html.match(/<title>([^<]+)<\/title>/)?.[1],desc=html.match(/<meta name="description" content="([^"]+)">/)?.[1];
+ if(!title||!desc)throw Error("Title tags unavailable "+l);
+ v=v.replaceAll(title,()=>c.title).replaceAll(desc,()=>c.desc);
+ v=v.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(block,raw)=>{
+   const obj=JSON.parse(raw);
+   const n=JSON.stringify(obj);
+   return '<script type="application/ld+json">'+n.replaceAll(title,()=>c.title).replaceAll(desc,()=>c.desc)+'</script>';
+ });
+ const oldHead=l==="en"?"The premium courses are in Plus":l==="fa"?"دوره‌های ویژه در Plus هستند":null;
+ if(oldHead){ if(v.split(oldHead).length!==2)throw Error("Premium heading changed "+l); v=v.replace(oldHead,()=>c.premium).replace(l==="en"?"Try the free sample lessons in the app. Plus unlocks the full courses.":"درس‌های نمونه را در اپ رایگان امتحان کن. دوره‌های کامل با عضویت Plus باز می‌شوند.",()=>c.premiumDesc); }
+ const styles=`<style>
+ .fe-app-intro .wrap{max-width:1060px}
+ .fe-app-languages,.fe-app-outcomes-grid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin-block:20px}
+ .fe-app-lang,.fe-app-outcomes-grid article{min-inline-size:0;background:var(--surface-solid,#fff);border:1px solid var(--surface-border,#dcd5ec);border-radius:22px;padding:16px;overflow-wrap:anywhere}
+ .fe-app-lang{display:flex;gap:14px;align-items:center}
+ .fe-app-lang img{inline-size:clamp(55px,13vw,112px);block-size:clamp(64px,13vw,112px);object-fit:cover;object-position:center 38%;border-radius:13px;flex:none}
+ .fe-app-lang-body{flex:1;min-inline-size:0;text-align:start}
+ .fe-app-lang-body p,.fe-app-outcomes-grid p{margin:.55rem 0 0;line-height:1.55}
+ .fe-app-lang-body .side{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;inline-size:100%;white-space:normal;text-align:start}
+ .fe-app-outcomes-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .fe-app-outcomes-grid .eyebrow{margin:0;font-size:.8rem}
+ .fe-app-outcomes-grid h3{margin:.35rem 0}
+ .fe-app-outcomes details{margin-block-start:12px}
+ .fe-app-outcomes summary{font-weight:700;cursor:pointer}
+ @media(max-width:720px){.fe-app-languages,.fe-app-outcomes-grid{grid-template-columns:minmax(0,1fr)}}
+ </style>`;
+ return v.replace("</head>",()=>styles+"\n</head>");
+}
+      html = redesignAppLanding(html, l, appLandingCopy[l]);
+    }
+    if (p === 'app') {
+      const compareFrom = {tr:'/#paketler',en:'/en/#paketler',fa:'/fa/#paketler'}[l];
+      const compareTo = {tr:'/ogrenme-rehberi.html#paketler',en:'/en/learning-guide.html#paketler',fa:'/fa/rahnamaye-yadgiri.html#paketler'}[l];
+      html = html.replaceAll('href="' + compareFrom + '"','href="' + compareTo + '"');
+    }
     fs.writeFileSync(out, html);
     const i = LANGS[l].i;
     report.push(`${rel.padEnd(20)} title ${META[p].t[i].length}  desc ${META[p].d[i].length}`);
