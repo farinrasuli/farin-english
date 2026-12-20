@@ -1,0 +1,1 @@
+(() => { const reveal = () => { if (location.hash !== '#seviye-gorusmesi-mesaji') return; const goals = document.getElementById('seviye-gorusmesi-mesaji'); if (goals?.tagName === 'DETAILS') goals.open = true; }; reveal(); window.addEventListener('hashchange', reveal); })();

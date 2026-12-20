@@ -19,7 +19,7 @@
     status.textContent = denied ? 'Choose no more than 3 goals. Uncheck one to add another.' : digits.format(selected.length) + ' of 3 goals selected';
     const lang = form.querySelector('input[type=radio]:checked')?.value;
     const goals = selected.length ? '\nMy goals: ' + selected.map(chip => chip.value).join(', ') + '.' : '';
-    out.href = 'https://wa.me/905467615951?text=' + encodeURIComponent(base + (lang ? '\nLanguage: ' + lang + '.' : '') + goals + ' [private-catalog-en · form]');
+    out.href = 'https://wa.me/905467615951?text=' + encodeURIComponent(base + (lang ? '\nLanguage: ' + lang + '.' : '') + goals + ' [private-detail-en · form]');
   };
   form.addEventListener('change', event => { if (chips.includes(event.target)) render(event.target); else if (event.target.type === 'radio') render(); });
   render();
