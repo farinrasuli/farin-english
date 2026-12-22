@@ -5249,6 +5249,40 @@ button.stk-stat .stk-stat-icon { background:#eee8ff; color:var(--stk-purple); }
 .harbour-home .stk-chip{color:#ad462d}
 .harbour-home .stk-chip .sparkle{display:none}
 .harbour-home .home-screen{padding:24px 6.25% 36px}
+.harbour-home .harbour-for .ft-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;background:var(--brand-paper,#fffefa);padding:4px;border:1px solid #e9dfd3;border-radius:21px;margin:10px 0 18px;box-shadow:0 3px 0 #51321909}
+.harbour-home .harbour-for .ft-tabs button[data-action]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 0 7px;background:none;border:0;color:#4a5758;min-width:0;border-radius:16px;font-size:clamp(11px,3.2vw,14px);line-height:1.35;font-weight:600;position:relative;white-space:nowrap}
+html[lang=fa] .harbour-home .harbour-for .ft-tabs button[data-action]{font-size:clamp(12px,3.45vw,15px);font-weight:550;line-height:1.65}
+.harbour-home .harbour-for .ft-tabs button[aria-pressed=true]{color:var(--brand-violet,#67578a);background:var(--brand-lilac,#f1ebfa)}
+.ft-symbol{display:block;width:32px;height:32px;position:relative;pointer-events:none}
+.ft-symbol svg{display:block;width:100%;height:100%}
+.ft-symbol i{position:absolute;top:-2px;right:-8px;text-shadow:0 1px white,1px 0 white,-1px 0 white;font:14px/1 Arial;color:#fc9319}
+.ft-tabs .ft-new{position:absolute;top:-15px;line-height:1.4;font-size:11px;font-weight:750;color:#643209;background:#ffb860;border:2px solid #fffdf9;border-radius:30px;padding:1px 9px;z-index:2;pointer-events:none}
+.ft-games{position:relative}
+.clay-brand-ready .ft-symbol>svg{display:none}
+.ft-symbol .clay-brand-icon{--clay-size:32px;clip-path:circle(47% at 50% 49%)}
+.ft-symbol>svg{width:24px;height:24px;margin:4px auto}
+.ft-gift{background:var(--brand-peach,#fceddf);border-radius:21px;color:var(--brand-ink,#38534f);border:1px solid var(--brand-line,#e9dfd4);position:relative;overflow:hidden;padding:13px 15px;padding-inline-end:79px;min-height:78px;display:flex;align-items:center;margin:0 0 14px}
+.ft-gift img{position:absolute;inset-inline-end:6px;top:5px;object-fit:contain;transform-origin:bottom}
+.ft-gift strong{display:block;font:600 clamp(15px,4.5vw,18px)/1.45 var(--home-title)}
+.ft-games .ft-gift small{font-size:12px;line-height:1.75;color:#60504b}
+@media(prefers-reduced-motion:no-preference){
+ .ft-gift img,.ft-tabs [data-action=harbour-games] .ft-symbol{animation:ft-wiggle .72s .12s ease-in-out}
+ @keyframes ft-wiggle{25%{transform:rotate(-13deg) scale(1.12)}55%{transform:rotate(10deg)}80%{transform:rotate(-6deg)}}
+}
+
+.ft-games{max-width:590px;margin:0 auto 38px}
+.ft-games article{overflow:hidden;border:1px solid var(--brand-line,#e2dccf);border-radius:24px;background:var(--brand-paper,#fffefa);box-shadow:0 4px 0 #5036200a;color:var(--brand-ink,#38534f)}
+.ft-games article>img{width:100%;height:auto;max-height:clamp(116px,16dvh,200px);object-fit:cover;object-position:50% 45%;display:block;background:#e6ebdc}
+.ft-games article>div{padding:clamp(16px,4vw,25px)}
+.ft-games h3{display:flex;align-items:center;gap:10px;font-size:28px;line-height:1.2;margin:0}
+.ft-games h3 span{background:#f1eaff;color:#593ba4;font:800 13px/1.2 var(--home-text);display:inline-flex;gap:5px;align-items:center;border-radius:24px;padding:6px 11px}
+.ft-games h3 svg{width:15px;height:15px;color:#df781f}
+.ft-games p{margin:9px 0;font-size:16px;line-height:1.55;color:#354c46}
+.ft-games small{display:block;color:#56625c;font-size:13px;line-height:1.6}
+.harbour-home .ft-games .primary{margin-top:14px;padding-inline:16px}
+#ft-status:not(:empty){margin-top:12px}
+body:has(dialog.ft-town[open]){overflow:hidden}
+
 .harbour-tabs,.harbour-filters{display:flex;gap:26px;margin:0 6.25%;border-bottom:1px solid var(--border)}
 .harbour-tabs button,.harbour-filters button,.harbour-full,.harbour-upgrade{font:600 14px/1.45 var(--home-text);cursor:pointer;color:var(--ink-soft);min-height:44px;border:0;background:transparent;padding:0 2px}
 .harbour-tabs button[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--fs-orange)}
@@ -19793,7 +19827,7 @@ function harbourSwitch(panel){
 
 function harbourTabs(){
   const view = harbourPanel();
-  const personal = ['practice','watch','courses'].includes(view);
+  const personal = ['practice','watch','courses','games'].includes(view);
   const roadmap = CL('Roadmap','Yol haritası','نقشه‌ی راه','Hoja de ruta');
   const forYou = CL('For you','Sana özel','برای تو','Para ti');
   if(view === 'full') return `<button class="back harbour-return" data-action="harbour-map">${ICONS.back} ${roadmap}</button>`;
@@ -19814,7 +19848,77 @@ function harbourWatch(p){
   </button>`).join('');
 }
 
+function townTabs(practice,watch,games,courses,showCourses,label,practiceTab,watchTab){
+ const icon=[
+  '<circle cx="11" cy="13" r="9"/><circle cx="11" cy="13" r="4.7"/><path d="m11 13 7-7m-1 1V4l4-3v3h2l-3 3Z"/>',
+  '<rect x="2" y="4" width="20" height="16" rx="5"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/>',
+  '<path d="M8 5.8h8c4 0 5 4.4 6 11 .5 3.8-2.8 4.5-5.2 1.3L15 16H9l-1.8 2.1C4.8 21.3 1.5 20.6 2 16.8c1-6.6 2-11 6-11Z"/><path d="M6 11h4m-2-2v4m7-1h.2m2.5-2h.2"/>',
+  '<path d="M12 6c-3-2-7-2-10-1v14q5-1.5 10 1 5-2.5 10-1V5c-3-1-7-1-10 1v14M5 9l4 .7m6 0 4-.7"/>'
+ ];
+ const tab=(k,id,name,on)=>'<button data-action="harbour-'+id+'" aria-pressed="'+on+'">'+
+  (k===2?'<b class="ft-new">'+CL('New','Yeni','جدید','Nuevo')+'</b>':'')+
+  '<span class="ft-symbol"><span aria-hidden="true" class="clay-brand-icon clay-'+['practice','watch','home','book'][k]+'"></span><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">'+icon[k]+'</svg>'+
+  (k===1?'':'<i role="img" aria-label="Plus">★</i>')+'</span>'+name+'</button>';
+ return '<div role="group" aria-label="'+label+'" class="harbour-filters ft-tabs">'+tab(0,'practice',practiceTab,practice)+tab(1,'watch',watchTab,watch)+tab(2,'games',CL('Games','Oyunlar','بازی‌ها','Juegos'),games)+(showCourses?tab(3,'courses',CL('Courses','Kurslar','دوره‌ها','Cursos'),courses):'')+'</div>';
+}
+function townCelebrate(){
+ const el=document.querySelector('.ft-games');
+ if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches||!el.animate)return;
+ const badge=document.querySelector('.ft-tabs .ft-new');
+ badge?.animate([{transform:'scale(1)'},{transform:'scale(1.22) rotate(7deg)'},{transform:'scale(1)'}],{duration:470,easing:'ease-out'});
+ for(let j=0;j<26;j++){
+  const b=document.createElement('i'),side=j%2?1:-1;
+  b.style.cssText='position:absolute;top:26px;left:'+(side===1?23:77)+'%;width:7px;height:'+(j%3?11:7)+'px;z-index:3;pointer-events:none;border-radius:'+(j%3?2:9)+'px;background:'+['#ffa53d','#8c61df','#acc381','#ed949d','#be98ed'][j%5];
+  el.append(b);
+  const dx=side*((j*37)%183-42),dy=38+(j*17)%76;
+  b.animate([{transform:'scale(.3)',opacity:0},{opacity:1,offset:.14},{transform:'translate('+dx*.6+'px,-'+dy+'px) rotate(180deg)',opacity:1,offset:.42},{transform:'translate('+dx+'px,95px) rotate(520deg)',opacity:0}],{duration:930+j%6*65,delay:j%4*34,easing:'ease-out',fill:'both'}).onfinish=()=>b.remove();
+ }
+}
+const FT_END=Date.parse('2026-12-28T00:00:00+03:30');
+function townTrial(){const t=mbNow();return t>=Date.parse('2026-12-22T23:15:00+03:30')&&t<FT_END}
+let ftExpiry;
+function townOffer(){
+ clearTimeout(ftExpiry);
+ if(!townTrial())return '';
+ ftExpiry=setTimeout(()=>{if(!townTrial()&&document.querySelector('.ft-games')&&!document.querySelector('dialog.ft-town'))render()},Math.max(100,FT_END-mbNow()+60));
+ return '<aside class="ft-gift"><img alt="" width="68" height="85" src="art/fe/fe-p-cheer.webp"><div><strong>'+
+ CL('Games are free for 5 days!','Oyunlar 5 gün ücretsiz!','بازی‌ها ۵ روز رایگانن!','¡Juegos gratis durante 5 días!')+'</strong><small>'+
+ CL('Through Dec 27, 11:59 pm Tehran time','27 Aralık 23.59’a kadar (Tahran saati)','تا ساعت ۲۳:۵۹ یکشنبه ۶ دی به وقت تهران','Hasta el 27 de dic., 23:59 (hora de Teherán)')+'</small></div></aside>';
+}
+
+function harbourGames(paid){
+ const offer=townOffer(),canPlay=paid||!!offer;
+ const label=CL('Games','Oyunlar','بازی‌ها','Juegos');
+ const about=CL('Move into a neighbourhood, open your own shop and make friends in English.','Bir mahalle seç, dükkânını aç ve İngilizce konuşarak arkadaş edin.','محله‌ات رو انتخاب کن، مغازه‌ات رو باز کن و با انگلیسی حرف زدن دوست پیدا کن.','Elige tu barrio, abre tu tienda y haz amigos en inglés.');
+ const hint=canPlay?CL('Your town is saved on this device.','Kasaban bu cihazda kaydedilir.','شهرت روی همین دستگاه ذخیره می‌شه.','Tu ciudad se guarda en este dispositivo.'):CL('Included with Plus and Guided.','Plus ve Guided üyeliklerine dahil.','با اشتراک پلاس یا گایدِد بازی کن.','Incluido con Plus y Guided.');
+ const cta=canPlay?CL('Play FEtown','FEtown oyna','شروع بازی','Jugar a FEtown'):CL('See plans','Paketleri gör','پلن‌ها رو ببین','Ver planes');
+ return '<section class="ft-games" aria-label="'+label+'">'+offer+'<article><img src="games/fetown/preview-v1.webp" width="600" height="290" decoding="async" alt=""><div><h3 class="display"><bdi>FEtown</bdi><span dir="ltr">'+ICONS.star+' Plus</span></h3><p>'+about+'</p><small>'+hint+'</small>'+
+ (canPlay||!mbBazaar()?'<button type="button" class="primary" data-action="'+(canPlay?'ft-play':'mb-open')+'">'+cta+'</button>':'')+
+ '<small role="status" id="ft-status"></small></div></article></section>';
+}
+let ftOpening=false;
+async function playTown(){
+ const button=document.querySelector('[data-action="ft-play"]'), msg=document.getElementById('ft-status');
+ if(ftOpening||!button||!msg||harbourPanel()!=='games')return;
+ const who=state.profile?.recoveryCode;
+ const allowed=()=>!!who && state.profile?.recoveryCode===who && state.profile.completedDiagnostic && (townTrial()||['plus','guided'].includes(mbPlan()));
+ if(!allowed()){render();return}
+ ftOpening=true;button.disabled=true;
+ msg.textContent=CL('Opening town…','Kasaba açılıyor…','داریم شهر رو باز می‌کنیم…','Abriendo la ciudad…');
+ try{
+  const town=await import('./games/fetown/play-v1.js');
+  if(!button.isConnected||!allowed())return;
+  stopAllSpeech();
+  await town.open({who,allowed,streak:()=>state.progress?.streak||0,button,lang:LANG,refresh:()=>{if(button.isConnected&&!allowed())render()}});
+ }catch(e){
+  msg.textContent=CL('Couldn’t open the game. Check your connection and try again.','Oyun açılamadı. Bağlantını kontrol edip tekrar dene.','بازی باز نشد. اینترنتت رو بررسی کن و دوباره امتحان کن.','No se pudo abrir el juego. Comprueba tu conexión y vuelve a intentarlo.');
+  return;
+ }finally{ftOpening=false;button.disabled=false}
+ msg.textContent='';
+}
+
 function harbourForYou(p){
+  const games = harbourPanel() === 'games';
   const paid = ['plus','guided'].includes(mbPlan());
   const practice = harbourPanel() === 'practice';
   const courses = paid && harbourPanel() === 'courses';
@@ -19829,13 +19933,8 @@ function harbourForYou(p){
       'روی نکته‌ای که توی جواب‌های اخیرت برات سخت بوده تمرین کن، بعد توی یه موقعیت مرتبط با هدفت ازش استفاده کن.',
       'Repasa una dificultad de tus últimas respuestas y aplica lo aprendido en una situación relacionada con tu objetivo.')}</p>${planLink}</div>`;
   return `<div class="harbour-for">
-    <div class="harbour-greeting"><div><h2 class="display">${heading}</h2><bdi>${esc(onbLearnName(ONB_APP.self))} · ${esc(p.level)}</bdi></div>
-      <img src="art/fe/fe-p-idea-white.webp" alt=""></div>
-    <div class="harbour-filters"><button data-action="harbour-practice" aria-pressed="${practice}">${practiceTab}</button>
-      <button data-action="harbour-watch" aria-pressed="${!practice && !courses}">${watchTab}</button>
-      ${paid ? `<button data-action="harbour-courses" aria-pressed="${courses}">${CL('Courses','Kurslar','دوره‌ها','Cursos')}</button>` : ''}
-    </div>
-    ${courses ? harbourCourses() : !practice ? harbourWatch(p) : paid ? `<div class="harbour-paid">${personalPairHtml()}</div>` : offer}
+    ${townTabs(practice,!practice&&!courses&&!games,games,courses,paid,heading,practiceTab,watchTab)}
+    ${games ? harbourGames(paid) : courses ? harbourCourses() : !practice ? harbourWatch(p) : paid ? `<div class="harbour-paid">${personalPairHtml()}</div>` : offer}
   </div>`;
 }
 
@@ -20156,7 +20255,7 @@ function renderDashboard(){
   const showIntro = p.p5 ? p.p5.homeVisits === 2 : !p.dashboardIntroShown;
   if(showIntro && !p.p5){ p.dashboardIntroShown = true; save(); }
   const panel = harbourPanel();
-  const personal = panel === 'watch' || panel === 'practice';
+  const personal = panel === 'watch' || panel === 'practice' || panel === 'games';
   const notice = mbTopHtml();
   return `<div class="fade-in harbour-home">
     ${topbar(true,true)}
@@ -36491,6 +36590,8 @@ const HANDLERS = {
   'backup-retry'(){ reviewBackup(); },
   'harbour-personal'(){ harbourSwitch(mbPlan()==='free' ? 'watch' : 'practice'); },
   'harbour-watch'(){ harbourSwitch('watch'); },
+  'harbour-games'(){ harbourSwitch('games'); townCelebrate(); },
+  'ft-play'(){ playTown(); },
   'harbour-courses'(){
     if(!courseCardPlanPlus()) return harbourSwitch('watch');
     if(state.view!=='courses-home') go('courses-home');
@@ -56072,7 +56173,7 @@ try{ document.addEventListener('keydown', function(e){
   if(ti >= 0){ e.preventDefault(); spellTilePlace(r, d, ti); }
 }); }catch(e){}
 
-try{ window.addEventListener('popstate', function(){ goBack(); }); }catch(e){}
+try{ window.addEventListener('popstate', function(){ if(window.feTownBack){window.feTownBack();return} if(!history.state?.ftTown)goBack(); }); }catch(e){}
 
 })();
 </script>

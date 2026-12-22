@@ -1,4 +1,4 @@
-const CACHE = 'farin-english-v154';   // Roadmap game variety and story decisions
+const CACHE = 'farin-english-v155';   // On-demand FEtown for Plus
 const CACHE_PREFIX = CACHE.replace(/\d+$/, '');   // 'farin-english-v' / 'farin-spanish-v'
 const PAGE_URL = self.registration.scope;
 /* Cozy Chores painted art (Trello 1m2Y0zdU, 8JAiLuV7): the game's plates and cut-outs are sibling files
@@ -313,6 +313,11 @@ function pageWithTimeout(e) {
 }
 
 self.addEventListener('fetch', (e) => {
+  // This optional game has its own cache keys. Never substitute its HTML for the app shell.
+  if (e.request.url.startsWith(new URL('games/fetown/',self.registration.scope).href)) {
+    if(e.request.method==='GET' && !e.request.headers.has('range') && /\.(?:webp|js|html)$/.test(e.request.url)) e.respondWith(cacheFirst(e.request));
+    return;
+  }
   if (e.request.mode === 'navigate') {
     e.respondWith(pageOpen(e));
     return;
