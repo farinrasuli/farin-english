@@ -44,7 +44,7 @@ export const HUBS = {
         slugs: ['ielts-general-ya-academic', 'nomre-ielts-mohajerat', 'nomre-dehi-writing-task-2-ielts', 'nameh-nevisi-ielts-general', 'soalat-speaking-ielts'] },
       { id: 'yadgiri', pose: 'cheer', title: 'یادگیری',
         intro: 'سطحت را پیدا کن، ببین یادگیری چقدر طول می‌کشد و هر روز مکالمه تمرین کن. سطحت را در چند دقیقه با <a href="/fa/azmoon-taeen-sath-englisi.html">آزمون تعیین سطح زبان انگلیسی</a> رایگان ببین. نقشه‌ی راه رایگانت در <a href="/fa/app.html">اپلیکیشن آموزش زبان انگلیسی FE</a> ساخته می‌شود و نیمی از آن بازی است: <a href="/fa/bazi-amozesh-zaban-englisi.html">بازی آموزش زبان انگلیسی</a>؛ اسپانیایی هم در همین اپ است: <a href="/fa/amozesh-zaban-espaniyayi.html">آموزش زبان اسپانیایی</a>.',
-        slugs: ['tamrin-listening-englisi-b1-saat-zangdar', 'entekhab-app-amozesh-zaban-englisi', 'taeen-sath-zaban-englisi', 'zaman-yadgiri-zaban-englisi', 'tamrin-mokaleme-englisi'] },
+        slugs: ['amozesh-englisi-dar-khane-az-sefr', 'tamrin-listening-englisi-b1-saat-zangdar', 'entekhab-app-amozesh-zaban-englisi', 'taeen-sath-zaban-englisi', 'zaman-yadgiri-zaban-englisi', 'tamrin-mokaleme-englisi'] },
       { id: 'espaniyayi', pose: 'walk', title: 'اسپانیایی',
         intro: 'قدم‌های اول اسپانیایی از صفر، با تلفظ فارسی: الفبا، اعداد و سلام و احوالپرسی. از کجا شروع کنی و برنامه‌ی هفتگی: <a href="/fa/amozesh-zaban-espaniyayi.html">آموزش زبان اسپانیایی</a>؛ همه‌اش با بخش اسپانیایی اپ رایگان FE.',
         slugs: ['alefba-espaniyayi', 'adad-espaniyayi', 'salam-ahvalporsi-espaniyayi', 'tamrin-listening-espaniyayi-boye-khak-baran'] },
@@ -53,6 +53,7 @@ export const HUBS = {
 };
 /* card text for a guide that has no card on the index yet: [title, one line] */
 export const CARD = {
+  'amozesh-englisi-dar-khane-az-sefr': ['انگلیسی در خانه از صفر با برنامهٔ ۷ روزه', 'هر روز یه جمله با صدا، یه موقعیت واقعی و یه تمرین جواب‌دار برای سطح A1.'],
   "tamrin-listening-espaniyayi-boye-khak-baran": ["تمرین شنیداری اسپانیایی A2–B1: بوی خاک بعد از باران", "با داستان بوی خاک خیس، شنیدن و گفتن یک خاطره رو تمرین کن."],
   "ingilizce-referans-isteme-maili": ["İngilizce referans isteme maili: İki örnek", "Referans kişisi için izin ve yazılı referans mektubu: iki ayrı e-posta."],
   'entekhab-app-amozesh-zaban-englisi': ['بهترین اپ آموزش زبان انگلیسی برای فارسی‌زبان‌ها', 'با یک آزمون هفت‌روزه توضیح فارسی، تعیین سطح، مکالمه و امکانات رایگان را روی گوشی خودت بسنج.'],

@@ -6,9 +6,17 @@
   <link rel="self" type="application/atom+xml" href="https://thefeschool.com/blog/feed.xml"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/"/>
-  <updated>2026-12-19T00:00:00Z</updated>
+  <updated>2026-12-22T00:00:00Z</updated>
   <author><name>Farin</name><uri>https://thefeschool.com/</uri></author>
   <icon>https://thefeschool.com/icon-180.png</icon>
+  <entry>
+    <title>İngilizce Departman İsimleri ve Unvanlar: Tam Liste ve Kısaltmalar</title>
+    <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/ingilizce-departman-isimleri.html"/>
+    <id>https://thefeschool.com/blog/ingilizce-departman-isimleri.html</id>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>Şirket departmanlarının İngilizce isimleri, genel müdür, müdür, uzman, şef gibi unvanlar, CEO, CFO, COO kısaltmaları ve kartvizitte doğru yazım.</summary>
+  </entry>
   <entry>
     <title>İngilizce Özel Ders mi, Kurs mu? Haftada Kaç Ders Gerekir?</title>
     <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/ingilizce-ozel-ders-mi-kurs-mu.html"/>
@@ -136,14 +144,6 @@
     <published>2026-11-09T00:00:00Z</published>
     <updated>2026-12-05T00:00:00Z</updated>
     <summary>IELTS'te geçme notu yok, yeterli puanı kurum belirler. Puan tablosu, bandın CEFR karşılığı, geçerlilik süresi ve Academic mi General mı?</summary>
-  </entry>
-  <entry>
-    <title>İngilizce Departman İsimleri ve Unvanlar: Tam Liste ve Kısaltmalar</title>
-    <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/ingilizce-departman-isimleri.html"/>
-    <id>https://thefeschool.com/blog/ingilizce-departman-isimleri.html</id>
-    <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Şirket departmanlarının İngilizce isimleri, genel müdür, müdür, uzman, şef gibi unvanlar, CEO, CFO, COO kısaltmaları ve kartvizitte doğru yazım.</summary>
   </entry>
   <entry>
     <title>İngilizce Konuşma Refleksi Nasıl Kazanılır? 6 Alıştırma, 30 Günlük Plan</title>

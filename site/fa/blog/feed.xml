@@ -6,9 +6,17 @@
   <link rel="self" type="application/atom+xml" href="https://thefeschool.com/fa/blog/feed.xml"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://thefeschool.com/fa/blog/"/>
-  <updated>2026-12-19T00:00:00Z</updated>
+  <updated>2026-12-22T00:00:00Z</updated>
   <author><name>Farin</name><uri>https://thefeschool.com/</uri></author>
   <icon>https://thefeschool.com/icon-180.png</icon>
+  <entry>
+    <title>آموزش انگلیسی در خانه از صفر با برنامه ۷ روزه و فایل صوتی</title>
+    <link rel="alternate" type="text/html" href="https://thefeschool.com/fa/blog/amozesh-englisi-dar-khane-az-sefr.html"/>
+    <id>https://thefeschool.com/fa/blog/amozesh-englisi-dar-khane-az-sefr.html</id>
+    <published>2026-12-22T00:00:00Z</published>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>هر روز با یه فایل صوتی کوتاه، یه جمله و یه تمرین جواب‌دار انگلیسی رو شروع کن. برای سطح A1، از معرفی خودت تا خرید بلیت، بدون نیاز به نصب اپ.</summary>
+  </entry>
   <entry>
     <title>جلسه کاری به انگلیسی: واژه‌ها و جمله‌های آماده از شروع تا پایان جلسه</title>
     <link rel="alternate" type="text/html" href="https://thefeschool.com/fa/blog/jalase-kari-englisi.html"/>
@@ -240,13 +248,5 @@
     <published>2026-10-29T00:00:00Z</published>
     <updated>2026-11-07T00:00:00Z</updated>
     <summary>عنوان‌های شغلی و اصطلاحات منابع انسانی به انگلیسی، جمله‌های آماده برای آگهی استخدام، دعوت به مصاحبه، بازخورد و ایمیل رد درخواست، و اشتباه‌های رایج.</summary>
-  </entry>
-  <entry>
-    <title>معرفی خود در مصاحبه‌ی کاری به انگلیسی: جواب Tell me about yourself</title>
-    <link rel="alternate" type="text/html" href="https://thefeschool.com/fa/blog/moarefi-khod-mosahebe-englisi.html"/>
-    <id>https://thefeschool.com/fa/blog/moarefi-khod-mosahebe-englisi.html</id>
-    <published>2026-10-29T00:00:00Z</published>
-    <updated>2026-11-07T00:00:00Z</updated>
-    <summary>جواب سؤال Tell me about yourself در مصاحبه‌ی کاری انگلیسی: فرمول سه‌قسمتی، سه نمونه‌ی آماده، چیزهایی که نباید بگویی و اشتباه‌های رایج فارسی‌زبان‌ها.</summary>
   </entry>
 </feed>
