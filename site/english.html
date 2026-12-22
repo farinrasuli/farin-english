@@ -248,6 +248,23 @@
 }
 </script>
 <script src="consent.js" defer></script>
+<style>
+#bir-ders .section-head {margin-bottom:24px}
+.tr-speaking{display:grid;grid-template-columns:1.22fr 1fr;max-width:880px;margin:0 auto 32px;border:1px solid var(--surface-border);border-radius:22px;overflow:hidden;background:var(--surface-solid);color:var(--ink)}
+.tr-speaking>div{padding:clamp(18px,3vw,28px);min-width:0}
+.tr-speaking>div+div{background:#fff3d9;color:#302414;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.tr-speaking h3{font-size:1.2rem;line-height:1.25;margin:0 0 10px;color:inherit}
+.tr-speaking p{margin:0 0 12px;line-height:1.5;font-size:1rem;color:inherit}
+.tr-speaking .tr-question{font-size:1.15rem;font-weight:800;margin-bottom:4px}
+.tr-speaking summary{cursor:pointer;font-weight:800;min-height:44px;line-height:1.4;padding:11px 0;color:#5537bf}
+.tr-speaking summary:focus-visible,.tr-speaking a:focus-visible{outline:3px solid #5537bf;outline-offset:3px}
+.tr-speaking details{padding:0;border:none;box-shadow:none;background:none}
+.tr-speaking details p{margin:12px 0 10px}
+.tr-speaking summary+p{padding-top:10px}
+.tr-speaking .v-btn{padding:13px 18px;max-width:100%;color:#251d11}
+.tr-speaking .tr-note{font-size:.9rem;margin:15px 0 0}
+@media(max-width:740px){.tr-speaking{grid-template-columns:1fr}.tr-speaking .v-btn{width:100%}}
+</style>
 </head>
 <body class="v4">
 
@@ -332,6 +349,27 @@
         <p class="eyebrow">50 dakika, adım adım</p>
         <h2>Bir ders nasıl geçer?</h2>
         <p class="lead">Her ders için seviyene ve hedefine göre ayrı bir ders sayfası hazırlarım. Ders konuşma ağırlıklı; konuşma süresinin çoğu senin.</p>
+      </div>
+      <div class="tr-speaking">
+        <div>
+          <h3>İngilizce konuşma pratiği</h3>
+          <p>Ekibe yeni katılan bir arkadaşın sana soruyor:</p>
+          <p class="tr-question" lang="en">How long have you worked here?</p>
+          <p>İki yıldır burada çalışıyorsun. Bunu İngilizce nasıl söylersin? Önce sesli cevap ver.</p>
+          <details>
+            <summary>Örnek cevabı ve düzeltmeyi gör</summary>
+            <p lang="en"><strong>I’ve worked here for two years.</strong></p>
+            <p><span lang="en">“I work here for two years”</span> dediysen, <span lang="en">“I work”</span> yerine <span lang="en">“I’ve worked”</span> de. İki yıl önce başladın ve hâlâ burada çalışıyorsun.</p>
+            <p>Şimdi süreyi değiştir. Altı aydır orada çalıştığını söyle. Ardından şu soruya da cevap ver: <strong lang="en">What do you like about your job?</strong></p>
+          </details>
+        </div>
+        <div>
+          <h3>Sen hangi konuşmayı prova etmek istersin?</h3>
+          <p>Birebir derste o konuşmayı canlandırırız. Takıldığın cümleyi birlikte düzeltir, sonra tekrar deneriz.</p>
+          <p>15–20 dakikalık ücretsiz görüntülü görüşmede seviyeni ve hedefini konuşalım.</p>
+          <a class="v-btn v-btn-sun" data-lead="private" data-loc="speaking-example" href="https://wa.me/905467615951?text=Merhaba%20Farin!%20Birebir%20%C4%B0ngilizce%20derslerinde%20konu%C5%9Fma%20prati%C4%9Fi%20yapmak%20istiyorum.%20%C3%9Ccretsiz%20seviye%20g%C3%B6r%C3%BC%C5%9Fmesi%20i%C3%A7in%20ne%20zaman%20m%C3%BCsaitsiniz%3F%20%5Benglish%20%C2%B7%20speaking-example%5D" target="_blank" rel="noopener">WhatsApp’ta görüşme iste →</a>
+          <p class="tr-note">Hazır mesaj açılır. İstersen düzenle, sonra gönder. Görüşme saatini birlikte belirleyelim.</p>
+        </div>
       </div>
       <div class="v-club reveal">
         <div><h3>1. Geçen dersin soruları</h3><p>Ders, geçen derste ezberlemen için verdiğim soru-cevaplarla açılır. Ben sorarım, sen kendi hayatına uyarlayarak cevaplarsın.</p></div>
