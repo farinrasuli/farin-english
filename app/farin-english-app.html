@@ -5262,9 +5262,12 @@ html[lang=fa] .harbour-home .harbour-for .ft-tabs button[data-action]{font-size:
 .ft-symbol .clay-brand-icon{--clay-size:32px;clip-path:circle(47% at 50% 49%)}
 .ft-symbol>svg{width:24px;height:24px;margin:4px auto}
 .ft-gift{background:var(--brand-peach,#fceddf);border-radius:21px;color:var(--brand-ink,#38534f);border:1px solid var(--brand-line,#e9dfd4);position:relative;overflow:hidden;padding:13px 15px;padding-inline-end:79px;min-height:78px;display:flex;align-items:center;margin:0 0 14px}
-.ft-gift img{position:absolute;inset-inline-end:6px;top:5px;object-fit:contain;transform-origin:bottom}
+.ft-gift img{position:absolute;inset-inline-end:4px;bottom:-3px;object-fit:contain;transform-origin:bottom;width:clamp(64px,20vw,81px);height:auto}
 .ft-gift strong{display:block;font:600 clamp(15px,4.5vw,18px)/1.45 var(--home-title)}
-.ft-games .ft-gift small{font-size:12px;line-height:1.75;color:#60504b}
+.ft-gift>div{min-width:0;flex:1}
+.ft-clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-width:230px;margin-top:7px}
+.ft-clock span{font:600 11px/1.45 var(--home-text);text-align:center;color:#665451}
+.ft-clock b{display:block;font:600 18px/1.55 var(--home-title);font-variant-numeric:tabular-nums;border-radius:10px;background:var(--brand-paper,#fffefa);color:var(--brand-violet,#67578a);box-shadow:0 2px 0 #dcc9bb;margin:0 0 4px}
 @media(prefers-reduced-motion:no-preference){
  .ft-gift img,.ft-tabs [data-action=harbour-games] .ft-symbol{animation:ft-wiggle .72s .12s ease-in-out}
  @keyframes ft-wiggle{25%{transform:rotate(-13deg) scale(1.12)}55%{transform:rotate(10deg)}80%{transform:rotate(-6deg)}}
@@ -19875,15 +19878,39 @@ function townCelebrate(){
  }
 }
 const FT_END=Date.parse('2026-12-28T00:00:00+03:30');
-function townTrial(){const t=mbNow();return t>=Date.parse('2026-12-22T23:15:00+03:30')&&t<FT_END}
+function townClock(){return mbNow()}
+function townTrial(){const t=townClock();return t>=Date.parse('2026-12-22T23:15:00+03:30')&&t<FT_END}
 let ftExpiry;
+function townDigits(){
+ const s=Math.max(0,Math.ceil((FT_END-townClock())/1000));
+ return [Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(n=>{
+  const v=String(n).padStart(2,'0');
+  return LANG==='fa'?v.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):v;
+ });
+}
+function townTick(){
+ const timer=document.querySelector('.ft-clock');
+ if(!timer)return;
+ if(!townTrial()){
+  if(document.querySelector('dialog.ft-town'))ftExpiry=setTimeout(townTick,750);
+  else render();
+  return;
+ }
+ if(!document.hidden&&!document.querySelector('dialog.ft-town')){
+  const values=townDigits();
+  timer.querySelectorAll('b').forEach((node,i)=>{if(node.textContent!==values[i])node.textContent=values[i]});
+ }
+ ftExpiry=setTimeout(townTick,Math.max(50,(FT_END-townClock())%1000+10));
+}
 function townOffer(){
  clearTimeout(ftExpiry);
  if(!townTrial())return '';
- ftExpiry=setTimeout(()=>{if(!townTrial()&&document.querySelector('.ft-games')&&!document.querySelector('dialog.ft-town'))render()},Math.max(100,FT_END-mbNow()+60));
+ const labels=CL('Days Hours Min Sec','Gün Saat Dk Sn','روز ساعت دقیقه ثانیه','Días Horas Min Seg').split(' ');
+ ftExpiry=setTimeout(townTick,80);
  return '<aside class="ft-gift"><img alt="" width="68" height="85" src="art/fe/fe-p-cheer.webp"><div><strong>'+
- CL('Games are free for 5 days!','Oyunlar 5 gün ücretsiz!','بازی‌ها ۵ روز رایگانن!','¡Juegos gratis durante 5 días!')+'</strong><small>'+
- CL('Through Dec 27, 11:59 pm Tehran time','27 Aralık 23.59’a kadar (Tahran saati)','تا ساعت ۲۳:۵۹ یکشنبه ۶ دی به وقت تهران','Hasta el 27 de dic., 23:59 (hora de Teherán)')+'</small></div></aside>';
+ CL('Games are free for 5 days!','Oyunlar 5 gün ücretsiz!','بازی‌ها ۵ روز رایگانن!','¡Juegos gratis durante 5 días!')+'</strong>'+
+ '<div role="timer" aria-live="off" aria-label="'+CL('Free play ends in','Kalan süre','زمان باقی‌مانده','Tiempo restante')+'" class="ft-clock">'+
+ townDigits().map((v,i)=>'<span><b>'+v+'</b> '+labels[i]+'</span>').join('')+'</div></div></aside>';
 }
 
 function harbourGames(paid){
