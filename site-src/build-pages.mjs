@@ -67,8 +67,8 @@ f1:['%97 öğrenci hedefine ulaştı','97% of students reached their goal','۹۷
 f2:['Yol haritanın yarısı oyun','Half your roadmap is games','نیمی از نقشه‌ی راهت بازی است'],
 f3:['Uygulama için kart gerekmez','No card needed for the app','برای اپ کارت بانکی لازم نیست'],
 forYou:['Senin için','For you','برای تو'],
-oneWay:['Bu hedef için hazır bir kurs var.','There is a ready-made course for this goal.','برای این هدف یک دوره‌ی آماده هست.'],
-twoWays:['İki yol var. Sana uyanı seç.','Two ways in. Pick what suits you.','دو راه هست. هر کدام که به تو می‌خورد را انتخاب کن.'],
+oneWay:['Önce ücretsiz örnek dersi dene.','Try a sample lesson before choosing a plan.','اول یک تمرین رایگان رو امتحان کن.'],
+twoWays:['Önce kendi başına denemek mi, Farin’le prova yapmak mı istersin?','Try a lesson on your own or rehearse with Farin.','دو راه هست. هر کدام که به تو می‌خورد را انتخاب کن.'],
 selfT:['Kendi hızında kurs','Self-paced course','دوره با سرعت خودت'],
 selfS:['Uygulamada · Plus üyeliğiyle','In the app · with Plus','داخل اپ · با عضویت Plus'],
 freeRoadmapS:['Uygulamada · ücretsiz','In the app · free','داخل اپ · رایگان'],
@@ -158,16 +158,16 @@ cmpEb:['Sana göre','Made for you','مخصوص تو'],
 cmpH:['Aynı seviye. Başka hedef. Başka yol'+dot('.'),'Same level. Different goal. Different path'+dot('.'),'همان سطح. هدف دیگر. مسیر دیگر'+dot('.')],
 cmpL:['Hedeflerin, seviyen ve sevdiğin konular yolunu çizer. Hedefin değişirse yolun da değişir. Bir uygulama seçerken neden önce hedef sorusuna bakman gerektiğini <a href="/blog/ingilizce-ogrenmek-icin-hangi-uygulama.html">İngilizce öğrenmek için hangi uygulama daha iyi</a> yazısında anlattım.','Your goals, your level and the topics you enjoy draw your path. Change your goal and your path changes too. <a href="/en/system.html">Our system</a> explains the method behind it, from the level check to the next level.','هدف‌ها، سطح و موضوع‌های مورد علاقه‌ات مسیرت را می‌سازند. اگر هدفت عوض شود، مسیرت هم عوض می‌شود. روشی که این مسیر را می‌سازد در صفحه‌ی <a href="/fa/system.html">روش ما</a> آمده است.'],
 cap1:['B1 · Seyahat','B1 · Travel','B1 · سفر'],cap2:['B1 · Kariyer ve İş','B1 · Career &amp; work','B1 · کار و شغل'],
-syH:['Diğer dil okullarına benzemiyoruz'+dot('.'),'We\'re not like other language schools'+dot('.'),'ما شبیه بقیه‌ی آموزشگاه‌های زبان نیستیم'+dot('.')],
-syL:['Ezber listesi yok. Yaşadığını daha kolay hatırlarsın.','No lists to memorise. You remember what you live through.','خبری از لیست حفظ‌کردنی نیست. چیزی را که تجربه کنی راحت‌تر یادت می‌ماند.'],
-bS:['Hikayeyle öğrenirsin','You learn through stories','با داستان یاد می‌گیری'],
-bSp:['Kelimeler bir listede değil, bir hikayenin ya da videonun içinde gelir.','Words come inside a story or a video, not a list.','کلمه‌ها داخل یک داستان یا ویدیو می‌آیند، نه در یک لیست.'],
-bE:['Başkasının yerine geçip konuşursun','You step into someone else\'s shoes','جای یک نفر دیگر حرف می‌زنی'],
-bEp:['Gerçek cümleleri bir rolün içinde söylersin. Konuşma korkusu azalır.','You say real sentences inside a role, and your fear of speaking fades.','جمله‌های واقعی را در قالب یک نقش می‌گویی و ترس از حرف زدن کم می‌شود.'],
-bL:['Oyunlarla pekiştirirsin','You lock it in with games','با بازی تثبیتش می‌کنی'],
-bLp:['15 oyun, A1\'den C1\'e her seviyede. Tekrar, oyunun içinde olur.','15 games at every level from A1 to C1. Review happens inside the game.','۱۵ بازی در همه‌ی سطح‌ها از A1 تا C1. مرور داخل خود بازی اتفاق می‌افتد.'],
-bF:['Yol sana göre kurulur','Your path is built around you','مسیر برای تو ساخته می‌شود'],
-bFp:['Hedefin, seviyen ve temponla. İki kişinin yolu aynı olmaz.','From your goal, your level and your pace. No two paths are the same.','با هدف، سطح و سرعت خودت. مسیر هیچ دو نفری یکی نیست.'],
+syH:["Duyduğun cümleyi kendine uyarla"+dot("."),"From hearing a phrase to using it"+dot("."),"از شنیدن تا جواب دادن"+dot(".")],
+syL:["Bir kafedesin. İstediğin içecek kalmamış. Başka bir şey nasıl istersin? SELIF yöntemini bu örnekle deneyelim.","Imagine ordering a drink at a café. They’ve run out. What would you ask for instead? Try the SELIF approach with this example.","فرض کن توی کافه‌ای و نوشیدنی‌ای که می‌خوای تموم شده. چطور یه چیز دیگه سفارش می‌دی؟ روش SELIF رو با همین مثال امتحان کن."],
+bS:["Önce sahneyi dinle","Listen for the phrase","اول گوش کن"],
+bSp:["“We’re out of tea.” Çayın bittiğini duyunca ne söyleyeceğini düşün.","You hear “We’re out of tea.” Think of a drink you’d like instead.","می‌شنوی «We’re out of tea.» یعنی چای تموم شده. به جاش چی می‌خوای؟"],
+bE:["Şimdi müşteri sensin","Take the customer’s turn","حالا تو مشتری هستی"],
+bEp:["“Could I have coffee instead?” cümlesini sesli söyle. Şimdi kahve yerine kendi seçtiğin içeceği koy.","Say “Could I have coffee instead?” Now swap coffee for your own choice and try again.","بلند بگو «Could I have coffee instead?» حالا به جای قهوه، نوشیدنی دلخواهت رو بگو."],
+bL:["Oyunda tekrar et","Revisit words in a game","با بازی مرور کن"],
+bLp:["Uygulamadaki oyunlarda siparişi dinle, tepsiyi hazırla ve ne anladığını kontrol et.","Listen to an order in the app, fill the tray and check what you understood.","توی بازی به سفارش گوش کن، سفارش رو روی سینی بچین و ببین کدوم کلمه‌ها رو درست شنیدی."],
+bF:["Sahneyi değiştir","Try a new setting","موقعیت رو عوض کن"],
+bFp:["Bilet almak istiyorsun ama sabah seferi dolu. Aynı kalıbı kullanarak öğleden sonra için bilet iste.","The morning train is full. Use “instead” to ask about an afternoon train.","قطار صبح جا نداره. با همون «instead» درباره‌ی قطار بعدازظهر بپرس."],
 trEb:['Nasıl ilerlersin','How you progress','چطور پیش می‌روی'],
 trH:['Testten bir sonraki seviyeye'+dot('.'),'From the test to your next level'+dot('.'),'از تعیین سطح تا سطح بعدی'+dot('.')],
 t_1:['Seviye testi','Level test','تعیین سطح'],t_1s:['5 dakika','5 minutes','۵ دقیقه'],
@@ -176,12 +176,12 @@ t_3:['Hikaye + oyun','Stories + games','داستان + بازی'],t_3s:['durak d
 t_4:['Kontrol','Check','سنجش'],t_4s:['ne öğrendin','what you learned','آنچه یاد گرفتی'],
 t_5:['Sonraki seviye','Next level','سطح بعدی'],
 studio:['FE Studio: oyunlarımızı kendimiz yapıyoruz →','FE Studio: we make our own games →','FE Studio: بازی‌هایمان را خودمان می‌سازیم ←'],
-ctH:['Bir mesaj yeter'+dot('.'),'One message is enough'+dot('.'),'یک پیام کافی است'+dot('.')],
-ctL:['Kurs, birebir ders ya da sadece bir soru. Aynı gün dönüyorum.','A course, 1-to-1 lessons or just a question. I reply the same day.','دوره، عضویت یا فقط یک سؤال. همان روز جواب می‌دهم.'],
+ctH:["İlk görüşmede ne konuşalım"+dot("?"),"What would you like to practise"+dot("?"),"دوست داری چی تمرین کنی"+dot("؟")],
+ctL:["“İki hafta sonra İngilizce mülakatım var. Akşamları ders alabilir miyim?” Böyle bir mesajla başlayabilirsin. Seviyeni bilmiyorsan birlikte bakarız.","“I have an interview in English in two weeks. Could we practise in the evenings?” A message like this gives Farin a place to start. It’s fine if you’re unsure of your level.","مثلاً بنویس «برای مصاحبه‌ی کاری انگلیسی می‌خونم. از کدوم درس شروع کنم؟» اگه سطح خودت رو نمی‌دونی، همین رو هم به فرین بگو."],
 waL:['WhatsApp','WhatsApp','واتس‌اپ'],
-waBtn:['WhatsApp\'tan yaz','Message on WhatsApp','پیام در واتس‌اپ'],
+waBtn:["Farin’e WhatsApp’tan yaz","Message Farin on WhatsApp","به فرین در واتس‌اپ پیام بده"],
 copy:['Numarayı kopyala','Copy number','کپی شماره'],copied:['Kopyalandı','Copied','کپی شد'],
-needH:['Yazarken bunları ekle','What to include','در پیامت این‌ها را بنویس'],
+needH:["İstersen şu bilgileri de ekle","A few useful details","اگه خواستی این‌ها رو هم بنویس"],
 nd1:['Adın','Your name','اسمت'],
 nd2:['Hedefin: iş, IELTS, mülakat, konuşma…','Your goal: work, IELTS, interview, speaking…','هدفت: کار، آیلتس، مصاحبه، مکالمه…'],
 nd3:['Seviyen, biliyorsan','Your level, if you know it','سطحت، اگر می‌دانی'],
@@ -630,11 +630,11 @@ const ES_DE = ['<a href="/spanish.html">İspanyolca</a> ve <a href="/german.html
 /* 2026-12-01: live 1-to-1 lessons show on the TR and EN home pages only (the FA live-class page /fa/kelas-zaban-englisi-online.html was taken down). */
 const LIVES = {
   biz: { key: 'business-live', name: ['Birebir İş İngilizcesi', 'Business English 1-to-1', 'کلاس انگلیسی تجاری'],
-    for: ['Senin işin ve senin toplantıların üzerine kurulur.', 'Built around your job and your meetings.', 'بر اساس کار و جلسه‌های کاری خودت ساخته می‌شود.'],
+    for: ['Deneyiminden bir örnek seç. Farin’in takip sorularıyla o projede senin ne yaptığını daha açık anlatmayı dene.', 'Bring a project you worked on. Practise explaining your own contribution as Farin asks follow-up questions.', 'بر اساس کار و جلسه‌های کاری خودت ساخته می‌شود.'],
     outs: [['Konuşma ağırlıklı', 'Speaking-focused', 'تمرکز روی مکالمه'], ['Sektörüne göre içerik, mülakat provası dahil', 'Content for your industry, interview practice included', 'محتوا بر اساس حوزه‌ی کاری، همراه با تمرین مصاحبه'], ['Esnek saatler', 'Flexible hours', 'ساعت‌های منعطف']],
     more: ['/is-ingilizcesi.html#ders', 'İş İngilizcesi dersleri →'] },
   gen: { key: 'general-live', name: ['Birebir genel İngilizce', 'General English 1-to-1', 'کلاس انگلیسی عمومی شخصی‌سازی‌شده'],
-    for: ['Ders tamamen senin hedefine ve ilgi alanına göre.', 'Lessons built entirely on your goal and interests.', 'کلاس کاملاً بر اساس هدف و علاقه‌های خودت.'],
+    for: ['Konuşurken takıldığın bir anı anlat. Aynı konuşmayı Farin’le yeniden dene, bu kez gelen soruya da cevap ver.', 'Bring a moment when you got stuck. Replay the conversation with Farin and try a second answer.', 'کلاس کاملاً بر اساس هدف و علاقه‌های خودت.'],
     outs: [['Konuşma odaklı', 'Speaking-focused', 'تمرکز روی مکالمه'], ['Senin konuların', 'Your topics', 'موضوع‌های خودت'], ES_DE],
     more: ['/english.html#paketler', 'Online İngilizce özel ders →'] },
 };
@@ -643,7 +643,7 @@ const LIVES = {
 const GOALS = {
   is: { img: 'fe/fe-laptop', c: '--g-career', title: ['İş ve kariyer', 'Work & career', 'کار و شغل'], label: 'gIs', sub: 'gIsS',
     self: { key: 'hr', name: ['İK ve İş İngilizcesi', 'HR & Business English', 'انگلیسی منابع انسانی و کسب‌وکار'],
-      for: ['Toplantı, e-posta, sunum ve İK yazışmaları için hazır bir yol.', 'A ready path for meetings, emails, presentations and HR writing.', 'یک مسیر آماده برای جلسه، ایمیل، ارائه و مکاتبات منابع انسانی.'],
+      for: ['Bir toplantı daveti yaz, önerini sun ve alınan kararları kısa bir e-postayla paylaş.', 'Write a meeting invitation, present your proposal and follow up with a summary of the decisions.', 'دعوت‌نامه‌ی جلسه بنویس، پیشنهادت رو مطرح کن و تصمیم‌ها رو توی یک ایمیل کوتاه جمع‌بندی کن.'],
       outs: [['Gerçek iş senaryoları', 'Real workplace scenarios', 'سناریوهای واقعی محیط کار'], ['Hazır cümle kalıpları', 'Ready-to-use phrases', 'الگوهای جمله‌ی آماده'], OWN],
       pills: [salePill('hr')],
       cta: FREE11, more: ['/is-ingilizcesi.html', 'İş İngilizcesi sayfası →'], moreFa: ['/fa/blog/estelahat-manabe-ensani-englisi.html', 'راهنما: اصطلاحات منابع انسانی به انگلیسی ←'], pageFa: ['/fa/dore-englisi-manabe-ensani.html', 'جزئیات دوره: فصل‌ها و درس‌ها ←'] },
@@ -654,7 +654,7 @@ const GOALS = {
       [null, ['Kapsamlı İş İngilizcesi', 'Complete Business English', 'دوره‌ی جامع انگلیسی تجاری'], null, 'biz', 'business', true, '/fa/dore-zaban-englisi-tejari.html', '/is-ingilizcesi.html#kapsamli-kurs']] },
   ielts: { img: 'fe/fe-books', c: '--g-exam', title: ['IELTS ve yurt dışı', 'IELTS & moving abroad', 'آیلتس و مهاجرت'], label: 'gIe', sub: 'gIeS',
     self: { key: 'ielts', name: ['IELTS: 10 tam sınav', 'IELTS: 10 full exams', 'آیلتس: ۱۰ آزمون کامل'],
-      for: ['Gerçek sınava yakın 10 deneme, bölüm bölüm teknik.', '10 practice tests close to the real exam, with technique part by part.', '۱۰ آزمون نزدیک به آزمون واقعی، با تکنیک بخش به بخش.'],
+      for: ['10 denemeyle süre tutarak çalış. En çok zaman kaybettiğin soru türünü bul ve tekrar dene.', 'Time yourself on a practice test. Revisit the questions that slowed you down, then try another of the ten tests.', 'یکی از ۱۰ آزمون رو با زمان‌سنج حل کن و برگرد سراغ سؤال‌هایی که بیشترین وقتت رو گرفتن.'],
       outs: [['Listening, Reading, Writing, Speaking', 'Listening, Reading, Writing, Speaking', 'Listening، Reading، Writing، Speaking'], ['Her sınav 10 ders', '10 lessons per exam', '۱۰ درس برای هر آزمون'], OWN],
       pills: [salePill('ielts')],
       cta: FREE11, more: ['/ielts-hazirlik.html#ielts-kursu', 'IELTS kursunun detayları →'], moreFa: ['/fa/blog/nameh-nevisi-ielts-general.html', 'راهنما: نامه‌نویسی آیلتس جنرال ←'], pageFa: ['/fa/dore-ielts-online.html', 'جزئیات دوره: فصل‌ها و درس‌ها ←'] },
@@ -668,14 +668,14 @@ const GOALS = {
       [null, ['DELE A2: 6 tam sınav', 'DELE A2: 6 full exams', '\u2066DELE A2\u2069: ۶ آزمون کامل'], null, 'dele', 'dele', true, null, null, 'es']] },
   mulakat: { img: 'fe/fe-idea', c: '--g-imm', title: ['İş görüşmesi', 'Job interview', 'مصاحبه‌ی کاری'], label: 'gMu', sub: 'gMuS',
     self: { key: 'interview', name: ['İngilizce İş Mülakatı', 'Job Interview English', 'مصاحبه‌ی شغلی به انگلیسی'],
-      for: ['En sık sorulan sorular ve güçlü cevaplar.', 'The most common questions and strong answers.', 'رایج‌ترین سؤال‌ها و جواب‌های قوی.'],
+      for: ['Kendini tanıt, bir başarını örnekle anlat ve görüşmenin sonunda soracağın soruyu hazırla.', 'Introduce yourself, explain one achievement and prepare a question for the interviewer.', 'خودت رو معرفی کن و با یک مثال از کارت توضیح بده چه کاری انجام دادی و نتیجه چی شد.'],
       outs: [['Hazır cevap kalıpları', 'Ready-made answer patterns', 'الگوهای آماده برای جواب'], ['Kendini tanıtma, CV ve ön yazı', 'Your introduction, CV and cover letter', 'معرفی خودت، رزومه و کاور لتر'], OWN],
       pills: [salePill('interview')],
       cta: FREE11, pageTr: '/ingilizce-mulakat-hazirligi.html', more: ['/blog/is-ingilizcesi-mulakat-sorulari.html', 'Mülakat soruları rehberi →'], moreFa: ['/fa/blog/moarefi-khod-mosahebe-englisi.html', 'راهنما: معرفی خود در مصاحبه به انگلیسی ←'], pageFa: ['/fa/amadegi-mosahebe-kari-englisi.html', 'جزئیات دوره: فصل‌ها و درس‌ها ←'] },
     live: 'biz', also: [['is', ['İK ve İş İngilizcesi', 'HR & Business English', 'انگلیسی منابع انسانی و کسب‌وکار'], null, 'hr']] },
   konusma: { img: 'fe/fe-cheer', c: '--g-every', title: ['Rahat konuşmak', 'Speak with confidence', 'راحت حرف زدن'], label: 'gKo', sub: 'gKoS',
     self: { key: 'roadmap', name: ['Ücretsiz yol haritası', 'Free roadmap', 'نقشه‌ی راه رایگان'],
-      for: ['Hedefini ve seviyeni seç, uygulama yolunu kursun.', 'Pick your goal and level, and the app builds your path.', 'هدف و سطحت را انتخاب کن تا اپ مسیرت را بسازد.'],
+      for: ['Bir hikâye dinle. Karakter cevap vermeden önce dur ve kendi cevabını sesli söyle.', 'Pick your goal and level, and the app builds your path.', 'یه داستان گوش کن و قبل از جواب شخصیت بعدی، خودت با صدای بلند جواب بده.'],
       outs: [['Hikaye, kelime, dilbilgisi', 'Stories, vocabulary, grammar', 'داستان، واژگان، گرامر'], ['15 oyun', '15 games', '۱۵ بازی'], ['Tamamen ücretsiz', 'Completely free', 'کاملاً رایگان']],
       price: ['Ücretsiz', 'Free', 'رایگان'], pills: [['free', ['Her zaman ücretsiz', 'Always free', 'همیشه رایگان']]],
       cta: ['Yol haritamı kur', 'Build my roadmap', 'نقشه‌ی راهم را بساز'], noWa: true, more: ['/blog/ingilizce-konusma-pratigi-nasil-yapilir.html', 'Konuşma pratiği rehberi →'] },
@@ -731,9 +731,7 @@ const META = {
        «دوره‌ی آنلاین زبان انگلیسی …», the phrase the FA course hub /fa/dore-haye-zaban-englisi.html owns. GSC 09-01..11-30: every
        query on /fa/ is brand, so nothing measurable is given up. TR home keeps "online İngilizce kursu" (watch date 12-13, §2x). */
     /* 2026-12-01: TR adds the 1-to-1 lessons (English, Spanish, German); the FA title drops «کلاس» (no live classes on the FA site) */
-    d: ['Hedefini seç: İş İngilizcesi, IELTS, mülakat ya da konuşma. Oyunlu ücretsiz uygulama, Plus ile kurslar ve İngilizce, İspanyolca, Almanca birebir dersler.',
-        'Pick your goal: Business English, IELTS, interviews or speaking. A free English app full of games, Thursday speaking clubs and every course with Plus.',
-        'آموزش زبان انگلیسی با هدف خودت: انگلیسی تجاری، آیلتس، مصاحبه یا مکالمه. اپ رایگان پر از بازی، باشگاه مکالمه‌ی پنجشنبه و همه‌ی دوره‌ها با Plus.'] },
+    d: ["Farin’le birebir online İngilizce dersinde toplantını veya mülakatını prova et. Ücretsiz seviye görüşmesi iste ya da FEschool uygulamasını dene.","Rehearse your next interview or meeting with Farin in a private online lesson. Request a free level call or try the free English and Spanish app.","با اپ رایگان FEschool به انگلیسی یا اسپانیایی داستان گوش کن، جواب بده و با بازی مرور کن. درس اول دوره‌های تخصصی رو هم قبل از انتخاب عضویت امتحان کن."] },
   /* 2026-12-01 farin-seo WP4: app pages own the app head terms: TR "İngilizce öğrenme uygulaması" (home left it on 11-15, §2x),
      FA «اپلیکیشن آموزش زبان انگلیسی» (+ «رایگان»). The guide /blog/ingilizce-ogrenmek-icin-hangi-uygulama.html keeps the question query. */
   app: { t: ['İngilizce Öğrenme Uygulaması: Oyunlu ve Ücretsiz | FE School', 'FE App: a Free English App with Games | FE School', 'اپلیکیشن آموزش زبان انگلیسی رایگان با بازی | FE School'],
@@ -741,13 +739,9 @@ const META = {
         'Pick your goal, get a roadmap made for you and move from A1 to C1 with 15 games. A free English learning app: no card needed to start.',
         'اپلیکیشن رایگان آموزش زبان انگلیسی: هدفت را انتخاب کن، نقشه‌ی راه شخصی بگیر و با ۱۵ بازی از A1 تا C1 جلو برو. اسپانیایی هم دارد؛ کارت بانکی لازم نیست.'] },
   sys: { t: ['Sistemimiz: Hikaye ve Oyunla İngilizce | FE School', 'Our System: Learn English Through Stories | FE School', 'روش ما: یادگیری انگلیسی با داستان و بازی | FE School'],
-    d: ['Ezber listesi yok. Hikaye, rol, oyun ve sana göre kurulan bir yol: FE School\'un SELIF yöntemi, seviye testinden sonraki seviyeye.',
-        'No lists to memorise. Stories, roles, games and a path built around you: how the FE School SELIF method works, from level test to next level.',
-        'خبری از لیست حفظ‌کردنی نیست. داستان، نقش، بازی و مسیری که برای تو ساخته می‌شود: روش SELIF در FE School از تعیین سطح تا سطح بعدی.'] },
+    d: ["FEschool’un SELIF yöntemini bir kafe diyaloğuyla dene. İstediğin içecek kalmadığında İngilizce nasıl başka bir şey sipariş edersin?","Try FEschool’s SELIF method with a café conversation. Hear the phrase, answer as the customer and use the same words to ask for a different train.","روش SELIF رو با یه مکالمه‌ی کوتاه توی کافه امتحان کن. ببین چطور با یه جمله‌ی انگلیسی می‌تونی هم سفارش رو عوض کنی و هم درباره‌ی بلیت قطار بپرسی."] },
   contact: { t: ['İletişim: Farin\'e WhatsApp\'tan Yaz | FE School', 'Contact: Message Farin on WhatsApp | FE School', 'تماس: در واتس‌اپ به فرین پیام بده | FE School'],
-    d: ['Kurs, birebir ders ya da bir soru: Farin\'e WhatsApp\'tan yaz, aynı gün dönüyor. Uygulama, Plus, konuşma kulüpleri ve birebir ders hakkında sık sorulanlar.',
-        'A course, live lessons or just a question: message Farin on WhatsApp and get a reply the same day. Plus answers to the most common questions.',
-        'دوره، عضویت یا فقط یک سؤال: در واتس‌اپ به فرین پیام بده، همان روز جواب می‌دهد. جواب سؤال‌های رایج درباره‌ی اپ، عضویت Plus و Guided و باشگاه مکالمه.'] },
+    d: ["Birebir İngilizce dersi için Farin’e WhatsApp’tan hedefini ve uygun saatlerini yaz. Ücretsiz seviye görüşmesi iste veya kurslarla ilgili sorunu sor.","Tell Farin what you want to practise and when you’re available. Ask for a free level call for private lessons or get help choosing a course in the app.","برای انتخاب درس، شروع کار با اپ یا مقایسه‌ی Plus و Guided به فرین در واتس‌اپ پیام بده. نمونه‌ی پیام و جواب پرسش‌های رایج رو اینجا می‌بینی."] },
 };
 
 /* ---------------- templates ---------------- */
@@ -1467,8 +1461,28 @@ function compactHome(html,l,source=html){
  const intro=source.match(/<div class="wrap hero-out">\s*<section class="hero hero-pic" aria-labelledby="h1">[\s\S]*?<\/picture>\s*<\/div>/);
  if(!intro)throw Error('Homepage brand intro changed: '+l);
  let hero=intro[0]+'\n</section>\n</div>';
- if(l==='en')hero=hero.replace("What's your goal<span class=\"dot\">?</span>","Learn English and Spanish<span class=\"dot\">.</span>").replace('Pick one. <b>English or Spanish, your course is ready.</b>', 'Choose private online classes or learn at your own pace in the FEschool app.');
- if(l==='fa')hero=hero.replace(/<p class="hero-sub">[\s\S]*?<\/p>/,'<p class="hero-sub">با نقشه‌ی راه شخصی، بازی و تمرین شروع کن. دوره‌های کامل در <bdi lang="en">Plus</bdi> و <bdi lang="en">Guided</bdi> در دسترس‌اند.</p>');
+ const [label,headline,example]=[
+  [
+    "Farin’le birebir dersler · İngilizce ve İspanyolca",
+    "İngilizceyi konuşarak öğren",
+    "Yarınki toplantıda ne söylemek istiyorsun? Farin’le prova et, takıldığın cümleyi birlikte düzeltip yeniden dene. <a href=\"/english.html#bir-ders\" style=\"color:#392369;text-decoration:underline;text-underline-offset:3px\">Örnek dersi gör →</a>"
+  ],
+  [
+    "English and Spanish · Private lessons with Farin",
+    "Rehearse your next conversation",
+    "Bring a job interview, a meeting or a move abroad to your lesson. Try your answer, get feedback from Farin and say it again in your own words."
+  ],
+  [
+    "اپ رایگان FEschool · انگلیسی و اسپانیایی",
+    "این بار تو جواب بده",
+    "یک گفت‌وگو گوش کن، خودت را جای یکی از شخصیت‌ها بگذار و جوابش را با صدای بلند بگو. با تمرین‌های سطح خودت رایگان شروع کن."
+  ]
+][LANGS[l].i];
+ hero=hero.replace(/<div class="hero-top">[\s\S]*?<\/div>/,()=>`<div class="hero-top">
+        <p class="eyebrow">${label}</p>
+        <h1 id="h1">${headline}<span class="dot">.</span></h1>
+        <p class="hero-sub">${example}</p>
+      </div>`);
  const door=(url,txt,img,id)=>'<a class="fe-door" href="'+url+'"'+(id?' id="'+id+'"':'')+'><img src="'+img+'" alt="" width="960" height="640" loading="lazy" decoding="async"><strong>'+txt+'<i aria-hidden="true">'+arrow+'</i></strong></a>';
  const appImg='/assets/courses/fe-application-home.webp';
  const main='<main id="main">'+hero+'<section class="fe-doors" id="program" aria-label="'+c.choices+'">'+door(c.oneUrl,c.one,l==='fa'?appImg:'/assets/courses/fe-private-classes-home.webp',l==='fa'?'uygulama':'birebir')+door(c.twoUrl,c.two,l==='fa'?'/assets/courses/fe-magician-membership.webp':appImg,l==='fa'?'paketler':'uygulama')+'</section></main>';
@@ -1531,7 +1545,7 @@ for (const l of Object.keys(LANGS)) {
     }
     if (p === 'home') html = compactHome(html, l);
     if (p === 'app') {
-      const appLandingCopy = {"tr":{"eye":"FEschool · Dil öğrenme uygulaması","h":"İngilizce veya İspanyolca öğren","lead":"Hedefine ve seviyene göre bir yol haritasıyla konuşma, dinleme ve günlük ifadeleri çalış. Ücretsiz başla; kart gerekmez.","en":"İngilizce öğren","es":"İspanyolca öğren","enText":"İş, seyahat veya günlük konuşma için bir hedef seç; yol haritanla gerçek cümleler kur.","esText":"İlk cümlelerinden günlük konuşmaya ilerle. Hiç bilmiyorsan başlangıç seviyesinden başla.","features":"Her iki dilde neler yapabilirsin?","cards":[["Kendine uygun bir rota izle","Hedefini ve seviyeni seç; sıradaki dersini bil."],["Oyunlarla cümle kur","Hikâyelerde seçim yap ve öğrendiğin ifadeleri kullan."],["Duyduğunu ve söylediğini geliştir","Seviyene uygun sesleri dinle; konuşma ve yazma alıştırmaları yap."]],"details":"Uygulama ekranlarına göz at","title":"İngilizce ve İspanyolca Öğrenme Uygulaması | FEschool","desc":"İngilizce veya İspanyolcaya ücretsiz başla. Sana özel yol haritası, hikâyeli oyunlar, konuşma ve yazma pratiği; premium kurslar Plus ve Guided’da.","premium":"Premium kurslara Plus veya Guided ile eriş","premiumDesc":"Her iki üyelik de uygulamadaki premium kurslara tam erişim verir. Örnek dersleri ücretsiz dene. Guided ayrıca öğretmen koçluğu ve geri bildirim sağlar."},"en":{"eye":"FEschool · Language learning app","h":"Learn English or Spanish","lead":"Get a roadmap for your level and goals, then practise the language you actually need. Start free, no card required.","en":"Learn English","es":"Learn Spanish","enText":"Practise for work, travel or everyday conversations with a roadmap built around your goal.","esText":"Build your first sentences and use them in everyday conversations. Start from zero if you need to.","features":"What can you do in either language?","cards":[["Follow a path that fits you","Choose your goal and level so you know what to practise next."],["Use new phrases in games","Make choices in story games and put your new language to work."],["Practise listening and speaking","Listen to level-matched examples, then practise speaking and writing."]],"details":"See how the app looks","title":"Free English and Spanish Learning App | FEschool","desc":"Start English or Spanish free with a personalized roadmap, story games and speaking practice. Full premium courses are included in Plus and Guided.","premium":"Premium courses with Plus or Guided","premiumDesc":"Both memberships include full access to the app’s premium courses. Try free sample lessons first. Guided adds teacher coaching and feedback."},"fa":{"eye":"اپ آموزش زبان FEschool","h":"انگلیسی یا اسپانیایی یاد بگیر","lead":"بر اساس سطح و هدفت، نقشه‌ی راه شخصی بگیر و زبان را برای موقعیت‌هایی تمرین کن که واقعاً به کارت می‌آیند. شروع رایگان است و کارت بانکی لازم نیست.","en":"انگلیسی یاد بگیر","es":"اسپانیایی یاد بگیر","enText":"هدفت را برای کار، سفر یا گفت‌وگوهای روزمره انتخاب کن و مسیر مناسب خودت را جلو برو.","esText":"از اولین جمله‌ها تا گفت‌وگوی روزمره پیش برو. اگر هنوز چیزی بلد نیستی، از سطح شروع وارد شو.","features":"در هر دو زبان چه کارهایی می‌کنی؟","cards":[["مسیر مناسب خودت را دنبال کن","سطح و هدفت را انتخاب کن تا بدانی قدم بعدی چیست."],["با بازی جمله بساز","در داستان‌ها انتخاب کن و عبارت‌های تازه را به کار ببر."],["شنیدن و حرف‌زدن را تمرین کن","به نمونه‌های متناسب با سطح خودت گوش بده و بعد صحبت‌کردن و نوشتن را تمرین کن."]],"details":"صفحه‌های اپ را ببین","title":"اپ رایگان یادگیری انگلیسی و اسپانیایی | FEschool","desc":"یادگیری انگلیسی یا اسپانیایی را رایگان شروع کن: نقشه‌ی راه شخصی، بازی داستانی و تمرین مکالمه. دوره‌های ویژه با Plus و Guided.","premium":"دوره‌های ویژه با Plus یا Guided","premiumDesc":"هر دو عضویت نسخه‌ی کامل دوره‌های ویژه‌ی اپ را در اختیارت می‌گذارند. اول درس‌های نمونه را رایگان امتحان کن. Guided کوچینگ و بازخورد معلم هم دارد."}};
+      const appLandingCopy = {"tr":{"eye":"FEschool · Dil öğrenme uygulaması","h":"Bir hikâyeyle üç beceri çalış","lead":"Önce dinle. Sonra karakterin cevabını sesli söyle. Yeni kelimeleri oyunda tekrar bul. İngilizce ve İspanyolcada seviyene uygun bir dersten başla.","en":"İngilizce öğren","es":"İspanyolca öğren","enText":"İş, seyahat veya günlük konuşma için bir hedef seç; yol haritanla gerçek cümleler kur.","esText":"İlk cümlelerinden günlük konuşmaya ilerle. Hiç bilmiyorsan başlangıç seviyesinden başla.","features":"Her iki dilde neler yapabilirsin?","cards":[["Kendine uygun bir rota izle","Hedefini ve seviyeni seç; sıradaki dersini bil."],["Oyunlarla cümle kur","Hikâyelerde seçim yap ve öğrendiğin ifadeleri kullan."],["Duyduğunu ve söylediğini geliştir","Seviyene uygun sesleri dinle; konuşma ve yazma alıştırmaları yap."]],"details":"Uygulama ekranlarına göz at","title":"İngilizce ve İspanyolca Öğrenme Uygulaması | FEschool","desc":"İngilizce veya İspanyolcaya ücretsiz başla. Sana özel yol haritası, hikâyeli oyunlar, konuşma ve yazma pratiği; premium kurslar Plus ve Guided’da.","premium":"Premium kurslara Plus veya Guided ile eriş","premiumDesc":"Her iki üyelik de uygulamadaki premium kurslara tam erişim verir. Örnek dersleri ücretsiz dene. Guided ayrıca öğretmen koçluğu ve geri bildirim sağlar."},"en":{"eye":"FEschool · Language learning app","h":"Try one story three ways","lead":"Listen to the dialogue, speak a character’s lines and pick out the words again in a game. Start with an English or Spanish lesson at your level.","en":"Learn English","es":"Learn Spanish","enText":"Practise for work, travel or everyday conversations with a roadmap built around your goal.","esText":"Build your first sentences and use them in everyday conversations. Start from zero if you need to.","features":"What can you do in either language?","cards":[["Follow a path that fits you","Choose your goal and level so you know what to practise next."],["Use new phrases in games","Make choices in story games and put your new language to work."],["Practise listening and speaking","Listen to level-matched examples, then practise speaking and writing."]],"details":"See how the app looks","title":"Free English and Spanish Learning App | FEschool","desc":"Start English or Spanish free with a personalized roadmap, story games and speaking practice. Full premium courses are included in Plus and Guided.","premium":"Premium courses with Plus or Guided","premiumDesc":"Both memberships include full access to the app’s premium courses. Try free sample lessons first. Guided adds teacher coaching and feedback."},"fa":{"eye":"اپ آموزش زبان FEschool","h":"با یه داستان سه جور تمرین کن","lead":"اول گوش کن. بعد دیالوگ یکی از شخصیت‌ها رو بلند بگو و توی بازی کلمه‌ها رو دوباره پیدا کن. از یه درس انگلیسی یا اسپانیایی در سطح خودت شروع کن.","en":"انگلیسی یاد بگیر","es":"اسپانیایی یاد بگیر","enText":"هدفت را برای کار، سفر یا گفت‌وگوهای روزمره انتخاب کن و مسیر مناسب خودت را جلو برو.","esText":"از اولین جمله‌ها تا گفت‌وگوی روزمره پیش برو. اگر هنوز چیزی بلد نیستی، از سطح شروع وارد شو.","features":"در هر دو زبان چه کارهایی می‌کنی؟","cards":[["مسیر مناسب خودت را دنبال کن","سطح و هدفت را انتخاب کن تا بدانی قدم بعدی چیست."],["با بازی جمله بساز","در داستان‌ها انتخاب کن و عبارت‌های تازه را به کار ببر."],["شنیدن و حرف‌زدن را تمرین کن","به نمونه‌های متناسب با سطح خودت گوش بده و بعد صحبت‌کردن و نوشتن را تمرین کن."]],"details":"صفحه‌های اپ را ببین","title":"اپ رایگان یادگیری انگلیسی و اسپانیایی | FEschool","desc":"یادگیری انگلیسی یا اسپانیایی را رایگان شروع کن: نقشه‌ی راه شخصی، بازی داستانی و تمرین مکالمه. دوره‌های ویژه با Plus و Guided.","premium":"دوره‌های ویژه با Plus یا Guided","premiumDesc":"هر دو عضویت نسخه‌ی کامل دوره‌های ویژه‌ی اپ را در اختیارت می‌گذارند. اول درس‌های نمونه را رایگان امتحان کن. Guided کوچینگ و بازخورد معلم هم دارد."}};
       function redesignAppLanding(html,l,c){
  const hero=/<section class="phero"><div class="wrap">[\s\S]*?<\/div><\/section>\n<div class="wrap">([\s\S]*?)\n<\/div>\n\n<section class="sec" id="first-lesson">/;
  const m=html.match(hero);
