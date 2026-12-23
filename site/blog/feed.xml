@@ -6,9 +6,17 @@
   <link rel="self" type="application/atom+xml" href="https://thefeschool.com/blog/feed.xml"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/"/>
-  <updated>2026-12-22T00:00:00Z</updated>
+  <updated>2026-12-24T00:00:00Z</updated>
   <author><name>Farin</name><uri>https://thefeschool.com/</uri></author>
   <icon>https://thefeschool.com/icon-180.png</icon>
+  <entry>
+    <title>İngilizce Mülakat Soruları ve Cevapları: 20 Örnek Cevap</title>
+    <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/is-ingilizcesi-mulakat-sorulari.html"/>
+    <id>https://thefeschool.com/blog/is-ingilizcesi-mulakat-sorulari.html</id>
+    <published>2026-09-28T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>En sık sorulan 20 İngilizce mülakat sorusu ve cevapları: her soruya İngilizce örnek cevap, Türkçe açıklama, sık hata ve yazdırılabilir hazırlık listesi.</summary>
+  </entry>
   <entry>
     <title>İngilizce Departman İsimleri ve Unvanlar: Tam Liste ve Kısaltmalar</title>
     <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/ingilizce-departman-isimleri.html"/>
@@ -40,14 +48,6 @@
     <published>2026-10-25T00:00:00Z</published>
     <updated>2026-12-19T00:00:00Z</updated>
     <summary>İnsan kaynakları İngilizcede Human Resources, kısaltması HR. İK unvanları, 17 kısaltma, işe alımdan işten ayrılışa terimler ve hazır e-posta kalıpları.</summary>
-  </entry>
-  <entry>
-    <title>İngilizce Mülakat Soruları ve Cevapları: 20 Örnek Cevap</title>
-    <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/is-ingilizcesi-mulakat-sorulari.html"/>
-    <id>https://thefeschool.com/blog/is-ingilizcesi-mulakat-sorulari.html</id>
-    <published>2026-09-28T00:00:00Z</published>
-    <updated>2026-12-19T00:00:00Z</updated>
-    <summary>En sık sorulan 20 İngilizce mülakat sorusu ve cevapları: her soruya İngilizce örnek cevap, Türkçe açıklama, sık hata ve yazdırılabilir hazırlık listesi.</summary>
   </entry>
   <entry>
     <title>Online İngilizce Özel Ders Fiyatları (2026): Ders Başı Kaç TL, Neye Bakmalı?</title>

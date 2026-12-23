@@ -38,7 +38,13 @@
 <link rel="stylesheet" href="/feschool.css?v=20261205">
 <script src="/consent.js" defer></script>
 <style>
-.iv{padding:clamp(24px,6vw,72px) 16px 64px;line-height:1.6}.iv-inner{max-width:1020px;margin:auto}.iv-hero{padding:clamp(24px,5vw,64px);border-radius:28px;background:#efeaff;color:#28213b;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:24px}.iv h1{font-size:clamp(34px,6vw,64px);line-height:1.08;margin:10px 0 16px;letter-spacing:-.035em}.iv h2{font-size:clamp(25px,4vw,38px);line-height:1.2;margin:0 0 16px}.iv-hero p{max-width:55ch}.iv-hero .iv-photo{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:20px;background:#dfd2ff}.iv-kicker{font-weight:750;letter-spacing:.035em}.iv-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0 6px}.iv-actions .btn{line-height:1.3;white-space:normal}.iv-section{margin:clamp(35px,7vw,68px) 0}.iv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;padding:0}.iv-card,.iv-package{padding:24px;border:1px solid #cfc6e7;border-radius:22px}.iv-card h3{margin:.4em 0;line-height:1.25}.iv-n{font-weight:800;color:#6741c8}.iv-package{background:#f5eeff;color:#28213b}.iv details{padding:12px 0;border-bottom:1px solid #cfc6e7}.iv summary{cursor:pointer;font-weight:700}.iv a:focus-visible,.iv summary:focus-visible{outline:3px solid #6944cc;outline-offset:3px}@media(max-width:740px){.iv-grid,.iv-hero{grid-template-columns:1fr}.iv-hero .iv-photo{grid-row:1;max-width:460px;justify-self:center}.iv-card{padding:18px}}
+.iv{padding:clamp(24px,6vw,72px) 16px 64px;line-height:1.6}.iv-options{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.iv-options .iv-card{display:flex;flex-direction:column}
+.iv-options .iv-card p:first-of-type{flex:1;margin-bottom:16px}.iv-options .iv-card a{margin-top:8px}.iv-package h3{margin:24px 0 8px}.iv-package em{display:block;margin-top:12px}
+.iv-options a,.iv-hero p a{color:#503094;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.iv-options a{display:flex;align-items:center;min-height:46px;line-height:1.45}
+.iv .iv-section[id]{scroll-margin-top:156px}
+.iv-inner{max-width:1020px;margin:auto}.iv-hero{padding:clamp(24px,5vw,64px);border-radius:28px;background:#efeaff;color:#28213b;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:24px}.iv h1{font-size:clamp(34px,6vw,64px);line-height:1.08;margin:10px 0 16px;letter-spacing:-.035em}.iv h2{font-size:clamp(25px,4vw,38px);line-height:1.2;margin:0 0 16px}.iv-hero p{max-width:55ch}.iv-hero .iv-photo{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:20px;background:#dfd2ff}.iv-kicker{font-weight:750;letter-spacing:.035em}.iv-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0 6px}.iv-actions .btn{line-height:1.3;white-space:normal}.iv-section{margin:clamp(35px,7vw,68px) 0}.iv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;padding:0}.iv-card,.iv-package{padding:24px;border:1px solid #cfc6e7;border-radius:22px}.iv-card h3{margin:.4em 0;line-height:1.25}.iv-n{font-weight:800;color:#6741c8}.iv-package{background:#f5eeff;color:#28213b}.iv details{padding:12px 0;border-bottom:1px solid #cfc6e7}.iv summary{cursor:pointer;font-weight:700}.iv a:focus-visible,.iv summary:focus-visible{outline:3px solid #6944cc;outline-offset:3px}@media(max-width:740px){.iv-grid,.iv-hero{grid-template-columns:1fr}.iv-hero .iv-photo{grid-row:1;max-width:460px;justify-self:center}.iv-card{padding:18px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"İngilizce Mülakat Hazırlık Paketi","description":"İngilizce iş mülakatına Farin’le 3 canlı birebir derste hazırlan: ilana özel cevaplar, takip soruları, deneme mülakatı ve kişisel geri bildirim.","serviceType":"Canlı birebir İngilizce iş mülakatı hazırlığı","url":"https://thefeschool.com/ingilizce-mulakat-hazirlik-paketi.html","provider":{"@type":"Organization","name":"FE School","url":"https://thefeschool.com/"}}</script>
 <style>.interview-price { margin: .8rem 0; } .interview-price p { margin: .2rem 0; color: inherit; }</style></head>
@@ -63,10 +69,24 @@
 <h1 id="iv-title">İngilizce Mülakat Hazırlık Paketi</h1>
 <p>“Peki bu projede sen ne yaptın?” İş ilanını ve kendi deneyimlerini getir. Üç derste 45–60 saniyelik bir tanıtım hazırla, iki örneğini İngilizce anlat ve deneme mülakatından yazılı geri bildirimle ayrıl.</p>
 <div class="interview-price"><p><strong>3.200 TL</strong> toplam</p></div>
-<div class="iv-actions"><a class="btn btn-orange" data-lead="private" data-loc="interview-package-hero" target="_blank" rel="noopener" href="https://wa.me/905467615951?text=Merhaba%20Farin!%20%C4%B0ngilizce%20m%C3%BClakat%20haz%C4%B1rl%C4%B1%C4%9F%C4%B1%20kursunu%20istiyorum.%20%5Benglish-interview-package%20%C2%B7%20interview-package-hero%5D">WhatsApp’tan Farin’e yaz</a><a href="#dersler">Üç derste ne var? ↓</a></div>
-<p>Butona dokununca WhatsApp’ta hazır bir mesaj açılır. Mülakat tarihini ve başvurduğun pozisyonu ekleyip gönder. İlk adım 15–20 dakikalık ücretsiz seviye görüşmesi.</p>
+<div class="iv-actions"><a class="btn btn-orange" data-lead="private" data-loc="interview-package-hero" target="_blank" rel="noopener" href="https://wa.me/905467615951?text=Merhaba%20Farin!%20%C3%9C%C3%A7%20derslik%20%C4%B0ngilizce%20m%C3%BClakat%20paketi%20i%C3%A7in%20hangi%20saatler%20uygun%3F%20%C3%96nce%20%C3%BCcretsiz%20seviye%20g%C3%B6r%C3%BC%C5%9Fmesi%20ayarlayabilir%20miyiz%3F%20%5Benglish-interview-package%20%C2%B7%20interview-package-hero%5D">WhatsApp’tan saatleri sor</a><a href="#dersler">Üç derste ne var? ↓</a></div>
+<p>WhatsApp’ta açılan mesaja pozisyonu ve varsa mülakat tarihini ekle. İlk adım 15–20 dakikalık ücretsiz seviye görüşmesi. <a href="#ders-secimi">Üç ders bana yeter mi?</a></p>
 </div>
 <img class="iv-photo" src="/assets/courses/english-interview-prep.webp" alt="Dizüstü bilgisayarda iş mülakatı provası yapan kişi ve masadaki defter" width="960" height="640" fetchpriority="high" decoding="async">
+</section>
+<section class="iv-section iv-choice" id="ders-secimi" aria-labelledby="iv-choice-title">
+<h2 id="iv-choice-title">Mülakat için üç ders yeter mi?</h2>
+<p>İşini İngilizce anlatabiliyor ama “Bu kararı neden sen verdin?” diye sorulunca duraksıyor musun? Üç derste kendi örneklerini hazırlayıp beklemediğin sorulara cevap vermeyi çalışabilirsin.</p>
+<div class="iv-options">
+<div class="iv-card"><h3>Tek bir görüşmeye hazırlanıyorum</h3>
+<p>İlanı birlikte okuyalım. Pozisyona uyan iki deneyimini seç. Deneme mülakatında bunları kendi sözlerinle anlat. Hangi cevaplarını nasıl geliştireceğini yazılı olarak alırsın.</p>
+<p><strong>3 × 50 dakika · toplam 3.200 TL</strong></p>
+<a href="#paket">Paketin içeriğini gör →</a></div>
+<div class="iv-card"><h3>İş yerinde de konuşmak istiyorum</h3>
+<p>Projeni anlatırken sık sık kelime arıyorsan aynı konuyu birkaç hafta boyunca farklı durumlarda çalışabiliriz. Bir derste mülakat sorusunu yanıtla, diğerinde ekip toplantısında önerini savun.</p>
+<p><strong>Haftada 2 veya 3 ders · 50 dakika</strong><br>Aylık ödemede ders başı 950 TL<br>8 ders 7.600 TL · 12 ders 11.400 TL</p>
+<a href="/english.html#paketler">Birebir İngilizce dersi fiyatlarını karşılaştır →</a></div>
+</div>
 </section>
 <section class="iv-section" id="dersler"><h2>Üç derste mülakata hazırlan</h2><ol class="iv-grid">
 <li class="iv-card"><span class="iv-n">01 · 50 dk</span><h3>Kendini pozisyona göre anlat</h3><p>İlandaki ihtiyaçları belirle. 45–60 saniyede kendini tanıt ve “Why this role?” sorusuna kendi deneyiminden bir örnekle cevap ver.</p></li>
@@ -79,7 +99,10 @@
 <section class="iv-section iv-package" id="paket"><h2>3 canlı birebir ders</h2>
 <p>3 × 50 dakika · Abonelik yok</p>
 <ul><li>İlana göre hazırlanmış bir sayfalık çalışma notu</li><li>İki gerçek deneyim üzerinden cevap taslağı</li><li>Deneme mülakatı değerlendirme formu ve tekrar planı</li></ul>
-<div class="iv-actions"><a class="btn btn-orange" data-lead="private" data-loc="interview-package-detail" target="_blank" rel="noopener" href="https://wa.me/905467615951?text=Merhaba%20Farin!%20%C4%B0ngilizce%20m%C3%BClakat%20haz%C4%B1rl%C4%B1%C4%9F%C4%B1%20kursunu%20istiyorum.%20%5Benglish-interview-package%20%C2%B7%20interview-package-detail%5D">WhatsApp’tan Farin’e yaz</a></div><p>Bağlantı düzenleyebileceğin bir WhatsApp taslağı açar; otomatik mesaj göndermez.</p></section>
+<h3>Mülakatın bu hafta mı?</h3>
+<p>Ödeme yapmadan önce üç dersi de mülakattan önce yapıp yapamayacağımızı birlikte kontrol edelim. Mesajına hangi gün ve saatlerde müsait olduğunu ekle.</p>
+<p><em>“Cuma sabahı satış uzmanı pozisyonu için mülakatım var. Pazartesi, salı ve çarşamba 18.00’den sonra müsaitim. Üç dersi perşembeye kadar yapabilir miyiz?”</em></p>
+<div class="iv-actions"><a class="btn btn-orange" data-lead="private" data-loc="interview-package-detail" target="_blank" rel="noopener" href="https://wa.me/905467615951?text=Merhaba%20Farin!%20%C3%9C%C3%A7%20derslik%20%C4%B0ngilizce%20m%C3%BClakat%20paketi%20i%C3%A7in%20hangi%20saatler%20uygun%3F%20%C3%96nce%20%C3%BCcretsiz%20seviye%20g%C3%B6r%C3%BC%C5%9Fmesi%20ayarlayabilir%20miyiz%3F%20%5Benglish-interview-package%20%C2%B7%20interview-package-detail%5D">Ücretsiz görüşme iste</a></div><p>WhatsApp’ta hazır bir mesaj açılır. Düzenleyip gönderdiğinde Farin’e ulaşır.</p></section>
 <section class="iv-section" aria-labelledby="iv-faq"><h2 id="iv-faq">Sık sorulan sorular</h2>
 <details><summary>Henüz bir iş ilanım yoksa?</summary><p>Hedeflediğin pozisyona uygun örnek bir ilan üzerinden çalışabiliriz.</p></details>
 <details><summary>Dersler kayıtlı video mu?</summary><p>Hayır. Üç ders de Farin’le canlı ve birebir. Cevapları İngilizce söylersin, gerektiğinde Türkçe destek alırsın.</p></details>
