@@ -1063,7 +1063,12 @@ function radioBand(l) {
   const channel = ['YouTube kanalını aç', 'Visit the YouTube channel', 'کانال یوتیوب رو ببین'];
   const english = ['İngilizce Radyo', 'English Radio', 'رادیوی انگلیسی'];
   const spanish = ['İspanyolca Radyo', 'Spanish Radio', 'رادیوی اسپانیایی'];
-  const levels = ['Bölüm seviyeleri:', 'Episode levels:', 'سطح قسمت‌ها:'];
+  const levels = [
+    'İngilizce: <bdi dir="ltr">A1–A2 · B1</bdi> | İspanyolca: <bdi dir="ltr">A1–A2 · B1 · B2</bdi>',
+    'English: <bdi dir="ltr">A1–A2 · B1</bdi> | Spanish: <bdi dir="ltr">A1–A2 · B1 · B2</bdi>',
+    'انگلیسی: <bdi dir="ltr">A1–A2 · B1</bdi> | اسپانیایی: <bdi dir="ltr">A1–A2 · B1 · B2</bdi>',
+  ];
+  const practice = ['Podcast çalışma sayfaları', 'Podcast practice sheets', 'دیدن برگه‌های تمرین پادکست ←'];
   return `
 <section class="sec" id="feschool-radio" aria-labelledby="feschool-radio-title">
   <div class="wrap">
@@ -1071,13 +1076,14 @@ function radioBand(l) {
       <p class="eyebrow">${eyebrow[i]}</p>
       <h2 id="feschool-radio-title" dir="ltr">FEschool Radio</h2>
       <p class="lead">${intro[i]}</p>
-      <p>${levels[i]} <bdi dir="ltr">A1–A2 · B1 · B2 · C1</bdi></p>
+      <p>${levels[i]}</p>
     </div>
     <div class="cta-row c">
       <a class="btn btn-purple" href="https://www.youtube.com/playlist?list=PLQ5ibd_rXDDI" ${ext}>${english[i]}</a>
       <a class="btn btn-ghost" href="https://www.youtube.com/playlist?list=PLAsZHeQDhjus" ${ext}>${spanish[i]}</a>
       <a class="tlink" href="https://www.youtube.com/@feschoolradio" ${ext}>${channel[i]}</a>
     </div>
+    <p class="lead" style="text-align:center"><a href="/radio/worksheets/">${practice[i]}</a></p>
   </div>
 </section>
 `;
