@@ -19933,7 +19933,7 @@ async function playTown(){
  ftOpening=true;button.disabled=true;
  msg.textContent=CL('Opening town…','Kasaba açılıyor…','داریم شهر رو باز می‌کنیم…','Abriendo la ciudad…');
  try{
-  const town=await import('./games/fetown/play-v3.js');
+  const town=await import('./games/fetown/play-v4.js');
   if(!button.isConnected||!allowed())return;
   stopAllSpeech();
   await town.open({who,allowed,streak:()=>state.progress?.streak||0,button,lang:LANG,refresh:()=>{if(button.isConnected&&!allowed())render()}});

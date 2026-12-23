@@ -1,4 +1,4 @@
-const CACHE = 'farin-english-v159';   // FEtown live construction and street conversations
+const CACHE = 'farin-english-v160';   // FEtown hands-on careers and town errands
 const CACHE_PREFIX = CACHE.replace(/\d+$/, '');   // 'farin-english-v' / 'farin-spanish-v'
 const PAGE_URL = self.registration.scope;
 /* Cozy Chores painted art (Trello 1m2Y0zdU, 8JAiLuV7): the game's plates and cut-outs are sibling files
