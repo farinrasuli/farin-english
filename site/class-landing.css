@@ -106,3 +106,23 @@
 .fc-landing .fc-floating{max-width:300px;bottom:0}
 }
 @media(max-width:380px){.course-nav.fc-nav{gap:9px}.course-nav.fc-nav .fc-brand{font-size:1.15rem}.fc-landing .fc-hero .fc-hero-visual{padding-bottom:105px}.fc-landing .fc-teacher-prompt{grid-template-columns:34px minmax(0,1fr);gap:6px}.fc-landing .fc-teacher-prompt img{width:34px;height:34px}}
+/* Make the flagship 1:1 package unmissable, and keep the original teacher clip opt-in. */
+.fc-landing .fc-featured-course{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);border:2px solid #7958cf;border-radius:26px;overflow:hidden;background:#fff;margin:18px 0 30px;box-shadow:0 12px 30px #4e338516;align-items:stretch}
+.fc-landing .fc-feature-art{min-width:0;background:#eee7fa;display:flex}
+.fc-landing .fc-feature-art img{display:block;width:100%;height:100%;object-fit:cover;min-height:270px;aspect-ratio:3/2}
+.fc-landing .fc-feature-copy{padding:clamp(18px,3.8vw,33px);min-width:0}
+.fc-landing .fc-feature-copy h3{font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.13;color:#2e214c;margin:0 0 10px}
+.fc-landing .fc-feature-copy ul{list-style:none;padding:0;display:grid;gap:8px;margin:12px 0 16px}
+.fc-landing .fc-feature-copy li{font-size:.96rem;line-height:1.4;margin:0;padding:0 0 0 24px;position:relative}
+.fc-landing .fc-feature-copy li:before{content:"✓";color:#277349;position:absolute;left:0;font-weight:900}
+.fc-landing .fc-video{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr);align-items:center;gap:clamp(18px,3.5vw,36px);background:#f4efff;border:1px solid #e0d5f7;border-radius:26px;padding:clamp(18px,3.5vw,32px)}
+.fc-landing .fc-video-cover{position:relative;max-width:290px;width:100%;justify-self:center;overflow:hidden;border-radius:20px;background:#d4cbeb}
+.fc-landing .fc-video-cover img{display:block;width:100%;height:auto;aspect-ratio:1.12;object-fit:cover;object-position:center 36%}
+.fc-landing .fc-video-cover-label{position:absolute;inset:auto 0 0;background:#241a3dd1;color:#fff;display:flex;align-items:center;gap:10px;padding:12px;font-size:.81rem;font-weight:750}
+.fc-landing .fc-video-cover-label span{width:36px;height:36px;border-radius:50%;background:#fff;color:#5a3bb4;display:grid;place-items:center;flex:none;font-size:1.05rem}
+.fc-landing .fc-video-copy>p:not(.fc-kicker){line-height:1.5;color:#51495e;margin:12px 0}
+.fc-landing .fc-video-copy .fc-play{font:inherit;font-weight:850;font-size:.95rem;cursor:pointer;border:0}
+.fc-landing .fc-video-frame{grid-column:1/-1;max-width:520px;width:100%;justify-self:center;scroll-margin-top:16px}
+.fc-landing .fc-video-frame[hidden]{display:none}
+.fc-landing .fc-video-frame iframe{border:0;border-radius:16px;width:100%;height:660px;background:#fff}
+@media(max-width:780px){.fc-landing .fc-featured-course,.fc-landing .fc-video{grid-template-columns:1fr;border-radius:22px;gap:12px}.fc-landing .fc-feature-art img{min-height:0;height:auto;max-height:210px}.fc-landing .fc-video-cover{max-width:240px}.fc-landing .fc-video-frame iframe{height:620px}.fc-landing .fc-feature-copy{padding:18px}}
