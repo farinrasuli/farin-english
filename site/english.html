@@ -249,6 +249,33 @@
 </script>
 <script src="consent.js" defer></script>
 <style>
+.v-hero .lesson-cost{font-size:1rem;line-height:1.45;margin:14px 0 0;color:inherit}
+.lesson-cost strong{display:block}
+.v-hero-copy .v-ctas{margin-top:16px}
+@media(min-width:621px){
+  body.v4 .v-hero{padding-top:clamp(36px,4vw,52px)}
+  body.v4 .v-hero h1{font-size:clamp(2.15rem,4.2vw,3.5rem);line-height:1.07;margin-bottom:14px}
+  .v-hero h1 em{display:block;font-size:.82em;margin-top:6px}
+  .v-hero .v-sub{font-size:1.13rem;line-height:1.5;margin:0}
+  .v-hero .v-micro{margin-top:14px;font-size:.9rem;line-height:1.45}
+}
+@media(max-width:620px){
+  body.v4 .v-hero{padding-top:22px}
+  .v-hero .v-hero-copy{display:flex;flex-direction:column;align-items:stretch}
+  body.v4 .v-hero .eyebrow{font-size:.71rem;line-height:1.4;margin:0 0 10px;align-self:flex-start}
+  body.v4 .v-hero h1{font-size:clamp(1.65rem,7.4vw,2.2rem);line-height:1.09;margin:0;text-wrap:balance}
+  .v-hero h1 em{display:block;font-size:.80em;line-height:1.17;margin-top:5px}
+  .v-hero .lesson-cost{font-size:.94rem;line-height:1.4;margin:12px 0 0}
+  .v-hero .v-ctas{margin:12px 0 0;gap:12px}
+  .v-hero .v-ctas .v-btn{min-height:46px;padding:10px 14px;line-height:1.25}
+  .v-hero .v-sub{order:4;font-size:1rem;line-height:1.5;margin:14px 0 0}
+  .v-hero .v-micro{order:3;margin:8px 0 0;font-size:.88rem;line-height:1.45}
+}
+@media(max-width:420px){
+  header.site .wrap nav.main{gap:0;padding:0 2px}
+  header.site .wrap nav.main a:not(.nav-l1){display:flex;justify-content:center;align-items:center;min-height:44px;padding:4px 2px;font-size:clamp(.75rem,3.38vw,.86rem);flex:1 0 auto}
+}
+
 #bir-ders .section-head {margin-bottom:24px}
 .tr-speaking{display:grid;grid-template-columns:1.22fr 1fr;max-width:880px;margin:0 auto 32px;border:1px solid var(--surface-border);border-radius:22px;overflow:hidden;background:var(--surface-solid);color:var(--ink)}
 .tr-speaking>div{padding:clamp(18px,3vw,28px);min-width:0}
@@ -314,11 +341,12 @@
         <p class="eyebrow">Farin’le 50 dakika · 11 yıllık deneyim · Premier TEFL</p>
         <h1>Birebir online İngilizce özel ders <em>Senin hedeflerin, senin yol haritan.</em></h1>
         <p class="v-sub">İş görüşmesi, seyahat ya da günlük konuşma: en fazla üç hedefini seç. Seviyene göre kişisel yol haritanı birlikte hazırlayalım. Her derste gerçek konuşmalarla ilerle, cevaplarını geliştir ve sana özel ödev al.</p>
+        <p class="lesson-cost"><strong>Aylık ödemede ders başı 950 TL</strong> Haftada 2 ders · ayda 8 ders · 7.600 TL<br>Haftada 3 ders · ayda 12 ders · 11.400&nbsp;TL</p>
         <div class="v-ctas">
           <a data-lead="private" data-loc="hero" class="v-btn v-btn-sun" target="_blank" rel="noopener" href="https://wa.me/905467615951?text=Merhaba%20Farin!%20%C4%B0ngilizce%20birebir%20ders%20i%C3%A7in%20%C3%BCcretsiz%20seviye%20g%C3%B6r%C3%BC%C5%9Fmesi%20ayarlamak%20istiyorum.%20%5Benglish%20%C2%B7%20hero%5D">Ücretsiz görüşme iste →</a>
-          <a class="v-btn v-btn-ghost" href="#paketler">Paketleri gör</a>
+          <a class="v-btn v-btn-ghost" href="#paketler">Tüm fiyatları gör</a>
         </div>
-        <p class="v-micro">İlk adım 15–20 dakikalık ücretsiz WhatsApp görüşmesi. Haftada 2 veya 3 ders · aylık ödemede ders başı ₺950 · 3 ayı peşin ödersen ders başı ₺760.</p>
+        <p class="v-micro">Ücretsiz seviye görüşmesi WhatsApp’ta 15–20 dakika sürer. Üç ayı peşin ödersen ders başı 760 TL.</p>
       </div>
       <div class="v-hero-art v-hero-portrait">
         <img src="assets/farin-portrait.webp" alt="Farin, FE School eğitmeni" width="360" height="360">
@@ -481,7 +509,7 @@
     <div class="wrap">
       <div class="section-head v-center reveal">
         <h2>Hedefin ne?</h2>
-        <p class="lead">Seçtiğin hedef, öğrendiğin her şeyi belirler.</p>
+        <p class="lead">Yakında bir iş görüşmen mi var? <a href="/online-ozel-dersler.html">Düzenli birebir derslerle üç derslik mülakat paketini karşılaştır.</a></p>
       </div>
       <div class="v-goals reveal">
         <a class="v-goal" href="is-ingilizcesi.html"><img src="/assets/fe/fe-laptop.webp" alt="" width="84" height="84" loading="lazy"><h3>Kariyer ve İş</h3><p>toplantı, e-posta, mülakat</p><span class="v-goal-more">Detaylar →</span></a>
