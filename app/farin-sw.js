@@ -1,4 +1,4 @@
-const CACHE = 'farin-english-v161';   // FEtown music, effects and mute
+const CACHE = 'farin-english-v162';   // Retry FEtown after a failed module download.
 const CACHE_PREFIX = CACHE.replace(/\d+$/, '');   // 'farin-english-v' / 'farin-spanish-v'
 const PAGE_URL = self.registration.scope;
 /* Cozy Chores painted art (Trello 1m2Y0zdU, 8JAiLuV7): the game's plates and cut-outs are sibling files
@@ -315,6 +315,14 @@ function pageWithTimeout(e) {
 self.addEventListener('fetch', (e) => {
   // This optional game has its own cache keys. Never substitute its HTML for the app shell.
   if (e.request.url.startsWith(new URL('games/fetown/',self.registration.scope).href)) {
+    // Keep one offline copy regardless of the module retry fragment.
+    const asset = new URL(e.request.url);
+    if (e.request.method === 'GET' && !e.request.headers.has('range') &&
+        /\/play-v\d+\.js$/.test(asset.pathname) && /^#retry\d+$/.test(asset.hash)) {
+      asset.hash = '';
+      e.respondWith(cacheFirst(new Request(asset.href)));
+      return;
+    }
     if(e.request.method==='GET' && !e.request.headers.has('range') && /\.(?:webp|js|html)$/.test(e.request.url)) e.respondWith(cacheFirst(e.request));
     return;
   }

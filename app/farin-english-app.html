@@ -19923,7 +19923,14 @@ function harbourGames(paid){
  (canPlay||!mbBazaar()?'<button type="button" class="primary" data-action="'+(canPlay?'ft-play':'mb-open')+'">'+cta+'</button>':'')+
  '<small role="status" id="ft-status"></small></div></article></section>';
 }
-let ftOpening=false;
+let ftOpening=false, ftLoaderAttempt=0;
+// A failed module import can stay rejected for the lifetime of this page.
+// Change the module URL only after failure and reuse it once it succeeds.
+async function loadTownModule(){
+ const retry=ftLoaderAttempt ? '#retry'+ftLoaderAttempt : '';
+ try{ return await import('./games/fetown/play-v5.js'+retry); }
+ catch(error){ ftLoaderAttempt++; throw error; }
+}
 async function playTown(){
  const button=document.querySelector('[data-action="ft-play"]'), msg=document.getElementById('ft-status');
  if(ftOpening||!button||!msg||harbourPanel()!=='games')return;
@@ -19933,7 +19940,7 @@ async function playTown(){
  ftOpening=true;button.disabled=true;
  msg.textContent=CL('Opening town…','Kasaba açılıyor…','داریم شهر رو باز می‌کنیم…','Abriendo la ciudad…');
  try{
-  const town=await import('./games/fetown/play-v5.js');
+  const town=await loadTownModule();
   if(!button.isConnected||!allowed())return;
   stopAllSpeech();
   await town.open({who,allowed,streak:()=>state.progress?.streak||0,button,lang:LANG,refresh:()=>{if(button.isConnected&&!allowed())render()}});
