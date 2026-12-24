@@ -1,0 +1,22 @@
+/* Private lesson trust card: compact, responsive, no scripts or tracking changes. */
+.ft-trust{color:#2c2342;background:#fff;border:1px solid #e3dbef;border-radius:22px;margin:clamp(16px,3vw,30px) 0;padding:clamp(15px,3vw,26px);box-shadow:0 6px 22px #3624650b;min-width:0}
+.ft-trust .ft-teacher{display:grid;grid-template-columns:clamp(76px,15vw,150px) minmax(0,1fr);align-items:center;gap:clamp(12px,3vw,24px)}
+.ft-trust .ft-teacher img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:18px;border:2px solid #e5dcfc;background:#efeaff;box-sizing:border-box}
+.ft-trust h2#ft-title{font-size:clamp(1.15rem,2.4vw,1.55rem);line-height:1.2;color:#30214e;margin:0 0 7px;letter-spacing:normal}
+.ft-trust p{margin:0;line-height:1.5;font-size:.95rem;overflow-wrap:anywhere}
+.ft-trust ul.ft-facts{padding:0;margin:10px 0 0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.ft-trust .ft-facts li{margin:0;padding:5px 9px;border-radius:999px;background:#f0eafa;color:#4b3483;font-size:.79rem;font-weight:800;line-height:1.3}
+.ft-trust .ft-facts li:last-child{background:#e8f5ed;color:#25583b}
+.ft-trust .ft-reviews{border-top:1px solid #e9e2f1;padding-top:13px;margin-top:16px}
+.ft-trust .ft-reviews h3{margin:0 0 9px;font-size:1.05rem;color:#30214e}
+.ft-trust .ft-quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ft-trust blockquote{margin:0;padding:12px 14px;background:#f9f7fe;border-left:3px solid #7855cb;border-radius:10px;overflow-wrap:anywhere}
+.ft-trust blockquote p{font-size:.91rem;line-height:1.45;margin:0 0 8px}
+.ft-trust cite{font-style:normal;font-size:.78rem;color:#6b5b80;font-weight:700}
+.ft-trust a.ft-more{display:inline-flex;align-items:center;min-height:44px;color:#5435af;text-decoration:underline;text-underline-offset:3px;font-size:.88rem;font-weight:800;margin-top:4px}
+.ft-trust a.ft-more:focus-visible{outline:2px solid #5435af;outline-offset:3px}
+.ft-goal-note{font-weight:750;color:#503582}
+@media(max-width:620px){.ft-trust .ft-quotes{grid-template-columns:1fr}.ft-trust .ft-teacher{grid-template-columns:76px minmax(0,1fr);align-items:start}.ft-trust .ft-teacher img{border-radius:14px}.ft-trust .ft-facts li{font-size:.76rem;padding:5px 7px}}
+/* Small screens: portrait and heading share one row, description spans full width. */
+@media(max-width:620px){.ft-trust .ft-teacher{grid-template-columns:82px minmax(0,1fr);row-gap:10px;align-items:center}.ft-trust .ft-teacher>div{display:contents}.ft-trust .ft-teacher h2{grid-column:2;align-self:center;margin:0}.ft-trust .ft-teacher p,.ft-trust .ft-teacher ul.ft-facts{grid-column:1/-1;margin:0}.ft-trust .ft-teacher ul.ft-facts{gap:5px}}
+@media(max-width:420px){header.site .wrap nav.main{min-width:0;max-width:100%;flex-wrap:wrap;justify-content:center;gap:4px}header.site .wrap nav.main a{white-space:normal}}

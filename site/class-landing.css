@@ -1,0 +1,108 @@
+/* FEschool classes: goal-led, editorial layout; actual teacher photo and illustrative materials. */
+.showroom.fc-landing{max-width:1180px;padding:clamp(16px,4vw,48px);color:#26213d}
+.fc-landing section{padding:0;margin:0 0 clamp(32px,5vw,64px)}
+.fc-landing .fc-hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:center;gap:clamp(20px,4vw,48px);padding:clamp(22px,4vw,48px);border:1px solid #e6dff4;border-radius:32px;background:linear-gradient(125deg,#fff 60%,#eee9fc);box-shadow:0 15px 48px #34245a10;overflow:hidden}
+.fc-landing .fc-kicker{font-size:.77rem;line-height:1.35;font-weight:900;letter-spacing:.085em;text-transform:uppercase;color:#6246b9;margin:0 0 10px}
+.fc-landing .fc-hero h1{font-size:clamp(2rem,4.7vw,3.8rem);letter-spacing:-.04em;line-height:1.06;font-weight:800;margin:0 0 18px;text-wrap:balance;color:#231742}
+.fc-landing .fc-hero h1 em{font-style:normal;color:#6746cf}
+.fc-landing .fc-lead{font-size:clamp(1rem,1.7vw,1.19rem);line-height:1.55;color:#514961;max-width:50ch;margin:0 0 18px}
+.fc-landing .fc-langs,.fc-landing .fc-facts,.fc-landing .fc-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.fc-landing .fc-langs span,.fc-landing .fc-chips span,.fc-landing .fc-facts span{display:inline-flex;align-items:center;background:#eee9fc;color:#463081;border-radius:999px;font-size:.81rem;font-weight:800;line-height:1.25;padding:7px 10px}
+.fc-landing .fc-langs span:nth-child(2),.fc-landing .fc-chips span:nth-child(2),.fc-landing .fc-facts span:nth-child(2){background:#e8f4e8;color:#285638}
+.fc-landing .fc-langs span:nth-child(3),.fc-landing .fc-chips span:nth-child(3),.fc-landing .fc-facts span:nth-child(3){background:#ffe9d9;color:#794421}
+.fc-landing .fc-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:18px 0 8px}
+.fc-landing .fc-primary{background:#6543cf;color:#fff;padding:14px 20px;min-height:48px;border-radius:15px;box-shadow:0 5px 0 #462d9c;font-size:1rem;line-height:1.25;text-decoration:none}
+.fc-landing .fc-secondary{color:#5235ac;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:.93rem}
+.fc-landing .fc-micro,.fc-landing .fc-price,.fc-landing .fc-small{color:#655b73;font-size:.83rem;line-height:1.45;margin:7px 0}
+.fc-landing .fc-price{font-weight:750;color:#45345f}
+.fc-landing .fc-inline-links{display:flex;gap:15px;flex-wrap:wrap;color:#5336a9;font-size:.83rem}
+.fc-landing .fc-inline-links a{text-decoration:underline}
+.fc-landing .fc-hero-visual{position:relative;min-width:0;padding:0 0 94px}
+.fc-landing .fc-hero-visual>img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:25px;box-shadow:0 18px 30px #4432702b}
+.fc-landing .fc-floating{position:absolute;bottom:0;right:0;width:min(90%,325px);padding:16px;background:#fff;border:1px solid #ded5f2;border-radius:19px;box-shadow:0 15px 35px #4432702e;box-sizing:border-box}
+.fc-landing .fc-label{font-size:.72rem;line-height:1.3;letter-spacing:.055em;text-transform:uppercase;font-weight:900;color:#6b53a8;margin:0 0 8px}
+.fc-landing .fc-floating h2{font-size:1.08rem;line-height:1.2;margin:7px 0;color:#342550}
+.fc-landing .fc-floating .fc-chips{margin:0 0 8px;gap:4px}
+.fc-landing .fc-floating .fc-chips span{font-size:.68rem;padding:5px 7px}
+.fc-landing .fc-floating ol,.fc-landing .fc-road-card ol{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.fc-landing .fc-floating li,.fc-landing .fc-road-card li{font-size:.79rem;line-height:1.3;display:flex;align-items:center;gap:8px;color:#43375b;margin:0}
+.fc-landing .fc-floating li span,.fc-landing .fc-road-card li span{width:22px;height:22px;display:inline-grid;place-items:center;flex:none;border-radius:50%;background:#e8e0ff;color:#4f329d;font-weight:900}
+.fc-landing .fc-section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.fc-landing section h2{font-size:clamp(1.45rem,3.2vw,2.4rem);line-height:1.12;letter-spacing:-.025em;margin:0;color:#2c2049;font-weight:800}
+.fc-landing section>p:not(.fc-kicker){font-size:.98rem;color:#615770;line-height:1.55;margin:9px 0 18px}
+.fc-landing .fc-proof{padding:0 2px}
+.fc-landing .ft-quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fc-landing .ft-quotes blockquote{margin:0;padding:clamp(18px,3vw,30px);background:#f0ebff;border:1px solid #e0d7fa;border-radius:22px;position:relative}
+.fc-landing .ft-quotes blockquote:nth-child(2){background:#eff7eb;border-color:#dbe9d8}
+.fc-landing .ft-quotes blockquote::before{content:'“';font:900 3.2rem/0.8 Georgia,serif;color:#7857d0;display:block;margin:0 0 10px}
+.fc-landing .ft-quotes blockquote p{color:#2e2345;font-size:1.08rem;font-weight:650;line-height:1.5;margin:0 0 13px}
+.fc-landing .ft-quotes cite{font-size:.83rem;line-height:1.4;color:#695a7a;font-style:normal;font-weight:750}
+.fc-landing .fc-farin{display:grid;grid-template-columns:minmax(200px,.45fr) minmax(0,1fr);align-items:center;gap:clamp(20px,5vw,55px);padding:clamp(24px,4vw,45px);background:#fff;border:1px solid #e1d7f0;border-radius:30px}
+.fc-landing .fc-portrait{background:linear-gradient(135deg,#d9ccfc,#f4eefa);border-radius:26px;padding:12px}
+.fc-landing .fc-portrait img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:18px;display:block}
+.fc-landing .fc-farin-copy>p:not(.fc-kicker){font-size:1.03rem;line-height:1.6;color:#51495e;margin:13px 0}
+.fc-landing .fc-roadmaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.fc-landing .fc-road-card{padding:clamp(16px,3vw,24px);background:#fff;border:1px solid #ded5ef;border-radius:22px;box-shadow:0 7px 18px #3e286c0a}
+.fc-landing .fc-road-card h3{margin:6px 0 12px;color:#35264f;font-size:1.28rem}
+.fc-landing .fc-road-card ol{gap:0;margin-top:17px}
+.fc-landing .fc-road-card li{padding:12px 0;border-top:1px solid #eee8f5;font-size:.97rem}
+.fc-landing .fc-road-card li span{width:32px;height:32px;background:#eee9fc}
+.fc-landing .fc-road-card li:nth-child(2) span{background:#e8f4e8;color:#285638}
+.fc-landing .fc-road-card li:nth-child(3) span{background:#ffe9d9;color:#794421}
+.fc-landing .fc-lesson{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(20px,4vw,44px);padding:clamp(20px,4vw,40px);background:#eee9fc;border-radius:30px;border:1px solid #ded5f5}
+.fc-landing .fc-lesson-copy>p:not(.fc-kicker){color:#514862;line-height:1.55;margin:15px 0}
+.fc-landing .fc-worksheet{background:#fff;border:1px solid #e1d9f1;border-radius:20px;padding:clamp(18px,3vw,28px);box-shadow:0 12px 24px #42346117}
+.fc-landing .fc-step-label{color:#6b5b88;font-size:.75rem;font-weight:900;margin:13px 0 4px;letter-spacing:.025em}
+.fc-landing .fc-bubble,.fc-landing .fc-answer{border-radius:13px;padding:12px 14px;line-height:1.5;font-size:1.02rem;font-weight:750;margin:0}
+.fc-landing .fc-bubble{background:#efeaff;color:#402c78}
+.fc-landing .fc-answer.old{background:#fff5ee;color:#863e20;text-decoration:none}
+.fc-landing .fc-answer.good{background:#e9f6ec;color:#225c36}
+.fc-landing .fc-programs>h2{margin-bottom:20px}
+.fc-landing .fc-programs section{margin-bottom:20px}
+.fc-landing .fc-programs .showroom-grid{gap:18px}
+.fc-landing .fc-programs article{background:#fff;border-color:#e4dcf0;box-shadow:0 6px 22px #3b2c6910}
+.fc-landing .fc-final{background:#33235b;color:#fff;padding:clamp(22px,4vw,38px);border-radius:28px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.fc-landing .fc-final h2{color:#fff}.fc-landing .fc-final p{color:#eee4ff!important;margin:10px 0 0;max-width:64ch}
+.fc-landing .fc-final .fc-primary{background:#fff;color:#40278e;box-shadow:none}
+.fc-landing .fc-primary:focus-visible,.fc-landing .fc-secondary:focus-visible{outline:3px solid #835fe5;outline-offset:3px}
+@media(min-width:950px){.fc-landing .fc-programs>.showroom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.fc-landing .fc-hero,.fc-landing .fc-farin,.fc-landing .fc-lesson{grid-template-columns:1fr;padding:20px;border-radius:24px}.fc-landing .fc-hero{gap:20px}.fc-landing .fc-hero-visual{padding-bottom:72px}.fc-landing .fc-floating{width:90%;padding:12px}.fc-landing .fc-floating h2{font-size:1rem}.fc-landing .fc-portrait{max-width:240px;width:100%;box-sizing:border-box}.fc-landing .fc-hero h1{font-size:clamp(1.9rem,8vw,3.3rem)}.fc-landing .ft-quotes,.fc-landing .fc-roadmaps{grid-template-columns:1fr}.fc-landing .fc-section-head{gap:4px}.fc-landing .fc-section-head a{min-height:30px}.fc-landing .fc-primary{max-width:100%;box-sizing:border-box}.fc-landing .fc-hero-visual>img{border-radius:17px}.fc-landing .fc-final{border-radius:22px}}
+@media(max-width:380px){.fc-landing .fc-hero{padding:16px}.fc-landing .fc-hero-visual{padding-bottom:98px}.fc-landing .fc-floating{width:100%}.fc-landing .fc-langs span{font-size:.73rem}}
+/* Editorial refinement: mature headings, real teacher prompt, continuous visual checkpoints. */
+.course-nav.fc-nav{max-width:1180px;gap:12px;padding:12px clamp(15px,4vw,48px);justify-content:flex-end}
+.course-nav.fc-nav .fc-brand{margin-right:auto;display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:1.28rem;font-weight:900;color:#292041;line-height:1}
+.course-nav.fc-nav .fc-brand img{border-radius:11px;display:block;width:34px;height:34px}
+.course-nav.fc-nav .fc-brand span span{color:#6b4cce}
+.course-nav.fc-nav a:not(.fc-brand){display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:.88rem;font-weight:800;color:#4b396f}
+.fc-landing .fc-hero h1{font-family:var(--body,system-ui,sans-serif);font-weight:900;font-size:clamp(2rem,4.2vw,3.55rem);letter-spacing:-.043em}
+.fc-landing section h2{font-family:var(--body,system-ui,sans-serif);letter-spacing:-.035em;font-weight:900}
+.fc-landing .ft-quotes blockquote::before{content:none}
+.fc-landing .fc-road-card{position:relative;overflow:hidden;padding-right:24px}
+.fc-landing .fc-road-card .fc-label,.fc-landing .fc-road-card h3{padding-right:70px}
+.fc-landing .fc-road-mascot{position:absolute;top:10px;right:9px;display:block;max-width:75px;width:75px;height:75px;object-fit:contain}
+.fc-landing .fc-road-card ol{position:relative}
+.fc-landing .fc-road-card ol::before{content:"";position:absolute;left:15px;top:15px;bottom:15px;border-left:2px dashed #cbbcf1;z-index:0}
+.fc-landing .fc-road-card li{border:0;gap:12px;position:relative;z-index:1}
+.fc-landing .fc-road-card li span{box-shadow:0 0 0 4px #fff}
+.fc-landing .fc-teacher-prompt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start}
+.fc-landing .fc-teacher-prompt img{width:44px;height:44px;border-radius:50%;border:2px solid #e4d8ff;box-sizing:border-box;object-fit:cover}
+.fc-landing .fc-prompt-name{margin:0 0 4px;color:#6b5b88;font-size:.73rem;font-weight:800}
+.fc-landing .fc-portrait{position:relative;max-width:340px}
+@media(max-width:780px){
+.fc-landing .fc-hero{gap:12px;display:grid}
+.fc-landing .fc-hero-copy{display:contents}
+.fc-landing .fc-hero .fc-kicker{order:1;margin:0}
+.fc-landing .fc-hero h1{order:2;margin:0;font-size:clamp(1.95rem,7.4vw,3.1rem);line-height:1.08}
+.fc-landing .fc-hero .fc-lead{order:3;margin:0;font-size:.97rem}
+.fc-landing .fc-hero .fc-actions{order:4;margin:0;gap:6px;align-items:center}
+.fc-landing .fc-hero .fc-actions .fc-secondary{min-height:35px}
+.fc-landing .fc-hero .fc-micro{order:5;margin:0}
+.fc-landing .fc-hero .fc-hero-visual{order:6;margin:0;padding-bottom:70px}
+.fc-landing .fc-hero .fc-langs{order:7;margin:0}
+.fc-landing .fc-hero .fc-price{order:8;margin:0}
+.fc-landing .fc-hero .fc-inline-links{order:9;margin:0}
+.fc-landing .fc-portrait{margin:auto;max-width:260px}
+.fc-landing .fc-hero-visual>img{max-height:270px;object-fit:cover}
+.fc-landing .fc-floating{max-width:300px;bottom:0}
+}
+@media(max-width:380px){.course-nav.fc-nav{gap:9px}.course-nav.fc-nav .fc-brand{font-size:1.15rem}.fc-landing .fc-hero .fc-hero-visual{padding-bottom:105px}.fc-landing .fc-teacher-prompt{grid-template-columns:34px minmax(0,1fr);gap:6px}.fc-landing .fc-teacher-prompt img{width:34px;height:34px}}
