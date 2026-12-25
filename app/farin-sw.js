@@ -1,4 +1,4 @@
-const CACHE = 'farin-english-v170';   // FEschool redesign candidate; FEtown retry and offline safeguards retained
+const CACHE = 'farin-english-v171';   // FEschool redesign candidate; FEtown retry and offline safeguards retained
 const CACHE_PREFIX = CACHE.replace(/\d+$/, '');   // 'farin-english-v' / 'farin-spanish-v'
 const PAGE_URL = self.registration.scope;
 /* Cozy Chores painted art (Trello 1m2Y0zdU, 8JAiLuV7): the game's plates and cut-outs are sibling files
@@ -307,8 +307,8 @@ const REQUIRED_RELEASE_ART = [
   }
 ];
 const EXPECTED_TITLE = '<title>Farin English</title>';
-const REQUIRED_SHELL_SIZE = 8069697;
-const REQUIRED_SHELL_SHA256 = 'f557162698e49822a8c5849d47511d223a65744375e1225091f21986a8f43db2';
+const REQUIRED_SHELL_SIZE = 8081411;
+const REQUIRED_SHELL_SHA256 = 'f3dff65fa93cdb2ce48132168f7239b6bdc463401eb259f5dc727547a8068f84';
 const REQUIRED_MARKER = '<meta name="fe-app-release" content="' + CACHE + '">';
 function isCanonicalPage(value) {
   try {
@@ -425,7 +425,7 @@ self.addEventListener('activate', (e) => {
     // and clips whenever one of them updated (found 2026-10-14, AlgNvFej).
     caches.keys().then((keys) => Promise.all(
       keys.filter((k) => k !== CACHE && k.indexOf(CACHE_PREFIX) === 0 && /^farin-(english|spanish)-v\d+$/.test(k)).map((k) => caches.delete(k))
-    )).then(() => dropOldAltClips()).catch(() => {}).then(() => self.clients.claim())
+    )).then(() => dropOldAltClips()).catch(() => {}).then(() => self.clients.claim()).then(() => tellPageUpdated().catch(() => {}))
   );
 });
 // The George clips moved to farin-english-voice (2026-11-11): copies saved under this app's old audio/en/alt/ are never asked
@@ -493,7 +493,7 @@ function staleWhileRevalidate(e) {
 // windows, so the page reloads the next time the learner comes back to it on Home (2026-11-11, farin-app). Same text = no message.
 function tellPageUpdated() {
   return self.clients.matchAll({ type: 'window' }).then((list) => list.forEach((cl) => {
-    if (cl.url.split(/[?#]/)[0] === PAGE_URL) cl.postMessage({ type: 'farin-page-updated' });
+    if (cl.url.split(/[?#]/)[0] === PAGE_URL) cl.postMessage({ type: 'farin-page-updated', release: CACHE });
   }));
 }
 
