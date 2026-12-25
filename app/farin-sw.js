@@ -1,4 +1,4 @@
-const CACHE = 'farin-english-v162';   // Retry FEtown after a failed module download.
+const CACHE = 'farin-english-v169';   // FEschool redesign candidate; FEtown retry and offline safeguards retained
 const CACHE_PREFIX = CACHE.replace(/\d+$/, '');   // 'farin-english-v' / 'farin-spanish-v'
 const PAGE_URL = self.registration.scope;
 /* Cozy Chores painted art (Trello 1m2Y0zdU, 8JAiLuV7): the game's plates and cut-outs are sibling files
@@ -121,6 +121,9 @@ const PATH_RE = /\/path\/[^/?#]+\.webp$/;
    install so they show offline even before a screen first used them. One request per file, so a missing file
    never blocks the rest. The bigger menu icons stay cache-on-first-use (IMG_RE below). */
 const APP_ART_PRECACHE = [
+  'art/brand-clay-v1/map.webp',
+  'art/brand-clay-v1/map-christmas.webp',
+  'art/brand-clay-v1/icons.webp',
   'fonts/fredoka-latin.woff2',
   'fonts/fredoka-latin-ext.woff2',
   'fonts/nunito-base.woff2',
@@ -185,15 +188,234 @@ function addMissing(c, list) {
     return c.match(href).then((hit) => hit || c.add(new Request(href, { cache: 'no-cache' }))).catch(() => {});   // never a stale HTTP-cache copy (2026-11-26)
   }));
 }
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => Promise.all([
-    c.add(new Request(PAGE_URL)),
-    addMissing(c, VENDOR_PRECACHE),
-    addMissing(c, ART_PRECACHE),
-    addMissing(c, APP_ART_PRECACHE),
-    addMissing(c, PATH_PRECACHE)
-  ])).catch(() => {}));
-  self.skipWaiting();
+// Required release artwork must be the exact new bytes, not a CDN's stale 200.
+const REQUIRED_RELEASE_ART = [
+  {
+    "path": "art/story-scenes-en/A1-1.webp",
+    "size": 39978,
+    "sha256": "6b32255b5c66bd42840adf5605bfbfafb77542ad8686aa47aebfe039a9330f21"
+  },
+  {
+    "path": "art/story-scenes-en/A1-2.webp",
+    "size": 36844,
+    "sha256": "cae1ea43979245a6f23fa5588bad89a74d9d9c197620bbf6ea7c66dfe229a29c"
+  },
+  {
+    "path": "art/story-scenes-en/A2-1.webp",
+    "size": 40750,
+    "sha256": "4596235372921eeb6d734d034e9fe6b7c887e657de9c85569652ae4301e14a0c"
+  },
+  {
+    "path": "art/story-scenes-en/A2-2.webp",
+    "size": 29866,
+    "sha256": "8b3b45eb2ba5bc5200b1cbf77f824194e6fd19bc70d393128657943a841e0080"
+  },
+  {
+    "path": "art/story-scenes-en/B1-1.webp",
+    "size": 38674,
+    "sha256": "d3f0ab72c9b591706e3166a58eebb4c8c997fef4e3992b88d395916f68b260f7"
+  },
+  {
+    "path": "art/story-scenes-en/B1-2.webp",
+    "size": 26494,
+    "sha256": "610c53c72097390c13722a9fa21f10d864b3ea92e9fca75bb9ee6870e2684838"
+  },
+  {
+    "path": "art/story-scenes-en/B2-1.webp",
+    "size": 31544,
+    "sha256": "7633c1301ff643c18ab5e832aa74484e6d011dc3a2f506e37f02d2136dafdc84"
+  },
+  {
+    "path": "art/story-scenes-en/B2-2.webp",
+    "size": 91546,
+    "sha256": "c637ad6f3549d6108fc24e216917f5f1e7d7bbed41d24ac10a28db2855625912"
+  },
+  {
+    "path": "art/story-scenes-en/C1-1.webp",
+    "size": 50920,
+    "sha256": "6fb6ea36a4d32069e02987901eef82137de7aec9aa06acc605844c3ac22fb823"
+  },
+  {
+    "path": "art/story-scenes-en/C1-2.webp",
+    "size": 31032,
+    "sha256": "9b25df7a697161b2a95e90d7ce69c6d4f444380a172e56b46baf0f1a4624562a"
+  },
+  {
+    "path": "art/roadmap-v2/cafe.webp",
+    "size": 47380,
+    "sha256": "81d9156a4170e8ab79688912d3a8726ff9f109bf01432a6a06f65d309f3d8ce3"
+  },
+  {
+    "path": "art/roadmap-v2/coast.webp",
+    "size": 11862,
+    "sha256": "a54491df1b02411a94f75191147cd557c21e63a3648423dfe168f51cd97c23b1"
+  },
+  {
+    "path": "art/roadmap-v2/fe-point.webp",
+    "size": 7166,
+    "sha256": "2e1ce6d148e89fe1853e00086257f328fad3c4909b8ac5e1095a95f16bf9e858"
+  },
+  {
+    "path": "art/roadmap-v2/tram.webp",
+    "size": 37632,
+    "sha256": "e21da6d1f8751f9171abc97b92b6ea31fc043e3dd725274ed005c9bb4c08856e"
+  },
+  {
+    "path": "art/fe/coach-study-v2.webp",
+    "size": 21034,
+    "sha256": "981c57d7468933d4826972e55a0f63ec6e3575e19ef8f4e5e17a54586428e84e"
+  },
+  {
+    "path": "art/scenario-v1/sam-cafe.webp",
+    "size": 60332,
+    "sha256": "cefa4240b43bd31f3b04b80b73e9672f4e74f42aeb621925dc91764d7f56c2ab"
+  },
+  {
+    "path": "art/fe/coach-poses/confident.webp",
+    "size": 12118,
+    "sha256": "6ec905f157b29e8aae83a95414be05ee7324f69251a7ef6ccf64c144d5f18b1f"
+  },
+  {
+    "path": "art/fe/coach-poses/empathy.webp",
+    "size": 10272,
+    "sha256": "44955940ced4c10be868576aaeb5161182e1f8ef24d0fc0a8216ef8a95fadd53"
+  },
+  {
+    "path": "art/fe/coach-poses/patient.webp",
+    "size": 11652,
+    "sha256": "84d6da55710fa2bc365420166e30f9f6bad1fffdda97e5f72c8081fce3365383"
+  },
+  {
+    "path": "art/fe/coach-poses/puzzled.webp",
+    "size": 12856,
+    "sha256": "d30d6a601350e403fa0c6890b2377209ef470b0a7281d8cbb67c90fe5d2283c9"
+  },
+  {
+    "path": "art/fe/coach-poses/thumbs-up.webp",
+    "size": 12668,
+    "sha256": "e3ff5d754b54f1848f9456973eb924b8dc49ecaadf399b7201e7296222b19256"
+  },
+  {
+    "path": "art/fe/coach-poses/writing.webp",
+    "size": 12360,
+    "sha256": "a5bea2be6d3d14dc9ecac60efd83e7ec3ee66783fd8401d6dbded6f779aef5f6"
+  },
+  {
+    "path": "art/fe/teaching/fe-language-studio.webp",
+    "size": 67996,
+    "sha256": "805d32e3fea61fa6f1b9d3436a39a0b31bdfb8de46bc40c33695ceabed696725"
+  }
+];
+const EXPECTED_TITLE = '<title>Farin English</title>';
+const REQUIRED_SHELL_SIZE = 8068213;
+const REQUIRED_SHELL_SHA256 = 'aad7ab0bc1378d6e4229e31b7c690192d6d45830b7c7fa39f054f49acccc9146';
+const REQUIRED_MARKER = '<meta name="fe-app-release" content="' + CACHE + '">';
+function isCanonicalPage(value) {
+  try {
+    const u = new URL(value), page = new URL(PAGE_URL);
+    return u.origin === page.origin && u.pathname === page.pathname &&
+      page.pathname.endsWith('/farin-english-app.html');
+  } catch (_) { return false; }
+}
+async function validReleaseShell(response, expectedURL) {
+  if (!response || response.status !== 200 || response.redirected ||
+      response.url !== expectedURL || !isCanonicalPage(expectedURL) ||
+      !/^text\/html(?:\s*;|$)/i.test(response.headers.get('Content-Type') || '') || !response.body) return false;
+  const reader = response.clone().body.getReader(), decoder = new TextDecoder();
+  let prefix = '';
+  try {
+    while (prefix.length < 1024) {
+      const {done,value} = await reader.read();
+      if (done) break;
+      prefix += decoder.decode(value.subarray(0,1024), {stream:true});
+      if (prefix.includes('</title>')) break;
+    }
+  } catch (_) { return false; }
+  finally { reader.cancel().catch(() => {}); }
+  if (!(prefix.slice(0,1024).includes(EXPECTED_TITLE) && prefix.slice(0,1024).includes(REQUIRED_MARKER))) return false;
+  try {
+    const bytes = await response.clone().arrayBuffer();
+    if (bytes.byteLength !== REQUIRED_SHELL_SIZE) return false;
+    const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))]
+      .map(b => b.toString(16).padStart(2,'0')).join('');
+    return digest === REQUIRED_SHELL_SHA256;
+  } catch (_) { return false; }
+}
+async function fetchVerifiedArt(asset) {
+  const url = new URL(asset.path,PAGE_URL).href;
+  const response = await fetch(new Request(url,{cache:'no-store'}));
+  if (response.status !== 200 || response.redirected || response.url !== url ||
+      !/^image\/webp(?:\s*;|$)/i.test(response.headers.get('Content-Type') || ''))
+    throw new Error('Required release art unavailable: ' + asset.path);
+  const bytes = await response.clone().arrayBuffer();
+  const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))]
+    .map(b => b.toString(16).padStart(2,'0')).join('');
+  if (bytes.byteLength !== asset.size || digest !== asset.sha256)
+    throw new Error('Required release art mismatch: ' + asset.path);
+  return response;
+}
+async function saveRequiredArt(cache) {
+  // Sequential bounded work; never trust an existing partial cache entry.
+  for (const asset of REQUIRED_RELEASE_ART)
+    await cache.put(new URL(asset.path,PAGE_URL).href,await fetchVerifiedArt(asset));
+}
+function requiredReleaseAsset(url) {
+  return REQUIRED_RELEASE_ART.find(asset => {
+    const expected = new URL(asset.path,PAGE_URL);
+    return expected.origin === url.origin && expected.pathname === url.pathname;
+  });
+}
+async function requiredArtCacheFirst(asset) {
+  // Current verified cache only, including a version-query URL. A late write
+  // by an old worker cannot shadow required artwork for this release.
+  const cache = await caches.open(CACHE), url = new URL(asset.path,PAGE_URL).href;
+  const hit = await cache.match(url);
+  if (hit) return hit;
+  try {
+    const response = await fetchVerifiedArt(asset);
+    await cache.put(url,response.clone());
+    return response;
+  } catch (_) { return Response.error(); }
+}
+// Optional files must not indefinitely delay a fully verified main shell.
+async function warmOptionalReleaseAssets(cache, groups) {
+  const urls = [...new Set(groups.flat().map(path=>new URL(path,PAGE_URL).href))];
+  const controller = new AbortController();
+  const timer = setTimeout(()=>controller.abort(), 10000);
+  let index = 0;
+  try {
+    await Promise.all(Array.from({length:6},async()=>{
+      while (!controller.signal.aborted && index < urls.length) {
+        const url=urls[index++];
+        try {
+          if(await cache.match(url)) continue;
+          if(controller.signal.aborted) return;
+          const response = await fetch(new Request(url,{cache:'no-cache',signal:controller.signal}));
+          if(response.ok && !controller.signal.aborted) await cache.put(url,response);
+        } catch (_) {}
+      }
+    }));
+  } finally { clearTimeout(timer); }
+}
+self.addEventListener('install',(e) => {
+  e.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    try {
+      const response = await fetch(new Request(PAGE_URL,{cache:'no-store'}));
+      if (!await validReleaseShell(response,PAGE_URL)) {
+        if(response.body) response.body.cancel().catch(() => {});
+        throw new Error('Unexpected app release shell');
+      }
+      // Save shell only after required art succeeds; prior caches stay untouched.
+      await saveRequiredArt(cache);
+      await cache.put(PAGE_URL,response);
+      await warmOptionalReleaseAssets(cache,[VENDOR_PRECACHE,ART_PRECACHE,APP_ART_PRECACHE,PATH_PRECACHE]);
+      await self.skipWaiting();
+    } catch (err) {
+      await caches.delete(CACHE);
+      throw err;
+    }
+  })());
 });
 
 self.addEventListener('activate', (e) => {
@@ -202,7 +424,7 @@ self.addEventListener('activate', (e) => {
     // farinrasuli.github.io origin, so deleting every other name wiped the other app's saved page, art
     // and clips whenever one of them updated (found 2026-10-14, AlgNvFej).
     caches.keys().then((keys) => Promise.all(
-      keys.filter((k) => k !== CACHE && (k.indexOf(CACHE_PREFIX) === 0 || !/^farin-(english|spanish)-v\d+$/.test(k))).map((k) => caches.delete(k))
+      keys.filter((k) => k !== CACHE && k.indexOf(CACHE_PREFIX) === 0 && /^farin-(english|spanish)-v\d+$/.test(k)).map((k) => caches.delete(k))
     )).then(() => dropOldAltClips()).catch(() => {}).then(() => self.clients.claim())
   );
 });
@@ -275,44 +497,150 @@ function tellPageUpdated() {
   }));
 }
 
-// No saved page yet (first open after the worker installed, or the cache was cleared): hand the page to the browser as it streams
-// in, so the loading screen at the top of the file shows at once, and save a copy in the background. Before, the browser got
-// nothing until the whole 7 MB had arrived and been saved (2026-11-14).
+// Read only our active version's shell. A stale HTTP 200 must not poison it.
+const savedReleasePage = () => caches.open(CACHE).then(c => c.match(PAGE_URL));
 function pageStreamAndSave(e) {
-  const net = fetch(e.request, { cache: 'no-store' });
-  e.waitUntil(net.then((res) => {
-    if (!res.ok) return null;
-    const copy = res.clone();   // now, before the browser starts reading the body
-    return caches.open(CACHE).then((c) => c.put(PAGE_URL, copy));
-  }).catch(() => {}));
-  return net.catch(() => Response.error());
+  const net = fetch(e.request,{cache:'no-store'}).then(async res => {
+    if (!await validReleaseShell(res,e.request.url)) return Response.error();
+    try { await (await caches.open(CACHE)).put(PAGE_URL,res.clone()); } catch (_) {}
+    return res;
+  }).catch(() => Response.error());
+  e.waitUntil(net.catch(() => {}));
+  return net;
 }
-
 function pageOpen(e) {
-  return caches.match(PAGE_URL).then((hit) => (hit ? pageWithTimeout(e) : pageStreamAndSave(e)), () => pageStreamAndSave(e));
+  return savedReleasePage().then(hit => hit ? pageWithTimeout(e) : pageStreamAndSave(e), () => pageStreamAndSave(e));
 }
-
 function pageWithTimeout(e) {
   let servedSaved = false;
-  const net = fetch(e.request, { cache: 'no-store' }).then((res) => {
-    if (!res.ok) return res;
-    const copy = res.clone();
-    return caches.open(CACHE).then((c) => c.match(PAGE_URL).then((old) => c.put(PAGE_URL, copy.clone()).then(() => (servedSaved && old
-      ? Promise.all([old.text(), copy.text()]).then(([a, b]) => (a !== b ? tellPageUpdated() : null)).catch(() => {})
-      : null)))).then(() => res);
+  const net = fetch(e.request,{cache:'no-store'}).then(async res => {
+    if (!res.ok) {
+      if (res.status === 429 || res.status >= 500) return savedReleasePage().then(hit => hit || res, () => res);
+      return res;
+    }
+    if (!await validReleaseShell(res,e.request.url)) return savedReleasePage().then(hit => hit || Response.error());
+    const copy = res.clone(), c = await caches.open(CACHE);
+    const old = await c.match(PAGE_URL);
+    await c.put(PAGE_URL,copy.clone());
+    if (servedSaved && old) await Promise.all([old.text(),copy.text()]).then(([a,b]) => a !== b ? tellPageUpdated() : null).catch(() => {});
+    return res;
   });
   e.waitUntil(net.catch(() => {}));
-  return new Promise((resolve) => {
+  return new Promise(resolve => {
     let done = false;
-    const finish = (res) => { if (!done && res) { done = true; resolve(res); return true; } return false; };
-    const saved = () => caches.match(PAGE_URL);
-    const timer = setTimeout(() => saved().then((hit) => { if (finish(hit)) servedSaved = true; }), PAGE_TIMEOUT_MS);
-    net.then((res) => { clearTimeout(timer); finish(res); })
-      .catch(() => { clearTimeout(timer); saved().then((hit) => finish(hit || Response.error())); });
+    const finish = res => {if (!done && res) {done=true;resolve(res);return true;}return false;};
+    const timer = setTimeout(() => savedReleasePage().then(hit => {if(finish(hit))servedSaved=true;}),PAGE_TIMEOUT_MS);
+    net.then(res => {clearTimeout(timer);finish(res);})
+      .catch(() => {clearTimeout(timer);savedReleasePage().then(hit => finish(hit || Response.error()));});
   });
 }
 
+
+/* Optional goal stories: exact static assets, lazy and app-isolated.
+   No install prefetch, native progress, or private identifiers. */
+const OPTIONAL_CACHE = 'fe-optional-en-content-v1';
+const OPTIONAL_MAX_BYTES = 10*1024*1024, OPTIONAL_MAX_ENTRIES=100;
+const OPTIONAL_ASSETS = [{"path":"optional-content/a5ef3d0b55f39b0f419f0012f0e7d48d5fb872e1ee96529fcdf0fa8fb8bef78e.json","sha256":"a5ef3d0b55f39b0f419f0012f0e7d48d5fb872e1ee96529fcdf0fa8fb8bef78e","size":51640,"mime":"application/json"},{"path":"art/story-scenes-en/A1-1-mixed-bags.webp","sha256":"36fe87bb2371e60b846f4a4c270376e5b46176d9736eec47be8fc2716fc1ecd1","size":129458,"mime":"image/webp"},{"path":"optional-content/564fdd91c5a3f758032e6f20339f49ddd4ecc5be15106846253e4922536f2c9b.json","sha256":"564fdd91c5a3f758032e6f20339f49ddd4ecc5be15106846253e4922536f2c9b","size":60321,"mime":"application/json"},{"path":"art/story-scenes-en/A1-1-courtyard-numbers.webp","sha256":"73aacf2a8600c00ef535e16619dddba990e4efd6d43dd6cd6ae20cf8e8cefb53","size":181924,"mime":"image/webp"},{"path":"optional-content/66994e0aa4696f4c878f73359c48be1c18e7aa3fd0493ea25f51406b1d365acb.json","sha256":"66994e0aa4696f4c878f73359c48be1c18e7aa3fd0493ea25f51406b1d365acb","size":76809,"mime":"application/json"},{"path":"art/story-scenes-en/A1-2-breakfast-stall.webp","sha256":"0bd8e0f3a061cb7eb17736f10437e6c0149adc8449931787e630befe3b448289","size":137012,"mime":"image/webp"},{"path":"optional-content/196fa3032e26fb26639df1a16ea15d319d8914c16ef6fe8278e6c089db373990.json","sha256":"196fa3032e26fb26639df1a16ea15d319d8914c16ef6fe8278e6c089db373990","size":52308,"mime":"application/json"},{"path":"art/story-scenes-en/A2-1-market-cafe.webp","sha256":"7e1537ebcfc270d8a63189805420688f5c6eba00d2f6751a86d160ef388b0413","size":194138,"mime":"image/webp"},{"path":"optional-content/cbcf158d2e9be5e0348f62a24f4656b7a6e62f93364261b311b951e442719828.json","sha256":"cbcf158d2e9be5e0348f62a24f4656b7a6e62f93364261b311b951e442719828","size":60092,"mime":"application/json"},{"path":"art/story-scenes-en/A2-2-suitcase-help.webp","sha256":"03bf22fba1aa0dab5c53a00a7ff204839bc454178ddb80ca3da1bafe5869160a","size":147796,"mime":"image/webp"},{"path":"optional-content/01bd327c9da88f61ba7337af62e6804a843f36db9fcee000b18d1b117fb9a64b.json","sha256":"01bd327c9da88f61ba7337af62e6804a843f36db9fcee000b18d1b117fb9a64b","size":29167,"mime":"application/json"},{"path":"art/story-scenes-en/A1-2-study-timetable.webp","sha256":"0ae1adf3fb1a6b6c6c8ad36896a71e09172d1ac4a97803ff75063060c482aca6","size":164970,"mime":"image/webp"},{"path":"optional-content/3e9e5e4e5ce3eacc44efbbc2b7e3e5dffabb820e8a26f090b0b0177e09f692da.json","sha256":"3e9e5e4e5ce3eacc44efbbc2b7e3e5dffabb820e8a26f090b0b0177e09f692da","size":27126,"mime":"application/json"},{"path":"art/story-scenes-en/A1-2-new-room.webp","sha256":"36fe9a3fde9225f5bac16c427bfbe11d698aa5e1e84de265b0c9b233ac412e94","size":139984,"mime":"image/webp"},{"path":"optional-content/02312d3250dea2029f772e28f4477c0122c86408fea2fab30c5a88e7cf205d88.json","sha256":"02312d3250dea2029f772e28f4477c0122c86408fea2fab30c5a88e7cf205d88","size":27147,"mime":"application/json"},{"path":"art/story-scenes-en/A1-1-office-introductions.webp","sha256":"f7974fc41f09f368a2b7b47228e77b64bc72d64c359f592200775fec80a023b7","size":99332,"mime":"image/webp"},{"path":"optional-content/1fc462a6366caf4b12074c2af8bdee6326353dde7404f9e5a97a2e5f9a8a795f.json","sha256":"1fc462a6366caf4b12074c2af8bdee6326353dde7404f9e5a97a2e5f9a8a795f","size":22562,"mime":"application/json"},{"path":"art/story-scenes-en/A1-1-hotel-hello.webp","sha256":"c49ba855bf0344c1065013b20160f0da0f8e2c22d6a88597a860898cece3bfb1","size":107342,"mime":"image/webp"},{"path":"optional-content/2bb102eac0d5d33ef230d7c79da36330ed1947e846ed2107ede03373ab5101ea.json","sha256":"2bb102eac0d5d33ef230d7c79da36330ed1947e846ed2107ede03373ab5101ea","size":25046,"mime":"application/json"},{"path":"art/story-scenes-en/A1-1-practice-arrival-form.webp","sha256":"eeb68404e2dd78944f57a16c6fc20c73e070877c84cb511da30e43d5e9170d95","size":113128,"mime":"image/webp"},{"path":"optional-content/75a990a9736b46a88c67f14b896f5c412afc29016d1645dc31888a894053f97c.json","sha256":"75a990a9736b46a88c67f14b896f5c412afc29016d1645dc31888a894053f97c","size":31851,"mime":"application/json"},{"path":"art/story-scenes-en/A1-2-work-arrival-times.webp","sha256":"345c4444e2f500229abe119f016ed4c142e3de0090bdf00879f2ea5875c712c7","size":122636,"mime":"image/webp"},{"path":"optional-content/cd183b227b8a63b0ba1d0115efb34bad9b056a00e3368651ee1eda617f614207.json","sha256":"cd183b227b8a63b0ba1d0115efb34bad9b056a00e3368651ee1eda617f614207","size":31307,"mime":"application/json"},{"path":"art/story-scenes-en/A1-2-find-the-station.webp","sha256":"f53a2aac5886e23ca83df0754916f8db7ac7365447ace0d85968b4b491d2f430","size":142198,"mime":"image/webp"},{"path":"optional-content/230545b74be8f6b2304d0ec969b1488a7670b460b2b3eabc090e957b77f255ea.json","sha256":"230545b74be8f6b2304d0ec969b1488a7670b460b2b3eabc090e957b77f255ea","size":32869,"mime":"application/json"},{"path":"optional-content/e586e4104c2c5a203ff11c3d805685d36f53f774e106cced643acbea19e14b90.json","sha256":"e586e4104c2c5a203ff11c3d805685d36f53f774e106cced643acbea19e14b90","size":32967,"mime":"application/json"},{"path":"art/story-scenes-en/A2-1-practice-exam-now.webp","sha256":"17c04d6121dc90d955664892b054d64e9931c7746a49fea5fb889d5c3c22d03b","size":106946,"mime":"image/webp"},{"path":"optional-content/ca0ef553c0fb1bfaf1f28839ba1e441f07a4cf6c46ce6317dfbc7d60f6476c03.json","sha256":"ca0ef553c0fb1bfaf1f28839ba1e441f07a4cf6c46ce6317dfbc7d60f6476c03","size":35113,"mime":"application/json"},{"path":"art/story-scenes-en/A2-1-help-with-arrival-form.webp","sha256":"f66ab7d6b4ed75c00750ffd279200356e782ef711a1f74f6d8d6e43c3c638a19","size":111122,"mime":"image/webp"},{"path":"optional-content/d49df7c7bb4fc7a2212641f296cb7ad1d62b29c9cb3fc6dce6996292e1b9b5f9.json","sha256":"d49df7c7bb4fc7a2212641f296cb7ad1d62b29c9cb3fc6dce6996292e1b9b5f9","size":34870,"mime":"application/json"},{"path":"art/story-scenes-en/A2-2-better-meeting.webp","sha256":"64b38a9b79ca1a8a7a31b2be2525a9fccbc3f44d1c2b268e5d4ab7209f06390d","size":133334,"mime":"image/webp"},{"path":"optional-content/fb13221cbacdd494e895a7b317abc0ff4ffd85a87fd20986ea324610a7a914cb.json","sha256":"fb13221cbacdd494e895a7b317abc0ff4ffd85a87fd20986ea324610a7a914cb","size":34134,"mime":"application/json"},{"path":"art/story-scenes-en/A2-2-shopping-test-instructions.webp","sha256":"92937a7942f89f5fb83059030dbf4a02abb2e8beb4e9e185c0c33def8f7ec48e","size":142608,"mime":"image/webp"},{"path":"optional-content/00f37f6f49b5fc77bc12b77a02463a930ffe697d41809e246da67ed02d668884.json","sha256":"00f37f6f49b5fc77bc12b77a02463a930ffe697d41809e246da67ed02d668884","size":34149,"mime":"application/json"},{"path":"art/story-scenes-en/A2-2-compare-two-flats.webp","sha256":"c98a7386988f1bf344327cb1b4ce2c15f9e8ffdae159cbdaee96e6d90317b1dc","size":147706,"mime":"image/webp"},{"path":"optional-content/32b53ae85d04bc26dfbc3509a2f4551e3102b058c98d4917412d2c0181f8436c.json","sha256":"32b53ae85d04bc26dfbc3509a2f4551e3102b058c98d4917412d2c0181f8436c","size":38971,"mime":"application/json"},{"path":"art/story-scenes-en/B1-1-exam-opinions.webp","sha256":"74c4be20f903ac3c59ee331916a24a99a0fb3789193a84d1d6ea2e8877e94c81","size":155456,"mime":"image/webp"},{"path":"optional-content/47f8112a50c3b26be978211f902088695f6e156c375d7894f8595e906ef35164.json","sha256":"47f8112a50c3b26be978211f902088695f6e156c375d7894f8595e906ef35164","size":38879,"mime":"application/json"},{"path":"art/story-scenes-en/B1-1-flat-questions.webp","sha256":"6220937674398a05462ec426c9af4bcd78532f5f1c3c7b4ccf8bdd82ef0ef5b5","size":125744,"mime":"image/webp"},{"path":"optional-content/bf29f98f37cc2bed3ab7b7ca5ddd48f64a734796241c3cc11e9bbfa2f2a31ab9.json","sha256":"bf29f98f37cc2bed3ab7b7ca5ddd48f64a734796241c3cc11e9bbfa2f2a31ab9","size":35861,"mime":"application/json"},{"path":"art/story-scenes-en/B1-1-interview-experience.webp","sha256":"baed362e9b32f1588c6dc796e0119b143d8a8e0c44275f19bbe6304841df5853","size":133460,"mime":"image/webp"},{"path":"optional-content/e750ccb1193b16007237d4bb1c1340ed94d1a595fba22ab7f016a66868c1b5d5.json","sha256":"e750ccb1193b16007237d4bb1c1340ed94d1a595fba22ab7f016a66868c1b5d5","size":34792,"mime":"application/json"},{"path":"art/story-scenes-en/B1-1-before-mobile-tickets.webp","sha256":"157f2588bd7d2fe759c3347e9a6c48a9ee2f93982c00f0c0003586776d29465e","size":135410,"mime":"image/webp"},{"path":"optional-content/6833eaa940c609590c811b74d52b9dc66239f7c064052109e0254434ffec8413.json","sha256":"6833eaa940c609590c811b74d52b9dc66239f7c064052109e0254434ffec8413","size":41355,"mime":"application/json"},{"path":"art/story-scenes-en/B1-2-environment-debate.webp","sha256":"32c806e999ff06b550db32300d1542cf63f808b0b8796ca6e8aea169284084c2","size":151568,"mime":"image/webp"},{"path":"optional-content/f313ae494d4bc0cf1221a93bf1b90208b8f5d93e7dbf80930940f21c24a3311f.json","sha256":"f313ae494d4bc0cf1221a93bf1b90208b8f5d93e7dbf80930940f21c24a3311f","size":38861,"mime":"application/json"},{"path":"art/story-scenes-en/B1-2-rental-terms.webp","sha256":"1c93fbe463a618d8dced9664a1e5fd9bbb6f8234f0c3b81d2945edfca09779fe","size":87000,"mime":"image/webp"},{"path":"optional-content/140d6c10d649de7ff4a12f786d2668ac19b616f83de2b54c5a9506f3531f7b74.json","sha256":"140d6c10d649de7ff4a12f786d2668ac19b616f83de2b54c5a9506f3531f7b74","size":37766,"mime":"application/json"},{"path":"art/story-scenes-en/B1-2-check-the-job-offer.webp","sha256":"699bc56ff7d18870dc1b169982ee5603b241c8cdf1aff9290786ec61f99f8e32","size":146190,"mime":"image/webp"},{"path":"optional-content/ef03c9957e79cabd0851ca1b7bae854416f3232a2cdf29696123061a9909f535.json","sha256":"ef03c9957e79cabd0851ca1b7bae854416f3232a2cdf29696123061a9909f535","size":38750,"mime":"application/json"},{"path":"art/story-scenes-en/B1-2-missed-connection.webp","sha256":"05a321ad528021fe387dc2715bec825c4f7c6a9ae68eb4f742904153e5ea8caf","size":130456,"mime":"image/webp"},{"path":"optional-content/fbe78a30310ffdf3bf915a0f3d5d4c689dd21c1c4565139456f6cf55e06461ea.json","sha256":"fbe78a30310ffdf3bf915a0f3d5d4c689dd21c1c4565139456f6cf55e06461ea","size":40881,"mime":"application/json"},{"path":"art/story-scenes-en/B2-1-reviewing-survey-evidence.webp","sha256":"681ff74608d7c4ff99da3f173b49969b80f17ee79ab5fed965abe9a6af1b2371","size":134132,"mime":"image/webp"},{"path":"optional-content/5cc0cfb73e4e5e05c368b1f507d4256e1a5b24a3230cef9f59706a47487d4994.json","sha256":"5cc0cfb73e4e5e05c368b1f507d4256e1a5b24a3230cef9f59706a47487d4994","size":41306,"mime":"application/json"},{"path":"art/story-scenes-en/B2-1-learning-local-customs.webp","sha256":"7c2dc1b956211903a560bba8f60995a64b3ad91f55692dd5c187c5fc9362ecf3","size":132432,"mime":"image/webp"},{"path":"optional-content/8f4df785be6cdf08db4c877bbd759c2225636a04e5929c92ea26c55764cb5bdd.json","sha256":"8f4df785be6cdf08db4c877bbd759c2225636a04e5929c92ea26c55764cb5bdd","size":41159,"mime":"application/json"},{"path":"art/story-scenes-en/B2-1-supplier-negotiation.webp","sha256":"e697242e2a861b6029b5d7c398a8816f7e082060b784bdf2e8f009f22f72f564","size":137092,"mime":"image/webp"},{"path":"optional-content/b7c3f1c525c3495c38d9ac669b36459012bb67ac5fd72b9beb6308f36f632005.json","sha256":"b7c3f1c525c3495c38d9ac669b36459012bb67ac5fd72b9beb6308f36f632005","size":40185,"mime":"application/json"},{"path":"art/story-scenes-en/B2-2-city-essay.webp","sha256":"a93736763fbd98986ac49e4cd677b671b0cc4e6cb0db716593d8237c62db5c3c","size":149796,"mime":"image/webp"},{"path":"optional-content/401b6068c46e217b683e9947fb9639942e916d348422cf64fa2d77913722aad3.json","sha256":"401b6068c46e217b683e9947fb9639942e916d348422cf64fa2d77913722aad3","size":40088,"mime":"application/json"},{"path":"art/story-scenes-en/B2-2-neighbourhood-etiquette.webp","sha256":"c5aa761cd4abd049ff23fdaec64c077aecd22211f2c238345b217de5845b9f77","size":147424,"mime":"image/webp"},{"path":"optional-content/5e56232d45d16debffe427f36d3f644bad7e361b8b70510c4c986accc5b40e8a.json","sha256":"5e56232d45d16debffe427f36d3f644bad7e361b8b70510c4c986accc5b40e8a","size":39566,"mime":"application/json"},{"path":"art/story-scenes-en/B2-2-reporting-the-airline-questions.webp","sha256":"94e55e9ced971c48f1c9fe6c5749bcd009db2504f9d98fdf7eaf0a7a35d308cd","size":115362,"mime":"image/webp"},{"path":"optional-content/bd2cba8981ade6dbb631128afdc4922f8072097dd4a0cf8cc2da3327ff37381c.json","sha256":"bd2cba8981ade6dbb631128afdc4922f8072097dd4a0cf8cc2da3327ff37381c","size":42405,"mime":"application/json"},{"path":"art/story-scenes-en/C1-1-business-choices-and-consequences.webp","sha256":"3745f34f8bf93e9cc953ead255976977c76d268d5c72c6d9dca0fcf8a67d78c4","size":119832,"mime":"image/webp"},{"path":"optional-content/3e11a25c7b3466651b3ca4d20a1c76b8953a69f1fc2c8a49473d1ff92c815de4.json","sha256":"3e11a25c7b3466651b3ca4d20a1c76b8953a69f1fc2c8a49473d1ff92c815de4","size":38666,"mime":"application/json"},{"path":"art/story-scenes-en/C1-1-resolving-a-hotel-dispute.webp","sha256":"ae194739b04a157a7bfbcace88f363cf004d2f9a81074036dcb5bea1f7b7c581","size":151234,"mime":"image/webp"},{"path":"optional-content/55100cf2a735642383fa1722627a611c00bfb128caa5705c8bd21a48976ff574.json","sha256":"55100cf2a735642383fa1722627a611c00bfb128caa5705c8bd21a48976ff574","size":39704,"mime":"application/json"},{"path":"art/story-scenes-en/C1-1-film-club-emphasis.webp","sha256":"d4c005375c286b75d5c81d2a960c8ef1a360a95601da0381badae014ad71d9a1","size":148472,"mime":"image/webp"},{"path":"optional-content/65324dc12b5a0573d168b497e541be34b08f62305f749131da5f501554abfa1e.json","sha256":"65324dc12b5a0573d168b497e541be34b08f62305f749131da5f501554abfa1e","size":39174,"mime":"application/json"},{"path":"art/story-scenes-en/C1-1-weighing-the-argument.webp","sha256":"d9930ab9a293825122ca185500289e12a60b85a8e8aaf7606a5e51476e72ebdd","size":140602,"mime":"image/webp"},{"path":"optional-content/9a83baf5cf6dbfa1ce5419716a48b51cf8a025a541a768783a132055013be893.json","sha256":"9a83baf5cf6dbfa1ce5419716a48b51cf8a025a541a768783a132055013be893","size":41668,"mime":"application/json"},{"path":"art/story-scenes-en/C1-2-after-the-service-disruption.webp","sha256":"c94290cad1e15700624ae29cf339472123b29f42f52782032847e2e32cc7c4ef","size":109384,"mime":"image/webp"},{"path":"optional-content/229c1240bb6dd7711bc7113ada80522465b3209ba7c5bdbe2889ea4babf0b3b5.json","sha256":"229c1240bb6dd7711bc7113ada80522465b3209ba7c5bdbe2889ea4babf0b3b5","size":39799,"mime":"application/json"},{"path":"art/story-scenes-en/C1-2-reading-the-room-after-dinner.webp","sha256":"ce0ca142165d0fc07e6a449ceea0acacfa929d5e58c68bde4efa4df05931045c","size":148520,"mime":"image/webp"},{"path":"optional-content/f3af35943660206a99b14ab8a3518f09aacebfbc91b055ec27e34ae780b4c402.json","sha256":"f3af35943660206a99b14ab8a3518f09aacebfbc91b055ec27e34ae780b4c402","size":45022,"mime":"application/json"},{"path":"art/story-scenes-en/C1-2-weighing-historical-accounts.webp","sha256":"24c93da0ab0a3cd30108f4190eb8fab78e6d3fc8d570c7c274fd2254b72d5cd4","size":149896,"mime":"image/webp"},{"path":"optional-content/582ce0e5391ec45cb0b4e01a755f153ba3cdbf68e7dc690fb7df00eec4d4c4af.json","sha256":"582ce0e5391ec45cb0b4e01a755f153ba3cdbf68e7dc690fb7df00eec4d4c4af","size":44351,"mime":"application/json"},{"path":"art/story-scenes-en/C1-2-reviewing-a-community-report.webp","sha256":"2e614239c93bd51d4bb74f5f14a40eec67053f17d82dd3b5f10fc3333afb03c1","size":155618,"mime":"image/webp"},{"path":"optional-content/bb59382381a6f4755989c21980d1cf696c81905482500eb92882a0286bc92bfb.json","sha256":"bb59382381a6f4755989c21980d1cf696c81905482500eb92882a0286bc92bfb","size":26379,"mime":"application/json"},{"path":"art/story-scenes-en/A1-1-practice-test.webp","sha256":"9c2de0f9f434159f0925d753965e44b265d0b670a3f96af69cbc4677dfe7ccac","size":107832,"mime":"image/webp"},{"path":"optional-content/00006523a4baace8381edc37639791502c75bd5ac55c4083e8e37a6f98296909.json","sha256":"00006523a4baace8381edc37639791502c75bd5ac55c4083e8e37a6f98296909","size":31909,"mime":"application/json"},{"path":"art/story-scenes-en/C1-1-proof-of-upload.webp","sha256":"2a5b66f05494e52d0a776e777291f3409494c60732d80f1fb098859e6e805ff0","size":58354,"mime":"image/webp"},{"path":"optional-content/70a59ab1a536d0a3c6cbeb73021ea0c181dd572d83debf97ffeba01bbb5f580b.json","sha256":"70a59ab1a536d0a3c6cbeb73021ea0c181dd572d83debf97ffeba01bbb5f580b","size":30279,"mime":"application/json"},{"path":"art/story-scenes-en/C1-2-final-review.webp","sha256":"5bf5ae608bea5be71a5696c720fef9d3a8f88f0387bace5971c43ee3b151adba","size":66652,"mime":"image/webp"},{"path":"optional-content/ba462cbef4f6d996467d0b59860c14efeb93c7daf732338f9d452960e81be68e.json","sha256":"ba462cbef4f6d996467d0b59860c14efeb93c7daf732338f9d452960e81be68e","size":31320,"mime":"application/json"},{"path":"art/story-scenes-en/B2-2-campaign-brief.webp","sha256":"33f07815f15ab1747ab55b688a15a037fbc1710430a393c7f02264fbc7bf485a","size":81808,"mime":"image/webp"},{"path":"optional-content/21326160ae8f21d575c7e80b324fe9d880c6c7e4f1f0840945a16e6f0339f0f1.json","sha256":"21326160ae8f21d575c7e80b324fe9d880c6c7e4f1f0840945a16e6f0339f0f1","size":28357,"mime":"application/json"},{"path":"art/story-scenes-en/B2-1-baggage-what-if.webp","sha256":"cadd507c723c670c1bfb75f91f31e54857f9b4c5bb777731c5c9edb85e839f7b","size":84826,"mime":"image/webp"},{"path":"optional-content/91a4e83f38d8eb22b5822497eb754d03a66e0ddefc96355be4e8a22998784e3a.json","sha256":"91a4e83f38d8eb22b5822497eb754d03a66e0ddefc96355be4e8a22998784e3a","size":28185,"mime":"application/json"},{"path":"art/story-scenes-en/B1-2-flat-decision.webp","sha256":"e0083e83cd1a8597b993fd46e8fe010edbe79b72508dac66602f25286551214f","size":69272,"mime":"image/webp"},{"path":"optional-content/527f0279782e949e4bf7310549749cca9816e781894d47937b324abccd448d93.json","sha256":"527f0279782e949e4bf7310549749cca9816e781894d47937b324abccd448d93","size":79392,"mime":"application/json"},{"path":"art/story-scenes-en/B1-1-bike-break.webp","sha256":"0e82c50064254e22ac28f119e76dd4c19b55bfd01e7d21a242553a644f1b1b0d","size":177252,"mime":"image/webp"}];
+const optionalLookup = new Map(OPTIONAL_ASSETS.map(a=>{
+  const u=new URL(a.path,PAGE_URL);
+  return [u.origin+u.pathname,Object.freeze({...a,url:u.href})];
+}));
+const optionalRoot = new URL('optional-content/',PAGE_URL);
+const optionalInflight = new Map();
+let optionalCommitTail = Promise.resolve();
+const optionalKey=a=>new URL('optional-content/.verified-cache-v1/'+a.sha256+'-'+a.size+'.'+(a.mime==='application/json'?'json':'webp'),PAGE_URL).href;
+function optionalRoute(req){
+  let u; try{u=new URL(req.url)}catch(_){return null}
+  if(u.origin!==optionalRoot.origin)return null;
+  const a=optionalLookup.get(u.origin+u.pathname);
+  const knownPrefix=u.pathname===optionalRoot.pathname.slice(0,-1)||u.pathname.startsWith(optionalRoot.pathname);
+  if(!a&&!knownPrefix)return null;
+  if(!a||req.method!=='GET'||req.mode==='navigate'||req.headers.has('range')||u.search||u.hash||u.href!==a.url)
+    return Promise.resolve(Response.error());
+  return optionalAssetResponse(a);
+}
+async function optionalVerifiedBytes(res,a,network){
+  if(!res||res.status!==200||!res.body||(network&&(res.redirected||res.url!==a.url)))throw Error('Optional HTTP mismatch');
+  const type=(res.headers.get('Content-Type')||'').split(';')[0].trim().toLowerCase();
+  if(type!==a.mime)throw Error('Optional MIME mismatch');
+  if(!Number.isSafeInteger(a.size)||a.size<1||a.size>(a.mime==='application/json'?128*1024:220*1024))throw Error('Optional size cap');
+  const reader=res.body.getReader(), out=new Uint8Array(a.size);let at=0;
+  try{
+    for(;;){
+      const {done,value}=await reader.read();if(done)break;
+      if(!value||at+value.byteLength>a.size)throw Error('Optional body too large');
+      out.set(value,at);at+=value.byteLength;
+    }
+    if(at!==a.size)throw Error('Optional body truncated');
+    const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',out))].map(b=>b.toString(16).padStart(2,'0')).join('');
+    if(hash!==a.sha256)throw Error('Optional digest mismatch');
+    return out;
+  }finally{reader.cancel().catch(()=>{});}
+}
+function optionalCleanResponse(bytes,a){
+  // New response contains only the validated decoded bytes, no stale content-encoding.
+  return new Response(bytes,{status:200,headers:{'Content-Type':a.mime,'Content-Length':String(a.size),'Cache-Control':'public, max-age=31536000, immutable'}});
+}
+async function optionalSaveBounded(cache,key,response){
+  const job=optionalCommitTail.catch(()=>{}).then(async()=>{
+    // Synthetic keys prevent old optional bytes shadowing existing global cacheFirst() art.
+    const entries=await cache.keys();let sum=0,valid=[];
+    const keyPrefix=new URL('optional-content/.verified-cache-v1/',PAGE_URL).href;
+    for(const r of entries){
+      const u=r.url;
+      const suffix=u.startsWith(keyPrefix)?u.slice(keyPrefix.length):'';
+      const m=/^[a-f0-9]{64}-([1-9][0-9]*)\.(json|webp)$/.exec(suffix);
+      const size=m&&Number(m[1]);
+      if(!m||!Number.isSafeInteger(size)||size>(m[2]==='json'?128*1024:220*1024)){
+        if(!await cache.delete(r))throw Error('Optional cache cleanup failed');continue;
+      }
+      if(r.url===key)continue;
+      valid.push({r,size});sum+=size;
+    }
+    // Cache.keys iteration is insertion order. This is bounded FIFO, not claimed LRU.
+    const incoming=Number(/-([1-9][0-9]*)\.(?:json|webp)$/.exec(key)?.[1]);
+    if(!Number.isSafeInteger(incoming))throw Error('Invalid cache key');
+    let count=valid.length;
+    for(const x of valid){
+      if(sum+incoming<=OPTIONAL_MAX_BYTES&&count+1<=OPTIONAL_MAX_ENTRIES)break;
+      if(!await cache.delete(x.r))throw Error('Optional cache cleanup failed');
+      sum-=x.size;count--;
+    }
+    if(sum+incoming>OPTIONAL_MAX_BYTES||count+1>OPTIONAL_MAX_ENTRIES)throw Error('Optional cache cap');
+    await cache.put(key,response);
+  });
+  optionalCommitTail=job.catch(()=>{});return job;
+}
+async function optionalLoad(a){
+  const key=optionalKey(a);let cache=null;
+  try{cache=await caches.open(OPTIONAL_CACHE);}catch(_){}
+  if(cache){
+    try{
+      const hit=await cache.match(key);
+      if(hit){try{return optionalCleanResponse(await optionalVerifiedBytes(hit,a,false),a);}
+        catch(_){await cache.delete(key);}}
+    }catch(_){}
+  }
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),15000);
+  try{
+    const res=await fetch(new Request(a.url,{credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal}));
+    const bytes=await optionalVerifiedBytes(res,a,true), clean=optionalCleanResponse(bytes,a);
+    if(cache){try{await optionalSaveBounded(cache,key,clean.clone());}catch(_){}}
+    return clean;
+  }catch(_){return Response.error();}
+  finally{clearTimeout(timer);}
+}
+function optionalAssetResponse(a){
+  const key=optionalKey(a);
+  let p=optionalInflight.get(key);
+  if(!p){p=optionalLoad(a);optionalInflight.set(key,p);p.finally(()=>{if(optionalInflight.get(key)===p)optionalInflight.delete(key);}).catch(()=>{});}
+  return p.then(r=>r.clone(),()=>Response.error());
+}
+
+
 self.addEventListener('fetch', (e) => {
+  const optional=optionalRoute(e.request);
+  if(optional){e.respondWith(optional);return;}
   // This optional game has its own cache keys. Never substitute its HTML for the app shell.
   if (e.request.url.startsWith(new URL('games/fetown/',self.registration.scope).href)) {
     // Keep one offline copy regardless of the module retry fragment.
@@ -327,11 +655,14 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   if (e.request.mode === 'navigate') {
+    if (!isCanonicalPage(e.request.url)) return;
     e.respondWith(pageOpen(e));
     return;
   }
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
+  const requiredArt = requiredReleaseAsset(url);
+  if (requiredArt) { e.respondWith(requiredArtCacheFirst(requiredArt)); return; }
   if (url.origin === self.location.origin) {
     // game art and app images: cache-first, filled on first use (the files never change under one name)
     if (AUDIO_RE.test(url.pathname)) { e.respondWith(audioCacheFirst(e.request)); return; }
