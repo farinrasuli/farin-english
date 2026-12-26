@@ -21568,10 +21568,10 @@ function harbourGames(paid){
  const offer=townOffer(),canPlay=paid||!!offer;
  const label=CL('Games','Oyunlar','بازی‌ها','Juegos');
  const about=CL('Move into a neighbourhood, open your own shop and make friends in English.','Bir mahalle seç, dükkânını aç ve İngilizce konuşarak arkadaş edin.','محله‌ات رو انتخاب کن، مغازه‌ات رو باز کن و با انگلیسی حرف زدن دوست پیدا کن.','Elige tu barrio, abre tu tienda y haz amigos en inglés.');
- const hint=canPlay?CL('Start a garden or café in Little Acres. Your Classic town stays saved separately on this device.','Little Acres’ta bahçe kur veya kafe aç. Klasik kasaban bu cihazda ayrı kaydedilir.','توی Little Acres باغچه بساز یا کافه باز کن. شهر قبلیت جدا روی همین دستگاه ذخیره می‌مونه.','Crea un huerto o una cafetería en Little Acres. Tu partida clásica se guarda por separado en este dispositivo.'):CL('Included with Plus and Guided.','Plus ve Guided üyeliklerine dahil.','با اشتراک پلاس یا گایدِد بازی کن.','Incluido con Plus y Guided.');
+ const hint=canPlay?CL('Start a garden or café in FEtown. Your Classic town stays saved separately on this device.','FEtown’da bahçe kur veya kafe aç. Klasik kasaban bu cihazda ayrı kaydedilir.','توی FEtown باغچه بساز یا کافه باز کن. شهر قبلیت جدا روی همین دستگاه ذخیره می‌مونه.','Crea un huerto o una cafetería en FEtown. Tu partida clásica se guarda por separado en este dispositivo.'):CL('Included with Plus and Guided.','Plus ve Guided üyeliklerine dahil.','با اشتراک پلاس یا گایدِد بازی کن.','Incluido con Plus y Guided.');
  const cta=canPlay?CL('Play FEtown','FEtown oyna','شروع بازی','Jugar a FEtown'):CL('See plans','Paketleri gör','پلن‌ها رو ببین','Ver planes');
  return '<section class="ft-games" aria-label="'+label+'">'+offer+'<article><img src="games/fetown/preview-v1.webp" width="600" height="290" decoding="async" alt=""><div><h3 class="display"><bdi>FEtown</bdi><span dir="ltr">'+ICONS.star+' Plus &amp; Guided</span></h3><p>'+about+'</p><small>'+hint+'</small>'+
- (canPlay?'<button type="button" class="primary" data-action="ft-acres">'+CL('Play Little Acres','Little Acres oyna','شروع بازی Little Acres','Jugar a Little Acres')+'</button> <button type="button" class="ft-classic" data-action="ft-play">'+CL('FEtown Classic','Klasik FEtown','بازی قبلی FEtown','FEtown clásico')+'</button>':!mbBazaar()?'<button type="button" class="primary" data-action="mb-open">'+cta+'</button>':'')+
+ (canPlay?'<button type="button" class="primary" data-action="ft-acres">'+CL('Play FEtown','FEtown oyna','شروع بازی FEtown','Jugar a FEtown')+'</button> <button type="button" class="ft-classic" data-action="ft-play">'+CL('FEtown Classic','Klasik FEtown','بازی قبلی FEtown','FEtown clásico')+'</button>':!mbBazaar()?'<button type="button" class="primary" data-action="mb-open">'+cta+'</button>':'')+
  '<small role="status" id="ft-status"></small></div></article></section>';
 }
 let ftOpening=false, ftLoaderAttempt=0;
@@ -21579,7 +21579,7 @@ let ftOpening=false, ftLoaderAttempt=0;
 // Change the module URL only after failure and reuse it once it succeeds.
 async function loadTownModule(acres){
  const retry=ftLoaderAttempt ? '#retry'+ftLoaderAttempt : '';
- try{ return acres ? await import('./games/fetown/play-v7.js'+retry) : await import('./games/fetown/play-v6.js'+retry); }
+ try{ return acres ? await import('./games/fetown/play-v8.js'+retry) : await import('./games/fetown/play-v6.js'+retry); }
  catch(error){ ftLoaderAttempt++; throw error; }
 }
 async function playTown(acres=false){
