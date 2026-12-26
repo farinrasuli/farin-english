@@ -1,7 +1,7 @@
 <html lang="tr" translate="no">
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
-<meta name="fe-app-release" content="farin-english-v179">
+<meta name="fe-app-release" content="farin-english-v181">
 <title>Farin English</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fdfbf8" media="(prefers-color-scheme: light)">
@@ -11640,18 +11640,48 @@ function ttsAllowedChoices(key,opt){
   order.filter(c=>TTS_CAST_NEW.includes(c)).forEach(c=>{if(ttsCastClips[c]&&ttsCastClips[c][key])add(c,TTS_CAST_BASE+c+'/'+key+'.mp3');});
   return out.sort((a,b)=>order.indexOf(a.code)-order.indexOf(b.code));
 }
+function ttsAllowedDevice(text,rate,cb,opt){
+  const token=ttsSeqTok;
+  ttsSpeakDevice(text,rate,{end:cb.end,error:()=>{
+    if(token!==ttsSeqTok) return;
+    ttsUnavailable();
+    if(cb.error) cb.error();
+  }},opt?.speed);
+}
+// Retry a missing index without guessing which recording is safe to play.
+let ttsIndexRetry=null;
+function ttsRetryIndexes(){
+  if(ttsIndexRetry) return ttsIndexRetry;
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),3000);
+  const read=async(base,save)=>{
+    const response=await fetch(base+'manifest.json',{signal:controller.signal});
+    if(!response.ok) return;
+    const data=await response.json();
+    if(data && typeof data==='object' && Object.keys(data).length) save(data);
+  };
+  ttsIndexRetry=Promise.allSettled([
+    !ttsClips && read(TTS_AUDIO_BASE,data=>{if(!ttsClips) ttsClips=data;}),
+    !ttsAlt && read(TTS_ALT_BASE,data=>{if(!ttsAlt) ttsAlt=data;})
+  ]).finally(()=>{clearTimeout(timer);ttsIndexRetry=null;});
+  return ttsIndexRetry;
+}
 function ttsSpeakAllowed(text,rate,cb,opt,waited){
   const whole=ttsAllowedChoices(ttsKey(text),opt), plan=whole.length?null:(ttsClips&&ttsPlan(text));
   const parts=whole.length?[{clips:whole,pause:0}]:(plan&&plan.ok?plan.pieces.map(p=>({clips:ttsAllowedChoices(p.k,opt),pause:p.pause})):[]);
   const complete=parts.length&&parts.every(p=>p.clips.length);
+  if(!complete&&!waited&&!ttsRadioAltWait&&!ttsCastWait&&(!ttsClips||!ttsAlt)&&!opt?.radioSafe&&!opt?.natural){
+    const token=ttsSeqTok;
+    ttsRetryIndexes().then(()=>{if(token===ttsSeqTok) ttsSpeakAllowed(text,rate,cb,opt,true);});
+    return;
+  }
   if(!complete&&!waited&&(ttsRadioAltWait||ttsCastWait)){
     const tok=ttsSeqTok;Promise.allSettled([ttsRadioAltWait,ttsCastWait].filter(Boolean)).then(()=>{
       if(tok===ttsSeqTok)ttsSpeakAllowed(text,rate,cb,opt,true);
     });return;
   }
-  if(!complete){ttsLast=null;if(!opt?.radioSafe&&!opt?.natural){ttsSpeakDevice(text,rate,cb,opt?.speed);return;}ttsUnavailable();if(cb.error)cb.error();else if(!opt?.radioSafe&&cb.end)cb.end();return;}
+  if(!complete){ttsLast=null;if(!opt?.radioSafe&&!opt?.natural){ttsAllowedDevice(text,rate,cb,opt);return;}ttsUnavailable();if(cb.error)cb.error();else if(!opt?.radioSafe&&cb.end)cb.end();return;}
   const tok=++ttsSeqTok;ttsLast={text,rate,cb,opt};ttsFixed=true;
-  const finish=ok=>{if(tok!==ttsSeqTok)return;ttsAudio=null;ttsBadge(null);if(ok){if(cb.end)cb.end();}else{if(!opt?.radioSafe&&!opt?.natural){ttsSpeakDevice(text,rate,cb,opt?.speed);return;}ttsUnavailable();if(cb.error)cb.error();else if(!opt?.radioSafe&&cb.end)cb.end();}};
+  const finish=ok=>{if(tok!==ttsSeqTok)return;ttsAudio=null;ttsBadge(null);if(ok){if(cb.end)cb.end();}else{if(!opt?.radioSafe&&!opt?.natural){ttsAllowedDevice(text,rate,cb,opt);return;}ttsUnavailable();if(cb.error)cb.error();else if(!opt?.radioSafe&&cb.end)cb.end();}};
   const next=(i,j=0)=>{
     if(tok!==ttsSeqTok)return;
     if(i===parts.length){finish(true);return;}
