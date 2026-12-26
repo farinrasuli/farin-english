@@ -1,4 +1,4 @@
-const CACHE = 'farin-english-v186';   // FEtown house windows
+const CACHE = 'farin-english-v187';   // FEtown house windows
 const CACHE_PREFIX = CACHE.replace(/\d+$/, '');   // 'farin-english-v' / 'farin-spanish-v'
 const PAGE_URL = self.registration.scope;
 /* Cozy Chores painted art (Trello 1m2Y0zdU, 8JAiLuV7): the game's plates and cut-outs are sibling files
@@ -307,8 +307,8 @@ const REQUIRED_RELEASE_ART = [
   }
 ];
 const EXPECTED_TITLE = '<title>Farin English</title>';
-const REQUIRED_SHELL_SIZE = 8119182;
-const REQUIRED_SHELL_SHA256 = '236ce2198bb1deaed638f4bd510a33aab3dbc80d92ad519b264a926f65222499';
+const REQUIRED_SHELL_SIZE = 8121474;
+const REQUIRED_SHELL_SHA256 = 'd2ca55ff7f5c51c538ee6942a695dc1265c3d8615550c87629d048810a489e9f';
 const REQUIRED_MARKER = '<meta name="fe-app-release" content="' + CACHE + '">';
 function isCanonicalPage(value) {
   try {

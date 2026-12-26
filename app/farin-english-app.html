@@ -1,7 +1,7 @@
 <html lang="tr" translate="no">
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
-<meta name="fe-app-release" content="farin-english-v186">
+<meta name="fe-app-release" content="farin-english-v187">
 <title>Farin English</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fdfbf8" media="(prefers-color-scheme: light)">
@@ -17751,8 +17751,27 @@ const ROAD_REPLIES={
  en:[[1,'Where are you from?','I am from Bristol.'],[1,'Who is at the door?','My sister is at the door.'],[1,'Are you ready?','Yes, I am ready.']],
  es:[[1,'¿De dónde eres?','Soy de Sevilla.'],[2,'¿Dónde estás?','Estoy en el mercado.'],[7,'¿Tienes hambre?','Sí, tengo mucha hambre.'],[1,'¿Qué eres, médico o profesor?','Soy profesor de inglés.']]
 };
+// Unit reinforcement review pilot: mapped A1.1 immigration, actual Build It roadmap activity only.
+const FE_ROAD_BUILD_UNIT={"g-A1-2":["I am Sam, an officer.","You are at the right desk.","He is here for an appointment.","She is here with her identification.","We are at the desk together.","It is an arrival card."],"g-A1-4":["This is my identification right here.","These are the two forms next to it.","This is your arrival card in my hand.","These are your keys in my other hand.","That is your luggage across the room.","Those are two suitcases by the far door."],"g-A1-10":["What is your nationality?","Where is the immigration office?","Who is the officer for my case?","When is my appointment?","How old are you?","How many forms are on the desk?"]};
+function feRoadBuildFocus(round,ref){
+  if(!round || !Array.isArray(round.items) || !round.items.length || round.index !== 0 || round.finished || state.courseReturn || !ref || !state.profile || state.profile.level!=='A1' || state.profile.levelStage===2) return false;
+  const nodes=state.roadmap || [], hits=nodes.map((n,i)=>n.type==='game'&&n.gameKind==='build'&&n.refId===ref?i:-1).filter(i=>i>=0);
+  if(hits.length!==1)return false;
+  const n=nodes.slice(0,hits[0]).reverse().find(n=>n.type==='grammar');
+  if(!n || n.goal!=='immigration' || !profileGoalKeys(state.profile).includes('immigration') || !(state.progress.completedTraps||[]).includes(n.refId) || !feOptionalPrototype().lessonTitle(n))return false;
+  const bank=FE_ROAD_BUILD_UNIT[n.refId];if(!bank||bank.length<round.items.length)return false;
+  const brave=gameBrave('build'),items=[];
+  for(const sentence of bank.slice(0,round.items.length)){
+    const slots=buildSlots({sentence,word:''});if(!slots||slots.length<3||slots.length>9||slots.some(s=>!s.w||!/^[\p{L}\p{N}][\p{L}\p{N}'’\-]*$/u.test(s.w)))return false;
+    const full=slots.map((s,i)=>({...s,fixed:i===0&&!brave,ok:false}));
+    const tiles=shuffle(full.filter(s=>!s.fixed).map(s=>({t:s.w,used:false})));
+    items.push({itemId:n.refId,field:'practice',variant:n.goal,sentence,slots:full,tiles,placed:full.map(()=>null),misses:0,hinted:false,solved:false,showRule:false});
+  }
+  round.items.splice(0,round.items.length,...items);return true;
+}
 function roadBuild(round,ref){
   if(!round || !ref || state.courseReturn) return round;
+  const focused=feRoadBuildFocus(round,ref);
   const n=roadVisit('build',ref),lv=state.profile.level,es=TTS_LANG.startsWith('es');
   if(n<2) return round;
   const fix=it=>{
@@ -17765,7 +17784,7 @@ function roadBuild(round,ref){
     [it.mix[pair[0]],it.mix[pair[1]]]=[it.mix[pair[1]],it.mix[pair[0]]];
     it.mode='fix';
   };
-  if(n===2){round.items.forEach(fix);return round;}
+  if(n===2 || focused){round.items.forEach(fix);return round;}
   const reply=n>=4;
   const bank=reply ? (lv==='A1'?ROAD_REPLIES[es?'es':'en']:[]) : (es?ROAD_BUILD_ES:ROAD_BUILD_EN)[lv]||[];
   const entries=shuffle(bank.filter(x=>(state.progress.completedTraps||[]).includes('g-'+lv+'-'+x[0])));
