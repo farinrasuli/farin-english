@@ -21548,11 +21548,12 @@ let ftOpening=false, ftLoaderAttempt=0;
 // Change the module URL only after failure and reuse it once it succeeds.
 async function loadTownModule(){
  const retry=ftLoaderAttempt ? '#retry'+ftLoaderAttempt : '';
- try{ return await import('./games/fetown/play-v5.js'+retry); }
+ try{ return await import('./games/fetown/play-v6.js'+retry); }
  catch(error){ ftLoaderAttempt++; throw error; }
 }
 async function playTown(){
- const button=document.querySelector('[data-action="ft-play"]'), msg=document.getElementById('ft-status');
+ const launcher=()=>document.querySelector('[data-action="ft-play"]');
+ let button=launcher(), msg=document.getElementById('ft-status');
  if(ftOpening||!button||!msg||harbourPanel()!=='games')return;
  const who=state.profile?.recoveryCode;
  const allowed=()=>!!who && state.profile?.recoveryCode===who && state.profile.completedDiagnostic && (townTrial()||['plus','guided'].includes(mbPlan()));
@@ -21561,10 +21562,14 @@ async function playTown(){
  msg.textContent=CL('Opening town…','Kasaba açılıyor…','داریم شهر رو باز می‌کنیم…','Abriendo la ciudad…');
  try{
   const town=await loadTownModule();
-  if(!button.isConnected||!allowed())return;
+  // The Games panel may have been repainted while the module downloaded.
+  if(!allowed()||harbourPanel()!=='games'||!launcher())return;
+  button=launcher();button.disabled=true;
   stopAllSpeech();
-  await town.open({who,allowed,streak:()=>state.progress?.streak||0,button,lang:LANG,onPlayed:()=>{if(allowed() && ftUsageRecord(state.progress)) save()},refresh:()=>{if(button.isConnected&&!allowed())render()}});
+  await town.open({who,allowed,streak:()=>state.progress?.streak||0,button,lang:LANG,onPlayed:()=>{if(allowed() && ftUsageRecord(state.progress)) save()},refresh:()=>{if(launcher()&&!allowed())render()}});
  }catch(e){
+  msg=document.getElementById('ft-status');
+  if(!msg)return;
   msg.textContent=CL('Couldn’t open the game. Check your connection and try again.','Oyun açılamadı. Bağlantını kontrol edip tekrar dene.','بازی باز نشد. اینترنتت رو بررسی کن و دوباره امتحان کن.','No se pudo abrir el juego. Comprueba tu conexión y vuelve a intentarlo.');
   return;
  }finally{ftOpening=false;button.disabled=false}
@@ -58780,6 +58785,8 @@ try{
     var pageUpdateReady = false, pageBootAt = Date.now(), pageStamp = null, pageStampAt = 0;
     // reload only on Home, visible, with nothing over it; a reload for a new server stamp happens once per stamp (sessionStorage), so it can never loop
     var pageReloadIfReady = function(stamp){
+      // FEtown runs over the dashboard. Leave updates pending until a later safe return.
+      if(ftOpening || document.querySelector('dialog.ft-town[open]')) return;
       if(!pageUpdateReady || document.visibilityState !== 'visible' || state.view !== 'dashboard' || document.querySelector('.celebrate-overlay,#fe-native-optional-overlay')) return;
       if(stamp){ try{ if(sessionStorage.getItem('farinReloadedFor') === stamp) return; sessionStorage.setItem('farinReloadedFor', stamp); }catch(e){} }
       location.reload();
