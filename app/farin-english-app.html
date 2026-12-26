@@ -21579,7 +21579,7 @@ let ftOpening=false, ftLoaderAttempt=0;
 // Change the module URL only after failure and reuse it once it succeeds.
 async function loadTownModule(acres){
  const retry=ftLoaderAttempt ? '#retry'+ftLoaderAttempt : '';
- try{ return acres ? await import('./games/fetown/play-v8.js'+retry) : await import('./games/fetown/play-v6.js'+retry); }
+ try{ return acres ? await import('./games/fetown/play-v9.js'+retry) : await import('./games/fetown/play-v6.js'+retry); }
  catch(error){ ftLoaderAttempt++; throw error; }
 }
 async function playTown(acres=false){
