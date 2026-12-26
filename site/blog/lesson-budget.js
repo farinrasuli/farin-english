@@ -19,13 +19,20 @@
     box.querySelector('#odeme-tutari').textContent = currency.format(total);
     box.querySelector('#odeme-detayi').textContent =
       `Haftada ${weekly} ders · ${lessons} ders × ${currency.format(rate)}`;
+    const minutes = lessons * 50;
+    const extra = minutes % 60;
+    box.querySelector('#ders-suresi').textContent =
+      `Toplam ${minutes} dakika · ${Math.floor(minutes / 60)} saat${extra ? ' ' + extra + ' dakika' : ''}`;
+    const full = weekly * 12 * 950;
+    const advance = weekly * 12 * 760;
+    const saving = currency.format(full - advance);
     box.querySelector('#odeme-farki').textContent = months === 3
-      ? `Aylık karşılığı ${currency.format(total / months)}. Aylık ödemeye göre toplam ${currency.format(lessons * (950 - rate))} tasarruf edersin.`
-      : '3 ayı peşin ödersen ders başına ₺190 daha az ödersin.';
-    const payment = months === 3 ? '3 ay peşin ödeme' : 'aylık ödeme';
+      ? `Aylık karşılığı ${currency.format(total / months)}. Üç ay boyunca her ay ayrı ödeme yaparsan toplam ${currency.format(full)} ödersin. Peşin ödemeyle ${saving} tasarruf edersin.`
+      : `Bu tempoda üç ay boyunca her ay ayrı ödeme yaparsan toplam ${currency.format(full)} ödersin. Üç ayı peşin ödersen toplam tutar ${currency.format(advance)} olur ve ${saving} tasarruf edersin.`;
+    const payment = months === 3 ? 'üç ay peşin ödemeli' : 'aylık';
     whatsapp.searchParams.set('text',
-      `Merhaba Farin! Haftada ${weekly} ders ve ${payment} seçeneğiyle ilgileniyorum. Ücretsiz seviye görüşmesi ayarlayabilir miyiz? [blog-online-ingilizce-ozel-ders-fiyatlari · price-calculator]`);
-    link.href = whatsapp.href;
+      `Merhaba Farin! Haftada ${weekly} birebir İngilizce dersi için ${payment} ${lessons} derslik paket (${currency.format(total)}) hakkında bilgi alabilir miyim? [blog-online-ingilizce-ozel-ders-fiyatlari · price-calculator]`);
+    link.href = window.FE_tagWa ? window.FE_tagWa(whatsapp.href) : whatsapp.href;
   }
   options.addEventListener('change', update);
   window.addEventListener('pageshow', update);
