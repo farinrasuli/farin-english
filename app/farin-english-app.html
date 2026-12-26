@@ -5393,6 +5393,7 @@ html[lang=fa] .harbour-home .harbour-for .ft-tabs button[data-action]{font-size:
 .harbour-home .ft-games .primary{margin-top:14px;padding-inline:16px}
 #ft-status:not(:empty){margin-top:12px}
 body:has(dialog.ft-town[open]){overflow:hidden}
+.ft-games .ft-classic{border:1px solid #e4ceb0;border-radius:28px;background:#fff9ee;color:#18483c;padding:10px 14px;min-height:44px;margin-top:9px;cursor:pointer;font:inherit;font-weight:700}
 
 .harbour-tabs,.harbour-filters{display:flex;gap:26px;margin:0 6.25%;border-bottom:1px solid var(--border)}
 .harbour-tabs button,.harbour-filters button,.harbour-full,.harbour-upgrade{font:600 14px/1.45 var(--home-text);cursor:pointer;color:var(--ink-soft);min-height:44px;border:0;background:transparent;padding:0 2px}
@@ -21567,22 +21568,22 @@ function harbourGames(paid){
  const offer=townOffer(),canPlay=paid||!!offer;
  const label=CL('Games','Oyunlar','بازی‌ها','Juegos');
  const about=CL('Move into a neighbourhood, open your own shop and make friends in English.','Bir mahalle seç, dükkânını aç ve İngilizce konuşarak arkadaş edin.','محله‌ات رو انتخاب کن، مغازه‌ات رو باز کن و با انگلیسی حرف زدن دوست پیدا کن.','Elige tu barrio, abre tu tienda y haz amigos en inglés.');
- const hint=canPlay?CL('Your town is saved on this device.','Kasaban bu cihazda kaydedilir.','شهرت روی همین دستگاه ذخیره می‌شه.','Tu ciudad se guarda en este dispositivo.'):CL('Included with Plus and Guided.','Plus ve Guided üyeliklerine dahil.','با اشتراک پلاس یا گایدِد بازی کن.','Incluido con Plus y Guided.');
+ const hint=canPlay?CL('Start a garden or café in Little Acres. Your Classic town stays saved separately on this device.','Little Acres’ta bahçe kur veya kafe aç. Klasik kasaban bu cihazda ayrı kaydedilir.','توی Little Acres باغچه بساز یا کافه باز کن. شهر قبلیت جدا روی همین دستگاه ذخیره می‌مونه.','Crea un huerto o una cafetería en Little Acres. Tu partida clásica se guarda por separado en este dispositivo.'):CL('Included with Plus and Guided.','Plus ve Guided üyeliklerine dahil.','با اشتراک پلاس یا گایدِد بازی کن.','Incluido con Plus y Guided.');
  const cta=canPlay?CL('Play FEtown','FEtown oyna','شروع بازی','Jugar a FEtown'):CL('See plans','Paketleri gör','پلن‌ها رو ببین','Ver planes');
  return '<section class="ft-games" aria-label="'+label+'">'+offer+'<article><img src="games/fetown/preview-v1.webp" width="600" height="290" decoding="async" alt=""><div><h3 class="display"><bdi>FEtown</bdi><span dir="ltr">'+ICONS.star+' Plus &amp; Guided</span></h3><p>'+about+'</p><small>'+hint+'</small>'+
- (canPlay||!mbBazaar()?'<button type="button" class="primary" data-action="'+(canPlay?'ft-play':'mb-open')+'">'+cta+'</button>':'')+
+ (canPlay?'<button type="button" class="primary" data-action="ft-acres">'+CL('Play Little Acres','Little Acres oyna','شروع بازی Little Acres','Jugar a Little Acres')+'</button> <button type="button" class="ft-classic" data-action="ft-play">'+CL('FEtown Classic','Klasik FEtown','بازی قبلی FEtown','FEtown clásico')+'</button>':!mbBazaar()?'<button type="button" class="primary" data-action="mb-open">'+cta+'</button>':'')+
  '<small role="status" id="ft-status"></small></div></article></section>';
 }
 let ftOpening=false, ftLoaderAttempt=0;
 // A failed module import can stay rejected for the lifetime of this page.
 // Change the module URL only after failure and reuse it once it succeeds.
-async function loadTownModule(){
+async function loadTownModule(acres){
  const retry=ftLoaderAttempt ? '#retry'+ftLoaderAttempt : '';
- try{ return await import('./games/fetown/play-v6.js'+retry); }
+ try{ return acres ? await import('./games/fetown/play-v7.js'+retry) : await import('./games/fetown/play-v6.js'+retry); }
  catch(error){ ftLoaderAttempt++; throw error; }
 }
-async function playTown(){
- const launcher=()=>document.querySelector('[data-action="ft-play"]');
+async function playTown(acres=false){
+ const launcher=()=>document.querySelector(acres?'[data-action="ft-acres"]':'[data-action="ft-play"]');
  let button=launcher(), msg=document.getElementById('ft-status');
  if(ftOpening||!button||!msg||harbourPanel()!=='games')return;
  const who=state.profile?.recoveryCode;
@@ -21591,7 +21592,7 @@ async function playTown(){
  ftOpening=true;button.disabled=true;
  msg.textContent=CL('Opening town…','Kasaba açılıyor…','داریم شهر رو باز می‌کنیم…','Abriendo la ciudad…');
  try{
-  const town=await loadTownModule();
+  const town=await loadTownModule(acres);
   // The Games panel may have been repainted while the module downloaded.
   if(!allowed()||harbourPanel()!=='games'||!launcher())return;
   button=launcher();button.disabled=true;
@@ -39227,6 +39228,7 @@ const HANDLERS = {
   'harbour-watch'(){ harbourSwitch('watch'); },
   'harbour-games'(){ harbourSwitch('games'); townCelebrate(); },
   'ft-play'(){ playTown(); },
+  'ft-acres'(){ playTown(true); },
   'harbour-courses'(){
     if(state.view!=='courses-home') go('courses-home');
   },
