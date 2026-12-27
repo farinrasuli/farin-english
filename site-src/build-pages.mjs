@@ -968,7 +968,7 @@ function card(l, c, live, also) {
   const arrow = l === 'fa' ? '←' : '→';
   if (live) ctas = `<a class="btn btn-purple" data-lead="private" href="${msg}" ${ext}>${esc(BOOK[i])}</a>`;
   else ctas = `<a class="btn btn-orange" data-loc="course-${c.key}" href="${APP}${c.cta === FREE11 ? `?course=${c.key}&amp;lang=${l}` : ''}" ${ext}>${esc(c.cta[i])}</a>` +
-    (c.noWa ? '' : `<a class="tlink" data-loc="course-plus" href="${url(l, 'home')}#paketler">${esc(S2.seePlus[i])} <span aria-hidden="true">${arrow}</span></a>`);
+    (c.noWa ? '' : `<a class="tlink" data-loc="course-plus" href="${l === 'tr' ? '/ogrenme-rehberi.html#paketler' : url(l, 'home')+'#paketler'}">${esc(S2.seePlus[i])} <span aria-hidden="true">${arrow}</span></a>`);
   const price = live ? LIVE_PRICE[i] : (c.price ? c.price[i] : `<span class="inplus">${ic('star')}${esc(S2.fullPlus[i])}</span>`);
   const lr = n => lira(l, n);
   const PACK = [`50 dk · haftada 2 ders: ayda ${lr(l1Month(8))} · haftada 3 ders: ayda ${lr(l1Month(12))}`, `50 min · 2 a week: ${lr(l1Month(8))} a month · 3 a week: ${lr(l1Month(12))} a month`];
@@ -1372,13 +1372,13 @@ ${l === 'tr' ? `
         </article>
       </div>
     </section>
-    <a class="btn btn-orange btn-sm" href="/#paketler">Plus ve Guided’ı karşılaştır →</a>
+    <a class="btn btn-orange btn-sm" href="/ogrenme-rehberi.html#paketler">Plus ve Guided’ı karşılaştır →</a>
   </section>
 ` : `
   <div class="premium-strip">
     <span class="p-ico"><svg style="width:30px;height:30px" aria-hidden="true"><use href="#i-star"/></svg></span>
     <div><h2 style="font-size:1.6rem">${S.pmH[i]}</h2><p>${S.pmP[i]}</p></div>
-    <a class="btn btn-orange btn-sm" href="${url(l, 'home')}#paketler">${S.pmBtn[i]}</a>
+    <a class="btn btn-orange btn-sm" href="${l === 'tr' ? '/ogrenme-rehberi.html#paketler' : url(l, 'home')+'#paketler'}">${S.pmBtn[i]}</a>
   </div>
 `}
 </div>
