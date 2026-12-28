@@ -1,7 +1,7 @@
 <html lang="tr" translate="no">
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
-<meta name="fe-app-release" content="farin-english-v204">
+<meta name="fe-app-release" content="farin-english-v205">
 <title>Farin English</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fdfbf8" media="(prefers-color-scheme: light)">
@@ -5285,6 +5285,13 @@ html[lang=fa] .harbour-home .harbour-for .ft-tabs button[data-action]{font-size:
 }
 
 .ft-games{max-width:590px;margin:0 auto 38px}
+.ft-games article+article{margin-top:22px}
+.ft-games .nf-game h3{flex-wrap:wrap}
+.ft-games .nf-game h3 span{background:#e5f5e8;color:#146038;font-size:14px!important;white-space:nowrap}
+.ft-games .nf-game h3 bdi{font-size:clamp(21px,6vw,27px)}
+.ft-games .nf-game>img{object-position:50% 12%}
+.ft-games .nf-game .nf-time{font-weight:800;font-size:15px;color:#28714e;margin-top:5px}
+.ft-games .nf-game .nf-time bdi{font-variant-numeric:tabular-nums}
 .ft-games article{overflow:hidden;border:1px solid var(--brand-line,#e2dccf);border-radius:24px;background:var(--brand-paper,#fffefa);box-shadow:0 4px 0 #5036200a;color:var(--brand-ink,#38534f)}
 .ft-games article>img{width:100%;height:auto;max-height:clamp(116px,16dvh,200px);object-fit:cover;object-position:50% 45%;display:block;background:#e6ebdc}
 .ft-games article>div{padding:clamp(16px,4vw,25px)}
@@ -21846,13 +21853,60 @@ function townOffer(){
  townDigits().map((v,i)=>'<span><b>'+v+'</b> '+labels[i]+'</span>').join('')+'</div></div></aside>';
 }
 
+// Nightfall's launch window is separate from FEtown and uses the app's membership clock.
+const NF_FROM=Date.parse('2026-12-28T20:00:00+03:30'),NF_UNTIL=NF_FROM+72*3600000;
+function nfFree(){const now=mbNow();return now>=NF_FROM&&now<NF_UNTIL}
+let nfTick,nfOpening=false,nfRetry=0;
+function nightfallTile(paid){
+ clearTimeout(nfTick);
+ const free=nfFree(),ok=paid||free;
+ const badge=free?CL('3 days free','3 gün ücretsiz','۳ روز رایگان','3 días gratis'):'Plus &amp; Guided';
+ const hint=CL('A diamond disappears on a train. Play as Sherlock or Agatha and solve four cases in English.','Trende bir elmas kayboldu. Sherlock veya Agatha ol ve dört vakayı İngilizce çöz.','توی قطار یه الماس گم شده. جای شرلوک یا آگاتا بازی کن و چهار پرونده رو به انگلیسی حل کن.','Un diamante desaparece en un tren. Juega como Sherlock o Agatha y resuelve cuatro casos en inglés.');
+ const clock=()=>{
+  const timer=document.getElementById('nf-timer');
+  if(!timer)return;
+  if(!nfFree()){if(!document.querySelector('dialog.ft-town')){render();return}}
+  else if(!document.hidden){
+   const sec=Math.max(0,Math.ceil((NF_UNTIL-mbNow())/1000));
+   const digits=[Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(t=>String(t).padStart(2,'0')).join(':');
+   timer.textContent=LANG==='fa'?digits.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):digits;
+  }
+  nfTick=setTimeout(clock,1000);
+ };
+ if(free)nfTick=setTimeout(clock,40);
+ else if(!paid&&mbNow()<NF_FROM)nfTick=setTimeout(()=>{if(harbourPanel()==='games'&&!document.querySelector('dialog.ft-town'))render()},Math.min(2147483647,NF_FROM-mbNow()+5));
+ const countdown=free?'<small class="nf-time">'+CL('Free play ends in','Ücretsiz süre bitiyor','تا پایان بازی رایگان','Tiempo gratis restante')+' <bdi role="timer" id="nf-timer" dir="ltr"></bdi></small>':'';
+ const cta=ok?'<button type="button" class="primary" data-action="nf-play">'+CL('Play Nightfall Express','Nightfall Express oyna','شروع بازی','Jugar a Nightfall Express')+'</button>':!mbBazaar()?'<button type="button" class="primary" data-action="mb-open">'+CL('See plans','Paketleri gör','پلن‌ها رو ببین','Ver planes')+'</button>':'';
+ return '<article class="nf-game"><img src="games/nightfall/preview-v1.webp" width="640" height="360" decoding="async" alt=""><div><h3 class="display"><bdi>Nightfall Express</bdi><span>'+ICONS.star+badge+'</span></h3><p>'+hint+'</p><small dir="ltr">A1 · A2 · B1+</small>'+countdown+cta+'<small role="status" id="nf-status"></small></div></article>';
+}
+async function playNightfall(){
+ const launcher=()=>document.querySelector('[data-action="nf-play"]');
+ const who=state.profile?.recoveryCode;
+ const allowed=()=>!!who&&state.profile?.recoveryCode===who&&state.profile.completedDiagnostic&&(nfFree()||['plus','guided'].includes(mbPlan()));
+ if(nfOpening||ftOpening||!launcher()||harbourPanel()!=='games'||document.querySelector('dialog.ft-town'))return;
+ if(!allowed()){render();return}
+ nfOpening=true;launcher().disabled=true;
+ const msg=document.getElementById('nf-status');
+ msg.textContent=CL('Opening the game…','Oyun açılıyor…','داریم بازی رو باز می‌کنیم…','Abriendo el juego…');
+ try{
+  const mod=await import('./games/nightfall/play-v1.js'+(nfRetry?'#retry'+nfRetry:''));
+  if(!allowed()||!launcher()||harbourPanel()!=='games'||document.querySelector('dialog.ft-town'))return;
+  stopAllSpeech();
+  await mod.open({who,allowed,CL,refresh:()=>{if(launcher()&&!allowed())render()}});
+  msg.textContent='';
+ }catch{
+  nfRetry++;
+  msg.textContent=CL('Check your connection and try again.','Bağlantını kontrol edip tekrar dene.','اینترنتت رو چک کن و دوباره امتحان کن.','Comprueba tu conexión e inténtalo de nuevo.');
+ }finally{nfOpening=false;if(launcher())launcher().disabled=false}
+}
+
 function harbourGames(paid){
  const offer=townOffer(),canPlay=paid||!!offer;
  const label=CL('Games','Oyunlar','بازی‌ها','Juegos');
  const about=CL('Move into a neighbourhood, open your own shop and make friends in English.','Bir mahalle seç, dükkânını aç ve İngilizce konuşarak arkadaş edin.','محله‌ات رو انتخاب کن، مغازه‌ات رو باز کن و با انگلیسی حرف زدن دوست پیدا کن.','Elige tu barrio, abre tu tienda y haz amigos en inglés.');
  const hint=canPlay?CL('Start a garden or café in FEtown. Your Classic town stays saved separately on this device.','FEtown’da bahçe kur veya kafe aç. Klasik kasaban bu cihazda ayrı kaydedilir.','توی FEtown باغچه بساز یا کافه باز کن. شهر قبلیت جدا روی همین دستگاه ذخیره می‌مونه.','Crea un huerto o una cafetería en FEtown. Tu partida clásica se guarda por separado en este dispositivo.'):CL('Included with Plus and Guided.','Plus ve Guided üyeliklerine dahil.','با اشتراک پلاس یا گایدِد بازی کن.','Incluido con Plus y Guided.');
  const cta=canPlay?CL('Play FEtown','FEtown oyna','شروع بازی','Jugar a FEtown'):CL('See plans','Paketleri gör','پلن‌ها رو ببین','Ver planes');
- return '<section class="ft-games" aria-label="'+label+'">'+offer+'<article><img src="games/fetown/preview-v1.webp" width="600" height="290" decoding="async" alt=""><div><h3 class="display"><bdi>FEtown</bdi><span dir="ltr">'+ICONS.star+' Plus &amp; Guided</span></h3><p>'+about+'</p><small>'+hint+'</small>'+
+ return '<section class="ft-games" aria-label="'+label+'">'+nightfallTile(paid)+offer+'<article><img src="games/fetown/preview-v1.webp" width="600" height="290" decoding="async" alt=""><div><h3 class="display"><bdi>FEtown</bdi><span dir="ltr">'+ICONS.star+' Plus &amp; Guided</span></h3><p>'+about+'</p><small>'+hint+'</small>'+
  (canPlay?'<button type="button" class="primary" data-action="ft-acres">'+CL('Play FEtown','FEtown oyna','شروع بازی FEtown','Jugar a FEtown')+'</button> <button type="button" class="ft-classic" data-action="ft-play">'+CL('FEtown Classic','Klasik FEtown','بازی قبلی FEtown','FEtown clásico')+'</button>':!mbBazaar()?'<button type="button" class="primary" data-action="mb-open">'+cta+'</button>':'')+
  '<small role="status" id="ft-status"></small></div></article></section>';
 }
@@ -21867,7 +21921,7 @@ async function loadTownModule(acres){
 async function playTown(acres=false){
  const launcher=()=>document.querySelector(acres?'[data-action="ft-acres"]':'[data-action="ft-play"]');
  let button=launcher(), msg=document.getElementById('ft-status');
- if(ftOpening||!button||!msg||harbourPanel()!=='games')return;
+ if(nfOpening||ftOpening||!button||!msg||harbourPanel()!=='games')return;
  const who=state.profile?.recoveryCode;
  const allowed=()=>!!who && state.profile?.recoveryCode===who && state.profile.completedDiagnostic && (townTrial()||['plus','guided'].includes(mbPlan()));
  if(!allowed()){render();return}
@@ -39415,6 +39469,7 @@ const HANDLERS = {
   'harbour-watch'(){ harbourSwitch('watch'); },
   'harbour-games'(){ harbourSwitch('games'); townCelebrate(); },
   'ft-play'(){ playTown(); },
+  'nf-play'(){ playNightfall(); },
   'ft-acres'(){ playTown(true); },
   'harbour-courses'(){
     if(state.view!=='courses-home') go('courses-home');
@@ -57990,7 +58045,7 @@ try{
     // reload only on Home, visible, with nothing over it; a reload for a new server stamp happens once per stamp (sessionStorage), so it can never loop
     var pageReloadIfReady = function(stamp){
       // FEtown runs over the dashboard. Leave updates pending until a later safe return.
-      if(ftOpening || document.querySelector('dialog.ft-town[open]')) return;
+      if(ftOpening || nfOpening || document.querySelector('dialog.ft-town[open]')) return;
       if(!pageUpdateReady || document.visibilityState !== 'visible' || state.view !== 'dashboard' || document.querySelector('.celebrate-overlay,#fe-native-optional-overlay')) return;
       if(stamp){ try{ if(sessionStorage.getItem('farinReloadedFor') === stamp) return; sessionStorage.setItem('farinReloadedFor', stamp); }catch(e){} }
       location.reload();

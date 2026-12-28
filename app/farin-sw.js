@@ -1,4 +1,4 @@
-const CACHE = 'farin-english-v204';   // FEtown garden helpers and expanded Radio
+const CACHE = 'farin-english-v205';   // Nightfall Express, on demand
 const CACHE_PREFIX = CACHE.replace(/\d+$/, '');   // 'farin-english-v' / 'farin-spanish-v'
 const PAGE_URL = self.registration.scope;
 /* Cozy Chores painted art (Trello 1m2Y0zdU, 8JAiLuV7): the game's plates and cut-outs are sibling files
@@ -307,8 +307,8 @@ const REQUIRED_RELEASE_ART = [
   }
 ];
 const EXPECTED_TITLE = '<title>Farin English</title>';
-const REQUIRED_SHELL_SIZE = 8084580;
-const REQUIRED_SHELL_SHA256 = '5ea8284a4ca0e4fc9833e5e7d989026c339b99ea39b7b21c5df70118ff7dc6ef';
+const REQUIRED_SHELL_SIZE = 8089024;
+const REQUIRED_SHELL_SHA256 = 'a5a97abc6a100be24527ff9d2eac3b79092273657d9eb1ab2cdb2fade6cf82bf';
 const REQUIRED_MARKER = '<meta name="fe-app-release" content="' + CACHE + '">';
 function isCanonicalPage(value) {
   try {
@@ -642,7 +642,7 @@ self.addEventListener('fetch', (e) => {
   const optional=optionalRoute(e.request);
   if(optional){e.respondWith(optional);return;}
   // This optional game has its own cache keys. Never substitute its HTML for the app shell.
-  if (e.request.url.startsWith(new URL('games/fetown/',self.registration.scope).href)) {
+  if (e.request.url.startsWith(new URL('games/fetown/',self.registration.scope).href) || e.request.url.startsWith(new URL('games/nightfall/',self.registration.scope).href)) {
     // Keep one offline copy regardless of the module retry fragment.
     const asset = new URL(e.request.url);
     if (e.request.method === 'GET' && !e.request.headers.has('range') &&
@@ -651,7 +651,7 @@ self.addEventListener('fetch', (e) => {
       e.respondWith(cacheFirst(new Request(asset.href)));
       return;
     }
-    if(e.request.method==='GET' && !e.request.headers.has('range') && /\.(?:webp|js|html)$/.test(e.request.url)) e.respondWith(cacheFirst(e.request));
+    if(e.request.method==='GET' && !e.request.headers.has('range') && /\.(?:webp|js|html|json)$/.test(e.request.url)) e.respondWith(cacheFirst(e.request));
     return;
   }
   if (e.request.mode === 'navigate') {
