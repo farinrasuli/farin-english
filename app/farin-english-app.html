@@ -1,7 +1,7 @@
 <html lang="tr" translate="no">
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
-<meta name="fe-app-release" content="farin-english-v192">
+<meta name="fe-app-release" content="farin-english-v193">
 <title>Farin English</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fdfbf8" media="(prefers-color-scheme: light)">
@@ -6024,6 +6024,28 @@ button.fe-native-optional-open{display:block;border:1px solid #d8cbe9;border-rad
 #fe-native-optional-overlay .fe-skill-addon .fe-skill-evidence{background:#f0f8f2;padding:8px;border-radius:9px}
 #fe-native-optional-overlay .fe-skill-addon form{display:grid;gap:8px}
 #fe-native-optional-overlay .fe-skill-addon .fe-skill-close{background:transparent;border:none;text-decoration:underline;color:#665579}
+
+/* Mapped roadmap lessons use the established FEschool home palette and controls. Optional reviews stay unchanged. */
+#fe-native-optional-overlay[data-lesson-flow=true]{background:var(--bg,#fdfbf8);color:var(--ink,#14332e);padding-top:max(12px,env(safe-area-inset-top));font-family:var(--home-title,inherit)}
+#fe-native-optional-overlay[data-lesson-flow=true] h2,#fe-native-optional-overlay[data-lesson-flow=true] h3{color:var(--ink,#14332e)}
+#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-inner{max-width:440px;padding:5px 4px 14px}
+#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-header{align-items:center;padding-bottom:9px;border-bottom:1px solid var(--border,#e5e1d8)}
+#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-note,#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-counter{color:var(--ink-soft,#4d6b66)}
+#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-art{height:clamp(150px,36vh,268px);border-radius:20px;background:var(--bg-elevated,#fff);box-shadow:var(--surface-shadow)}
+#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-studio{border-radius:20px;box-shadow:var(--surface-shadow)}
+#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-line,#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-tipline:before{background:var(--bg-elevated,#fff);border-color:var(--border,#e5e1d8)}
+#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-line{border-radius:18px;color:var(--ink,#14332e)}
+#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-example{background:var(--fs-purple-soft,#eee9ff);color:var(--fs-purple-ink,#5a3fd6);border-radius:13px}
+#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-actions{grid-template-columns:minmax(0,1fr);margin-top:12px}
+#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-next{background:linear-gradient(140deg,#7555ef,var(--fs-purple-2,#5a3fd6));color:#fff;border:1px solid #6244db;border-radius:999px;min-height:48px;box-shadow:0 8px 18px -9px rgba(90,63,214,.65);font-size:1rem}
+#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-next:disabled{background:var(--bg-sunken,#f0efe9);border-color:var(--border,#e5e1d8);color:var(--ink-soft,#4d6b66);box-shadow:none}
+#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-close,#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-choices button{background:var(--bg-elevated,#fff);color:var(--ink,#14332e);border-color:var(--border,#e5e1d8);border-radius:16px}
+#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-header .fe-native-optional-close{border-radius:999px;padding-inline:14px}
+#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-progress{height:6px;background:var(--fs-purple-soft,#eee9ff);border-radius:999px;overflow:hidden;margin:0 0 14px}
+#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-progress i{display:block;height:100%;background:var(--fs-purple,#7c5cfc);border-radius:inherit}
+#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-exit{border:1px solid var(--border,#e5e1d8);border-radius:20px;background:var(--bg-elevated,#fff);padding:16px;margin-top:12px;box-shadow:var(--surface-shadow)}
+#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-exit p{line-height:1.5;color:var(--ink-soft,#4d6b66);margin:8px 0}
+#fe-native-optional-overlay[data-lesson-flow=true] [hidden]{display:none!important}
 </style>
 
 
@@ -13522,7 +13544,7 @@ function nodeTitle(it){
         else { const pc = pathNodeChapter(it); if(pc) tail += ' — ' + svText(pc.title); }
       }
       const focusedDict = it.gameKind==='dictation' && feRoadDictationLesson(it.refId,false);
-      const sv = it.setId ? set(it.setId) : null; if(focusedDict) tail += ' — ' + (focusedDict.goal==='career'?L('Our work things','İş eşyalarımız','وسایل کار ما','Nuestras cosas de trabajo'):L('Documents at the desk','Masadaki belgeler','مدارک روی میز','Documentos en la mesa')); else if(sv) tail += ' — ' + setTitle(sv);
+      const sv = it.setId ? set(it.setId) : null; if(focusedDict) tail += ' — ' + (state.profile.levelStage===2?L('Moving day','Taşınma günü','روز اسباب‌کشی','Día de mudanza'):focusedDict.goal==='career'?L('Our work things','İş eşyalarımız','وسایل کار ما','Nuestras cosas de trabajo'):L('Documents at the desk','Masadaki belgeler','مدارک روی میز','Documentos en la mesa')); else if(sv) tail += ' — ' + setTitle(sv);
     }
     if(p && tail) return p + ': ' + tail;
   }catch(e){}
@@ -17756,6 +17778,7 @@ const ROAD_REPLIES={
 const FE_ROAD_BUILD_UNIT={"g-A1-2":["I am Sam, an officer.","You are at the right desk.","He is here for an appointment.","She is here with her identification.","We are at the desk together.","It is an arrival card."],"g-A1-4":["This is my identification right here.","These are the two forms next to it.","This is your arrival card in my hand.","These are your keys in my other hand.","That is your luggage across the room.","Those are two suitcases by the far door."],"g-A1-10":["What is your nationality?","Where is the immigration office?","Who is the officer for my case?","When is my appointment?","How old are you?","How many forms are on the desk?"]};
 const FE_ROAD_BUILD_EVERYDAY={"g-A1-2":["You are early for the cookies!","She is coming tomorrow.","He called me yesterday.","They are together.","It is my family photo.","We are a big family."]};
 const FE_ROAD_BUILD_A12_CAREER=["It is next to reception.","No, it is on the shelf.","My bag is on the floor, under the desk.","The key is in the bag.","The spare chair is behind the door.","Sam is in front of the whiteboard."];
+const FE_ROAD_BUILD_A12_IMMIGRATION=["The manager works here every day.","The office closes at five.","She brings her documents every visit.","He applies for a visa every year.","The officer checks the forms.","She teaches new residents the rules."];
 function feRoadBuildFocus(round,ref){
   if(!round || !Array.isArray(round.items) || !round.items.length || round.index !== 0 || round.finished || state.courseReturn || !ref || !state.profile || state.profile.level!=='A1') return false;
   const nodes=state.roadmap || [], hits=nodes.map((n,i)=>n.type==='game'&&n.gameKind==='build'&&n.refId===ref?i:-1).filter(i=>i>=0);
@@ -17763,7 +17786,7 @@ function feRoadBuildFocus(round,ref){
   const n=nodes.slice(0,hits[0]).reverse().find(n=>n.type==='grammar');
   if(!n || !profileGoalKeys(state.profile).includes(n.goal) || !(state.progress.completedTraps||[]).includes(n.refId) || !feOptionalPrototype().lessonTitle(n))return false;
   const stage2=state.profile.levelStage===2;
-  const bank=stage2?(ref==='build-A1-s2-p27'&&nodes[hits[0]].goal==='career'&&n.goal==='career'&&n.refId==='g-A1-8'?FE_ROAD_BUILD_A12_CAREER:null):(['immigration','everyday'].includes(n.goal)?(n.goal==='immigration'?FE_ROAD_BUILD_UNIT:FE_ROAD_BUILD_EVERYDAY)[n.refId]:null);
+  const bank=stage2?(ref==='build-A1-s2-p27'&&nodes[hits[0]].goal==='career'&&n.goal==='career'&&n.refId==='g-A1-8'?FE_ROAD_BUILD_A12_CAREER:(ref==='build-A1-s2-p22'&&nodes[hits[0]].goal==='immigration'&&n.goal==='immigration'&&n.refId==='g-A1-5'&&!nodes.slice(nodes.indexOf(n)+1,hits[0]).some(x=>['vocab','dialogue','story','slang'].includes(x.type))?FE_ROAD_BUILD_A12_IMMIGRATION:null)):(['immigration','everyday'].includes(n.goal)?(n.goal==='immigration'?FE_ROAD_BUILD_UNIT:FE_ROAD_BUILD_EVERYDAY)[n.refId]:null);
   if(!bank||bank.length<round.items.length)return false;
   const brave=gameBrave('build'),items=[];
   for(const sentence of bank.slice(0,round.items.length)){
@@ -17773,6 +17796,15 @@ function feRoadBuildFocus(round,ref){
     items.push({itemId:n.refId,field:'practice',variant:n.goal,sentence,slots:full,tiles,placed:full.map(()=>null),misses:0,hinted:false,solved:false,showRule:false});
   }
   round.items.splice(0,round.items.length,...items);return true;
+}
+function feRoadMappedBuildRound(ref){
+  if(ref!=='build-A1-s2-p22'||state.courseReturn||state.profile?.level!=='A1'||state.profile?.levelStage!==2)return null;
+  const nodes=state.roadmap||[],hits=nodes.map((n,i)=>n.type==='game'&&n.gameKind==='build'&&n.refId===ref?i:-1).filter(i=>i>=0);
+  if(hits.length!==1||nodes[hits[0]].goal!=='immigration')return null;
+  const previous=nodes.slice(0,hits[0]).reverse().find(n=>n.type==='grammar');
+  if(!previous||previous.refId!=='g-A1-5'||previous.goal!=='immigration')return null;
+  const round={items:Array(6).fill(null),index:0,firstTry:0,hints:0,combo:0,binOpen:false,finished:false,startedAt:Date.now(),finishedAt:null};
+  return feRoadBuildFocus(round,ref)?round:null;
 }
 function roadBuild(round,ref){
   if(!round || !ref || state.courseReturn) return round;
@@ -19283,9 +19315,9 @@ const FESkillReview=(()=>{
     if(active||!eligibleAnchor(a)||!opener.isConnected)return;
     const root=document.getElementById('app');if(!root||!root.contains(opener))return;
     const overlayTitle=a.required?label('Lesson','Ders','درس','Lección'):label('Story','Hikâye','داستان','Historia');
-    const backLabel=a.required?label('Roadmap','Yol haritası','نقشهٔ راه','Hoja de ruta'):label('Close','Kapat','بستن','Cerrar');
+    const backLabel=label('Close','Kapat','بستن','Cerrar');
     const overlay=make('section',null,'fe-native-optional-overlay');overlay.id='fe-native-optional-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.dir=LANG==='fa'?'rtl':'ltr';
-    overlay.setAttribute('aria-label',overlayTitle);
+    overlay.setAttribute('aria-label',overlayTitle);if(a.required)overlay.dataset.lessonFlow='true';
     const s={anchor:a,opener,overlay,siblings:[...root.children].map(e=>({e,inert:e.getAttribute('inert'),aria:e.getAttribute('aria-hidden')})),overflow:document.body.style.overflow,handles:[],visited:new Set(),answers:new Map(),i:0,recall:newRecall(),unit:null,selectionToken:0,loading:null,loadedStories:new Map()};
     active=s;
     for(const x of s.siblings){x.e.setAttribute('inert','');x.e.setAttribute('aria-hidden','true');}
@@ -19294,9 +19326,20 @@ const FESkillReview=(()=>{
     const inner=make('div',null,'fe-native-optional-inner');overlay.append(inner);
     function leaveLesson(){close(false);if(a.required){grammarAnchor=null;backToRoadmap();}}
     function openFallback(){close(false);grammarAnchor=null;delete state.viewParams.feLessonNode;delete state.viewParams.feLessonStage;const first=root.querySelector('[data-action="rl-go"], [data-action="start-grammar-quiz"]');first?.focus({preventScroll:true});}
-    const closeBtn=btn(label('Close','Kapat','بستن','Cerrar'),()=>a.required?leaveLesson():close(),'fe-native-optional-close');
+    const closeBtn=btn(label('Close','Kapat','بستن','Cerrar'),()=>a.required?requestLeave():close(),'fe-native-optional-close');
     const h=make('h2',overlayTitle);h.tabIndex=-1;const header=make('header',null,'fe-native-optional-header');header.append(h,closeBtn);inner.append(header,make('p',a.required?label('Learn with FE · then practice','FE ile öğren · sonra pratik yap','با FE یاد بگیر · بعد تمرین کن','Aprende con FE · luego practica'):label('Story review','Hikâye tekrarı','مرور داستان','Repaso de la historia'),'fe-native-optional-note'));
     const content=make('div',null,'fe-native-optional-content');inner.append(content);
+    let exitPanel=null;
+    function cancelLeave(){if(!exitPanel)return;exitPanel.remove();exitPanel=null;content.hidden=false;closeBtn.hidden=false;closeBtn.focus();}
+    function requestLeave(){
+      if(!canAct(s))return;if(exitPanel){cancelLeave();return;}
+      content.hidden=true;closeBtn.hidden=true;exitPanel=make('section',null,'fe-native-optional-exit');
+      const title=make('h3',label('Leave this lesson?','Bu dersten çıkılsın mı?','از این درس خارج می‌شوی؟','¿Salir de esta lección?'));
+      const detail=make('p',label('This lesson will stay unfinished. You can open it again from the roadmap.','Bu ders tamamlanmamış kalır. Yol haritandan tekrar açabilirsin.','این درس ناتمام می‌ماند. می‌توانی دوباره از نقشه راه بازش کنی.','Esta lección quedará sin terminar. Puedes volver a abrirla desde la hoja de ruta.'));
+      const stay=btn(label('Keep learning','Öğrenmeye devam et','ادامه یادگیری','Seguir aprendiendo'),cancelLeave,'fe-native-optional-next');
+      const leave=btn(label('Leave lesson','Dersten çık','خروج از درس','Salir de la lección'),leaveLesson,'fe-native-optional-close');
+      exitPanel.append(title,detail,stay,leave);inner.append(exitPanel);stay.focus({preventScroll:true});
+    }
     let hCurrent=h;
     const focusStart=()=>{overlay.scrollTop=0;hCurrent.focus({preventScroll:true});};
     for(const event of ['click','input','submit','keydown','pointerdown','pointerup','touchend','change']){
@@ -19304,7 +19347,7 @@ const FESkillReview=(()=>{
       overlay.addEventListener(event,e=>e.stopPropagation());
     }
     overlay.addEventListener('keydown',e=>{
-      if(e.key==='Escape'){e.preventDefault();if(a.required)leaveLesson();else close();return;}
+      if(e.key==='Escape'){e.preventDefault();if(a.required)requestLeave();else close();return;}
       if(e.key!=='Tab')return;
       const fs=[...overlay.querySelectorAll('button:not([disabled]),input:not([disabled]),[tabindex="0"]')].filter(x=>x.getClientRects().length);
       if(!fs.length){e.preventDefault();h.focus();return;}
@@ -19354,7 +19397,7 @@ const FESkillReview=(()=>{
         }
       }catch{safeUnavailable();return;}
       if(a.required)content.append(btn(label('Start assessment','Değerlendirmeye başla','شروع ارزیابی','Empezar evaluación'),beginNativePractice,'fe-native-optional-next'));
-      content.append(btn(backLabel,backReview,'fe-native-optional-close'));focusStart();
+      if(!a.required)content.append(btn(backLabel,backReview,'fe-native-optional-close'));focusStart();
     }
     function show(){
       if(!canAct(s)||!s.unit)return;const D=s.unit;
@@ -19365,6 +19408,7 @@ const FESkillReview=(()=>{
       const counter=make('bdi',String(s.i+1)+' / '+D.plan.events.length,'fe-native-optional-counter');counter.dir='ltr';
       hCurrent=make('h3',e.kind==='line'?(D.actors[e.lineIndex]==='you'?(D.learnerLabel||label('Learner','Öğrenci','زبان‌آموز','Estudiante')):D.actors[e.lineIndex]):e.kind==='tip'?'FE':label('Quick check','Kontrol','سؤال کوتاه','Comprobación'));
       hCurrent.tabIndex=-1;takehead.append(hCurrent,counter);content.append(takehead);
+      if(a.required){const rail=make('div',null,'fe-native-optional-progress');rail.setAttribute('aria-hidden','true');const fill=make('i');fill.style.width=(100*(s.i+1)/D.plan.events.length)+'%';rail.append(fill);content.append(rail);}
       const expected=s.i, token=s.selectionToken;
       const next=btn(label('Next','İleri','بعدی','Siguiente'),()=>advance(expected,token),'fe-native-optional-next');
       if(e.kind==='line'||e.kind==='tip'){
@@ -19396,7 +19440,7 @@ const FESkillReview=(()=>{
         });choice.lang=ALL.language;choice.dir='ltr';choices.append(choice);}
         content.append(choices,status);
       }else{safeUnavailable();return;}
-      const actions=make('div',null,'fe-native-optional-actions');actions.append(next,btn(backLabel,backReview,'fe-native-optional-close'));content.append(actions);focusStart();
+      const actions=make('div',null,'fe-native-optional-actions');actions.append(next);if(!a.required)actions.append(btn(backLabel,backReview,'fe-native-optional-close'));content.append(actions);focusStart();
     }
     function clearLocal(){
       for(const h of s.handles)try{h?.dispose()}catch{}
@@ -19406,7 +19450,7 @@ const FESkillReview=(()=>{
       if(!canAct(s)||s.selectionToken!==menuToken||!storyMatches(s.anchor).includes(st)||!focusMatches(s.anchor,st).includes(u))return;
       clearLocal();const token=s.selectionToken;h.textContent=local(st.story.title)+' · '+local(u.plan.title);
       const abort=new AbortController();s.loading=abort;
-      content.replaceChildren(make('p',label('Opening story…','Hikâye açılıyor…','در حال باز کردن داستان…','Abriendo historia…'),'fe-native-optional-note'),btn(backLabel,backReview,'fe-native-optional-close'));
+      content.replaceChildren(make('p',label('Opening story…','Hikâye açılıyor…','در حال باز کردن داستان…','Abriendo historia…'),'fe-native-optional-note'));if(!a.required)content.append(btn(backLabel,backReview,'fe-native-optional-close'));
       const live=()=>active===s&&s.selectionToken===token&&!abort.signal.aborted&&canAct(s);
       try{
         if(!/^[a-f0-9]{64}$/.test(st.sha256)||st.bundlePath!==('optional-content/'+st.sha256+'.json')||!Number.isInteger(st.bytes)||st.bytes<1||st.bytes>500000)throw Error('Invalid index');
@@ -19428,7 +19472,7 @@ const FESkillReview=(()=>{
         if(!live())return;
         s.loadedStories.set(st.sha256,payload);s.loading=null;s.unit=D;show();
       }catch{
-        if(!live())return;s.loading=null;safeUnavailable();content.append(btn(backLabel,backReview,'fe-native-optional-close'));
+        if(!live())return;s.loading=null;safeUnavailable();if(!a.required)content.append(btn(backLabel,backReview,'fe-native-optional-close'));
       }
     }
     function backReview(){if(a.required)leaveLesson();else close();}
@@ -26402,13 +26446,17 @@ function sentenceHint(r){
 // Story-focused Listen & Type: preserve the original roadmap activity and scoring.
 const FE_ROAD_DICT_DOCUMENTS=[{"word":"This","sentence":"This is my identification right here."},{"word":"These","sentence":"These are the two forms next to it."},{"word":"That","sentence":"That is your luggage across the room."},{"word":"Those","sentence":"Those are two suitcases by the far door."},{"word":"this","sentence":"The address is on this form."}];
 const FE_ROAD_DICT_WORK=[{"word":"my","sentence":"This is my desk."},{"word":"my","sentence":"Is this my badge?"},{"word":"your","sentence":"Yes, your badge is here."},{"word":"Our","sentence":"Our meeting is at nine."},{"word":"Her","sentence":"Her email is on my screen."}];
+const FE_ROAD_DICT_MOVING=[{"word":"boxes","sentence":"Put the three boxes near the door."},{"word":"watches","sentence":"The movers have two watches."},{"word":"children","sentence":"I see two children outside."},{"word":"women","sentence":"Two women come to help."},{"word":"cities","sentence":"We move between two cities."}];
 function feRoadDictationLesson(ref,requireComplete){
-  if(!ref||state.courseReturn||!state.profile||state.profile.level!=='A1'||state.profile.levelStage===2)return null;
+  if(!ref||state.courseReturn||!state.profile||state.profile.level!=='A1')return null;
   const nodes=state.roadmap||[], hits=nodes.map((n,i)=>n.type==='game'&&n.gameKind==='dictation'&&n.refId===ref?i:-1).filter(i=>i>=0);
   if(hits.length!==1)return null;
   const n=nodes.slice(0,hits[0]).reverse().find(n=>n.type==='grammar');
   if(!n||!profileGoalKeys(state.profile).includes(n.goal)||!feOptionalPrototype().lessonTitle(n))return null;
-  if(!((ref==='v-A1-3-dictation'&&n.goal==='immigration'&&n.refId==='g-A1-4')||(ref==='v-A1-2-dictation'&&n.goal==='career'&&n.refId==='g-A1-6')))return null;
+  const stage2=state.profile.levelStage===2;
+  if(stage2){
+    if(!(ref==='v-A1-5-dictation'&&nodes[hits[0]].goal==='immigration'&&n.goal==='immigration'&&n.refId==='g-A1-3'&&!nodes.slice(nodes.indexOf(n)+1,hits[0]).some(x=>['vocab','dialogue','story','slang'].includes(x.type))))return null;
+  }else if(!((ref==='v-A1-3-dictation'&&n.goal==='immigration'&&n.refId==='g-A1-4')||(ref==='v-A1-2-dictation'&&n.goal==='career'&&n.refId==='g-A1-6')))return null;
   if(requireComplete&&!(state.progress.completedTraps||[]).includes(n.refId))return null;
   return n;
 }
@@ -26416,7 +26464,7 @@ function feRoadDictationFocus(setObj,params){
   const n=!params.free&&!params.shelf&&feRoadDictationLesson(params.refId,true);
   if(!n)return buildDictationRound(setObj);
   // Story grammar practice is not a review of the unrelated assigned vocabulary set.
-  const cards=n.goal==='career'?FE_ROAD_DICT_WORK:FE_ROAD_DICT_DOCUMENTS;
+  const cards=state.profile.levelStage===2?FE_ROAD_DICT_MOVING:n.goal==='career'?FE_ROAD_DICT_WORK:FE_ROAD_DICT_DOCUMENTS;
   const round=buildDictationRound({id:null,cards},5);
   round.storyFocus=n.refId;
   return round;
@@ -38540,7 +38588,7 @@ function theatreQuickKind(ds){
   try{
     if(k === 'order') return 'order';
     if(k === 'desk') return buildDeskRound(ref) ? 'desk' : null;
-    if(k === 'build') return buildBuildRound(state.profile) ? 'build' : (lvl !== 'A1' && lvl !== 'A2' ? 'order' : fb());
+    if(k === 'build') return (feRoadMappedBuildRound(ref)||buildBuildRound(state.profile)) ? 'build' : (lvl !== 'A1' && lvl !== 'A2' ? 'order' : fb());
     if(k === 'trap') return buildTrapRound(state.profile) ? 'trap' : fb();
     if(k === 'hunt'){ const st = huntStoryFor(ds.refId); return st && buildHuntRound(st) ? 'hunt' : fb(); }
     const set = VOCAB_SETS.find(x=>x.id===ds.setId);
@@ -40478,7 +40526,7 @@ const HANDLERS = {
     // free play (Games shelf, "Mini Cross with these words"): no roadmap node, no scheduler, no souvenir
     if(el.dataset.free){ params.free = true; if(el.dataset.shelf) params.shelf = true; }
     if(kind === 'build'){
-      const buildRound = buildBuildRound(state.profile);
+      const buildRound = (!params.free&&feRoadMappedBuildRound(params.refId))||buildBuildRound(state.profile);
       if(buildRound){ if(!params.free) roadBuild(buildRound,params.refId); go('game-build', Object.assign({round: buildRound}, params)); return; }
       // Too few finished grammar items for Build It: Order Up! from B1 (rotation.md Q2 A: it replaces the
       // timed Trap Dash fallback), else Word Rush.
