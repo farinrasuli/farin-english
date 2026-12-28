@@ -1,7 +1,7 @@
 <html lang="tr" translate="no">
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
-<meta name="fe-app-release" content="farin-english-v197">
+<meta name="fe-app-release" content="farin-english-v198">
 <title>Farin English</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fdfbf8" media="(prefers-color-scheme: light)">
@@ -51620,7 +51620,7 @@ function adminFetownBox(){
       '<p><b>'+n.played+'</b> accounts with a recorded saved game</p><p><b>'+n.returned+'</b> returned and saved on a different UTC day</p><p><b>'+n.recent+'</b> last saved within the last 7 UTC days</p>',
       'English app only; excludes hidden accounts. One count per recovery account, not per person. All time since reporting began on 23 December 2026 (Seen in filter does not apply). Counts only successful synced backups from the new version and may miss older/offline or overwritten records. Earlier plays cannot be recovered; 0 means no reports, not no players.')];
 }
-const principalTabs = ['students','users','inbox','insights'];
+const principalTabs = ['students','users','inbox','payments','members','insights'];
 let schoolFilter='all', schoolReview='', schoolPage=0, schoolDetailed=false, schoolChecked=0;
 function schoolRows(){
   const rows=adminPeople || adminTotals || [];
@@ -52316,6 +52316,14 @@ function adminGo(key, filter){
   renderAdminPage();
   window.scrollTo(0, 0);
 }
+function adminReleaseLabel(){
+  const marker=document.querySelector('meta[name="fe-app-release"]')?.content||'';
+  const match=marker.match(/^farin-(english|spanish)-v(\d+)$/);
+  return match ? (match[1]==='english'?'English':'Spanish')+' · Release '+match[2] : 'FEschool Admin';
+}
+function adminReloadHtml(){
+  return `<p class="ap-count-line" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"><span>${esc(adminReleaseLabel())}</span><button type="button" class="ap-chip" data-admin-action="admin-refresh-app">Reload Admin</button></p>`;
+}
 function adminBrandHtml(){ return `<div class="ap-brand"><img src="logo-fe-cutout.png" alt="" decoding="async"><span>FEschool<small>Admin</small></span></div>`; }
 function adminRingHtml(d, t, lg){
   const r = 18, cc = 2 * Math.PI * r, f = t ? Math.min(1, d / t) : 0;
@@ -52336,6 +52344,7 @@ function renderAdminSignIn(){
       <h1 class="display">Admin<span class="dot">.</span></h1>
       <p class="fs-sub">Your learners, messages and courses in one place.</p>
     </header>
+    ${adminReloadHtml()}
     <div class="ap-card" style="margin-top:18px; padding:20px;">
       ${adminError ? `<p class="ap-msg" style="color:var(--error);">${esc(adminError)}</p>` : ''}
       ${adminResetStatus ? `<p class="ap-msg" style="color:var(--success);">${esc(adminResetStatus)}</p>` : ''}
@@ -52424,6 +52433,7 @@ function renderAdminHome(todo){
       <h1 class="display">${hello}<span class="dot">.</span></h1>
       <p class="fs-sub">${esc(sub)}</p>
     </header>
+    ${adminReloadHtml()}
     <div class="lx-stats fs-stats">
       <div class="lx-stat"><span>Learners</span><b class="display">${num(live.length)}</b></div>
       <div class="lx-stat"><span>Last 24 hours</span><b class="display">${num(live.filter(p=>schoolActivity(p)>0 && now>=schoolActivity(p) && now-schoolActivity(p)<DAY_MS).length)}</b></div>
@@ -52438,9 +52448,9 @@ function renderAdminHome(todo){
     <section class="ap-sec">
       <div class="ap-sh"><span class="ap-eb">Your school</span><h2 class="display">Daily tools<span class="dot">.</span></h2></div>
       <div class="ap-grid">${principalTabs.map(adminSection).filter(Boolean).map(box).join('')}</div>
-    </section>
-    <details class="sch-more ap-card"><summary>More tools · memberships, payments and settings</summary>
       ${adminMembersTileHtml()}
+    </section>
+    <details class="sch-more ap-card"><summary>More tools · offers, contacts and settings</summary>
       <div class="ap-grid">${ADMIN_SECTIONS.filter(s=>!principalTabs.includes(s.key)).map(box).join('')}</div></details>
     <section class="ap-sec">
       <div class="ap-sh"><span class="ap-eb">Today</span><h2 class="display">To check<span class="dot">.</span></h2></div>
@@ -54549,6 +54559,12 @@ function bindAdminActions(root){
     el.onclick = function(){
       const action = el.dataset.adminAction;
       // Admin v2 (2026-11-13): Home, section pages, a learner's profile. Every older 'tab-…' action opens its section page.
+      if(action === 'admin-refresh-app'){
+        if(location.hash!=='#admin'||(firebase.auth().currentUser && adminTab!=='home'))return;
+        if(adminMbBusy||adminMbAsk){alert('Finish or cancel the payment action before reloading Admin.');return;}
+        if(!confirm('Reload Admin? Unsaved changes will be lost.'))return;
+        location.reload();return;
+      }
       if(action === 'preview-kind'){ adminPreviewKind = el.dataset.kind; adminPreviewPage = 0; renderAdminPage(); return; }
       if(action === 'preview-page'){ adminPreviewPage = Number(el.dataset.page); renderAdminPage(); return; }
       if(action === 'preview-clear'){ adminForgetPreview(); renderAdminPage(); return; }
