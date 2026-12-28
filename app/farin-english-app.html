@@ -1,7 +1,7 @@
 <html lang="tr" translate="no">
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
-<meta name="fe-app-release" content="farin-english-v215">
+<meta name="fe-app-release" content="farin-english-v216">
 <title>Farin English</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fdfbf8" media="(prefers-color-scheme: light)">
@@ -22172,6 +22172,23 @@ function feCoachStopDismiss(boundary,open){
   if(p.recoveryCode||p.joinedAt)try{localStorage.setItem('fe.coach.stop:'+key,'1');}catch(_){}
   harbourSwitch(open?'practice':'map');
 }
+// Optional earlier-stage word review: view-only disclosure on the reached free game entry.
+// No new path node, game timing, assessment, audio, or progress mutation.
+const FE_PRIOR_VOCAB_PREVIEW={"A1.2":{"everyday":{"v-A1-1-cross":{"kind":"cross","setId":"v-A1-1"}},"travel":{"v-A1-1-cross":{"kind":"cross","setId":"v-A1-1"}}},"A2.2":{"everyday":{"v-A2-6-cross":{"kind":"cross","setId":"v-A2-6"},"v-A2-5-bingo":{"kind":"bingo","setId":"v-A2-5"}},"career":{"v-A2-2-cross":{"kind":"cross","setId":"v-A2-2"},"v-A2-5-bingo":{"kind":"bingo","setId":"v-A2-5"},"v-A2-7-dictation":{"kind":"dictation","setId":"v-A2-7"}},"travel":{"v-A2-5-bingo":{"kind":"bingo","setId":"v-A2-5"}},"exam":{"v-A2-2-cross":{"kind":"cross","setId":"v-A2-2"},"v-A2-5-bingo":{"kind":"bingo","setId":"v-A2-5"},"v-exam-A2-1-dictation":{"kind":"dictation","setId":"v-exam-A2-1"}},"immigration":{"v-A2-2-cross":{"kind":"cross","setId":"v-A2-2"},"v-A2-5-bingo":{"kind":"bingo","setId":"v-A2-5"},"v-A2-3-dictation":{"kind":"dictation","setId":"v-A2-3"}}},"B1.2":{"everyday":{"v-B1-8-cross":{"kind":"cross","setId":"v-B1-8"}},"career":{"v-B1-1-bingo":{"kind":"bingo","setId":"v-B1-1"},"v-B1-5-cross":{"kind":"cross","setId":"v-B1-5"},"v-B1-10-dictation":{"kind":"dictation","setId":"v-B1-10"}},"travel":{"v-B1-8-cross":{"kind":"cross","setId":"v-B1-8"},"v-B1-10-dictation":{"kind":"dictation","setId":"v-B1-10"}},"exam":{"v-B1-8-cross":{"kind":"cross","setId":"v-B1-8"}},"immigration":{"v-B1-3-bingo":{"kind":"bingo","setId":"v-B1-3"},"v-B1-5-cross":{"kind":"cross","setId":"v-B1-5"},"v-B1-10-dictation":{"kind":"dictation","setId":"v-B1-10"}}},"B2.2":{"everyday":{"v-B2-9-cross":{"kind":"cross","setId":"v-B2-9"}},"career":{"v-B2-4-cross":{"kind":"cross","setId":"v-B2-4"},"v-B2-9-bingo":{"kind":"bingo","setId":"v-B2-9"},"v-B2-1-dictation":{"kind":"dictation","setId":"v-B2-1"}},"travel":{"v-travel-B2-1-cross":{"kind":"cross","setId":"v-travel-B2-1"},"v-B2-9-bingo":{"kind":"bingo","setId":"v-B2-9"}},"exam":{"v-B2-7-cross":{"kind":"cross","setId":"v-B2-7"},"v-B2-9-bingo":{"kind":"bingo","setId":"v-B2-9"}},"immigration":{"v-B2-9-bingo":{"kind":"bingo","setId":"v-B2-9"}}},"C1.2":{"everyday":{"v-C1-3-bingo":{"kind":"bingo","setId":"v-C1-3"},"v-C1-5-dictation":{"kind":"dictation","setId":"v-C1-5"},"v-C1-8-bingo":{"kind":"bingo","setId":"v-C1-8"}},"career":{"v-C1-3-dictation":{"kind":"dictation","setId":"v-C1-3"},"v-C1-5-bingo":{"kind":"bingo","setId":"v-C1-5"},"v-C1-8-match":{"kind":"match","setId":"v-C1-8"}},"travel":{"v-C1-3-dictation":{"kind":"dictation","setId":"v-C1-3"},"v-C1-5-bingo":{"kind":"bingo","setId":"v-C1-5"},"v-C1-8-match":{"kind":"match","setId":"v-C1-8"}},"exam":{"v-C1-3-dictation":{"kind":"dictation","setId":"v-C1-3"},"v-C1-5-bingo":{"kind":"bingo","setId":"v-C1-5"},"v-C1-8-match":{"kind":"match","setId":"v-C1-8"}},"immigration":{"v-C1-9-bingo":{"kind":"bingo","setId":"v-C1-9"},"v-C1-3-dictation":{"kind":"dictation","setId":"v-C1-3"},"v-C1-5-bingo":{"kind":"bingo","setId":"v-C1-5"}}}};
+function fePriorVocabPreview(p,roadmap,currentIndex){
+  if(state.view!=='dashboard'||state.courseReturn||p!==state.profile||!p?.completedDiagnostic||p.levelStage!==2||!Array.isArray(roadmap)||!Array.isArray(state.roadmap))return '';
+  const n=roadmap[currentIndex];
+  if(!n||n.type!=='game'||!rmRequired(n)||isRoadmapNodeDone(n)||roadmap.findIndex(x=>rmRequired(x)&&!isRoadmapNodeDone(x))!==currentIndex||!profileGoalKeys(p).includes(n.goal)||gameBrave(n.gameKind))return '';
+  const e=FE_PRIOR_VOCAB_PREVIEW[p.level+'.'+p.levelStage]?.[n.goal]?.[n.refId];
+  if(!e||e.kind!==n.gameKind||e.setId!==n.setId||(state.progress?.completedVocabSets||[]).includes(e.setId))return '';
+  const hits=state.roadmap.filter(x=>x.type==='game'&&x.refId===n.refId);
+  if(hits.length!==1||hits[0].gameKind!==e.kind||hits[0].goal!==n.goal||hits[0].setId!==e.setId||roadmapNodeId(hits[0])!==roadmapNodeId(n))return '';
+  const set=VOCAB_SETS_FREE.find(x=>x.id===e.setId&&x.level===p.level&&x.category==='vocab');
+  if(!set||set.cards.length!==10||set.cards.some(c=>!c.word||!svText(c.meaning)))return '';
+  const label=({en:'Review words',tr:'Kelimeleri tekrar et',fa:'مرور واژه‌ها',es:'Repasar palabras'})[LANG]||'Review words';
+  const pairs=set.cards.map(c=>'<li style="padding:8px 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere"><bdi dir="ltr" style="display:block;font-weight:750;color:var(--ink)">'+esc(c.word)+'</bdi><span dir="auto" style="display:block;font-size:13px;line-height:1.4;color:var(--ink-soft)">'+esc((c.meaning?.[LANG]||c.meaning?.en||svText(c.meaning)))+'</span></li>').join('');
+  return '<details class="fe-prior-vocab-review" style="display:block;width:100%;max-width:100%;box-sizing:border-box;margin:8px 0;text-align:start;border:1px solid var(--border);border-radius:14px;background:var(--bg-elevated);color:var(--ink);overflow-wrap:anywhere"><summary style="min-height:44px;padding:11px 12px;box-sizing:border-box;cursor:pointer;color:var(--accent-strong);font-size:14px;font-weight:750;line-height:1.45">'+esc(label)+'</summary><ol aria-label="'+esc(label)+'" tabindex="0" style="max-height:220px;overflow-y:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:0 12px 8px;box-sizing:border-box">'+pairs+'</ol></details>';
+}
 function harbourRoad(p, roadmap, currentIndex, meta){
   const date = new Date();
   const season = harbourSeason(date);
@@ -22217,6 +22234,7 @@ function harbourRoad(p, roadmap, currentIndex, meta){
     <section class="next-action">
       <p class="caption">${esc(kind)}</p><h3 class="display" dir="auto">${esc(heading)}${coachNow?plusLabelStar()+(!['plus','guided'].includes(mbPlan())?ICONS.lock||'🔒':''):''}</h3>
       <button class="primary" data-action="harbour-current"><span class="glints" aria-hidden="true"></span><span class="continue-label">${label}</span></button>
+      ${coachNow?'':fePriorVocabPreview(p,roadmap,currentIndex)}
     </section>
     <button class="harbour-full" data-action="harbour-full">${CL('Full roadmap','Tüm yol haritası','کل نقشه‌ی راه','Hoja de ruta completa')} ${ICONS.chev}</button>`;
 }
@@ -22281,7 +22299,7 @@ function feRecoveredRoute(p, roadmap, currentIndex, meta){
     const kind=isRadioNode(n)?'Radio':(meta[n.type]?.label||'');
     const action='data-action="harbour-stop" data-index="'+i+'" data-nid="'+esc(roadmapNodeId(n))+'"';
     const gameSkip=n.type==='game'&&current?'<button class="fe-route-skip" data-action="game-mark-done" data-ref-id="'+esc(n.refId)+'">'+esc(CL('Mark done','Tamamlandı say','انجام شد','Marcar como hecho'))+'</button>':'';
-    nodes.push(row(title, current?here:'',status,action,done?check:current?ICONS.play:(isRadioNode(n)?ICONS.play:meta[n.type]?.ic||ICONS.book),gameSkip+feOptionalPrototype().card(roadmap,i,currentIndex),current?'art/roadmap-v2/fe-point.webp':''));
+    nodes.push(row(title, current?here:'',status,action,done?check:current?ICONS.play:(isRadioNode(n)?ICONS.play:meta[n.type]?.ic||ICONS.book),gameSkip+(current?fePriorVocabPreview(p,roadmap,currentIndex):'')+feOptionalPrototype().card(roadmap,i,currentIndex),current?'art/roadmap-v2/fe-point.webp':''));
     if(!stOn && (i+1)%8===0 && i+1<roadmap.length){
       const active=coachNow===i+1, action=active||!paid?'data-action="fe-route-preview" aria-expanded="'+active+'"':'data-action="harbour-practice"';
       nodes.push(row('Coach','Plus · Guided',active?'premium-current':'premium',action,plusLabelStar(),active||!paid?coachPreview(i+1,active):''));
