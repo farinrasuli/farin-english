@@ -1,7 +1,7 @@
 <html lang="tr" translate="no">
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
-<meta name="fe-app-release" content="farin-english-v213">
+<meta name="fe-app-release" content="farin-english-v214">
 <title>Farin English</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fdfbf8" media="(prefers-color-scheme: light)">
@@ -17945,7 +17945,22 @@ function feRoadC12Batch(kind,ref){
   const m=feOptionalPrototype().mappedLessonIdentity(n);if(!m||m.storyId!==entry.storyId||m.focusId!==entry.focusId)return null;
   return entry;
 }
+// Later story Build It: retain the nearest exact completed native grammar; do not modify the fixed shelf or any route node.
+const FE_ROAD_LATER_BUILD={"B1.2":{"everyday":{"build-B1-s2-p1":{"kind":"build","grammar":"g-B1-5","storyId":"fe-story-v2-en-required-B1-2-everyday-g-b1-5","focusId":"fe-story-v2-en-required-B1-2-everyday-g-b1-5-focus-01","sourceSHA256":"0491d71dbf6435c7b80f12550764cc16c9e9a2209f17eeedceec10ee7c87658e","bank":["The park is cleaned by volunteers every week.","Yesterday, the recycling bins were moved.","This sign was made from recycled wood.","The new path was built last year.","Single-use plastic is collected here.","The bottles are sorted into different bins."]}},"career":{"build-B1-s2-p1":{"kind":"build","grammar":"g-B1-5","storyId":"fe-story-v2-en-required-B1-2-career-g-b1-5","focusId":"fe-story-v2-en-required-B1-2-career-g-b1-5-focus-01","sourceSHA256":"c2d6f4ef22e62b805877970a5ed412897101d2ca68c6106acb679d9674836cf3","bank":["The documents are reviewed every morning.","The contract was prepared yesterday.","Your notice period is recorded in the form.","My answers were checked during the interview.","The start date is confirmed after you accept.","The reference was requested last week."]}},"travel":{"build-B1-s2-p1":{"kind":"build","grammar":"g-B1-5","storyId":"fe-story-v2-en-required-B1-2-travel-g-b1-5","focusId":"fe-story-v2-en-required-B1-2-travel-g-b1-5-focus-01","sourceSHA256":"7349ec4f7cddbff1795155c4c90af7146217c681a2d6164ecdaa1949d6a15c48","bank":["All bags are scanned after loading.","Mine was checked before the security check.","The baggage tag is printed at check-in.","The overhead bin was closed before takeoff.","Your connecting flight was delayed yesterday.","The bags were unloaded at another gate."]}},"exam":{"build-B1-s2-p1":{"kind":"build","grammar":"g-B1-5","storyId":"fe-story-v2-en-required-B1-2-exam-g-b1-5","focusId":"fe-story-v2-en-required-B1-2-exam-g-b1-5-focus-01","sourceSHA256":"4611a2c41135d89ccc23803e723435a3781766c5f2d7425fb890491124ac8f24","bank":["Recycling bins are placed in classrooms every day.","The renewable energy project was started last year.","Our carbon footprint is calculated every month.","Single-use plastic cups were replaced yesterday.","New ideas are collected by the green club.","A plan to reduce waste was prepared last week."]}},"immigration":{"build-B1-s2-p1":{"kind":"build","grammar":"g-B1-5","storyId":"fe-story-v2-en-required-B1-2-immigration-g-b1-5","focusId":"fe-story-v2-en-required-B1-2-immigration-g-b1-5-focus-01","sourceSHA256":"0f211ccc87c4a31a9177ffc785aaaef68b9dcf7c7488f82f0a2e1e7b5d2c3a9d","bank":["The window was broken in yesterday's storm.","The landlord was informed this morning.","The repair request was sent yesterday.","The email was sent this morning too.","Are the utilities included in the lease?","The new glass was ordered by the landlord."]}}},"C1.2":{"career":{"build-C1-s2-p1":{"kind":"build","grammar":"g-C1-6","storyId":"fe-story-v2-en-C1-2-final-review","focusId":"fe-story-v2-en-C1-2-final-review-focus-01","sourceSHA256":"84be4ac542221322b439fcf144d51053fb11d1fca86ed000f2990eb5d7da079d","bank":["Startled by the date, I checked our capacity.","Shocked by that possibility, I called the team.","Satisfied with the wording, I can share it","Encouraged by that aim, I am ready","Presented clearly, the proposal will be easier to assess.","Reassured by the confirmation, I can finalise the budget."]}},"travel":{"build-C1-s2-p1":{"kind":"build","grammar":"g-C1-6","storyId":"fe-story-v2-en-required-C1-2-travel-g-c1-6","focusId":"fe-story-v2-en-required-C1-2-travel-g-c1-6-focus-01","sourceSHA256":"be5f11a007bd8c63a1261366355140dadfa245d63637f8885626e525077befc1","bank":["Startled by the notice, I checked the station board.","Worried about reasonable accommodation, I asked an attendant.","Directed to the help desk, I carried our luggage","Encouraged by her help, I showed her our tickets.","Reassured by that option, I called our hotel.","Relieved by the news, I returned to the platform."]}},"immigration":{"build-C1-s2-p1":{"kind":"build","grammar":"g-C1-6","storyId":"fe-story-v2-en-required-C1-2-immigration-g-c1-6","focusId":"fe-story-v2-en-required-C1-2-immigration-g-c1-6-focus-01","sourceSHA256":"a682e3e3eb7d4ee19bfe5e1fba0f5de905a00ec49d598159ae4f43305964b2da","bank":["Comparing the charts, I spotted a gap","Surprised by the small sample, I checked the notes.","Concerned about purchasing power, I suggested another interview.","Looking at the report, I noticed no detail","Having gathered our questions, I prepared a short summary.","Encouraged by your summary, I agreed"]}}}};
+function feRoadLaterBuild(kind,ref){
+  if(kind!=='build'||state.courseReturn||!ref)return null;
+  const stage=state.profile?.level+'.'+state.profile?.levelStage, table=FE_ROAD_LATER_BUILD[stage];
+  if(!table)return null;
+  const nodes=state.roadmap||[],hits=nodes.map((n,i)=>n.type==='game'&&n.gameKind==='build'&&n.refId===ref?i:-1).filter(i=>i>=0);
+  if(hits.length!==1)return null;
+  const game=nodes[hits[0]],entry=table[game.goal]?.[ref],n=nodes.slice(0,hits[0]).reverse().find(n=>n.type==='grammar');
+  if(!entry||!n||n.goal!==game.goal||n.refId!==entry.grammar||!profileGoalKeys(state.profile).includes(game.goal)||!(state.progress.completedTraps||[]).includes(n.refId))return null;
+  if(nodes.slice(nodes.indexOf(n)+1,hits[0]).some(x=>['grammar','vocab','slang','dialogue','story'].includes(x.type)))return null;
+  const m=feOptionalPrototype().mappedLessonIdentity(n);
+  return m&&m.storyId===entry.storyId&&m.focusId===entry.focusId?entry:null;
+}
 function feRoadA21Batch(kind,ref){
+  const later=feRoadLaterBuild(kind,ref);if(later)return later;
   if(state.profile?.level==='C1'&&state.profile?.levelStage===2)return feRoadC12Batch(kind,ref);
   if(state.profile?.level==='C1'&&state.profile?.levelStage===1)return feRoadC11Batch(kind,ref);
   if(state.profile?.level==='B2'&&state.profile?.levelStage===2)return feRoadB22Batch(kind,ref);
@@ -19836,7 +19851,7 @@ const FESkillReview=(()=>{
     const a=reg.get(b.dataset.feNativeOptional);if(!eligibleAnchor(a))return;
     open(a,b);
   },true);
-  return feOptionalPrototype.instance={reset,card,captureGrammar,mountGrammar,lessonTitle,mappedLessonIdentity(n){if(n?.type!=='grammar'||!goals(state.profile).includes(n.goal))return null;const m=mappedLesson(stageKeyOf(state.profile),n.goal,n.refId);return m?{storyId:m.st.story.id,focusId:m.u.focusId}:null;}};
+  return feOptionalPrototype.instance={reset,card,captureGrammar,mountGrammar,lessonTitle,mappedLessonIdentity(n,includeSource=false){if(n?.type!=='grammar'||!goals(state.profile).includes(n.goal))return null;const m=mappedLesson(stageKeyOf(state.profile),n.goal,n.refId);return m?Object.assign({storyId:m.st.story.id,focusId:m.u.focusId},includeSource?{sha256:m.st.sha256}:{}):null;}};
 }
 
 function render(){
@@ -26090,7 +26105,51 @@ function micStopAll(){
    prompt is the topic, its minWords the length target, its grammar ids pick the structure to check (the most recently
    finished one on this page first). The round keeps only {stage, goal}; plan, linkers and model are read from
    WRITING_TASKS. A journal reflection round keeps its own question. */
-function writingTaskOf(round){ const t = round && round.task; return (t && WRITING_TASKS[t.stage] && WRITING_TASKS[t.stage][t.goal]) || null; }
+// Focused native Studio: same taught story, same roadmap card; no new voice recording.
+const FE_ROAD_STUDIO_V1={"A1.1|writing:everyday-easy":{"stage":"A1.1","goal":"everyday","mode":"writing","nid":"writing:everyday-easy","grammar":"g-A1-10","storyId":"fe-story-v2-en-A1-1-courtyard-numbers","focusId":"fe-story-v2-en-A1-1-courtyard-numbers-focus-01","sha256":"f4e02aa6ff267daf273a93a2fc863322c87ac6872c3db25813259ad0233a3143","prompt":{"en":"Write two questions: where is the birthday table and whose name is on the order?","tr":"İki soru yaz: doğum günü masası nerede ve sipariş kimin adına?","fa":"دو سؤال بنویس: میز تولد کجاست و سفارش به نام کیست؟","es":"Escribe dos preguntas: ¿dónde está la mesa de cumpleaños y a nombre de quién está el pedido?"},"plan":[{"en":"Use two short questions from the story.","tr":"Hikâyedeki iki kısa soruyu kullan.","fa":"دو سؤال کوتاه از داستان به کار ببر.","es":"Usa dos preguntas cortas de la historia."}],"model":"Where is the birthday table? What is the name on the order?","minWords":12,"topicId":"fe-road-studio-v1-A1.1-everyday-writing","intervening":[{"type":"game","refId":"chores-A1-s1-laundry","goal":"everyday","gameKind":"chores"},{"type":"slang","refId":"slang-A1","goal":"everyday","gameKind":""},{"type":"game","refId":"mystery-A1-s1-e1","goal":"everyday","gameKind":"mystery"},{"type":"story","refId":"story-A1-Fiction-1","goal":"everyday","gameKind":""},{"type":"game","refId":"story-A1-Fiction-1-hunt","goal":"everyday","gameKind":"hunt"}]},"A1.1|writing:career-easy":{"stage":"A1.1","goal":"career","mode":"writing","nid":"writing:career-easy","grammar":"g-A1-10","storyId":"fe-story-v2-en-required-A1-1-career-g-a1-10","focusId":"fe-story-v2-en-required-A1-1-career-g-a1-10-focus-01","sha256":"907ce5fdf77baf924a5d0afa6497b3d827ce42cf8927a3941a057ab9c2881732","prompt":{"en":"Write two questions about the meeting room and break time.","tr":"Toplantı odası ve mola saati hakkında iki soru yaz.","fa":"دربارهٔ اتاق جلسه و زمان استراحت دو سؤال بنویس.","es":"Escribe dos preguntas sobre la sala de reuniones y la hora del descanso."},"plan":[{"en":"Use two short questions from the story.","tr":"Hikâyedeki iki kısa soruyu kullan.","fa":"دو سؤال کوتاه از داستان به کار ببر.","es":"Usa dos preguntas cortas de la historia."}],"model":"Where is the meeting? When is the break?","minWords":8,"topicId":"fe-road-studio-v1-A1.1-career-writing","intervening":[{"type":"game","refId":"chores-A1-s1-laundry","goal":"career","gameKind":"chores"},{"type":"slang","refId":"slang-career-A1","goal":"career","gameKind":""},{"type":"game","refId":"path-lane-A1-e3","goal":"career","gameKind":"path"},{"type":"story","refId":"story-A1-Fiction-1","goal":"career","gameKind":""},{"type":"game","refId":"story-A1-Fiction-1-hunt","goal":"career","gameKind":"hunt"}]},"A1.1|writing:travel-easy":{"stage":"A1.1","goal":"travel","mode":"writing","nid":"writing:travel-easy","grammar":"g-A1-10","storyId":"fe-story-v2-en-A1-1-hotel-hello","focusId":"fe-story-v2-en-A1-1-hotel-hello-focus-01","sha256":"77355ad65006854440ecf0f91f10487a33f924441b41fd04c7f783847aa5df92","prompt":{"en":"Write two questions at the hotel desk: ask for your room number and who is with the other person.","tr":"Otel resepsiyonunda iki soru yaz: oda numaranı ve diğer kişinin yanında kimin olduğunu sor.","fa":"در پذیرش هتل دو سؤال بنویس: شمارهٔ اتاقت و اینکه چه کسی همراه طرف مقابل است.","es":"Escribe dos preguntas en la recepción del hotel: tu número de habitación y quién acompaña a la otra persona."},"plan":[{"en":"Use two short questions from the story.","tr":"Hikâyedeki iki kısa soruyu kullan.","fa":"دو سؤال کوتاه از داستان به کار ببر.","es":"Usa dos preguntas cortas de la historia."}],"model":"What is my room number? Who is with you?","minWords":9,"topicId":"fe-road-studio-v1-A1.1-travel-writing","intervening":[{"type":"game","refId":"chores-A1-s1-laundry","goal":"travel","gameKind":"chores"},{"type":"slang","refId":"slang-A1","goal":"travel","gameKind":""},{"type":"game","refId":"mystery-A1-s1-e1","goal":"travel","gameKind":"mystery"},{"type":"story","refId":"story-A1-Fiction-1","goal":"travel","gameKind":""},{"type":"game","refId":"story-A1-Fiction-1-hunt","goal":"travel","gameKind":"hunt"}]},"A1.1|writing:exam-easy":{"stage":"A1.1","goal":"exam","mode":"writing","nid":"writing:exam-easy","grammar":"g-A1-10","storyId":"fe-story-v2-en-required-A1-1-exam-g-a1-10","focusId":"fe-story-v2-en-required-A1-1-exam-g-a1-10-focus-01","sha256":"10b8b0479ea3cc02e9d09803deadbd2ebfb738d16cd424245b7fa2ec61a4eb2f","prompt":{"en":"Write two questions: ask about the number of test questions and where someone is now.","tr":"İki soru yaz: sınavdaki soru sayısını ve birinin şu anda nerede olduğunu sor.","fa":"دو سؤال بنویس: تعداد سؤال‌های امتحان و اینکه کسی الان کجاست.","es":"Escribe dos preguntas: cuántas preguntas tiene el examen y dónde está alguien ahora."},"plan":[{"en":"Use two short questions from the story.","tr":"Hikâyedeki iki kısa soruyu kullan.","fa":"دو سؤال کوتاه از داستان به کار ببر.","es":"Usa dos preguntas cortas de la historia."}],"model":"How many questions are on the test? Where are you now?","minWords":11,"topicId":"fe-road-studio-v1-A1.1-exam-writing","intervening":[{"type":"game","refId":"chores-A1-s1-laundry","goal":"exam","gameKind":"chores"},{"type":"slang","refId":"slang-A1","goal":"exam","gameKind":""},{"type":"game","refId":"mystery-A1-s1-e1","goal":"exam","gameKind":"mystery"},{"type":"story","refId":"story-A1-Fiction-1","goal":"exam","gameKind":""},{"type":"game","refId":"story-A1-Fiction-1-hunt","goal":"exam","gameKind":"hunt"}]},"A1.1|writing:immigration-easy":{"stage":"A1.1","goal":"immigration","mode":"writing","nid":"writing:immigration-easy","grammar":"g-A1-10","storyId":"fe-story-v2-en-required-A1-1-immigration-g-a1-10","focusId":"fe-story-v2-en-required-A1-1-immigration-g-a1-10-focus-01","sha256":"000b02576289fc2210f4b932760a6720c52562315ffc73bb5e8a8694d0266618","prompt":{"en":"Write two questions about the immigration office and appointment time.","tr":"Göçmenlik bürosu ve randevu saati hakkında iki soru yaz.","fa":"دربارهٔ ادارهٔ مهاجرت و زمان قرار ملاقات دو سؤال بنویس.","es":"Escribe dos preguntas sobre la oficina de inmigración y la hora de la cita."},"plan":[{"en":"Use two short questions from the story.","tr":"Hikâyedeki iki kısa soruyu kullan.","fa":"دو سؤال کوتاه از داستان به کار ببر.","es":"Usa dos preguntas cortas de la historia."}],"model":"Where is the immigration office? When is my appointment?","minWords":9,"topicId":"fe-road-studio-v1-A1.1-immigration-writing","intervening":[{"type":"game","refId":"chores-A1-s1-laundry","goal":"immigration","gameKind":"chores"},{"type":"slang","refId":"slang-A1","goal":"immigration","gameKind":""},{"type":"game","refId":"mystery-A1-s1-e1","goal":"immigration","gameKind":"mystery"},{"type":"story","refId":"story-A1-Fiction-1","goal":"immigration","gameKind":""},{"type":"game","refId":"story-A1-Fiction-1-hunt","goal":"immigration","gameKind":"hunt"}]},"A1.2|speaking:everyday-easy":{"stage":"A1.2","goal":"everyday","mode":"speaking","nid":"speaking:everyday-easy","grammar":"g-A1-3","storyId":"fe-story-v2-en-A1-2-breakfast-stall","focusId":"fe-story-v2-en-A1-2-breakfast-stall-focus-02","sha256":"f4e12351c7f9d73a805491ae1b2b62d8792fb441e7b718810a309cfc1c223059","prompt":{"en":"What is on the breakfast table? Use a plural noun.","tr":"Kahvaltı masasında ne var? Çoğul bir isim kullan.","fa":"روی میز صبحانه چه چیزی هست؟ از اسم جمع استفاده کن.","es":"¿Qué hay en la mesa del desayuno? Usa un sustantivo plural."},"plan":[],"model":"There are two glasses here.","minWords":4,"topicId":"fe-road-studio-v1-A1.2-everyday-speaking","intervening":[{"type":"game","refId":"order-A1-s2-p23","goal":"everyday","gameKind":"order"}]},"A1.2|speaking:immigration-easy":{"stage":"A1.2","goal":"immigration","mode":"speaking","nid":"speaking:immigration-easy","grammar":"g-A1-3","storyId":"fe-story-v2-en-required-A1-2-immigration-g-a1-3","focusId":"fe-story-v2-en-required-A1-2-immigration-g-a1-3-focus-01","sha256":"0a08d9875f0be8ed4209c8dc0d149c780f72b617399b7f94aaef6f49dc9ead27","prompt":{"en":"How many books do you have for the move? Use a plural noun.","tr":"Taşınırken yanında kaç kitap var? Çoğul bir isim kullan.","fa":"برای اسباب‌کشی چند کتاب همراهت داری؟ از اسم جمع استفاده کن.","es":"¿Cuántos libros tienes para la mudanza? Usa un sustantivo plural."},"plan":[],"model":"I have two books for the trip.","minWords":4,"topicId":"fe-road-studio-v1-A1.2-immigration-speaking","intervening":[{"type":"game","refId":"order-A1-s2-p23","goal":"immigration","gameKind":"order"}]}};
+function feRoadStudioLookup(round,mode){
+  const x=round?.roadStudio;
+  if(!x||!mode||x.mode!==mode||state.courseReturn||stageKeyOf(state.profile)!==x.stage||round.goal!==x.goal)return null;
+  const a=FE_ROAD_STUDIO_V1[x.key];
+  return a&&a.stage===x.stage&&a.goal===x.goal&&a.mode===x.mode&&a.nid===x.nid&&a.storyId===x.storyId&&a.focusId===x.focusId&&a.sha256===x.sha256?a:null;
+}
+function feRoadStudioEntry(ds){
+  if(!ds||ds.difficulty!=='easy'||!['writing','speaking'].includes(ds.mode)||state.courseReturn||!state.profile?.completedDiagnostic||!profileGoalKeys(state.profile).includes(ds.goal)||studioReflection(ds))return null;
+  const stage=stageKeyOf(state.profile),key=stage+'|'+ds.nid,a=FE_ROAD_STUDIO_V1[key],nodes=state.roadmap||[];
+  if(!a||a.goal!==ds.goal||a.mode!==ds.mode||a.nid!==ds.nid)return null;
+  const hits=nodes.map((n,i)=>n.type===ds.mode&&roadmapNodeId(n)===ds.nid?i:-1).filter(i=>i>=0);if(hits.length!==1)return null;
+  const i=hits[0],step=nodes[i];if(step.goal!==ds.goal||step.difficulty!==ds.difficulty)return null;
+  const prior=nodes.slice(0,i).reverse().find(n=>n.type==='grammar');
+  if(!prior||prior.goal!==a.goal||prior.refId!==a.grammar||!(state.progress.completedTraps||[]).includes(prior.refId))return null;
+  const interval=nodes.slice(nodes.indexOf(prior)+1,i);
+  // The immediately following same-goal game is the exact lesson practice. In a mixed-goal plan, the subsequent review games/vocab may vary.
+  const first=interval[0],expected=a.intervening[0];
+  if(!first||!expected||first.type!=='game'||first.goal!==a.goal||first.refId!==expected.refId||first.gameKind!==expected.gameKind||!isRoadmapNodeDone(first))return null;
+  if(a.mode==='speaking'&&stage==='A1.2'&&false){
+    if(interval.length!==3||interval[1].type!=='vocab'||interval[2].type!=='game'||interval[2].gameKind!=='echo'||interval[2].refId!=='v-A1-2-echo'||interval[2].goal!==a.goal||!isRoadmapNodeDone(interval[2]))return null;
+  }
+  if(a.mode==='speaking'&&true&&interval.length!==1)return null;
+  if(a.mode==='writing'&&!interval.some(n=>n.type==='story'&&n.refId==='story-A1-Fiction-1'&&n.goal===a.goal))return null;
+  const mapped=feOptionalPrototype().mappedLessonIdentity(prior,true);
+  if(!mapped||mapped.storyId!==a.storyId||mapped.focusId!==a.focusId||mapped.sha256!==a.sha256)return null;
+  // Only open or completed nodes; never advance/tick from this selector.
+  if(!isRoadmapNodeDone(step)){
+    const current=currentRoadmap().find(n=>rmRequired(n)&&!isRoadmapNodeDone(n));
+    if(!current||roadmapNodeId(current)!==ds.nid||current.goal!==a.goal)return null;
+  }
+  return {a,key};
+}
+function feRoadStudioBind(round,ds){
+  const match=feRoadStudioEntry(ds);if(!round||!match)return round;
+  const {a,key}=match;
+  const out=Object.assign({},round,{topic:a.prompt[LANG]||a.prompt.en,topicText:a.prompt.en,starters:[],words:[],grammar:null,slang:null,minWords:a.minWords,minSentences:1,roadStudio:{key,stage:a.stage,goal:a.goal,mode:a.mode,nid:a.nid,storyId:a.storyId,focusId:a.focusId,sha256:a.sha256}});
+  if(a.mode==='writing'){
+    const gi=GRAMMAR_ITEMS.find(g=>g.id===a.grammar);if(!gi||!gi.blank||!gi.blank.word)return round;
+    out.task={stage:a.stage,goal:a.goal};out.grammar={id:gi.id,title:grammarTitle(gi),markerWord:gi.blank.word,exp:trLine(gi.exp)};
+  }else out.speak={topicId:a.topicId,goal:a.goal,level:'A1',qi:0};
+  return out;
+}
+function writingTaskOf(round){ const scoped=feRoadStudioLookup(round,'writing');if(scoped)return {prompt:scoped.prompt,plan:scoped.plan,grammar:[scoped.grammar],minWords:scoped.minWords,model:scoped.model}; const t = round && round.task; return (t && WRITING_TASKS[t.stage] && WRITING_TASKS[t.stage][t.goal]) || null; }
 function withWritingTask(round, vp){
   if(!round || !vp || vp.mode !== 'writing' || studioReflection(vp)) return round;
   const stage = stageKeyOf(state.profile), byStage = WRITING_TASKS[stage];
@@ -26124,6 +26183,7 @@ function writingTaskPlanHtml(round, vp){
 function writingTaskResultHtml(round, text){
   const task = writingTaskOf(round);
   if(!task) return '';
+  if(feRoadStudioLookup(round,'writing'))return `<div class="gx-tip wt-model" style="margin-top:12px;"><div style="min-width:0;"><div class="gx-label">${L('One way to write it','Yazmanın bir yolu','یک راه برای نوشتنش','Una forma de escribirlo')}</div><div dir="ltr">${esc(task.model)}</div></div></div>`;
   let out = '';
   if(task.linkers && task.linkers.length){
     const found = writingTaskLinkersFound(task, text), okL = found.length >= 2;
@@ -26163,6 +26223,7 @@ function feRoadCareerSpeaking(round,ds){
 }
 function speakingTopicOf(round){
   const s = round && round.speak; if(!s) return null;
+  const scoped=feRoadStudioLookup(round,'speaking');if(scoped&&s.topicId===scoped.topicId&&s.goal===scoped.goal&&s.level==='A1'&&s.qi===0)return {id:scoped.topicId,stage:scoped.stage,topic:scoped.prompt,questions:[scoped.prompt],models:[scoped.model]};
   const a12Topic=FE_ROAD_A12_BATCH_SPEAK[s.goal];if(a12Topic&&s.topicId===a12Topic.id&&s.level==='A1')return a12Topic;
   if(s.goal==='immigration'&&s.level==='A1'&&s.topicId===FE_ROAD_A12_IMM_SPEAK.id)return FE_ROAD_A12_IMM_SPEAK;
   const storyTopic=FE_ROAD_A11_MORE_SPEAK[s.goal];if(storyTopic&&s.topicId===storyTopic.id&&s.level==='A1')return storyTopic;
@@ -26224,6 +26285,7 @@ function speakTopicPlan(profile, gk){
 function speakingModelHtml(round){
   const tp = speakingTopicOf(round), m = tp && tp.models && tp.models[round.speak.qi];
   if(!m) return '';
+  if(feRoadStudioLookup(round,'speaking'))return `<div class="gx-tip sm-model" style="margin-top:12px;"><div style="min-width:0;"><div class="gx-label">${L('One way to say it','Söylemenin bir yolu','یک راه برای گفتنش','Una forma de decirlo')}</div><div dir="ltr">${esc(m)}</div></div></div>`;
   return `<div class="gx-tip sm-model" style="margin-top:12px;"><button type="button" class="icon-btn" data-action="speak-sentence" data-text="${esc(m)}" style="flex:0 0 auto; background:var(--cat-lis-soft); color:var(--cat-lis); border-radius:50%; width:30px; height:30px; display:flex; align-items:center; justify-content:center; border:none;">${ICONS.soundOn}</button><div style="min-width:0;"><div class="gx-label" style="margin-bottom:4px; color:var(--cat-lis);">${L('One way to say it','Söylemenin bir yolu','یک راه برای گفتنش','Una forma de decirlo')}</div><div dir="ltr" style="font-size:14px; line-height:1.6;">${esc(m)}</div></div></div>`;
 }
 function renderStudioSetup(){
@@ -34437,7 +34499,7 @@ function studioStraightIn(ds){
   const goal = ds.goal && (goals.includes(ds.goal) || (all && ds.goal === 'all')) ? ds.goal : (all ? 'all' : goals[0]);
   const vp0 = {mode, goal, difficulty:dif};
   const round = feRoadCareerSpeaking(feRoadStorySpeaking(withSpeakingTopic(withWritingTask(buildPracticeRound(goal, state.profile.level, dif), vp0), vp0),ds),ds);
-  go(lpOn('studioRounds') ? 'studio-rounds' : 'studio-round', {mode, goal, difficulty:dif, round:feRoadA12BatchSpeaking(feRoadA12ImmSpeaking(feRoadA11MoreSpeaking(round,ds),ds),ds), transcript:'', checked:false, result:null, reflection:null, rm:1, nid:(ds && ds.nid) || ''});   // pass 4: in three rounds; nid = the card it came from
+  go(lpOn('studioRounds') ? 'studio-rounds' : 'studio-round', {mode, goal, difficulty:dif, round:feRoadStudioBind(feRoadA12BatchSpeaking(feRoadA12ImmSpeaking(feRoadA11MoreSpeaking(round,ds),ds),ds),ds), transcript:'', checked:false, result:null, reflection:null, rm:1, nid:(ds && ds.nid) || ''});   // pass 4: in three rounds; nid = the card it came from
   return true;
 }
 
@@ -35647,7 +35709,7 @@ const RL_STR4 = {
   'st.moveOn':["Good practice. Try once more, or continue when you're ready.", 'İyi pratik. Bir kez daha dene ya da hazır olduğunda devam et.', 'تمرین خوبی بود. یک بار دیگر امتحان کن، یا هر وقت آماده بودی ادامه بده.', 'Buena práctica. Inténtalo otra vez o continúa cuando quieras.']
 };
 Object.assign(RL_STR, RL_STR4);
-function rlstKey(vp){ return 'st:' + vp.mode + ':' + (vp.goal || '') + ':' + (vp.difficulty || ''); }
+function rlstKey(vp){ const k='st:' + vp.mode + ':' + (vp.goal || '') + ':' + (vp.difficulty || '');const a=feRoadStudioLookup(vp.round,vp.mode);return a&&vp.rm&&vp.nid===a.nid?k+':'+a.stage+':'+a.nid+':'+a.focusId:k; }
 // A pending journal reflection takes over today's writing round (studioReflection: its prompt, no starters), so Rounds 1-2 follow it too
 function rlstModel(vp){
   const r = vp.round; if(!r || studioReflection(vp)) return '';
@@ -35685,6 +35747,7 @@ function rlstKnow(vp, R){
   const list = rlstList1(vp), i = Math.max(0, Math.min(list.length - 1, R.i1 || 0)), w = list[i], base = {key:'k' + w, i, k:list.length};
   if(w === 'model'){
     const m = rlstModel(vp), H = R.hm || (R.hm = {cur:0, done:0});
+    if(feRoadStudioLookup(vp.round,vp.mode))return Object.assign(base,{body:`<div class="rl-body">${rlstTopicHtml(vp)}<div class="card-flat rl-stmodel" id="rl-stmodel"><div class="eyebrow">${esc(rlS('st.model'))}</div><p dir="ltr" translate="no">${esc(m)}</p></div>${rlstGramHtml(vp)}</div>`,foot:rlCta('rlst-next',rlS('go.next'))});
     return Object.assign(base, {body:`<div class="rl-body">${rlstTopicHtml(vp)}
         <div class="card-flat rl-stmodel${H.cur ? ' cur' : ''}" id="rl-stmodel"><div class="eyebrow">${esc(rlS('st.model'))}</div><p dir="ltr" translate="no">${esc(m)}</p></div>
         ${rlPlayRow('rlst-hear')}</div>`, foot:H.done ? rlCta('rlst-next', rlS('go.next')) : rlGhost('rlst-next', rlS('skip'))});
@@ -35760,7 +35823,7 @@ function rlstCur(){ const vp = state.viewParams, R = vp && vp.rl; return R && R.
 const RL4_HANDLERS = {
   'rlst-hear'(){
     const x = rlstCur(); if(!x || x.R.ph !== 'play' || x.R.r !== 0) return;
-    const m = rlstModel(x.vp); if(!m) return;
+    const m = rlstModel(x.vp); if(!m||feRoadStudioLookup(x.vp.round,x.vp.mode)) return;
     const H = x.R.hm || (x.R.hm = {cur:0, done:0});
     rlSeqPlay([m], ()=>{ H.cur = 1; const el = document.getElementById('rl-stmodel'); if(el) el.classList.add('cur'); }, ()=>{ H.cur = 0; }, ()=>{ H.done = 1; save(); render(); });
   },
@@ -40352,7 +40415,8 @@ const HANDLERS = {
   'studio-new-round'(){
     stopStudioMic();
     const vp = state.viewParams;
-    const round = withSpeakingTopic(withWritingTask(buildPracticeRound(vp.goal, state.profile.level, vp.difficulty), vp), vp);
+    const generic = withSpeakingTopic(withWritingTask(buildPracticeRound(vp.goal, state.profile.level, vp.difficulty), vp), vp);
+    const round = vp.rm&&vp.round?.roadStudio?feRoadStudioBind(generic,vp):generic;
     state.viewParams = Object.assign({}, vp, {round, transcript:'', checked:false, result:null, takes:[], take:1, counted:false, said:false, tries:0, lastTry:'', quietTakes:0});
     save(); render();
   },
