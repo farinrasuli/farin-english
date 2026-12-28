@@ -192,22 +192,22 @@ fq1:['Uygulama gerçekten ücretsiz mi?','Is the app really free?','اپ واق�
 /* 2026-12-03 (Farin approved, app LIVE EN a57b5290 / ES 93ef0db7): Plus = every premium course + 1 free Thursday club seat a membership month
    + the page reports + a level certificate (says "completed the FEschool <level> roadmap"; never call it a CEFR certificate). Farin's IELTS / DELE
    writing review = Guided only. Same wording as the app's mbFeatures / mbBlurb / mbPitch (Claude/tools/membership/mb-app.js). */
-fa_1:['Evet. Yol haritası, oyunlar, dersler ve pratik ücretsiz. Plus üyeliği bütün premium kursları ve her yol haritası sayfasının sonundaki sayfa karnesini açar; ayrıca ayda 1 ücretsiz konuşma kulübü yeri ve bitirdiğin her seviye için bir sertifika verir. Guided buna birebir koçluğu ekler.','Yes. The roadmap, games, lessons and practice are free. A Plus membership opens every premium course and the page report at the end of each roadmap page, and gives you 1 free speaking club seat a month and a certificate each time you finish a level. Guided adds one-to-one coaching.','بله. نقشه‌ی راه، بازی‌ها، درس‌ها و تمرین‌ها رایگان‌اند. عضویت Plus همه‌ی دوره‌های ویژه و کارنامه‌ی پایان هر صفحه‌ی نقشه‌ی راه را باز می‌کند و ماهی ۱ جای رایگان در باشگاه مکالمه و یک گواهی برای هر سطحی که تمام می‌کنی هم به تو می‌دهد. Guided کوچینگ خصوصی را هم اضافه می‌کند.'],
+fa_1:['Evet. Yol haritası, oyunlar, dersler ve pratik ücretsiz. Plus üyeliği bütün premium kursları ve her yol haritası sayfasının sonundaki sayfa karnesini açar; bitirdiğin her seviye için bir sertifika verir. Guided buna ayda iki birebir koçluk seansı ekler.','Yes. The roadmap, games, lessons and practice are free. A Plus membership opens every premium course and the page report at the end of each roadmap page, and gives you a certificate each time you finish a level. Guided adds two private coaching sessions a month.','بله. نقشه‌ی راه، بازی‌ها، درس‌ها و تمرین‌ها رایگان‌اند. عضویت Plus همه‌ی دوره‌های ویژه و کارنامه‌ی پایان هر صفحه‌ی نقشه‌ی راه را باز می‌کند و یک گواهی برای هر سطحی که تمام می‌کنی هم به تو می‌دهد. Guided ماهی دو جلسه‌ی کوچینگ خصوصی هم دارد.'],
 fq2:['Bir kursu nasıl alırım?','How do I get a course?','دوره را چطور بگیرم؟'],
 fa_2:['Her premium kursun Ders 1.1\'i uygulamada ücretsiz. Kursun tamamı Plus üyeliğinde: aylık ₺319 ya da yıllık ₺2.290. Uygulamada Ana Sayfa\'daki üyelik kutusuna dokun, Plus\'ı seç ve ödemeni yap; ödemen onaylanınca bütün premium kurslar açılır.','Lesson 1.1 of every premium course is free in the app. The full course comes with a Plus membership: ₺319 a month or ₺2,290 a year (in Iran 629,000 toman a month or 5,690,000 a year). In the app, tap the membership box on Home, choose Plus and pay; once your payment is confirmed, every premium course opens.','درس ۱.۱ هر دوره‌ی ویژه داخل اپ رایگان است. دوره‌ی کامل با عضویت Plus باز می‌شود: ماهی ۶۲۹٬۰۰۰ تومان یا سالی ۵٬۶۹۰٬۰۰۰ تومان. داخل اپ به «پروفایل تو» برو و روی «عضویت تو» بزن، Plus را انتخاب کن و پرداخت را انجام بده؛ بعد از تأیید پرداخت، همه‌ی دوره‌های ویژه باز می‌شوند.'],
-fq4:['Perşembe konuşma kulüpleri nasıl işliyor?','How do the Thursday speaking clubs work?','باشگاه‌های مکالمه‌ی پنجشنبه چطور برگزار می‌شوند؟'],
-fa_4:['Her perşembe Türkiye saatiyle 12:30, 13:30, 14:30, 15:30, 16:30 ve 17:30\'da birer grup başlar (İran saatiyle 13:00–18:00): 4 İngilizce, 2 İspanyolca grup, A1–B1 seviyelerinde. Her grupta 8 kişilik yer var ve her seans bir saat sürer. Seans ₺300. Plus üyeleri her üyelik ayında 1 seansa ücretsiz katılır, Guided üyeleri bütün seanslara. Yerini uygulamadan ayırtırsın: Kulüp › Gruplarım.','Every Thursday a group starts on the hour from 13:00 to 18:00 Iran time (12:30 to 17:30 in Turkey): 4 English and 2 Spanish groups, A1 to B1. Each group has 8 seats and each session lasts an hour. A session costs ₺300 or 500,000 toman. Plus members get 1 free session each membership month, and Guided members join every session free. You book your seat in the app: Club › My Groups.','هر پنجشنبه از ساعت ۱۳ تا ۱۸ به وقت ایران، سر هر ساعت یک گروه شروع می‌شود: ۴ گروه انگلیسی و ۲ گروه اسپانیایی، در سطح A1 تا B1. هر گروه ۸ جا دارد و هر جلسه یک ساعت است. هر جلسه ۵۰۰٬۰۰۰ تومان است. اعضای Plus در هر ماه عضویت ۱ جلسه را رایگان دارند و برای اعضای Guided همه‌ی جلسه‌ها رایگان است. جایت را داخل اپ رزرو می‌کنی: باشگاه › گروه‌های من.'],
+fq4:['Guided ile kaç koçluk seansı alırım?','How many coaching sessions does Guided include?','با Guided چند جلسه‌ی کوچینگ دارم؟'],
+fa_4:['Guided her üyelik ayında iki birebir koçluk seansı içerir. Seanslarını uygulamadaki üyelik sayfandan planlayabilirsin.','Guided includes two private coaching sessions per membership month. Book them from the membership page in the app.','با Guided در هر ماه عضویت دو جلسه‌ی کوچینگ خصوصی داری. از صفحه‌ی عضویت در اپ برای هماهنگی وقت اقدام کن.'],
 /* 2026-12-01 (Farin): 1-to-1 lessons for Turkish speakers in English, Spanish and German, 2 or 3 a week at ₺950 a lesson, no 1-a-week pack;
    3 months paid at once = -20% (08-final-prices.md top block). The FA site offers no live classes, so FA answers about Guided instead. */
 fq3:['Birebir ders nasıl işliyor?','How do 1-to-1 lessons work?','عضویت Guided چه چیزهایی دارد؟'],
-fa_3:['Online, sadece sen ve Farin: İngilizce, İspanyolca ya da Almanca, her ders 50 dakika. Haftada 2 ya da 3 ders seçersin: ayda 8 ders ₺7.600, ayda 12 ders ₺11.400 (ders başı ₺950). 3 ayı tek seferde ödersen %20 indirim: 8 derslik paket 3 ay ₺18.240, 12 derslik paket 3 ay ₺27.360. Ödemeden önce WhatsApp\'ta 15–20 dakikalık ücretsiz bir seviye görüşmesi yaparız: tanışırız ve sana haftada 2 ders mi 3 ders mi uygun, önerimi söylerim. Katılınca ayrıca ücretsiz, ayrıntılı bir analiz seansı: seviye tespiti, hedef belirleme ve sana özel yol haritası. Paketinin dışında, ek olarak.','Online, just you and Farin: English, Spanish or German, 50 minutes a lesson. Choose 2 or 3 lessons a week: 8 lessons a month ₺7,600 or 12 lessons ₺11,400 (₺950 a lesson). Pay 3 months at once and get 20% off: ₺18,240 for 3 months of 8 lessons, ₺27,360 for 3 months of 12. Before you pay, we have a free 15–20 minute level talk on WhatsApp video: we get to know each other and I suggest 2 or 3 lessons a week. Once you join, an in-depth analysis session is free too: level test, goal setting and your personal roadmap. Extra to your pack.','Guided همه‌ی امکانات Plus را دارد، به‌اضافه‌ی ماهی ۲ جلسه‌ی کوچینگ خصوصی با فرین بر اساس مسیر یادگیری‌ات، تکلیف‌هایی که مخصوص تو طراحی می‌شوند و فرین بررسی‌شان می‌کند، بازخورد فرین روی نوشته‌های آیلتس و DELE تو، همه‌ی باشگاه‌های مکالمه‌ی پنجشنبه به‌صورت رایگان و پیام مستقیم در واتس‌اپ. Guided ماهی ۲٬۴۹۰٬۰۰۰ تومان یا سالی ۲۲٬۴۹۰٬۰۰۰ تومان است و داخل اپ، از کادر عضویت در صفحه‌ی اصلی، انتخابش می‌کنی.'],
+fa_3:['Online, sadece sen ve Farin: İngilizce, İspanyolca ya da Almanca, her ders 50 dakika. Haftada 2 ya da 3 ders seçersin: ayda 8 ders ₺7.600, ayda 12 ders ₺11.400 (ders başı ₺950). 3 ayı tek seferde ödersen %20 indirim: 8 derslik paket 3 ay ₺18.240, 12 derslik paket 3 ay ₺27.360. Ödemeden önce WhatsApp\'ta 15–20 dakikalık ücretsiz bir seviye görüşmesi yaparız: tanışırız ve sana haftada 2 ders mi 3 ders mi uygun, önerimi söylerim. Katılınca ayrıca ücretsiz, ayrıntılı bir analiz seansı: seviye tespiti, hedef belirleme ve sana özel yol haritası. Paketinin dışında, ek olarak.','Online, just you and Farin: English, Spanish or German, 50 minutes a lesson. Choose 2 or 3 lessons a week: 8 lessons a month ₺7,600 or 12 lessons ₺11,400 (₺950 a lesson). Pay 3 months at once and get 20% off: ₺18,240 for 3 months of 8 lessons, ₺27,360 for 3 months of 12. Before you pay, we have a free 15–20 minute level talk on WhatsApp video: we get to know each other and I suggest 2 or 3 lessons a week. Once you join, an in-depth analysis session is free too: level test, goal setting and your personal roadmap. Extra to your pack.','Guided همه‌ی امکانات Plus را دارد، به‌اضافه‌ی ماهی ۲ جلسه‌ی کوچینگ خصوصی با فرین بر اساس مسیر یادگیری‌ات، تکلیف‌هایی که مخصوص تو طراحی می‌شوند و فرین بررسی‌شان می‌کند، بازخورد فرین روی نوشته‌های آیلتس و DELE تو و پیام مستقیم در واتس‌اپ. Guided ماهی ۲٬۴۹۰٬۰۰۰ تومان یا سالی ۲۲٬۴۹۰٬۰۰۰ تومان است و داخل اپ، از کادر عضویت در صفحه‌ی اصلی، انتخابش می‌کنی.'],
 tag:['Öğrenmen gerektiği için değil, gidecek bir yerin olduğu için.','Not because you have to learn, but because you have somewhere to go.','نه چون باید یاد بگیری؛ چون جایی برای رفتن داری.'],
 blog:['Blog','Blog (Turkish)','وبلاگ (ترکی)'],
 coQ:['Şirketin için profesyonel kurslar mı istiyorsun','Want professional courses for your company','برای شرکتت دوره‌ی حرفه‌ای می‌خواهی'],
 coMark:['?','?','؟'],
 coS:['Çalışanların için Plus üyelikleri: bütün iş İngilizcesi kursları','Plus seats for your staff: every work English course','عضویت Plus برای کارمندانت: همه‌ی دوره‌های انگلیسی کاری'],
 coEb:['Şirketler için','For companies','برای شرکت‌ها'],
-coP:['Her çalışana bir Plus üyeliği: bütün premium kurslar, ayda 1 konuşma kulübü, sayfa karneleri ve seviye sertifikaları. Herkes kendi hızında, kendi rolüne uyan kursla başlar.','Each employee gets a Plus seat: every premium course, 1 speaking club a month, the page reports and level certificates. Everyone learns at their own pace and starts with the course for their role.','برای هر کارمند یک عضویت Plus: همه‌ی دوره‌های ویژه، ماهی ۱ باشگاه مکالمه، کارنامه‌ی هر صفحه‌ی نقشه‌ی راه و گواهی هر سطح. هر کس با سرعت خودش و با دوره‌ی متناسب با نقشش شروع می‌کند.'],
+coP:['Her çalışana bir Plus üyeliği: bütün premium kurslar, sayfa karneleri ve seviye sertifikaları. Herkes kendi hızında, kendi rolüne uyan kursla başlar.','Each employee gets a Plus seat: every premium course, the page reports and level certificates. Everyone learns at their own pace and starts with the course for their role.','برای هر کارمند یک عضویت Plus: همه‌ی دوره‌های ویژه، کارنامه‌ی هر صفحه‌ی نقشه‌ی راه و گواهی هر سطح. هر کس با سرعت خودش و با دوره‌ی متناسب با نقشش شروع می‌کند.'],
 coEach:['çalışan başına','per employee','برای هر کارمند'],coSeat:['Plus üyeliği','Plus seat','عضویت Plus'],coIn:['Her Plus üyeliğinde','In every Plus seat','داخل هر عضویت Plus'],
 coOffer:['Ekibinin büyüklüğüne göre sana yazılı bir teklif hazırlarım. Analiz seansı ve Kurs Raporu her çalışan için ücretsiz. Canlı dersler isteğe bağlıdır ve ayrıca konuşulur.','I\'ll prepare a written offer based on the size of your team. The analysis session and the Course Report are free for every employee. Live classes are optional and agreed separately.','جلسه‌ی نیازسنجی و گزارش دوره برای هر کارمند رایگان است. هر کارمند با سرعت خودش داخل اپ جلو می‌رود و پیشرفت تیم را با هم دنبال می‌کنیم.'],
 coFill:['','','برآورد هزینه برای تیمت'],
@@ -250,21 +250,21 @@ gsL:['Uygulamada 15 oyun var: hikâyeli büyük oyunlar ve hızlı oyunlar, A1\'
 /* community band */
 cmEb:['Topluluğumuz','Our community','جمع ما'],
 cmH:['Yalnız öğrenmiyorsun'+dot('.'),'You don\'t learn alone'+dot('.'),'تنها یاد نمی‌گیری'+dot('.')],
-cmL:['Her perşembe canlı konuşma kulüpleri, uygulamada kendi Öğrenci Kulübün ve sorularına cevap veren Farin.','Live speaking clubs every Thursday, your own Student Club in the app, and Farin answering your questions.','هر پنجشنبه باشگاه مکالمه‌ی زنده، باشگاه دانش‌آموزان خودت داخل اپ و فرین که جواب سؤال‌هایت را می‌دهد.'],
-spPill:['Her perşembe','Every Thursday','هر پنجشنبه'],
-spH:['Perşembe konuşma kulüpleri','Thursday speaking clubs','باشگاه‌های مکالمه‌ی پنجشنبه'],
-spP:['Bir saatlik canlı gruplarda, seviyene yakın insanlarla İngilizce ya da İspanyolca konuşursun. Uygulama sana seviyene, hedeflerine ve sevdiğin konulara uyan grupları gösterir.','One-hour live groups where you speak English or Spanish with people near your level. The app shows you the groups that fit your level, your goals and the topics you love.','در گروه‌های زنده‌ی یک‌ساعته با آدم‌های هم‌سطح خودت انگلیسی یا اسپانیایی حرف می‌زنی. اپ گروه‌هایی را نشانت می‌دهد که به سطح، هدف‌ها و موضوع‌های مورد علاقه‌ات می‌خورند.'],
-spTz:['Türkiye saati (İran saatiyle 13:00–18:00)','Iran time (in Turkey, 30 minutes earlier)','به وقت ایران'],
-spEn:['İngilizce','English','انگلیسی'],spEs:['İspanyolca','Spanish','اسپانیایی'],
-spF1:['8 kişilik gruplar','Groups of 8','گروه‌های ۸ نفره'],spF2:['Seans 1 saat','One-hour sessions','جلسه‌های یک‌ساعته'],
-spF3:['Seans ₺300','₺300 or 500,000 toman a session','هر جلسه ۵۰۰٬۰۰۰ تومان'],spF4:['Plus ile ayda 1 seans ücretsiz, Guided ile hepsi','1 free a month with Plus, all free with Guided','با Plus ماهی ۱ جلسه رایگان، با Guided همه'],
-spHow:['Yerini uygulamadan ayırt: <b>Kulüp › Gruplarım</b>. Bir seferde 1–4 perşembe seçebilirsin; Farin ödemeni onaylayınca yer senindir.','Book your seat in the app: <b>Club › My Groups</b>. Pick 1 to 4 Thursdays at a time; the seat is yours once Farin confirms your payment.','جایت را داخل اپ رزرو کن: <b>باشگاه › گروه‌های من</b>. هر بار می‌توانی ۱ تا ۴ پنجشنبه انتخاب کنی؛ وقتی فرین پرداختت را تأیید کند، جا مال توست.'],
-spAlt:['FE App: Gruplarım ekranında sana uyan konuşma kulüpleri','FE App: the My Groups screen with the speaking clubs that fit you','اپ FE: صفحه‌ی «گروه‌های من» با باشگاه‌های مکالمه‌ای که به تو می‌خورند'],
-scH:['Öğrenci Kulübü','Student Club','باشگاه دانش‌آموزان'],
-scP:['Alt çubuktaki <b>Kulüp</b> sekmesi senin köşen: ilerlemen ve konuşma grupların burada.','The <b>Club</b> tab in the bottom bar is your corner: your progress and your speaking groups live there.','تب <b>باشگاه</b> در نوار پایین اپ گوشه‌ی خودت است: پیشرفتت و گروه‌های مکالمه‌ات همین‌جاست.'],
+cmL:['Özel derslerini takip et ve sorularını Farin’e yaz.','Keep track of your private lessons and send questions to Farin.','درس‌های خصوصی‌ات را دنبال کن و سؤال‌هایت را از فرین بپرس.'],
+
+
+
+
+
+
+
+
+
+scH:['Birebir dersler','1-to-1 lessons','کلاس خصوصی'],
+scP:['Özel ders öğrencisiysen Birebir bölümünde öğretmeninin verdiği kodla derslerini ve ödevlerini açabilirsin.','Private students can open lessons, homework and progress with their teacher’s pass in the 1-to-1 section.','اگر شاگرد خصوصی هستی، در بخش «خصوصی» با رمز معلمت درس‌ها، تکلیف‌ها و پیشرفتت را ببین.'],
 msH:['Farin\'e uygulamadan yaz','Message Farin in the app','در اپ به فرین پیام بده'],
-msP:['Uygulamada profilini aç, ardından <b>Mesajlar</b> bölümüne gir. Bir kelime, bir kurs ya da kulüpteki yerin hakkında soru sorabilirsin. Farin genelde bir gün içinde cevap verir.','Open <b>Profile → Messages</b> in the app to ask about a word, a course, or a club seat. Farin usually answers within a day.','در اپ، <b>پیام‌ها</b> را از <b>پروفایل تو</b> باز کن و دربارهٔ یک کلمه، یک دوره یا رزرو جا در باشگاه سؤال بپرس. فرین معمولاً تا یک روز جواب می‌دهد.'],
-cmBtn:['Kulübü uygulamada aç','Open the Club in the app','باشگاه را در اپ باز کن'],
+msP:['Uygulamada profilini aç, ardından <b>Mesajlar</b> bölümüne gir. Bir kelime ya da bir kurs hakkında soru sorabilirsin. Farin genelde bir gün içinde cevap verir.','Open <b>Profile → Messages</b> in the app to ask about a word or a course. Farin usually answers within a day.','در اپ، <b>پیام‌ها</b> را از <b>پروفایل تو</b> باز کن و دربارهٔ یک کلمه یا یک دوره سؤال بپرس. فرین معمولاً تا یک روز جواب می‌دهد.'],
+cmBtn:['Uygulamayı aç','Open the app','اپ را باز کن'],
 /* app features band */
 ftL:['İlk sorularda seviyeni, hedeflerini ve sevdiğin konuları seçersin; yol haritan bunlardan kurulur. Başlamak ücretsiz, kart gerekmez.','In the first questions you pick your level, your goals and the topics you love, and your roadmap is built from them. Starting is free and needs no card.','در سؤال‌های اول سطح، هدف‌ها و موضوع‌های مورد علاقه‌ات را انتخاب می‌کنی و نقشه‌ی راهت از همین‌ها ساخته می‌شود. شروع رایگان است و کارت بانکی لازم نیست.'],
 ftEb:['Uygulamada neler var','What\'s in the app','داخل اپ چه چیزهایی هست'],
@@ -273,15 +273,15 @@ pkEb:['Üyelik','Membership','عضویت'],
 pkH:['Ücretsiz başla. İstediğinde büyüt'+dot('.'),'Start free. Grow when you\'re ready'+dot('.'),'رایگان شروع کن. هر وقت خواستی بیشترش کن'+dot('.')],
 pkL:['Uygulamada ücretsiz başla. Premium kursların tamamı Plus ve Guided üyeliklerine dahil; Guided’da öğretmen desteği de var.','The app itself is free. The premium courses are in Plus, and Guided adds a teacher by your side.','خود اپ رایگان است. دوره‌های ویژه در Plus هستند و Guided یک معلم هم کنارت می‌گذارد.'],
 pkFreeB:['Sana özel İngilizce yolun.','Your personal English path.','مسیر شخصی تو برای یادگیری انگلیسی.'],
-pkPlusB:['Bütün premium kurslar, ayda 1 konuşma kulübü, sayfa karnelerin ve sertifikaların.','Every premium course, 1 speaking club a month, your page reports and certificates.','همه‌ی دوره‌های ویژه، ماهی ۱ باشگاه مکالمه، کارنامه‌های صفحه و گواهی‌هایت.'],
+pkPlusB:['Bütün premium kurslar, sayfa karnelerin ve sertifikaların.','Every premium course, your page reports and certificates.','همه‌ی دوره‌های ویژه، کارنامه‌های صفحه و گواهی‌هایت.'],
 pkGuidB:['Plus\'taki her şey, yanında bir öğretmenle.','Everything in Plus, with a teacher by your side.','همه‌ی امکانات Plus، با معلمی که کنارت است.'],
 pkFree:['Ücretsiz','Free','رایگان'],pkAlways:['her zaman','always','همیشه'],
 pkMonth:['/ ay','/ month','تومان در ماه'],
 pkInFree:['Free\'deki her şey, artı:','Everything in Free, plus:','همه‌ی امکانات Free، به‌اضافه‌ی:'],
 pkInPlus:['Plus\'taki her şey, artı:','Everything in Plus, plus:','همه‌ی امکانات Plus، به‌اضافه‌ی:'],
 pkF:[['Kişisel seviye testi ve yol haritası','Personal level test and roadmap','تعیین سطح و نقشه‌ی راه شخصی'],['Bütün öğrenme hedefleri','All learning goals','همه‌ی هدف‌های یادگیری'],['Oyunlar, dersler, alıştırmalar ve pratik','Games, lessons, exercises and practice','بازی‌ها، درس‌ها، تمرین‌ها و پرکتیس'],['Premium kursların ücretsiz örnek dersleri','The first lesson of every premium course','درس اول همه‌ی دوره‌های ویژه']],
-pkP:[['Bütün premium kurslar','All premium courses','همه‌ی دوره‌های ویژه'],['Ayda 1 ücretsiz konuşma kulübü yeri (perşembe)','1 free speaking club seat a month (Thursdays)','ماهی ۱ جای رایگان در باشگاه مکالمه‌ی پنجشنبه'],['Her yol haritası sayfasını bitirince sayfa karnen','A page report each time you finish a roadmap page','کارنامه‌ی صفحه، هر بار که یک صفحه‌ی نقشه‌ی راه را تمام می‌کنی'],['Her seviyeyi bitirdiğinde bir sertifika','A certificate each time you finish a level','یک گواهی، هر بار که یک سطح را تمام می‌کنی']],
-pkG:[['Ayda 2 birebir koçluk seansı, öğrenme yoluna göre','2 one-to-one coaching sessions a month, on your learning path','ماهی ۲ جلسه‌ی کوچینگ خصوصی، بر اساس مسیر یادگیری‌ات'],['Perşembe konuşma kulüpleri ücretsiz','Thursday speaking clubs, free','باشگاه‌های مکالمه‌ی پنجشنبه، رایگان'],['Sana özel ödevler','Homework made for you','تکلیف‌هایی که مخصوص تو طراحی می‌شوند'],['Farin ödevlerini kontrol edip geri bildirim verir','Farin checks your homework and gives you feedback','فرین تکلیف‌هایت را بررسی می‌کند و بازخورد می‌دهد'],['Farin IELTS ve DELE yazılarını inceler','Farin reviews your IELTS / DELE writing','فرین نوشته‌های آیلتس و <bdi dir="ltr">DELE</bdi> تو را بررسی می‌کند'],['Farin\'e WhatsApp\'tan yaz','Message Farin on WhatsApp','در واتس‌اپ به فرین پیام بده']],
+pkP:[['Bütün premium kurslar','All premium courses','همه‌ی دوره‌های ویژه'],['Her yol haritası sayfasını bitirince sayfa karnen','A page report each time you finish a roadmap page','کارنامه‌ی صفحه، هر بار که یک صفحه‌ی نقشه‌ی راه را تمام می‌کنی'],['Her seviyeyi bitirdiğinde bir sertifika','A certificate each time you finish a level','یک گواهی، هر بار که یک سطح را تمام می‌کنی']],
+pkG:[['Ayda 2 birebir koçluk seansı, öğrenme yoluna göre','2 one-to-one coaching sessions a month, on your learning path','ماهی ۲ جلسه‌ی کوچینگ خصوصی، بر اساس مسیر یادگیری‌ات'],['Sana özel ödevler','Homework made for you','تکلیف‌هایی که مخصوص تو طراحی می‌شوند'],['Farin ödevlerini kontrol edip geri bildirim verir','Farin checks your homework and gives you feedback','فرین تکلیف‌هایت را بررسی می‌کند و بازخورد می‌دهد'],['Farin IELTS ve DELE yazılarını inceler','Farin reviews your IELTS / DELE writing','فرین نوشته‌های آیلتس و <bdi dir="ltr">DELE</bdi> تو را بررسی می‌کند'],['Farin\'e WhatsApp\'tan yaz','Message Farin on WhatsApp','در واتس‌اپ به فرین پیام بده']],
 pkCourses:['İK ve İş İngilizcesi · IELTS · Yeni Ülkene Yerleş (A1–A2) · DELE A2 (İspanyolca) · İspanya\'da Yaşam (İspanyolca, A1–A2) · İş Mülakatı · Metin Yazarlığı · Satış ve Dış Ticaret · Yapay Zekâ ve İnternet · Kapsamlı İş İngilizcesi','HR &amp; Business · IELTS · Settle In (A1–A2) · DELE A2 (Spanish) · Living in Spain (Spanish, A1–A2) · Job Interview · Copywriting · Sales &amp; Trade · AI &amp; the Internet · Complete Business English','منابع انسانی و کسب‌وکار · آیلتس · در کشور جدید جا بیفت (<bdi dir="ltr">A1–A2</bdi>) · <bdi dir="ltr">DELE A2</bdi> (اسپانیایی) · زندگی در اسپانیا (اسپانیایی، <bdi dir="ltr">A1–A2</bdi>) · مصاحبه‌ی شغلی · کپی‌رایتینگ · فروش و بازرگانی · هوش مصنوعی و اینترنت · دوره‌ی جامع تجاری'],
 pkBtnF:['Ücretsiz başla','Start free','رایگان شروع کن'],pkBtnP:['Plus\'ı uygulamada al','Get Plus in the app','Plus را در اپ بگیر'],pkBtnG:['Guided\'ı uygulamada seç','Choose Guided in the app','Guided را در اپ انتخاب کن'],
 pkBadge:['Bütün kurslar','Every course','همه‌ی دوره‌ها'],
@@ -291,16 +291,16 @@ pkAlt:['FE App: premium kurslar, her kartta "Ders 1.1 ücretsiz · tam kurs Plus
 /* the app's two sides (English + Spanish), on the home app band and the app page */
 const ES2 = {
   h: ['İki dil, tek uygulama', 'Two languages, one app', 'دو زبان، یک اپ'],
-  p: ['Uygulama İngilizce ve İspanyolca öğretir; ilk ekranda hangi dili öğreneceğini seçersin. İki tarafta da sana özel yol haritası, oyunlar ve perşembe konuşma kulüpleri var.',
-      'The app teaches English and Spanish; you pick the language on the first screen. Both sides have your own roadmap, the games and the Thursday speaking clubs.',
-      'اپ هم انگلیسی یاد می‌دهد و هم اسپانیایی؛ در صفحه‌ی اول انتخاب می‌کنی کدام را یاد بگیری. هر دو بخش نقشه‌ی راه مخصوص تو، بازی‌ها و باشگاه‌های مکالمه‌ی پنجشنبه را دارند.'],
+  p: ['Uygulama İngilizce ve İspanyolca öğretir; ilk ekranda hangi dili öğreneceğini seçersin. İki tarafta da sana özel yol haritası ve oyunlar var.',
+      'The app teaches English and Spanish; you pick the language on the first screen. Both sides have your own roadmap and games.',
+      'اپ هم انگلیسی یاد می‌دهد و هم اسپانیایی؛ در صفحه‌ی اول انتخاب می‌کنی کدام را یاد بگیری. هر دو بخش نقشه‌ی راه مخصوص تو و بازی‌ها را دارند.'],
   en: ['İngilizce öğren', 'Learn English', 'انگلیسی یاد بگیر'],
   es: ['İspanyolca öğren', 'Learn Spanish', 'اسپانیایی یاد بگیر'],
-  esNote: ['İspanyolca tarafında: hiç bilmeyenler için A1\'den önce bir Başlangıç seviyesi, Kırmızı Bavul\'un İspanyolca albümü <i lang="es">La maleta roja</i> (Cudillero, A1), oyunlar ve iki İspanyolca konuşma kulübü. Premium kursları da var: <b>DELE A2: 6 tam sınav</b>. DELE A2\'ye 6 tam ve süreli sınavla hazırlan; Plus ve Guided\'a dahil, ilk 5 ders ücretsiz. <b>İspanya\'da Yaşam</b> (A1–A2) İspanya\'daki ilk ayların için: belgeler, ev, banka, doktor ve iş; Plus ve Guided\'a dahil, ilk ders ücretsiz. Plus orada sayfa karnelerini, seviye sertifikalarını ve ayda 1 konuşma kulübünü de açar.',
-      'On the Spanish side: a Starter level before A1 for complete beginners, the Spanish album of The Red Suitcase, <i lang="es">La maleta roja</i> (Cudillero, A1), the games and two Spanish speaking clubs. It has premium courses too: <b>DELE A2: 6 full exams</b>. Prepare for the DELE A2 with 6 full, timed exams; it is included in Plus and Guided, and the first 5 lessons are free. <b>Living in Spain</b> (A1–A2) is for your first months in Spain: papers, home, bank, doctor and work; it is included in Plus and Guided, and the first lesson is free. Plus there also gives you the page reports, level certificates and 1 speaking club a month.',
-      'در بخش اسپانیایی: برای کسی که از صفر شروع می‌کند یک سطح «شروع» پیش از A1، آلبوم اسپانیایی چمدان قرمز، <i lang="es">La maleta roja</i> (<bdi lang="es">Cudillero</bdi>، سطح A1)، بازی‌ها و دو باشگاه مکالمه‌ی اسپانیایی. دوره‌های ویژه هم دارد: <b><bdi dir="ltr">DELE A2</bdi>: ۶ آزمون کامل</b>. با ۶ آزمون کامل و زمان‌دار برای <bdi dir="ltr">DELE A2</bdi> آماده شو؛ داخل Plus و Guided است و ۵ درس اولش رایگان است. <b>زندگی در اسپانیا</b> (<bdi dir="ltr">A1–A2</bdi>) برای ماه‌های اول در اسپانیاست: مدارک، خانه، بانک، دکتر و کار؛ داخل Plus و Guided است و درس اولش رایگان است. Plus آنجا کارنامه‌ی صفحه‌ها، گواهی هر سطح و ماهی ۱ باشگاه مکالمه را هم به تو می‌دهد.'],
+  esNote: ['İspanyolca tarafında: hiç bilmeyenler için A1\'den önce bir Başlangıç seviyesi, Kırmızı Bavul\'un İspanyolca albümü <i lang="es">La maleta roja</i> (Cudillero, A1), oyunlar. Premium kursları da var: <b>DELE A2: 6 tam sınav</b>. DELE A2\'ye 6 tam ve süreli sınavla hazırlan; Plus ve Guided\'a dahil, ilk 5 ders ücretsiz. <b>İspanya\'da Yaşam</b> (A1–A2) İspanya\'daki ilk ayların için: belgeler, ev, banka, doktor ve iş; Plus ve Guided\'a dahil, ilk ders ücretsiz. Plus orada sayfa karnelerini ve seviye sertifikalarını de açar.',
+      'On the Spanish side: a Starter level before A1 for complete beginners, the Spanish album of The Red Suitcase, <i lang="es">La maleta roja</i> (Cudillero, A1), the games. It has premium courses too: <b>DELE A2: 6 full exams</b>. Prepare for the DELE A2 with 6 full, timed exams; it is included in Plus and Guided, and the first 5 lessons are free. <b>Living in Spain</b> (A1–A2) is for your first months in Spain: papers, home, bank, doctor and work; it is included in Plus and Guided, and the first lesson is free. Plus there also gives you the page reports and level certificates.',
+      'در بخش اسپانیایی: برای کسی که از صفر شروع می‌کند یک سطح «شروع» پیش از A1، آلبوم اسپانیایی چمدان قرمز، <i lang="es">La maleta roja</i> (<bdi lang="es">Cudillero</bdi>، سطح A1)، بازی‌ها. دوره‌های ویژه هم دارد: <b><bdi dir="ltr">DELE A2</bdi>: ۶ آزمون کامل</b>. با ۶ آزمون کامل و زمان‌دار برای <bdi dir="ltr">DELE A2</bdi> آماده شو؛ داخل Plus و Guided است و ۵ درس اولش رایگان است. <b>زندگی در اسپانیا</b> (<bdi dir="ltr">A1–A2</bdi>) برای ماه‌های اول در اسپانیاست: مدارک، خانه، بانک، دکتر و کار؛ داخل Plus و Guided است و درس اولش رایگان است. Plus آنجا کارنامه‌ی صفحه‌ها و گواهی هر سطح را هم به تو می‌دهد.'],
   /* 2026-12-03: DELE A2 is live on the Spanish side (farin-spanish c15e1b55); it was 'the premium courses are in English for now' */
-  plusEs: ['DELE A2 (ilk 5 dersi ücretsiz) ve İspanya\'da Yaşam (ilk dersi ücretsiz) uygulamanın İspanyolca tarafında. Plus orada da sayfa karnelerini, sertifikaları ve ayda 1 konuşma kulübünü açar.', 'DELE A2 (first 5 lessons free) and Living in Spain (first lesson free) are on the Spanish side of the app. There, Plus also gives you the page reports, certificates and 1 speaking club a month.', '<bdi dir="ltr">DELE A2</bdi> (۵ درس اولش رایگان) و «زندگی در اسپانیا» (درس اولش رایگان) در بخش اسپانیایی اپ هستند. Plus آنجا هم کارنامه‌ی صفحه‌ها، گواهی‌ها و ماهی ۱ باشگاه مکالمه را به تو می‌دهد.'],
+  plusEs: ['DELE A2 (ilk 5 dersi ücretsiz) ve İspanya\'da Yaşam (ilk dersi ücretsiz) uygulamanın İspanyolca tarafında. Plus orada da sayfa karnelerini ve sertifikaları açar.', 'DELE A2 (first 5 lessons free) and Living in Spain (first lesson free) are on the Spanish side of the app. There, Plus also gives you the page reports and certificates.', '<bdi dir="ltr">DELE A2</bdi> (۵ درس اولش رایگان) و «زندگی در اسپانیا» (درس اولش رایگان) در بخش اسپانیایی اپ هستند. Plus آنجا هم کارنامه‌ی صفحه‌ها و گواهی‌ها را به تو می‌دهد.'],
 };
 function twoSides(l, where) {
   const i = LANGS[l].i, arrow = l === 'fa' ? '←' : '→';
@@ -311,7 +311,7 @@ function twoSides(l, where) {
 /* membership prices = MB_PRICES regular in the app (Claude/tools/membership/mb-app.js, farin-24, 2026-11-26). Regular prices only:
    the 48-hour intro price lives only in the app (per account, server clock). Iran in toman, never rial. */
 const MB = { tr: { plus: [319, 2290], guided: [3190, 28900] }, ir: { plus: [629000, 5690000], guided: [2490000, 22490000] } };
-const SPK_TL = 300, SPK_TOMAN = 500000;   /* speaking club session, = SPK_PRICE in Claude/tools/speaking-club/spk-block.js */
+
 const grp = (n, sep) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
 const faNum = n => grp(n, '٬').replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const lira = (l, n) => '₺' + grp(n, l === 'tr' ? '.' : ',');
@@ -355,8 +355,8 @@ const QUICK = [
 ];
 const FACES = ['bell', 'sam', 'gran', 'tom', 'meg', 'ada', 'leyla', 'ben', 'rosa', 'captain'];
 const FACE_NAME = { bell: 'Bell', sam: 'Sam', gran: 'Gran', tom: 'Tom', meg: 'Meg', ada: 'Ada', leyla: 'Leyla', ben: 'Ben', rosa: 'Rosa', captain: 'Captain' };
-/* Thursday clubs = SPK_GROUPS in Claude/tools/speaking-club/spk-block.js, one per hour, Iran time (UTC+3:30, no DST). Never a date: "every Thursday". */
-const SLOTS = [[13, 'First Words Café', 'en', 'A1'], [14, 'First Trip', 'en', 'A1'], [15, 'Work &amp; Study Talk', 'en', 'A2–B1'], [16, 'Café en español', 'es', 'A1–A2'], [17, 'Español para el trabajo', 'es', 'A1–A2'], [18, 'Everyday Chat', 'en', 'A2–B1']];
+
+
 /* app features: [icon, title x3, line x3, on the home page too] */
 const FEATS = [
   ['map', ['Sana özel yol haritası', 'A roadmap made for you', 'نقشه‌ی راه مخصوص خودت'], ['Seviyene, hedeflerine ve sevdiğin konulara göre kurulur.', 'Built from your level, your goals and your favourite topics.', 'بر اساس سطح، هدف‌ها و موضوع‌های مورد علاقه‌ات ساخته می‌شود.'], 1],
@@ -368,7 +368,7 @@ const FEATS = [
   ['chat', ['Mesajlar', 'Messages', 'پیام‌ها'], ['Farin\'e uygulamadan yaz; genelde bir gün içinde cevap verir.', 'Write to Farin in the app; he usually answers within a day.', 'در اپ به فرین پیام بده؛ معمولاً تا یک روز جواب می‌دهد.'], 1],
   ['globe', ['İngilizce ve İspanyolca', 'English and Spanish', 'انگلیسی و اسپانیایی'], ['İlk ekranda hangi dili öğreneceğini seçersin.', 'On the first screen you choose which language to learn.', 'در صفحه‌ی اول انتخاب می‌کنی کدام زبان را یاد بگیری.'], 1],
   ['bell', ['Telefon bildirimleri', 'Phone notifications', 'اعلان روی گوشی'], ['Kısa hatırlatmalar; Ayarlar\'dan istediğin zaman kapatırsın.', 'Short reminders; turn them off in Settings any time.', 'یادآوری‌های کوتاه؛ هر وقت خواستی از تنظیمات خاموششان کن.'], 0],
-  ['users', ['Konuşma kulüpleri', 'Speaking clubs', 'باشگاه‌های مکالمه'], ['Her perşembe canlı gruplar; yerini Kulüp sekmesinden ayırtırsın.', 'Live groups every Thursday; book your seat in the Club tab.', 'هر پنجشنبه گروه‌های زنده؛ جایت را از تب باشگاه رزرو می‌کنی.'], 0],
+  ['users', ['Birebir', '1-to-1', 'کلاس خصوصی'], ['Özel derslerin ve ödevlerin bir arada.', 'Private lessons and homework in one place.', 'درس‌ها و تکلیف‌های خصوصی‌ات در یک جا.'], 0],
 ];
 const shot = (l, name) => `/assets/app/s26-${l}-${name}.webp`;
 
@@ -408,31 +408,31 @@ function gamesShow(l, full) {
 `;
 }
 
-/* community: Thursday speaking clubs, the Student Club, Messages */
+/* Private lessons and messages */
 function communityBand(l) {
   const i = LANGS[l].i;
-  const t = h => l === 'tr' ? `${h - 1}:30` : l === 'fa' ? faNum(h) + ':۰۰' : `${h}:00`;
-  const slots = SLOTS.map(([h, name, lang, lv]) => `<li><time dir="ltr">${t(h)}</time><b lang="${lang === 'es' ? 'es' : 'en'}" dir="ltr">${name}</b><span>${(lang === 'es' ? S2.spEs : S2.spEn)[i]} · <bdi dir="ltr">${lv}</bdi></span></li>`).join('\n          ');
-  const facts = [S2.spF1, S2.spF2, S2.spF3, S2.spF4].map((f, n) => `<li style="--c:var(${['--purple', '--g-imm', '--orange', '--green'][n]})"><i></i><span>${f[i]}</span></li>`).join('');
+
+
+
   return `
 <section class="sec cm" id="topluluk"><div class="wrap">
   <div class="sec-head c"><p class="eyebrow">${S2.cmEb[i]}</p><h2>${S2.cmH[i]}</h2><p class="lead">${S2.cmL[i]}</p></div>
-  <article class="clubs">
-    <div class="clubs-txt">
-      <span class="pill dark">${S2.spPill[i]}</span>
-      <h3>${S2.spH[i]}</h3>
-      <p>${S2.spP[i]}</p>
-      <div class="slots">
-        <p class="slots-h">${S2.spTz[i]}</p>
-        <ul>
-          ${slots}
-        </ul>
-      </div>
-      <ul class="facts">${facts}</ul>
-      <p class="clubs-how">${S2.spHow[i]}</p>
-    </div>
-    <div class="ph clubs-ph"><img src="${shot(l, 'groups')}" alt="${esc(S2.spAlt[i])}" width="600" height="1298" loading="lazy" decoding="async"></div>
-  </article>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   <div class="cm-two">
     <article class="cm-card"><span class="cm-ico" style="--c:var(--orange)">${ic('users')}</span><div><h3>${S2.scH[i]}</h3><p>${S2.scP[i]}</p></div></article>
     <article class="cm-card"><span class="cm-ico" style="--c:var(--purple)">${ic('chat')}</span><div><h3>${S2.msH[i]}</h3><p>${S2.msP[i]}</p></div></article>
@@ -926,7 +926,7 @@ function footer(l, page) {
       <a href="/fa/amozesh-zaban-espaniyayi.html">آموزش زبان اسپانیایی</a>
       <a href="/fa/bazi-amozesh-zaban-englisi.html">بازی آموزش زبان انگلیسی</a>
       <a href="/fa/membership.html">عضویت Plus و Guided</a>
-      <a href="/fa/app-details.html#topluluk">باشگاه مکالمه‌ی پنجشنبه</a>
+      <a href="/fa/app-details.html#topluluk">پیام‌ها و کلاس خصوصی</a>
       <a href="/fa/blog/">وبلاگ فارسی</a></div>` : `<div><h4>${S.fcCourses[i]}</h4>
       <a href="/is-ingilizcesi.html"${tr}>${S.fBiz[i]}</a>
       <a href="/ielts-hazirlik.html"${tr}>${S.fIelts[i]}</a>
@@ -1245,7 +1245,7 @@ function appPage(l) {
     ${fc(shot(l, 'q1'), ALT.goals[i], '--g-career', S.k1[i], S.s1[i])}
     ${fc(shot(l, 'home'), ALT.home[i], '--purple', S.k2[i], S.b2[i])}
     ${fc(shot(l, 'album'), ALT.album[i], '--orange-deep', S.k3[i], S.b3[i])}
-    ${fc(shot(l, 'groups'), S2.spAlt[i], '--g-imm', S2.spPill[i], S2.spH[i])}
+
   </div>
   <div class="cta-row">
     <a class="btn btn-purple" data-loc="app-page" href="${APP}" ${ext}>${S.startFree[i]}</a>
