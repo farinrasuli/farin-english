@@ -28,8 +28,8 @@ const faq=(pairs)=>`<div class="questions">${pairs.map(([q,a])=>`<details><summa
 const phone=lang=>`<div class="showcase"><img class="phone" src="/assets/app/new-${lang}-dashboard.webp?v=5ea46f7" alt="${lang==='fa'?'صفحه‌ی اصلی اپ انگلیسی با منوی فارسی':'İngilizce uygulamasının Türkçe ana ekranı'}" ${lang==='tr'?'loading="lazy"':'fetchpriority="high"'}><img class="buddy" src="/assets/fe/fe-cheer.webp" alt="">${spark}</div>`;
 const tr=S=>`<section class="inside intro" id="birebir">
 <div class="pitch"><span class="over">Birebir İngilizce ve İspanyolca dersleri</span>
-<h1>Hedefin neyse,<br>dersin ona göre<span class="stop">.</span></h1>
-<p><span>İş görüşmeni ya da yurt dışındaki ilk sohbetini prova et. </span>Farin her dersi ve ödevi seviyene ve hedeflerine göre hazırlar.</p>
+<h1>İlk cümleden<br>sonra ne dersin<span class="stop">?</span></h1>
+<p><span>Mülakatta kendini tanıttın. Peki, “Bir örnek verir misin?” dediklerinde? </span>Farin’le kendi hikâyeni anlat, geri bildirim al ve cevabını yeniden dene.</p>
 <div role="group" class="lesson-lang" aria-label="Ders dili"><button aria-pressed="true" data-study="en">İngilizce</button><button aria-pressed="false" data-study="es">İspanyolca</button></div>
 <div class="actions">${cal('hero','Ücretsiz ön görüşme ayarla')}${wa('hero')}</div>
 <p class="fine">20 dk · WhatsApp görüntülü görüşme · Ödeme yok<br>En az 24 saat sonrası için bir saat seç.</p>
@@ -49,7 +49,7 @@ const tr=S=>`<section class="inside intro" id="birebir">
 ${practice()}${reviews(S)}${rates()}
 <section class="band" id="uygulama"><div class="inside workshop"><div><span class="over">Ücretsiz FEschool uygulaması</span><h2>Ders aralarında da konuşmaya devam et.</h2><p>Bir hikâye dinle, karakterlerden birinin yerine geç ve sesli cevap ver. Kendi hızında çalışmak için özel ders alman gerekmiyor.</p>${appLinks('tr','home-app')}<a href="/uygulama.html" class="more">Uygulamayı keşfet ${arrow}</a></div>${phone('tr')}</div></section>
 <section class="inside chunk"><span class="over">Sık sorulanlar</span><h2>İlk görüşmeden önce</h2>${faq([
-['Ücretsiz görüşmede ne yapacağız?','Farin seçtiğin saatte seni WhatsApp’tan görüntülü arar. 20 dakikada seviyeni, hedefini ve ders saatlerini konuşursunuz. Bu bir tanışma görüşmesi. Ders paketi alman gerekmiyor.'],
+['Ücretsiz görüşmede ne yapacağız?','Farin seçtiğin saatte seni WhatsApp’tan görüntülü arar. 20 dakikada kısa bir İngilizce konuşma provası yaparsın. Farin cevabınla ilgili geri bildirim verir. İlk hafta için üç adımlık bir çalışma planı alırsın. Ders paketi alman gerekmiyor.'],
 ['Sıfırdan başlayabilir miyim?','Evet. İlk derste seviyene uygun kısa konuşmalarla başlarsın. Örneğin kendini tanıtır, sonra karşındaki kişiye bir soru sorarsın.'],
 ['Derslere nasıl kaydolurum?','Önce takvimden bir görüşme saati seç ve rezervasyonunu tamamla. Devam etmek istersen programı ve ödeme ayrıntılarını Farin’le netleştirirsin. Pakete ek olarak ücretsiz bir analiz seansında sana özel çalışma planı hazırlarsınız.'],
 ['Dersleri hangi dillerde alabilirim?','<a href="/english.html">İngilizce</a> veya <a href="/spanish.html">İspanyolca</a> için birebir ders alabilirsin. Ders içeriklerini hedeflerine ve seviyene göre birlikte belirleriz.']

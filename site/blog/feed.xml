@@ -6,9 +6,25 @@
   <link rel="self" type="application/atom+xml" href="https://thefeschool.com/blog/feed.xml"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/"/>
-  <updated>2026-12-26T00:00:00Z</updated>
+  <updated>2026-12-28T00:00:00Z</updated>
   <author><name>Farin</name><uri>https://thefeschool.com/</uri></author>
   <icon>https://thefeschool.com/icon-180.png</icon>
+  <entry>
+    <title>İngilizce Resmi Mail Kalıpları: Başlangıç ve Bitiş Cümleleri</title>
+    <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/ingilizce-resmi-mail-kaliplari.html"/>
+    <id>https://thefeschool.com/blog/ingilizce-resmi-mail-kaliplari.html</id>
+    <published>2026-11-09T00:00:00Z</published>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>İngilizce resmi mail nasıl başlar, nasıl biter? Hitap, giriş ve bitirme cümleleri, rica, ek ve takip kalıpları, hazır örnek mailler ve sık yapılan hatalar.</summary>
+  </entry>
+  <entry>
+    <title>İngilizce Fiyat Teklifi (Quotation): Örnek Teklif ve Mail</title>
+    <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/ingilizce-fiyat-teklifi.html"/>
+    <id>https://thefeschool.com/blog/ingilizce-fiyat-teklifi.html</id>
+    <published>2026-11-11T00:00:00Z</published>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Fiyat teklifi İngilizcede quotation, kısaca quote. Teklif başlıkları, hazır teklif örneği, teklif gönderme ve isteme maili, proforma fatura, sık hatalar.</summary>
+  </entry>
   <entry>
     <title>Online İngilizce Özel Ders Fiyatları (2026): Ders Başı Kaç TL, Neye Bakmalı?</title>
     <link rel="alternate" type="text/html" href="https://thefeschool.com/blog/online-ingilizce-ozel-ders-fiyatlari.html"/>
