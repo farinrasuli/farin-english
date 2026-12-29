@@ -13,8 +13,8 @@
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   var APP = 'https://farinrasuli.github.io/farin-english-app/farin-english-app.html';
   var CAMPAIGN = FA ? 'fa-azmoon-taeen-sath-englisi' : 'ingilizce-seviye-testi';
-  function appUrl(lv) {
-    return APP + '?lang=' + (FA ? 'fa' : 'tr') + '&utm_source=thefeschool&utm_medium=website&utm_campaign=' + CAMPAIGN + '&utm_content=result-' + lv.toLowerCase();
+  function appUrl() {
+    return APP + '?lang=' + (FA ? 'fa' : 'tr') + '&utm_source=thefeschool&utm_medium=website&utm_campaign=' + CAMPAIGN + '&utm_content=result';
   }
   var T = FA ? {
     n: function (n) { return 'سؤال ' + num(n) + ' · حداکثر ' + num(12); },
@@ -42,7 +42,7 @@
     cards: function (lv) {
       return '<div class="lt-card"><h3>با اپ رایگان از سطح ' + lv + ' شروع کن</h3>' +
         '<p>اپ در سؤال دوم سطحت را می‌پرسد؛ همان‌جا <b>' + lv + '</b> را انتخاب کن. نقشه‌ی راهت بر اساس سطح و هدف‌هایت ساخته می‌شود: داستان، واژگان، گرامر و بازی، رایگان.</p>' +
-        '<a class="btn btn-orange" href="' + appUrl(lv) + '" target="_blank" rel="noopener">اپ رایگان را باز کن</a></div>' +
+        '<a class="btn btn-orange" href="' + appUrl() + '" target="_blank" rel="noopener">اپ رایگان را باز کن</a></div>' +
         '<div class="lt-card"><h3>دوره‌های ویژه با عضویت Plus</h3>' +
         '<p>اگر هدف مشخصی داری، دوره‌های کامل داخل اپ هستند: انگلیسی کار و کسب‌وکار، آیلتس، مصاحبه‌ی شغلی و چند دوره‌ی دیگر. درس اول هر دوره رایگان است و دوره‌ی کامل با عضویت Plus باز می‌شود.</p>' +
         '<a class="tlink" href="/fa/dore-haye-zaban-englisi.html">همه‌ی دوره‌ها <span aria-hidden="true">←</span></a> <a class="tlink" href="/fa/#paketler">عضویت Plus و Guided <span aria-hidden="true">←</span></a></div>';
@@ -71,21 +71,21 @@
       vocab: 'Kelime cevapların dilbilgisi cevaplarından belirgin şekilde zayıf: önce kelime dağarcığını büyütmek sana en çok şeyi kazandırır.'
     },
     note: 'Bu sonuç dilbilgisi ve kelime bilgine dayanan bir tahmin; dinleme, konuşma ve yazmayı ölçmez.',
-    /* The 1-to-1 calendar is the primary next step. The editable WhatsApp message still carries the result
-       and any weaker side; the free app stays second. Turkish speakers only: the FA page has no classes. */
-    cards: function (lv, r) {
-      var weak = r && r.weaker === 'grammar' ? ' Dilbilgisi tarafım daha zayıf çıktı.' : (r && r.weaker === 'vocab' ? ' Kelime tarafım daha zayıf çıktı.' : '');
-      var wa = 'https://wa.me/905467615951?text=' + encodeURIComponent('Merhaba Farin! İngilizce seviye testinde ' + lv + ' çıktı.' + weak + ' Birebir dersler için ücretsiz seviye görüşmesi istiyorum. [ingilizce-seviye-testi · result]');
+    /* The calendar is the primary next step. Keep the WhatsApp draft generic because automatic
+       outbound analytics may include the destination URL. Learners can add their result before sending.
+       Turkish speakers only: the FA page has no classes. */
+    cards: function (lv) {
+      var wa = 'https://wa.me/905467615951?text=' + encodeURIComponent('Merhaba Farin! İngilizce seviye testini tamamladım. Birebir dersler için ücretsiz seviye görüşmesi istiyorum. [ingilizce-seviye-testi · result]');
       if (window.FE_tagWa) wa = window.FE_tagWa(wa);
       return '<div class="lt-card lt-card-live"><span class="pill dark">Birebir ders · ücretsiz ilk adım</span><h3>Farin\'le 20 dakikalık ücretsiz konuşma görüşmesi</h3>' +
         '<p>Bu test konuşmanı ölçmez. Farin\'le kısa bir konuşma provası yap, geri bildirim al ve ilk çalışma adımını belirle. WhatsApp görüntülü, ödeme zorunluluğu yok; en az 24 saat önceden saat seç.</p>' +
         '<a class="btn btn-purple" data-loc="result" href="https://calendar.app.google/p9QUzAWTbnYKxwCN7" target="_blank" rel="noopener">Takvimden saat seç</a> ' +
         '<a class="tlink" data-lead="private" data-loc="result" href="' + wa + '" target="_blank" rel="noopener">WhatsApp\'tan yaz <span aria-hidden="true">→</span></a> ' +
-        '<p>Sonucun WhatsApp mesajına hazır yazılır. Konuşma ağırlıklı birebir dersler 50 dakika; haftada 2 ya da 3 ders, ders başı ₺950.</p>' +
+        '<p>İstersen sonucunu WhatsApp mesajına kendin ekleyebilirsin. Konuşma ağırlıklı birebir dersler 50 dakika; haftada 2 ya da 3 ders, ders başı ₺950.</p>' +
         '<a class="tlink" href="/english.html#paketler">Online İngilizce özel ders paketleri <span aria-hidden="true">→</span></a></div>' +
         '<div class="lt-card"><h3>Ücretsiz uygulamayla ' + lv + ' seviyesinden başla</h3>' +
         '<p>Uygulama ikinci soruda seviyeni sorar; orada <b>' + lv + '</b> seviyesini seç. Yol haritan seviyene ve hedeflerine göre kurulur: hikâyeler, kelimeler, dilbilgisi ve oyunlar, ücretsiz.</p>' +
-        '<a class="btn btn-orange" data-loc="result" href="' + appUrl(lv) + '" target="_blank" rel="noopener">Uygulamayı ücretsiz aç</a></div>';
+        '<a class="btn btn-orange" data-loc="result" href="' + appUrl() + '" target="_blank" rel="noopener">Uygulamayı ücretsiz aç</a></div>';
     },
     again: 'Testi yeniden yap'
   };
