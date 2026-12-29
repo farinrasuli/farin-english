@@ -61,6 +61,27 @@ function template(lang) {
   return (TPL[lang] = { head, sprite, skip, header, footer, panels });
 }
 
+// Keep the quotation guide's self-paced offer matched to its actual Sales syllabus.
+function quotationSalesPanel(panel) {
+  const match = panel.match(/<article class="path self">[\s\S]*?<\/article>/);
+  if (!match) throw new Error('Quotation guide: self-paced offer missing');
+  let card = match[0];
+  if (card.includes('<h3>Satış ve Dış Ticaret İngilizcesi</h3>')) return panel;
+  const row = card.match(/<div class="arow"><b><a href="\/dis-ticaret-ingilizcesi\.html">Satış ve Dış Ticaret İngilizcesi<\/a><\/b>[\s\S]*?<\/div><\/div>/);
+  const salesLink = row?.[0].match(/<a data-loc="course-sales" href="([^"]+)"[^>]*>[^<]*<\/a>/);
+  const hr = card.match(/<a class="btn btn-orange" data-loc="course-hr" href="([^"]+)"[^>]*>[^<]+<\/a>/);
+  if (!row || !salesLink || !hr || !card.includes('<h3>İK ve İş İngilizcesi</h3>')) throw new Error('Quotation guide: expected HR and Sales offers not found');
+  const hrRow = '<div class="arow"><b><a href="/is-ingilizcesi.html">İK ve İş İngilizcesi</a></b><span>Ders 1.1 ücretsiz · tam kurs Plus ile</span><div class="alinks"><a data-loc="course-hr" href="' + hr[1] + '" target="_blank" rel="noopener">Ücretsiz Ders 1.1\'e başla</a></div></div>';
+  card = card.replace(row[0], hrRow)
+    .replace(/<h3>İK ve İş İngilizcesi<\/h3><p class="for">[^<]*<\/p>/, '<h3>Satış ve Dış Ticaret İngilizcesi</h3><p class="for">Ürününü 30 saniyede tanıt; sonraki derslerde teklifini yaz ve müşteri itirazını yanıtla.</p>')
+    .replace('Gerçek iş senaryoları', 'Ürün tanıtımı ve müşteri görüşmeleri')
+    .replace('Hazır cümle kalıpları', 'Fiyat teklifi ve pazarlık')
+    .replace('<i></i>Ders 1.1 ücretsiz</span>', '<i></i>1.1: Ürün tanıtımı ücretsiz</span>')
+    .replace(hr[0], '<a class="btn btn-orange" data-loc="course-sales-details" href="/dis-ticaret-ingilizcesi.html">Kursu incele</a>')
+    .replace('<a class="tlink more" href="/is-ingilizcesi.html">İş İngilizcesi sayfası →</a>', '<a class="tlink more" data-loc="course-sales" href="' + salesLink[1] + '" target="_blank" rel="noopener">Uygulama seçenekleri →</a>');
+  return panel.replace(match[0], card);
+}
+
 const report = [];
 for (const rel of files) {
   const file = path.resolve(ROOT, rel);
@@ -118,6 +139,7 @@ for (const rel of files) {
         panel = panel.slice(0, self.index) + liveLed + panel.slice(self.index + self[0].length, live.index) + self[0] + panel.slice(live.index + live[0].length);
       }
     }
+    if (lang === 'tr' && pagePath === '/blog/ingilizce-fiyat-teklifi.html' && g === 'is') panel = quotationSalesPanel(panel);
     const offer = `\n  <!-- offer -->\n  <section class="offer" data-loc="blog-offer-${g}"><div class="wrap">\n${panel}\n  </div></section>\n  <!-- /offer -->`;
     const mainEnd = h.indexOf('</main>');
     const tint = h.lastIndexOf('<section class="tint">', mainEnd);
