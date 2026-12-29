@@ -1,4 +1,4 @@
-const CACHE = 'farin-english-v249';   // Nightfall Express, on demand
+const CACHE = 'farin-english-v250';   // Nightfall Express, on demand
 const CACHE_PREFIX = CACHE.replace(/\d+$/, '');   // 'farin-english-v' / 'farin-spanish-v'
 const PAGE_URL = self.registration.scope;
 /* Cozy Chores painted art (Trello 1m2Y0zdU, 8JAiLuV7): the game's plates and cut-outs are sibling files
@@ -307,8 +307,8 @@ const REQUIRED_RELEASE_ART = [
   }
 ];
 const EXPECTED_TITLE = '<title>Farin English</title>';
-const REQUIRED_SHELL_SIZE = 8418021;
-const REQUIRED_SHELL_SHA256 = 'c7f4af0513c99f67c1b81ab56c0ace1d336e364343480c60b8e73e9cb5d70728';
+const REQUIRED_SHELL_SIZE = 8530684;
+const REQUIRED_SHELL_SHA256 = 'c451896c8c6e2a1c19c76ebbd015681b18e9f6d3286c355b5c7c383c984b102d';
 const REQUIRED_MARKER = '<meta name="fe-app-release" content="' + CACHE + '">';
 function isCanonicalPage(value) {
   try {
