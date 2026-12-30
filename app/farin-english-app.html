@@ -1,7 +1,7 @@
 <html lang="tr" translate="no">
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
-<meta name="fe-app-release" content="farin-english-v253">
+<meta name="fe-app-release" content="farin-english-v254">
 <title>Farin English</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fdfbf8" media="(prefers-color-scheme: light)">
@@ -55,20 +55,47 @@ body.clay-brand-ready .fe-old-roadmap .fe-old-glyph{display:none}
 #fe-native-optional-overlay .fe-word-gloss[hidden]{display:none}
 #fe-native-optional-overlay .fe-word-gloss-term{font-weight:750;margin-inline-end:7px}
 #fe-native-optional-overlay .fe-word-gloss-close{position:absolute;inset-inline-end:4px;top:3px;border:0;border-radius:100%;width:30px;height:30px;background:transparent;color:#493081;font-size:22px}
-#fe-native-optional-overlay[data-immersive-story=true] .fe-native-optional-scene.fe-gloss-safe-scene{inset:58px 0 74px;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:clip;padding:0 12px 4px;gap:6px; background:#eadecd}
-#fe-native-optional-overlay[data-immersive-story=true] .fe-native-optional-scene.fe-gloss-safe-scene .fe-native-optional-art,
-#fe-native-optional-overlay[data-immersive-story=true] .fe-native-optional-scene.fe-gloss-safe-scene .fe-native-optional-studio{position:relative;inset:auto;width:100%;height:100% !important;min-height:0;max-height:none !important;aspect-ratio:auto !important;margin:0 !important;object-fit:contain !important;object-position:center !important;align-self:stretch;border-radius:12px;overflow:hidden}
-#fe-native-optional-overlay[data-immersive-story=true] .fe-native-optional-scene.fe-gloss-safe-scene .fe-native-optional-bubble{position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto;width:100%;max-width:none;transform:none;margin:0;padding:12px 14px;max-height:34dvh;overflow:auto;box-sizing:border-box}
-#fe-native-optional-overlay[data-immersive-story=true] .fe-native-optional-scene.fe-gloss-safe-scene .fe-native-optional-bubble:after{display:none}
+/* Required story: overlay dialogue on the actual illustration, in its lower safe area.
+   Controls are outside the scene. The scrollable inner body keeps the speech tail visible and
+   longer dialogue, glossary meanings and FE explanations reachable without covering faces. */
+#fe-native-optional-overlay[data-immersive-story=true] .fe-native-optional-scene.fe-gloss-safe-scene{
+  --fe-scene-h:calc(100dvh - 136px);--fe-image-w:min(calc(100vw - 24px),calc(var(--fe-scene-h) * var(--fe-art-aspect,.5625)));--fe-image-h:min(var(--fe-scene-h),calc((100vw - 24px) * var(--fe-art-inverse,1.7778)));
+  position:absolute!important;inset:58px 0 74px;display:grid;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;align-content:stretch;min-height:0!important;height:auto!important;max-height:none!important;transform:none!important;overflow:clip!important;padding:0 12px 4px;gap:0;background:#eadecd}
+#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-native-optional-art,
+#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-native-optional-studio{
+  grid-row:1!important;grid-column:1!important;inset:auto!important;position:relative!important;width:100%;height:100%!important;max-height:100%!important;min-height:0!important;min-width:0!important;max-width:none;aspect-ratio:auto!important;margin:0!important;align-self:stretch!important;box-sizing:border-box!important;display:block!important;transform:none!important;animation:none!important;object-fit:contain!important;object-position:center bottom!important;border-radius:12px;overflow:hidden}
+#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-native-optional-art{background:transparent!important}
+#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-native-optional-bubble{
+  --fe-bubble-max:calc(var(--fe-image-h) * .27);--fe-tail:23%;position:relative!important;inset:auto!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;grid-row:1!important;grid-column:1!important;align-self:end!important;justify-self:center;z-index:3;transform:none!important;width:max-content!important;max-width:min(calc(100% - 12px),max(120px,calc(var(--fe-image-w) * .79)))!important;max-height:none!important;overflow:visible!important;margin:0 0 10px!important;padding:10px 12px;box-sizing:border-box;border-radius:24px;animation:none!important;box-shadow:0 5px 16px #39244735}
+#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-native-optional-bubble:has(.fe-word-gloss:not([hidden])){--fe-bubble-max:calc(var(--fe-image-h) * .27)}
+#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-story-bubble-body{max-height:max(40px,calc(var(--fe-bubble-max) - 24px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;min-width:0;padding:2px;box-sizing:border-box;overflow-wrap:anywhere;scroll-padding:4px}
+#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-native-optional-bubble:after{display:block;position:absolute;top:-15px;bottom:auto;left:var(--fe-tail);right:auto;width:24px;height:17px;clip-path:polygon(0 100%,100% 100%,55% 0);background:#fffefa;pointer-events:none;filter:none}
+#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene[data-speaker=right] .fe-native-optional-bubble{--fe-tail:67%;margin-left:calc(var(--fe-image-w) * .14)!important}
+#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene[data-speaker=left] .fe-native-optional-bubble{--fe-tail:29%;margin-right:calc(var(--fe-image-w) * .14)!important}
+#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene[data-speaker=right] .fe-native-optional-bubble:after{left:var(--fe-tail);right:auto;clip-path:polygon(0 100%,100% 100%,45% 0)}
+/* These two inspected advanced portraits place the figures low in the scene. Their open top area is safer for lengthy dialogue. */
+#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene[data-bubble-zone=top] .fe-native-optional-bubble{--fe-bubble-max:calc(var(--fe-image-h) * .39);align-self:start!important;margin-top:calc(var(--fe-scene-h) - var(--fe-image-h) + 10px)!important;margin-bottom:0!important}
+#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene[data-bubble-zone=top] .fe-native-optional-bubble:after{top:auto;bottom:-11px;clip-path:polygon(0 0,100% 0,55% 100%)}
+#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene[data-speaker=fe] .fe-native-optional-bubble{--fe-tail:47%;--fe-bubble-max:calc(var(--fe-scene-h) * .46);width:calc(100% - 12px)!important;max-width:520px!important;padding:12px 14px}
+#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene[data-speaker=fe] .fe-native-optional-bubble:after{clip-path:polygon(0 100%,100% 100%,50% 0)}
+#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene[data-speaker=fe] .fe-native-optional-studio-fe{height:45%!important;max-width:72%!important;top:3%!important;bottom:auto!important}
 #fe-native-optional-overlay[data-immersive-story=true] .fe-native-optional-scene.fe-gloss-safe-scene:after{display:none}
-#fe-native-optional-overlay[data-immersive-story=true] .fe-native-optional-scene.fe-gloss-safe-scene{position:absolute!important;transform:none!important;align-content:stretch;min-height:0!important;height:auto!important;max-height:none!important;overflow:clip!important}
-#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-native-optional-art,#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-native-optional-studio{transform:none!important;animation:none!important;object-position:center center!important;top:auto!important;bottom:auto!important;min-width:0!important;display:block!important}
 #fe-native-optional-overlay .fe-word-gloss-term{display:block}
-
-#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-native-optional-bubble{position:relative!important;inset:auto!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;grid-row:2!important;grid-column:1!important;align-self:end!important;margin:0!important;transform:none!important;width:100%!important;max-width:none!important;max-height:34dvh!important;overflow:auto!important}
-#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-native-optional-art,#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-native-optional-studio{grid-row:1!important;grid-column:1!important;inset:auto!important;position:relative!important;height:100%!important;max-height:100%!important;min-height:0!important;align-self:stretch!important;box-sizing:border-box!important}
-#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important}
-#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-native-optional-art-placeholder{grid-row:1!important;grid-column:1!important;inset:auto!important;position:relative!important;height:100%!important;max-height:100%!important;min-height:0!important;align-self:stretch!important;box-sizing:border-box!important;overflow:hidden!important}
+#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-native-optional-art-placeholder{grid-row:1!important;grid-column:1!important;inset:auto!important;position:relative!important;height:100%!important;max-height:100%!important;min-height:0!important;align-self:stretch!important;box-sizing:border-box!important;overflow:hidden!important;align-items:flex-start!important;padding:8% 14% 0!important}
+#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene[data-art-recovery=placeholder] .fe-native-optional-art-placeholder img{max-height:45%;margin-top:4%}
+#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene[data-art-recovery=placeholder] .fe-native-optional-bubble{max-width:calc(100% - 12px)!important;margin-left:0!important;margin-right:0!important}
+#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene[data-art-recovery=placeholder] .fe-native-optional-bubble:after{display:none}
+@media(max-height:600px){#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-native-optional-bubble{padding:7px 9px;margin-bottom:6px!important}#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-story-bubble-body{max-height:max(38px,calc(var(--fe-bubble-max) - 18px))}#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene[data-speaker=fe] .fe-native-optional-bubble{padding:8px 10px}}
+/* A short rotated screen cannot fit readable text in a 100px portrait. Keep the whole art and speech in the same scene, side by side, rather than obscure faces or clip text. */
+@media (orientation:landscape) and (max-height:430px){
+ #fe-native-optional-overlay[data-immersive-story=true] .fe-native-optional-scene.fe-gloss-safe-scene{grid-template-columns:minmax(0,40fr) minmax(0,60fr)!important;gap:12px;direction:ltr}
+ #fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-native-optional-art,#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-native-optional-studio,#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-native-optional-art-placeholder{grid-column:1!important;object-position:center center!important}
+ #fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-native-optional-bubble,#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene[data-bubble-zone=top] .fe-native-optional-bubble,#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene[data-speaker=fe] .fe-native-optional-bubble{grid-column:2!important;align-self:center!important;justify-self:start;margin:0!important;width:100%!important;max-width:100%!important;min-width:0;padding:8px 10px}
+ #fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-story-bubble-body{max-height:max(34px,calc(var(--fe-scene-h) - 24px));min-width:0}
+ #fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene .fe-native-optional-bubble:after{top:calc(50% - 9px)!important;bottom:auto!important;left:-11px!important;right:auto!important;width:14px;height:18px;clip-path:polygon(100% 0,100% 100%,0 50%)!important}
+ #fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene[data-speaker=right] .fe-native-optional-bubble,#fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene[data-speaker=left] .fe-native-optional-bubble{margin-left:0!important;margin-right:0!important}
+ #fe-native-optional-overlay[data-immersive-story=true] .fe-gloss-safe-scene[data-speaker=fe] .fe-native-optional-studio-fe{height:74%!important;top:8%!important;bottom:auto!important}
+}
 </style><script>const FEWordGlossV1 = {"version":1,"route":"A1.1|everyday|g-A1-10","focus":"fe-story-v2-en-A1-1-courtyard-numbers-focus-01","bundle":"f4e02aa6ff267daf273a93a2fc863322c87ac6872c3db25813259ad0233a3143","lines":{"fe-story-v2-en-A1-1-courtyard-numbers-take-01":{"text":"Is this your first time here?","words":["Is","this","your","first","time","here?"],"fa":["آیا","این","مال تو","اولین؛ first time = اولین بار","بار؛ first time = اولین بار","اینجا"],"tr":["soru eki mi","bu","senin","ilk; first time = ilk kez","kez; first time = ilk kez","burada"]},"fe-story-v2-en-A1-1-courtyard-numbers-take-02":{"text":"Yes, it is.","words":["Yes,","it","is."],"fa":["بله","این‌طور","است"],"tr":["evet","öyle","dır"]},"fe-story-v2-en-A1-1-courtyard-numbers-part-01-take-new-03":{"text":"Where is the birthday table?","words":["Where","is","the","birthday","table?"],"fa":["کجا","است","ـ (حرف تعریف)","تولد؛ birthday table = میز تولد","میز؛ birthday table = میز تولد"],"tr":["nerede","dır","belirli tanımlık","doğum günü; birthday table = doğum günü masası","masa; birthday table = doğum günü masası"]},"fe-story-v2-en-A1-1-courtyard-numbers-part-01-take-new-04":{"text":"It is in the courtyard.","words":["It","is","in","the","courtyard."],"fa":["آن","است","در","ـ (حرف تعریف)","حیاط"],"tr":["o","dır","içinde","belirli tanımlık","avlu"]},"fe-story-v2-en-A1-1-courtyard-numbers-part-01-take-new-05":{"text":"What is the name on the order?","words":["What","is","the","name","on","the","order?"],"fa":["چه","است","ـ (حرف تعریف)","نام","روی","ـ (حرف تعریف)","سفارش"],"tr":["ne","dır","belirli tanımlık","isim","üzerinde","belirli tanımlık","sipariş"]},"fe-story-v2-en-A1-1-courtyard-numbers-part-01-take-new-06":{"text":"The name is Deniz.","words":["The","name","is","Deniz."],"fa":["ـ (حرف تعریف)","نام","است","دنیز (نام)"],"tr":["belirli tanımlık","isim","dır","Deniz (isim)"]},"fe-story-v2-en-A1-1-courtyard-numbers-part-01-take-new-07":{"text":"Who is Deniz?","words":["Who","is","Deniz?"],"fa":["چه کسی","است","دنیز (نام)"],"tr":["kim","dir","Deniz (isim)"]},"fe-story-v2-en-A1-1-courtyard-numbers-part-01-take-new-08":{"text":"He is your new neighbour.","words":["He","is","your","new","neighbour."],"fa":["او","است","مال تو","جدید","همسایه"],"tr":["o","dır","senin","yeni","komşu"]},"fe-story-v2-en-A1-1-courtyard-numbers-part-01-take-new-09":{"text":"When is the party?","words":["When","is","the","party?"],"fa":["چه زمانی","است","ـ (حرف تعریف)","مهمانی"],"tr":["ne zaman","dır","belirli tanımlık","parti"]},"fe-story-v2-en-A1-1-courtyard-numbers-part-01-take-new-10":{"text":"It is at six.","words":["It","is","at","six."],"fa":["آن","است","ساعت (در اینجا)؛ at six = ساعت شش","شش؛ at six = ساعت شش"],"tr":["o","dır","saat; at six = saat altıda","altı; at six = saat altıda"]},"fe-story-v2-en-A1-1-courtyard-numbers-part-01-take-new-11":{"text":"Now I know which table is ours!","words":["Now","I","know","which","table","is","ours!"],"fa":["حالا","من","می‌دانم","کدام","میز","است","مال ما"],"tr":["şimdi","ben","biliyorum","hangi","masa","dır","bizimki"]}},"tips":{"fe-story-v2-en-A1-1-courtyard-numbers-tip-02":{"original":{"fa":"first یعنی اول یا نخستین در یک ترتیب.","tr":"First, sıralamada birinci demektir."},"fa":"واژهٔ first یعنی «اول» یا «نخستین»؛ یعنی چیزی که قبل از بقیه می‌آید.","tr":"First, sıralamada diğerlerinden önce gelen ilk şey demektir."},"fe-story-v2-en-A1-1-courtyard-numbers-tip-01":{"original":{"fa":"اول واژه پرسشی، بعد am/is/are و سپس فاعل. what چیز، who شخص، where مکان و when زمان را می‌پرسد.","tr":"Önce soru sözcüğü, sonra am/is/are, sonra özne. What şey, who kişi, where yer, when zamanı sorar."},"fa":"برای سؤال با فعل be، اول کلمهٔ پرسشی را بگو، بعد am، is یا are و سپس فاعل را. What یعنی «چه»، who یعنی «چه کسی»، where یعنی «کجا» و when یعنی «چه زمانی».","tr":"Be fiiliyle soru kurarken önce soru kelimesi, ardından am/is/are ve özne gelir. What: ne; who: kim; where: nerede; when: ne zaman."},"fe-story-v2-en-A1-1-courtyard-numbers-focus-01-tip-new-02":{"original":{"fa":"در سؤال بله/خیر فعل be قبل از فاعل است. how old سن، how much قیمت و how many تعداد را می‌پرسد.","tr":"Evet/hayır sorusunda be özneden önce gelir. How old yaş, how much fiyat, how many sayı sorar."},"fa":"در سؤال‌هایی که جوابشان بله یا خیر است، فعل am، is یا are را قبل از فاعل بیاور. How old برای سن، how much برای قیمت و how many برای تعداد است.","tr":"Evet/hayır sorularında am/is/are özneden önce gelir. How old yaş, how much fiyat, how many sayı sorar."}}};
 function feGlossScope(focus){return focus===FEWordGlossV1.focus;}
 const FEA11PersianTipsV1={"fe-story-v2-en-A1-1-office-introductions-tip-02":{"focus":"fe-story-v2-en-A1-1-office-introductions-focus-01","original":"برای فاعل زن she و مرد he به کار ببر؛ her و him فاعل نیستند.","fa":"به عکس تیم نگاه کن! وقتی درباره کارمن حرف می‌زنیم، به جای نامش می‌گوییم she؛ برای رئیس مرد می‌گوییم he. در آغاز این جمله‌ها her و him درست نیستند."},"fe-story-v2-en-A1-1-office-introductions-grammar-tip-extra-02":{"focus":"fe-story-v2-en-A1-1-office-introductions-focus-01","original":"برای دیگران they و برای خودت و دیگران we استفاده کن.","fa":"کارمن و همکارانش در جلسه‌اند؛ پس برای آن‌ها می‌گوییم they. وقتی گوینده خودش هم در جمع است، از we استفاده می‌کنیم."},"fe-story-v2-en-A1-1-hotel-hello-tip-02":{"focus":"fe-story-v2-en-A1-1-hotel-hello-focus-01","original":"سؤال بله/خیر با am، is یا are شروع می‌شود. در پرسش‌های دیگر واژه پرسشی قبل از be و فاعل می‌آید.","fa":"برای پرسیدن «این اتاق چهار است؟»، is را به اول جمله بیاور. اگر سؤال با کلمه‌ای مثل what شروع می‌شود، ترتیب آن کلمه، am/is/are و بعد شخص یا چیز است."},"fe-story-v2-en-A1-1-hotel-hello-focus-01-tip-new-02":{"focus":"fe-story-v2-en-A1-1-hotel-hello-focus-01","original":"what چیز، who شخص، where جا، when زمان را می‌پرسد. how old سن، how much قیمت و how many تعداد.","fa":"برای پیدا کردن اتاق از where (کجا) و برای ساعت صبحانه از when (چه وقت) کمک بگیر. what یعنی چه چیزی، who یعنی چه کسی، how old برای سن، how much برای قیمت و how many برای تعداد است."},"fe-story-v2-en-A1-1-practice-test-tip-02":{"focus":"fe-story-v2-en-A1-1-practice-test-focus-01","original":"برای یک چیز نزدیک this و برای یک چیز دور that به کار ببر.","fa":"اگر به یک سؤال همین‌جا اشاره می‌کنی، بگو this. اگر آن جواب دورتر است، بگو that. هر دو فقط برای یک موردند."},"fe-story-v2-en-A1-1-practice-test-grammar-tip-extra-02":{"focus":"fe-story-v2-en-A1-1-practice-test-focus-01","original":"برای چند چیز نزدیک these و برای چند چیز دور those استفاده کن.","fa":"حالا اگر چند جواب نزدیکت هستند، بگو these؛ اگر چند اشتباه دورترند، بگو those. تفاوتشان با this و that در تعداد است."},"fe-story-v2-en-A1-1-practice-arrival-form-tip-02":{"focus":"fe-story-v2-en-A1-1-practice-arrival-form-focus-01","original":"پیش از وسیله خودت my و وسیله مخاطب your بگذار.","fa":"اگر فرم مال خودم باشد، می‌گویم my form؛ اگر مال تو باشد، your form. در انگلیسی my و your را قبل از نام چیزی می‌آوریم."},"fe-story-v2-en-A1-1-practice-arrival-form-grammar-tip-extra-02":{"focus":"fe-story-v2-en-A1-1-practice-arrival-form-focus-01","original":"برای وسیله مرد his و برای چیز مشترکمان our استفاده کن.","fa":"برای شماره تلفن یک مرد می‌گوییم his phone number. برای فرمی که متعلق به هر دوی ماست، می‌گوییم our form."},"fe-story-v2-en-A1-1-courtyard-numbers-tip-04":{"focus":"fe-story-v2-en-A1-1-courtyard-numbers-focus-03","original":"واژه مالکیت قبل از اسم می‌آید: my برای من، your برای تو، his برای او مرد و her برای او زن.","fa":"برای گفتن کارت من، تو، او (مرد) یا او (زن)، قبل از card به ترتیب my، your، his یا her را بگذار. این کلمه نشان می‌دهد کارت مال چه کسی است."},"fe-story-v2-en-A1-1-courtyard-numbers-focus-03-tip-new-02":{"focus":"fe-story-v2-en-A1-1-courtyard-numbers-focus-03","original":"our برای ما، their برای آنها و its برای چیز یا حیوان.","fa":"برای میز مشترک ما می‌گوییم our table، برای هدایای آن‌ها their gifts، و برای پایه‌های خود میز its legs. its به چیزی یا حیوانی برمی‌گردد که درباره‌اش حرف می‌زنیم."},"fe-story-v2-en-A1-1-mixed-bags-tip-02":{"focus":"fe-story-v2-en-A1-1-mixed-bags-focus-02","original":"نزدیک: this برای یکی، these برای چندتا. دور: that برای یکی، those برای چندتا.","fa":"برای کیف نزدیکت this و برای کیف دورتر that را انتخاب کن. اگر چند کیف باشند، به ترتیب these و those می‌گوییم."},"fe-story-v2-en-A1-1-mixed-bags-tip-04":{"focus":"fe-story-v2-en-A1-1-mixed-bags-focus-02","original":"بعد از this یا that از is و بعد از these یا those از are استفاده کن.","fa":"به فعل هم دقت کن: برای یک کیف با this یا that از is استفاده می‌کنیم؛ برای چند کلید با these یا those از are."},"fe-story-v2-en-A1-1-courtyard-numbers-tip-01":{"focus":"fe-story-v2-en-A1-1-courtyard-numbers-focus-01","original":"اول واژه پرسشی، بعد am/is/are و سپس فاعل. what چیز، who شخص، where مکان و when زمان را می‌پرسد.","fa":"اگر دنبال میز تولد می‌گردی، سؤال را با where شروع کن؛ سپس am، is یا are و بعد شخص یا چیز می‌آید. what یعنی چه چیز، who چه کسی و when چه وقت."},"fe-story-v2-en-A1-1-courtyard-numbers-focus-01-tip-new-02":{"focus":"fe-story-v2-en-A1-1-courtyard-numbers-focus-01","original":"در سؤال بله/خیر فعل be قبل از فاعل است. how old سن، how much قیمت و how many تعداد را می‌پرسد.","fa":"برای سؤال بله یا خیر، am، is یا are را اول بیاور. اما برای پرسیدن سن از how old، قیمت از how much و تعداد فنجان‌ها از how many استفاده می‌کنیم."},"fe-story-v2-en-required-A1-1-career-g-a1-1-tip-01":{"focus":"fe-story-v2-en-required-A1-1-career-g-a1-1-focus-01","original":"با I از am و با he، she، it یا یک نفر یا چیز از is استفاده کن.","fa":"وقتی الیف درباره خودش می‌گوید آماده است، از I am استفاده می‌کند. برای he، she، it یا یک نفر مثل رئیس، از is استفاده می‌کنیم تا وضعیت یا محل را بگوییم."},"fe-story-v2-en-required-A1-1-career-g-a1-1-tip-02":{"focus":"fe-story-v2-en-required-A1-1-career-g-a1-1-focus-01","original":"با you، we، they یا چند نفر یا چیز از are استفاده کن.","fa":"وقتی درباره خودمان و دیگران حرف می‌زنیم، می‌گوییم we are. با you و they هم are می‌آید؛ برای چند نفر یا چیز نیز از are استفاده کن."},"fe-story-v2-en-required-A1-1-career-g-a1-6-tip-01":{"focus":"fe-story-v2-en-required-A1-1-career-g-a1-6-focus-01","original":"برای وسایل خودت my، مخاطب your و مرد his را پیش از نام وسیله بیاور.","fa":"اگر کارت شناسایی مال من باشد my badge، اگر مال تو باشد your badge، و اگر مال یک مرد باشد his badge می‌گوییم. کلمه مالکیت همیشه قبل از نام وسیله است."},"fe-story-v2-en-required-A1-1-career-g-a1-6-tip-02":{"focus":"fe-story-v2-en-required-A1-1-career-g-a1-6-focus-01","original":"برای زن her و برای چیز مشترک خودمان our استفاده کن.","fa":"برای کارت یک زن می‌گوییم her badge. وقتی جلسه متعلق به جمع ماست، می‌گوییم our meeting."},"fe-story-v2-en-required-A1-1-career-g-a1-4-tip-01":{"focus":"fe-story-v2-en-required-A1-1-career-g-a1-4-focus-01","original":"برای یک چیز نزدیک this و برای یک چیز دور that استفاده کن.","fa":"برای یک کارت شناسایی نزدیک دستت بگو this؛ برای یک میز دورتر بگو that. هر دو برای اشاره به یک چیزند."},"fe-story-v2-en-required-A1-1-career-g-a1-4-tip-02":{"focus":"fe-story-v2-en-required-A1-1-career-g-a1-4-focus-01","original":"برای چند چیز نزدیک these و برای چند چیز دور those استفاده کن.","fa":"اگر چند برنامه نزدیک هستند، بگو these schedules؛ اگر چند میز دورترند، بگو those desks. these و those فقط برای چند چیز یا نفرند."},"fe-story-v2-en-required-A1-1-career-g-a1-10-tip-01":{"focus":"fe-story-v2-en-required-A1-1-career-g-a1-10-focus-01","original":"در سؤال با فاعل مفرد is قبل از فاعل می‌آید؛ where برای مکان و when برای زمان است.","fa":"برای پرسیدن محل جلسه بگو where و برای زمان استراحت when. وقتی درباره یک شخص یا چیز سؤال می‌کنی، is قبل از شخص یا چیز می‌آید."},"fe-story-v2-en-required-A1-1-career-g-a1-10-tip-02":{"focus":"fe-story-v2-en-required-A1-1-career-g-a1-10-focus-01","original":"در سؤال are قبل از you، we یا they و am قبل از I می‌آید؛ who برای پرسیدن درباره شخص است.","fa":"اگر می‌خواهی بپرسی «دیر کرده‌ایم؟»، are را قبل از we بیاور. برای you و they هم همین‌طور است؛ برای I از am استفاده کن. who برای پرسیدن درباره شخص است."},"fe-story-v2-en-required-A1-1-travel-g-a1-1-tip-01":{"focus":"fe-story-v2-en-required-A1-1-travel-g-a1-1-focus-01","original":"الیف می‌گوید I am. با I از am استفاده کن؛ be شخص را به توصیف یا مکان وصل می‌کند.","fa":"الیف برای معرفی خودش از I am استفاده می‌کند. وقتی با I می‌خواهی بگویی چه کسی هستی یا کجا هستی، am را فراموش نکن."},"fe-story-v2-en-required-A1-1-travel-g-a1-1-tip-02":{"focus":"fe-story-v2-en-required-A1-1-travel-g-a1-1-focus-01","original":"سم برای یک اتاق is و برای دو اتاق are می‌گوید. با he، she، it یا یکی is؛ با you، we، they یا چندتا are.","fa":"سم برای رزرو یا یک اتاق از is استفاده می‌کند و برای چند اتاق از are. با he، she و it هم is می‌آید؛ با you، we و they از are استفاده کن."},"fe-story-v2-en-required-A1-1-travel-g-a1-1-tip-03":{"focus":"fe-story-v2-en-required-A1-1-travel-g-a1-1-focus-01","original":"در انگلیسی وقتی می‌گویی کسی کیست یا کجاست، be را حذف نکن.","fa":"در فارسی می‌گوییم «آماده‌ایم»، اما در انگلیسی باید are را در We are ready بیاوریم. وقتی می‌گویی چه کسی هستی یا کجا هستی، am/is/are را حذف نکن."},"fe-story-v2-en-required-A1-1-travel-g-a1-2-tip-01":{"focus":"fe-story-v2-en-required-A1-1-travel-g-a1-2-focus-01","original":"برای خودت I و برای مخاطب you؛ در جمله خبری پیش از فعل می‌آیند.","fa":"برای اینکه بگویی خودت در گروهی هستی، جمله را با I شروع کن. وقتی با مسافر دیگری حرف می‌زنی، او را you صدا می‌زنی. در جمله خبری این کلمات قبل از فعل می‌آیند."},"fe-story-v2-en-required-A1-1-travel-g-a1-2-tip-02":{"focus":"fe-story-v2-en-required-A1-1-travel-g-a1-2-focus-01","original":"به‌جای مرد یا پسر he، زن یا دختر she، و چیز it.","fa":"برای مرد یا پسر گروه از he، برای زن یا دختر از she و برای یک چیز مانند خود گروه از it استفاده می‌کنیم؛ لازم نیست نامش را تکرار کنیم."},"fe-story-v2-en-required-A1-1-travel-g-a1-2-tip-03":{"focus":"fe-story-v2-en-required-A1-1-travel-g-a1-2-focus-01","original":"we یعنی من و دیگران؛ they یعنی دو یا چند نفر یا چیز.","fa":"وقتی درباره اعضای دیگر گروه حرف می‌زنی، بگو they. اگر خودت هم در گروه هستی، بگو we. they برای چند نفر یا چیز هم به کار می‌رود."},"fe-story-v2-en-required-A1-1-travel-g-a1-4-tip-01":{"focus":"fe-story-v2-en-required-A1-1-travel-g-a1-4-focus-01","original":"برای یکی نزدیک this؛ چند چیز نزدیک these.","fa":"برای کیف تک و نزدیک از this استفاده کن. حالا اگر چند کلید نزدیکت هستند، به جای this از these استفاده کن."},"fe-story-v2-en-required-A1-1-travel-g-a1-4-tip-02":{"focus":"fe-story-v2-en-required-A1-1-travel-g-a1-4-focus-01","original":"یکی دور that و چند چیز دور those. با this و that از is و با these و those از are استفاده کن.","fa":"اگر چمدان دورتر یکی است، بگو that؛ اگر چند چمدان‌اند، بگو those. بعد از this و that فعل is، و بعد از these و those فعل are می‌آید."},"fe-story-v2-en-required-A1-1-travel-g-a1-6-tip-01":{"focus":"fe-story-v2-en-required-A1-1-travel-g-a1-6-focus-01","original":"برای چیز خودت my و چیز مخاطب your؛ قبل از اسم.","fa":"اگر کلید اتاق مال خودم است، می‌گویم my room key. برای کلید تو می‌گویم your room key. my و your قبل از نام وسیله می‌آیند."},"fe-story-v2-en-required-A1-1-travel-g-a1-6-tip-02":{"focus":"fe-story-v2-en-required-A1-1-travel-g-a1-6-focus-01","original":"بر اساس مالک انتخاب کن: مرد his، زن her.","fa":"برای نام یک مرد از his name و برای نام یک زن از her name استفاده می‌کنیم. انتخاب his یا her به صاحب چیز بستگی دارد."},"fe-story-v2-en-required-A1-1-travel-g-a1-6-tip-03":{"focus":"fe-story-v2-en-required-A1-1-travel-g-a1-6-focus-01","original":"our مال ما، their مال آنها، its مال یک چیز یا حیوان.","fa":"برای کلیدهای آن‌ها می‌گوییم their keys؛ برای تاکسی مشترک ما our taxi؛ برای درِ خود تاکسی its door. its به صاحب غیرانسان، یعنی چیز یا حیوان، اشاره دارد."},"fe-story-v2-en-required-A1-1-exam-g-a1-1-tip-01":{"focus":"fe-story-v2-en-required-A1-1-exam-g-a1-1-focus-01","original":"با I از am و با you از are استفاده کن؛ احساس یا مکان را بیان می‌کند.","fa":"وقتی می‌خواهی بگویی «من مضطربم»، بگو I am nervous. اگر به کسی بگویی در اتاق درست است، از you are استفاده کن. am و are وضعیت یا محل را بیان می‌کنند."},"fe-story-v2-en-required-A1-1-exam-g-a1-1-tip-02":{"focus":"fe-story-v2-en-required-A1-1-exam-g-a1-1-focus-01","original":"با he، she، it یا فاعل مفرد is استفاده کن.","fa":"آزمون یک چیز است، پس می‌گوییم The test is. برای he، she و it یا یک نفر هم is به کار می‌بریم."},"fe-story-v2-en-required-A1-1-exam-g-a1-1-tip-03":{"focus":"fe-story-v2-en-required-A1-1-exam-g-a1-1-focus-01","original":"با we، they یا فاعل جمع are استفاده کن.","fa":"برای «ما آماده‌ایم» از we are استفاده کن و برای چند داوطلب از they are. بیش از یک نفر یا چیز نیز با are می‌آید."},"fe-story-v2-en-required-A1-1-exam-g-a1-2-tip-01":{"focus":"fe-story-v2-en-required-A1-1-exam-g-a1-2-focus-01","original":"برای خودت I و برای مخاطب you استفاده کن.","fa":"اگر درباره خودت می‌گویی که در گروه هستی، از I استفاده کن. اگر به هم‌گروهی خودت می‌گویی زود آمده، بگو you."},"fe-story-v2-en-required-A1-1-exam-g-a1-2-tip-02":{"focus":"fe-story-v2-en-required-A1-1-exam-g-a1-2-focus-01","original":"برای فاعل مرد he و زن she به کار ببر.","fa":"اگر عضو گمشده مرد است، می‌توانی به جای نامش he بگویی و اگر زن است she. هر کدام در این جمله‌ها پیش از فعل می‌آیند."},"fe-story-v2-en-required-A1-1-exam-g-a1-2-tip-03":{"focus":"fe-story-v2-en-required-A1-1-exam-g-a1-2-focus-01","original":"برای دیگران they، خودت و دیگران we، و یک چیز it استفاده کن.","fa":"برای اعضای دیگر گروه they، برای جمعی که خودت هم در آن هستی we و برای خود آزمون it را به کار ببر."},"fe-story-v2-en-required-A1-1-exam-g-a1-6-tip-01":{"focus":"fe-story-v2-en-required-A1-1-exam-g-a1-6-focus-01","original":"برای وسیله خودت my و برای وسیله مخاطب your را پیش از نام وسیله بیاور.","fa":"اگر پاسخ‌نامه مال خودم است، می‌گویم my answer sheet؛ اگر آزمون مال توست، your test. my و your قبل از نام چیز قرار می‌گیرند."},"fe-story-v2-en-required-A1-1-exam-g-a1-6-tip-02":{"focus":"fe-story-v2-en-required-A1-1-exam-g-a1-6-focus-01","original":"برای وسیله مرد his و برای وسیله زن her به کار ببر.","fa":"برای پاسخ‌نامه یک مرد می‌گوییم his answer sheet. اگر پاسخ‌نامه مال یک زن باشد، می‌گوییم her answer sheet."},"fe-story-v2-en-required-A1-1-exam-g-a1-6-tip-03":{"focus":"fe-story-v2-en-required-A1-1-exam-g-a1-6-focus-01","original":"برای وسیله خودمان our، یک چیز یا حیوان its و دیگران their به کار ببر.","fa":"برای کتاب تمرین مشترکمان از our، برای جلد خود کتاب از its و برای برگه‌های دیگران از their استفاده کن. its برای چیز یا حیوان است."},"fe-story-v2-en-required-A1-1-exam-g-a1-10-tip-01":{"focus":"fe-story-v2-en-required-A1-1-exam-g-a1-10-focus-01","original":"در سؤال مفرد is قبل از فاعل می‌آید؛ what برای چیز، where مکان و who شخص است.","fa":"برای پرسیدن نام از what، محل آزمون از where و شخص از who استفاده کن. وقتی سؤال درباره یک نفر یا چیز است، بعد از کلمه پرسشی is و سپس شخص یا چیز می‌آید."},"fe-story-v2-en-required-A1-1-exam-g-a1-10-tip-02":{"focus":"fe-story-v2-en-required-A1-1-exam-g-a1-10-focus-01","original":"when زمان را می‌پرسد؛ are قبل از you، we و they؛ how old برای سن است.","fa":"برای ساعت آزمون از when استفاده کن و برای سن از how old. در سؤال درباره you، we یا they، فعل are قبل از آن‌ها می‌آید."},"fe-story-v2-en-required-A1-1-exam-g-a1-10-tip-03":{"focus":"fe-story-v2-en-required-A1-1-exam-g-a1-10-focus-01","original":"برای تعداد how many و برای قیمت یا مقدار how much به کار ببر.","fa":"اگر تعداد سؤال‌های آزمون را می‌خواهی، از how many استفاده کن. برای پرسیدن قیمت کتاب یا مقدار چیزی که اندازه می‌گیریم از how much استفاده می‌کنیم."},"fe-story-v2-en-required-A1-1-exam-g-a1-10-tip-04":{"focus":"fe-story-v2-en-required-A1-1-exam-g-a1-10-focus-01","original":"سؤال بله/خیر را با is، am یا are آغاز کن؛ با I از am استفاده کن.","fa":"برای سؤال بله یا خیر مثل «آزمون طولانی است؟»، am، is یا are را اول جمله بیاور. برای I از am استفاده کن؛ مثل Where am I?"},"fe-story-v2-en-required-A1-1-immigration-g-a1-1-tip-01":{"focus":"fe-story-v2-en-required-A1-1-immigration-g-a1-1-focus-01","original":"با I از am و با you از are استفاده کن.","fa":"وقتی خودت را معرفی می‌کنی، بگو I am. وقتی به هم‌صحبتت می‌گویی در میز درست است، بگو you are."},"fe-story-v2-en-required-A1-1-immigration-g-a1-1-tip-02":{"focus":"fe-story-v2-en-required-A1-1-immigration-g-a1-1-focus-01","original":"با he، she، it یا مفرد is؛ برای منفی بعد از is از not استفاده کن.","fa":"کارت ورود یک چیز است، پس می‌گوییم The arrival card is. برای he، she و it هم is می‌آید. اگر چیزی درست نیست، not را بعد از is بگذار."},"fe-story-v2-en-required-A1-1-immigration-g-a1-1-tip-03":{"focus":"fe-story-v2-en-required-A1-1-immigration-g-a1-1-focus-01","original":"با we، they و فاعل جمع از are استفاده کن.","fa":"وقتی چند نفر زود رسیده‌اند، بگو they are؛ وقتی خودت هم در جمع هستی، بگو we are. برای چند نفر یا چیز هم are می‌آید."},"fe-story-v2-en-required-A1-1-immigration-g-a1-2-tip-01":{"focus":"fe-story-v2-en-required-A1-1-immigration-g-a1-2-focus-01","original":"برای خودت I و برای مخاطب you به کار ببر.","fa":"الیف برای معرفی خودش از I استفاده می‌کند. سم برای اشاره به کسی که با او حرف می‌زند، از you استفاده می‌کند."},"fe-story-v2-en-required-A1-1-immigration-g-a1-2-tip-02":{"focus":"fe-story-v2-en-required-A1-1-immigration-g-a1-2-focus-01","original":"برای فاعل مرد he و زن she استفاده کن.","fa":"برای مردی که اینجاست، از he و برای زنی که اینجاست، از she استفاده کن. در این جمله‌ها هر کدام قبل از فعل قرار می‌گیرند."},"fe-story-v2-en-required-A1-1-immigration-g-a1-2-tip-03":{"focus":"fe-story-v2-en-required-A1-1-immigration-g-a1-2-focus-01","original":"برای دیگران they، خودت و دیگران we و یک چیز it استفاده کن.","fa":"برای افراد دیگر در اتاق انتظار بگو they؛ اگر خودت هم همراهشان هستی، بگو we. برای اشاره به خود کارت ورود، از it استفاده کن."},"fe-story-v2-en-required-A1-1-immigration-g-a1-4-tip-01":{"focus":"fe-story-v2-en-required-A1-1-immigration-g-a1-4-focus-01","original":"برای یک چیز نزدیک this و دور that به کار ببر.","fa":"اگر به مدرک شناسایی همین‌جا اشاره می‌کنی، بگو this؛ اگر به یک چمدان آن طرف اتاق اشاره می‌کنی، بگو that. هر دو فقط برای یکی هستند."},"fe-story-v2-en-required-A1-1-immigration-g-a1-4-tip-02":{"focus":"fe-story-v2-en-required-A1-1-immigration-g-a1-4-focus-01","original":"برای چند چیز نزدیک these و چند چیز دور those استفاده کن.","fa":"برای چند فرم کنار دستت از these و برای چند چمدان کنار در دورتر از those استفاده کن."},"fe-story-v2-en-required-A1-1-immigration-g-a1-10-tip-01":{"focus":"fe-story-v2-en-required-A1-1-immigration-g-a1-10-focus-01","original":"در سؤال مفرد is پیش از فاعل می‌آید؛ what برای چیز، where مکان و who شخص است.","fa":"وقتی درباره ملیت می‌پرسی، از what، برای محل اداره از where و برای شخص مأمور از who استفاده کن. در سؤال درباره یک نفر یا چیز، is قبل از آن شخص یا چیز می‌آید."},"fe-story-v2-en-required-A1-1-immigration-g-a1-10-tip-02":{"focus":"fe-story-v2-en-required-A1-1-immigration-g-a1-10-focus-01","original":"when زمان و how old سن را می‌پرسد؛ are را قبل از you، we، they بگذار.","fa":"برای زمان قرار ملاقات از when و برای سن از how old استفاده می‌کنیم. در سؤال با you، we و they، فعل are قبل از آن‌ها می‌آید."},"fe-story-v2-en-required-A1-1-immigration-g-a1-10-tip-03":{"focus":"fe-story-v2-en-required-A1-1-immigration-g-a1-10-focus-01","original":"برای تعداد how many و برای مقدار یا قیمت how much استفاده کن.","fa":"اگر تعداد فرم‌ها را می‌خواهی، از how many کمک بگیر. برای پرسیدن قیمت بلیت یا مقدار چیزی، how much را به کار ببر."},"fe-story-v2-en-required-A1-1-immigration-g-a1-10-tip-04":{"focus":"fe-story-v2-en-required-A1-1-immigration-g-a1-10-focus-01","original":"سؤال بله/خیر با am، is یا are شروع می‌شود؛ قبل از I از am استفاده کن.","fa":"برای سؤال بله یا خیر مثل «این کارت ورود توست؟»، am، is یا are را به اول بیاور. اگر درباره خودت یعنی I می‌پرسی، از am استفاده کن."},"fe-story-v2-en-required-A1-1-everyday-g-a1-1-tip-01":{"focus":"fe-story-v2-en-required-A1-1-everyday-g-a1-1-focus-01","original":"الیف می‌گوید «I am from Turkey». با I از am استفاده کن.","fa":"الیف می‌خواهد بگوید اهل ترکیه است. جمله را با I am شروع می‌کند؛ بعد از I همیشه در این نوع جمله از am استفاده کن."},"fe-story-v2-en-required-A1-1-everyday-g-a1-1-tip-02":{"focus":"fe-story-v2-en-required-A1-1-everyday-g-a1-1-focus-01","original":"سم می‌گوید it is و الیف my friends are. با he، she، it یا یک چیز از is؛ با you، we، they یا چند چیز از are استفاده کن.","fa":"سم برای گفتن محل یک چیز از it is استفاده می‌کند؛ الیف درباره دوستانش my friends are می‌گوید. با he، she، it یا یک نفر یا چیز از is؛ با you، we، they یا چند نفر یا چیز از are استفاده کن."},"fe-story-v2-en-required-A1-1-everyday-g-a1-1-tip-03":{"focus":"fe-story-v2-en-required-A1-1-everyday-g-a1-1-focus-01","original":"الیف خوشحال است: «We are here now!» در انگلیسی هنگام توصیف یا گفتن مکان کسی am، is یا are را حذف نکن.","fa":"وقتی الیف می‌گوید «الآن اینجاییم»، جمله انگلیسی به are نیاز دارد. برای گفتن وضعیت یا محل افراد، am، is یا are را حذف نکن."},"fe-story-v2-en-required-A1-1-everyday-g-a1-2-tip-01":{"focus":"fe-story-v2-en-required-A1-1-everyday-g-a1-2-focus-01","original":"سم برای خودش از I و برای عکس از it استفاده می‌کند. برای مخاطب از you استفاده کن.","fa":"سم درباره خودش از I و درباره عکس از it استفاده می‌کند. وقتی مستقیم با کسی صحبت می‌کنی، برای او از you استفاده کن."},"fe-story-v2-en-required-A1-1-everyday-g-a1-2-tip-02":{"focus":"fe-story-v2-en-required-A1-1-everyday-g-a1-2-focus-01","original":"الیف به‌جای مادرش she و به‌جای پدرش he می‌گوید. برای مرد یا پسر he، برای زن یا دختر she.","fa":"الیف به جای گفتن دوباره نام مادرش از she، و به جای نام پدرش از he استفاده می‌کند. برای مرد یا پسر he و برای زن یا دختر she به کار می‌رود."},"fe-story-v2-en-required-A1-1-everyday-g-a1-2-tip-03":{"focus":"fe-story-v2-en-required-A1-1-everyday-g-a1-2-focus-01","original":"الیف برای پدربزرگ و مادربزرگش از they استفاده می‌کند. we یعنی من و دیگران. ضمیر فاعلی در جملهٔ خبری پیش از فعل می‌آید.","fa":"برای پدربزرگ و مادربزرگش از they استفاده می‌کند؛ اگر خود الیف هم در جمع است، می‌گوید we. در جمله خبری این کلمات پیش از فعل قرار می‌گیرند."}};
@@ -102,7 +129,7 @@ function feGlossLine(focus,e,locale){
  let i=0;
  for(const part of e.text.split(/(\s+)/)){if(!part)continue;if(!part.trim()){t.append(document.createTextNode(part));continue;}
    const n=i++;const w=document.createElement('button');w.type='button';w.className='fe-native-optional-word fe-gloss-word';w.textContent=part;w.style.animationDelay=Math.min(1450,n*Math.min(95,1450/Math.max(1,row.words.length-1)))+'ms';w.setAttribute('aria-expanded','false');
-   w.addEventListener('click',ev=>{ev.stopPropagation();t.dataset.feReveal='all';if(selected===w){dismiss(false);return;}dismiss(false);selected=w;w.setAttribute('aria-expanded','true');term.textContent=part+' · ';meaning.textContent=row[locale][n];popup.hidden=false;});
+   w.addEventListener('click',ev=>{ev.stopPropagation();t.dataset.feReveal='all';if(selected===w){dismiss(false);return;}dismiss(false);selected=w;w.setAttribute('aria-expanded','true');term.textContent=part+' · ';meaning.textContent=row[locale][n];popup.hidden=false;const scroll=popup.closest('.fe-story-bubble-body');if(scroll&&scroll.scrollHeight>scroll.clientHeight)popup.scrollIntoView({block:'nearest',inline:'nearest'});});
    t.append(w);
  }
  t.append(popup);return t;
@@ -5876,6 +5903,9 @@ html[dir=rtl] .harbour-home .fe-route-unit[data-art="1"] summary{background-imag
 /* Compact FE Coach premium preview; both Home and For You use the same art. */
 .harbour-home .fe-route-preview:has(>.fe-coach-lock):not([hidden]){display:block;width:min(90%,320px);max-width:320px;margin:0 auto 13px;padding:0;border:0;background:transparent;box-shadow:none;border-radius:20px}
 .harbour-for .fe-coach-lock{margin:12px auto;width:min(100%,360px)}
+.fe-coach-stop-screen{display:grid;gap:14px;max-width:420px;margin:12px auto;text-align:start}
+.fe-coach-stop-screen>.fe-coach-lock{width:100%;margin:0 auto}
+.fe-coach-stop-screen>.btn{justify-self:start;min-height:44px}
 .fe-coach-lock{box-sizing:border-box;position:relative;overflow:hidden;border:1px solid #d5c9e8;border-radius:20px;background:#fff;box-shadow:0 6px 16px #2c21471c;color:#36284e;text-align:start}
 .fe-coach-lock *{box-sizing:border-box;min-width:0}
 .fe-coach-lock .fe-coach-scene{position:relative;display:grid;grid-template-columns:74px minmax(0,1fr);align-items:end;gap:8px;min-height:110px;padding:12px 10px 0;background:linear-gradient(0deg,#f9f5ffcc,#faf6ff90),url('art/fe/coach-study-v2.webp') center 53%/cover}
@@ -6014,6 +6044,18 @@ button.fe-native-optional-open{display:block;border:1px solid #d8cbe9;border-rad
 #fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-progress i{display:block;height:100%;background:var(--fs-purple,#7c5cfc);border-radius:inherit}
 #fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-exit{border:1px solid var(--border,#e5e1d8);border-radius:20px;background:var(--bg-elevated,#fff);padding:16px;margin-top:12px;box-shadow:var(--surface-shadow)}
 #fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-exit p{line-height:1.5;color:var(--ink-soft,#4d6b66);margin:8px 0}
+/* Required lesson exit: FE art and two separate accessible branded actions. */
+#fe-native-optional-overlay[data-lesson-flow=true] .fe-native-optional-exit.fe-exit-branded{width:min(100%,372px);box-sizing:border-box;align-self:center;display:grid;justify-items:center;gap:14px;padding:24px 20px 20px;margin:auto 0;background:linear-gradient(155deg,#fffdfa 0%,#f8f2ff 100%);border:1px solid #e6daf4;border-radius:28px;box-shadow:0 12px 35px #49367320;text-align:center;color:#362a4d;overflow-wrap:anywhere;}
+#fe-native-optional-overlay .fe-exit-branded .fe-exit-hero{position:relative;width:min(144px,35vw);height:min(138px,30vh);display:grid;place-items:center;isolation:isolate;}
+#fe-native-optional-overlay .fe-exit-branded .fe-exit-hero:before{content:'';position:absolute;inset:10% 5%;border-radius:50%;background:#e8ddfa;z-index:-1;}
+#fe-native-optional-overlay .fe-exit-branded .fe-exit-fe{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 6px #4c326b20)}
+#fe-native-optional-overlay .fe-exit-branded h3{font-size:clamp(20px,5.6vw,25px);line-height:1.28;font-weight:850;margin:0;color:#3e3056;max-width:100%;}
+#fe-native-optional-overlay[data-lesson-flow=true] .fe-exit-branded p{font-size:15px;line-height:1.65;color:#645674;margin:0 2px 6px;max-width:100%;}
+#fe-native-optional-overlay .fe-exit-branded .fe-exit-actions{display:grid;gap:10px;width:100%;}
+#fe-native-optional-overlay .fe-exit-branded .fe-exit-btn{font:inherit;font-weight:800;min-height:48px;width:100%;padding:11px 15px;border-radius:25px;word-break:normal;overflow-wrap:anywhere;position:static;white-space:normal;}
+#fe-native-optional-overlay .fe-exit-branded .fe-exit-stay{background:linear-gradient(115deg,#7550eb,#5638d5);color:white;border:1px solid #6748d9;box-shadow:0 6px 12px #7656d530;}
+#fe-native-optional-overlay .fe-exit-branded .fe-exit-leave{background:#fffafa;color:#684f99;border:1px solid #d6c6ed;}
+#fe-native-optional-overlay .fe-exit-branded .fe-exit-btn:focus-visible{outline:3px solid #d0a6ff;outline-offset:3px;}
 #fe-native-optional-overlay[data-lesson-flow=true] [hidden]{display:none!important}
 /* Required native story: one immersive scene and one speech bubble per take. */
 #fe-native-optional-overlay[data-immersive-story=true]{padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
@@ -19682,12 +19724,12 @@ const FESkillReview=(()=>{
     function cancelLeave(){if(!exitPanel)return;exitPanel.remove();exitPanel=null;content.hidden=false;closeBtn.hidden=false;closeBtn.focus();}
     function requestLeave(){
       if(!canAct(s))return;if(exitPanel){cancelLeave();return;}
-      stopStoryVoice(s);content.hidden=true;closeBtn.hidden=true;exitPanel=make('section',null,'fe-native-optional-exit');
-      const title=make('h3',label('Leave this lesson?','Bu dersten çıkılsın mı?','از این درس خارج می‌شوی؟','¿Salir de esta lección?'));
+      stopStoryVoice(s);content.hidden=true;closeBtn.hidden=true;exitPanel=make('section',null,'fe-native-optional-exit fe-exit-branded');exitPanel.setAttribute('role','group');
+      const hero=make('div',null,'fe-exit-hero');hero.setAttribute('aria-hidden','true');const fe=make('img',null,'fe-exit-fe');fe.src='art/fe/coach-poses/empathy.webp';fe.alt='';fe.width=144;fe.height=144;hero.append(fe);const title=make('h3',label('Leave this lesson?','Bu dersten çıkmak ister misin?','می‌خوای از درس خارج بشی؟','¿Quieres salir de esta lección?'));title.id='fe-native-exit-title';exitPanel.setAttribute('aria-labelledby',title.id);
       const detail=make('p',label('This lesson will stay unfinished. You can open it again from the roadmap.','Bu ders tamamlanmamış kalır. Yol haritandan tekrar açabilirsin.','این درس ناتمام می‌ماند. می‌توانی دوباره از نقشه راه بازش کنی.','Esta lección quedará sin terminar. Puedes volver a abrirla desde la hoja de ruta.'));
-      const stay=btn(label('Keep learning','Öğrenmeye devam et','ادامه یادگیری','Seguir aprendiendo'),cancelLeave,'fe-native-optional-next');
-      const leave=btn(label('Leave lesson','Dersten çık','خروج از درس','Salir de la lección'),leaveLesson,'fe-native-optional-close');
-      exitPanel.append(title,detail,stay,leave);inner.append(exitPanel);stay.focus({preventScroll:true});
+      const stay=btn(label('Keep learning','Öğrenmeye devam et','ادامه یادگیری','Seguir aprendiendo'),cancelLeave,'fe-exit-btn fe-exit-stay');
+      const leave=btn(label('Leave lesson','Dersten çık','خروج از درس','Salir de la lección'),leaveLesson,'fe-exit-btn fe-exit-leave');
+      const actions=make('div',null,'fe-exit-actions');actions.append(stay,leave);exitPanel.append(hero,title,detail,actions);inner.append(exitPanel);stay.focus({preventScroll:true});
     }
     let hCurrent=h;
     const focusStart=()=>{overlay.scrollTop=0;hCurrent.focus({preventScroll:true});};
@@ -19788,9 +19830,9 @@ const FESkillReview=(()=>{
               const fe=make('img');fe.alt='';fe.onerror=()=>{fe.onerror=null;fe.remove();};fe.src='art/fe/coach-poses/writing.webp';fallback.append(fe);scene.prepend(fallback);
             };
           }
-          pic.src=primary;scene.append(pic);scene.dataset.portrait='true';
+          if(a.required)pic.addEventListener('load',()=>{if(pic.naturalWidth>0&&pic.naturalHeight>0){scene.dataset.bubbleZone=['art/story-scenes-en/C1-2-en-career-6-portrait.webp','art/story-scenes-es/C1-2-es-career-g-c1-3-portrait.webp'].includes(pic.getAttribute('src'))?'top':'bottom';scene.style.setProperty('--fe-art-aspect',String(pic.naturalWidth/pic.naturalHeight));scene.style.setProperty('--fe-art-inverse',String(pic.naturalHeight/pic.naturalWidth));}});pic.src=primary;scene.append(pic);scene.dataset.portrait='true';
         }
-        const bubble=a.required?make('div',null,'fe-native-optional-bubble'):content;if(a.required)scene.classList.add('fe-gloss-safe-scene');
+        const bubbleFrame=a.required?make('div',null,'fe-native-optional-bubble'):content;const bubble=a.required?make('div',null,'fe-story-bubble-body'):bubbleFrame;if(a.required){scene.classList.add('fe-gloss-safe-scene');bubbleFrame.append(bubble);}
         if(e.kind==='line'){
           const gloss=feGlossLine(D.focusId,e,LANG);if(gloss){bubble.append(gloss);}else{const t=make('button',null,'fe-native-optional-line fe-native-optional-reveal');t.type='button';t.lang=ALL.language;t.dir='ltr';t.setAttribute('aria-label',e.text);
           const pieces=e.text.split(/(\s+)/), total=pieces.filter(w=>w.trim()).length;let wi=0;
@@ -19819,7 +19861,7 @@ const FESkillReview=(()=>{
           }
         }
         if(a.required){
-          scene.append(bubble);content.append(scene);
+          scene.append(bubbleFrame);content.append(scene);
           if(e.kind==='line'){
             // One exact approved actor clip per take. Never substitute an unrelated voice.
             const clip=e.audioStatus==='verified'&&typeof e.audioClip==='string'&&/^audio\/story\/[a-f0-9]{16}\.mp3$/.test(e.audioClip)?e.audioClip:null;
@@ -22179,9 +22221,10 @@ async function playTown(acres=false){
 function feCoachLockedMarkup(p,route=false){
   const line=CL('Hi, I’m FE, your personal coach. Let’s work on the areas you find tricky!','Merhaba, ben FE, kişisel koçunum. Zorlandığın konular üzerinde birlikte çalışalım!','سلام، من فی، کوچ شخصی تو هستم. بیا روی بخش‌هایی که برات سختن با هم کار کنیم!','¡Hola, soy FE, tu coach personal. Trabajemos en lo que más te cuesta!');
   const label=esc(CL('Coach','Coach','کوچ','Coach'));
+  const benefit=esc(CL('I spot your mistakes and help you practise them with personalised exercises.','Hatalarını fark eder, sana özel alıştırmalarla bunları geliştirmeni sağlarım.','اشتباه‌هات رو پیدا می‌کنم و با تمرین‌های متناسب با نیازت کمکت می‌کنم برطرفشون کنی.','Detecto tus errores y te ayudo a practicarlos con ejercicios personalizados.'));
   const close=route?'<button type="button" class="fe-coach-dismiss" data-action="fe-route-preview">'+esc(CL('Skip','Atla','رد شدن','Omitir'))+'</button>':'';
   const cta=!mbBazaar()?'<button type="button" class="fe-coach-plan" data-action="mb-open">'+esc(CL('See plans','Paketleri gör','مشاهدهٔ پلن‌ها','Ver planes'))+'</button>':'';
-  return '<section class="fe-coach-lock" aria-label="'+label+'"><div class="fe-coach-scene"><img class="fe-coach-avatar" src="art/fe/coach-poses/patient.webp" alt="" aria-hidden="true"><div class="fe-coach-bubble">'+esc(line)+'</div></div><div class="fe-coach-lock-body"><div class="fe-coach-lock-tag">'+plusLabelStar()+' <span aria-hidden="true">🔒</span> '+label+' · <bdi>Plus &amp; Guided</bdi></div>'+(cta||close?'<div class="fe-coach-lock-actions">'+cta+close+'</div>':'')+'</div></section>';
+  return '<section class="fe-coach-lock" aria-label="'+label+'"><div class="fe-coach-scene"><img class="fe-coach-avatar" src="art/fe/coach-poses/patient.webp" alt="" aria-hidden="true"><div class="fe-coach-bubble">'+esc(line)+'</div></div><div class="fe-coach-lock-body"><div class="fe-coach-lock-tag">'+plusLabelStar()+' <span aria-hidden="true">🔒</span> '+label+' · <bdi>Plus &amp; Guided</bdi></div><p class="fe-coach-benefit">'+benefit+'</p>'+(cta||close?'<div class="fe-coach-lock-actions">'+cta+close+'</div>':'')+'</div></section>';
 }
 
 function harbourForYou(p){
@@ -22208,18 +22251,36 @@ function harbourMapGlyph(kind, fallback){
 const feCoachStopsSeen=new Set(),feCoachAnonScopes=new WeakMap();
 let feCoachAnonNext=0;
 function feCoachStopScope(p){if(p.recoveryCode||p.joinedAt)return p.recoveryCode||p.joinedAt;if(!feCoachAnonScopes.has(p))feCoachAnonScopes.set(p,++feCoachAnonNext);return 'anonymous:'+feCoachAnonScopes.get(p);}
+// The displayed full-roadmap unit dividers are the single source of Coach placement.
+function feRoadUnitStarts(roadmap){
+  const starts=[0], kinds=['grammar','vocab','dialogue','story','starter'];
+  roadmap.forEach((n,i)=>{const gap=i-starts[starts.length-1];if(i>0&&(gap>=9||gap>=6&&kinds.includes(n.type))&&roadmap.length-i>=3)starts.push(i);});
+  return starts;
+}
+function feCoachUnitBoundaries(p,roadmap){
+  if(!roadmap.length||(typeof starterOn==='function'&&starterOn(p)))return [];
+  const starts=feRoadUnitStarts(roadmap),ends=starts.slice(1).concat(roadmap.length);
+  return ends.filter((end,i)=>roadmap.slice(starts[i],end).some(rmRequired));
+}
 function feCoachStopKey(p,roadmap,boundary){
-  return JSON.stringify([STORAGE_KEY,feCoachStopScope(p),displayLevel(p),profileGoalKeys(p).slice().sort(),roadmapNodeId(roadmap[boundary-1]),roadmapNodeId(roadmap[boundary])]);
+  // Identical legacy key for a coinciding former stop. Final unit has no following node.
+  return JSON.stringify([STORAGE_KEY,feCoachStopScope(p),displayLevel(p),profileGoalKeys(p).slice().sort(),roadmapNodeId(roadmap[boundary-1]),boundary===roadmap.length?'fe-unit-page-end':roadmapNodeId(roadmap[boundary])]);
 }
 function feCoachStopSeen(key){
   if(feCoachStopsSeen.has(key))return true;
   try{return localStorage.getItem('fe.coach.stop:'+key)==='1';}catch(_){return false;}
 }
 function feCoachStopCurrent(p,roadmap,currentIndex){
-  if(currentIndex<8 || (typeof starterOn==='function'&&starterOn(p)))return -1;
-  const boundary=Math.floor(currentIndex/8)*8;
-  // Do not re-prompt learners who already finished a required lesson beyond the waypoint.
-  if(boundary>=roadmap.length || roadmap.slice(boundary,currentIndex).some(rmRequired))return -1;
+  const boundaries=feCoachUnitBoundaries(p,roadmap);
+  if(!boundaries.length)return -1;
+  const position=currentIndex<0?roadmap.length:currentIndex;
+  // Existing completed pages must not acquire a new retroactive Coach requirement.
+  if(currentIndex<0&&(p.pathDone||rrPageReportSeen()))return -1;
+  const boundary=boundaries.filter(b=>b<=position).pop();
+  if(!boundary||roadmap.slice(boundary,position).some(rmRequired))return -1;
+  const starts=feRoadUnitStarts(roadmap);
+  const from=starts.filter(s=>s<boundary).pop()||0;
+  if(!roadmap.slice(from,boundary).filter(rmRequired).every(isRoadmapNodeDone))return -1;
   return feCoachStopSeen(feCoachStopKey(p,roadmap,boundary))?-1:boundary;
 }
 function feCoachStopDismiss(boundary,open){
@@ -22230,6 +22291,14 @@ function feCoachStopDismiss(boundary,open){
   feCoachStopsSeen.add(key);
   if(p.recoveryCode||p.joinedAt)try{localStorage.setItem('fe.coach.stop:'+key,'1');}catch(_){}
   harbourSwitch(open?'practice':'map');
+}
+function feCoachReachedMarkup(p,boundary){
+  const skip='<button type="button" class="fe-coach-dismiss" data-action="fe-coach-stop-skip" data-boundary="'+boundary+'">'+esc(CL('Skip','Atla','رد شدن','Omitir'))+'</button>';
+  if(!['plus','guided'].includes(mbPlan()))return feCoachLockedMarkup(p,true).replace(/<button type="button" class="fe-coach-dismiss"[^>]*>[^<]*<\/button>/,skip);
+  return '<section class="fe-coach-lock"><div class="fe-coach-lock-body"><div class="fe-coach-lock-actions"><button type="button" class="fe-coach-plan" data-action="fe-coach-stop-start" data-boundary="'+boundary+'">'+esc(CL('Open Coach','Coach’u aç','باز کردن کوچ','Abrir Coach'))+'</button>'+skip+'</div></div></section>';
+}
+function feCoachReachedScreen(p,boundary){
+  return '<section class="fe-coach-stop-screen"><h2 class="display">'+esc(CL('Coach','Coach','کوچ','Coach'))+'</h2>'+feCoachReachedMarkup(p,boundary)+'<button class="btn btn-ghost" data-action="harbour-map">'+esc(CL('Back to roadmap','Yol haritasına dön','بازگشت به نقشه‌ی راه','Volver a la ruta'))+'</button></section>';
 }
 // Optional earlier-stage word review: view-only disclosure on the reached free game entry.
 // No new path node, game timing, assessment, audio, or progress mutation.
@@ -22252,25 +22321,25 @@ function harbourRoad(p, roadmap, currentIndex, meta){
   const date = new Date();
   const season = harbourSeason(date);
   const here = CL('You’re here','Buradasın','اینجایی','Estás aquí');
-  const item = roadmap[currentIndex];
-  const goal = [item.goal,...profileGoalKeys(p)].find(key=>GOALS_META[key]);
+  const coachBoundary=feCoachStopCurrent(p,roadmap,currentIndex);
+  const coachNow=coachBoundary>=0;
+  const item = roadmap[currentIndex]||roadmap[coachBoundary-1];
+  const goal = [item?.goal,...profileGoalKeys(p)].find(key=>GOALS_META[key]);
   const stage = rrPageName(displayLevel(p));
   const subtitle = [goal ? goalMetaLabel(goal) : '',stage].filter(Boolean).join(' · ');
   const theme = roadmapThemeLabel(p) || CL('Your roadmap','Yol haritan','نقشه‌ی راهت','Tu hoja de ruta');
   const progress = pdPageProgress();
   const progressLabel = CL('Roadmap progress','Yol haritası ilerlemesi','پیشرفت نقشه‌ی راه','Progreso de la ruta');
-  const coachNow=feCoachStopCurrent(p,roadmap,currentIndex)>=0;
   const upcoming = [];
-  const coachEnabled=!(typeof starterOn==='function'&&starterOn(p));
+  const boundaries=feCoachUnitBoundaries(p,roadmap);
   const paid=['plus','guided'].includes(mbPlan());
-  for(let i=currentIndex+(coachNow?0:1); i<roadmap.length && upcoming.length<2; i++){
-    // The full roadmap inserts an optional Coach before every eighth-indexed
-    // raw node; reflect that same future stop in Home, without adding progress.
-    if(coachEnabled && i>currentIndex && i%8===0 && !feCoachStopSeen(feCoachStopKey(p,roadmap,i))){
+  const rawIndex=currentIndex<0?roadmap.length:currentIndex;
+  for(let i=rawIndex+(coachNow?0:1); i<=roadmap.length && upcoming.length<2; i++){
+    if(i>rawIndex&&boundaries.includes(i)&&!feCoachStopSeen(feCoachStopKey(p,roadmap,i))){
       upcoming.push({coach:i});
       if(upcoming.length===2)break;
     }
-    if(!isRoadmapNodeDone(roadmap[i])) upcoming.push(i);
+    if(i<roadmap.length&&!isRoadmapNodeDone(roadmap[i]))upcoming.push(i);
   }
   const stops = upcoming.map((idx,k)=>{
     if(typeof idx==='object'){
@@ -22286,7 +22355,7 @@ function harbourRoad(p, roadmap, currentIndex, meta){
     return `<button class="map-stop ${k===0?'hobbies':'listen'}" data-action="harbour-stop" data-index="${idx}" data-nid="${esc(roadmapNodeId(node))}" aria-label="${esc(name)}">
       <span class="stop-mark" aria-hidden="true">${harbourMapGlyph(isRadioNode(node) || ['media','song','listening'].includes(node.type) ? 'watch' : node.type==='game' ? (['dictation','spell','build'].includes(node.gameKind) ? 'practice' : 'game') : ['practice','grammar','writing','drill'].includes(node.type) ? 'practice' : 'book', info.ic || ICONS.book)}</span><b dir="auto">${esc(display)}</b></button>`;
   }).join('');
-  const mapped = feOptionalPrototype().lessonTitle(item);
+  const mapped = item?feOptionalPrototype().lessonTitle(item):'';
   const heading = coachNow ? CL('Coach','Coach','کوچ','Coach') : mapped || nodeTitle(item).replace(/^[^:]+:\s*/, '');
   const kind = coachNow ? CL('Optional · Plus & Guided','İsteğe bağlı · Plus & Guided','اختیاری · Plus & Guided','Opcional · Plus & Guided') : mapped ? CL('LESSON','DERS','درس','LECCIÓN') : isRadioNode(item) ? 'FEschool Radio' : item.type==='grammar' && LANG==='tr' ? 'Dil bilgisi' : (meta[item.type]?.label || CL('Lesson','Ders','درس','Lección'));
   const label = CL('Continue','Devam et','ادامه','Continuar');
@@ -22332,15 +22401,12 @@ function feRecoveredRoute(p, roadmap, currentIndex, meta){
     return preview?html.slice(0,-6)+extra+'</div>':html;
   };
   const coachPreview=(boundary,active)=>{
-    const skip='<button type="button" class="fe-coach-dismiss" data-action="fe-coach-stop-skip" data-boundary="'+boundary+'">'+esc(CL('Skip','Atla','رد شدن','Omitir'))+'</button>';
     if(!active)return '<div class="fe-route-preview" hidden>'+feCoachLockedMarkup(p,true)+'</div>';
-    const html=paid?'<section class="fe-coach-lock"><div class="fe-coach-lock-body"><div class="fe-coach-lock-actions"><button type="button" class="fe-coach-plan" data-action="fe-coach-stop-start" data-boundary="'+boundary+'">'+esc(CL('Open Coach','Coach’u aç','باز کردن کوچ','Abrir Coach'))+'</button>'+skip+'</div></div></section>':feCoachLockedMarkup(p,true).replace(/<button type="button" class="fe-coach-dismiss"[^>]*>[^<]*<\/button>/,skip);
-    return '<div class="fe-route-preview">'+html+'</div>';
+    return '<div class="fe-route-preview">'+feCoachReachedMarkup(p,boundary)+'</div>';
   };
   const callPreview='<div class="fe-route-preview" hidden><strong>'+esc(CL('Scenario Call','Senaryo görüşmesi','مکالمهٔ موقعیتی','Llamada de contexto'))+'</strong><small>'+esc(CL('Coming soon','Yakında','به‌زودی','Próximamente'))+'</small><button type="button" data-action="fe-route-preview">'+esc(CL('Close','Kapat','بستن','Cerrar'))+'</button></div>';
   const nodes=[];
-  const unitStarts=[0], unitKinds=['grammar','vocab','dialogue','story','starter'];
-  roadmap.forEach((n,i)=>{const gap=i-unitStarts[unitStarts.length-1]; if(i>0 && (gap>=9 || gap>=6&&unitKinds.includes(n.type)) && roadmap.length-i>=3)unitStarts.push(i);});
+  const unitStarts=feRoadUnitStarts(roadmap),coachBoundaries=feCoachUnitBoundaries(p,roadmap);
   const lessonNote=n=>{
     let detail='';
     if(n.type==='grammar'){
@@ -22363,7 +22429,7 @@ function feRecoveredRoute(p, roadmap, currentIndex, meta){
   };
   roadmap.forEach((n,i)=>{
     if(unitStarts.includes(i)) nodes.push(unit(i));
-    const done=isRoadmapNodeDone(n), locked=!done&&rmRequired(n)&&(i>currentIndex)&&currentIndex>=0;
+    const done=isRoadmapNodeDone(n), locked=!done&&rmRequired(n)&&currentIndex>=0&&(i>currentIndex||(coachNow>=0&&i===currentIndex));
     const current=!done&&!locked&&i===currentIndex&&coachNow<0;
     const status=done?'done':locked?'locked':current?'current':'open';
     const mappedTitle=feOptionalPrototype().lessonTitle(n);
@@ -22372,14 +22438,15 @@ function feRecoveredRoute(p, roadmap, currentIndex, meta){
     const action='data-action="harbour-stop" data-index="'+i+'" data-nid="'+esc(roadmapNodeId(n))+'"';
     const gameSkip=n.type==='game'&&current?'<button class="fe-route-skip" data-action="game-mark-done" data-ref-id="'+esc(n.refId)+'">'+esc(CL('Mark done','Tamamlandı say','انجام شد','Marcar como hecho'))+'</button>':'';
     nodes.push(row(title, current?here:'',status,action,done?check:current?ICONS.play:(isRadioNode(n)?ICONS.play:meta[n.type]?.ic||ICONS.book),gameSkip+(current?fePriorVocabPreview(p,roadmap,currentIndex):'')+feOptionalPrototype().card(roadmap,i,currentIndex),current?'art/roadmap-v2/fe-point.webp':''));
-    if(!stOn && (i+1)%8===0 && i+1<roadmap.length){
+    if(coachBoundaries.includes(i+1)){
       const active=coachNow===i+1, action=active||!paid?'data-action="fe-route-preview" aria-expanded="'+active+'"':'data-action="harbour-practice"';
-      nodes.push(row('Coach','Plus · Guided',active?'premium-current':'premium',action,plusLabelStar(),active||!paid?coachPreview(i+1,active):''));
+      nodes.push(row(CL('Coach','Coach','کوچ','Coach'),'Plus · Guided',active?'premium-current':'premium',action,plusLabelStar(),active||!paid?coachPreview(i+1,active):''));
     }
   });
-  if(!stOn) nodes.push(row(CL('Page report','Sayfa karnesi','کارنامهٔ صفحه','Informe de la página'),'',reportDone?'done':allDone?'current':'locked',allDone?'data-action="open-page-report"':'data-action="roadmap-locked"',reportDone?check:ICONS.book));
-  const completion=allDone&&!stOn?'<button class="btn btn-primary" data-action="open-page-complete">'+esc(CL('Page complete','Sayfa tamam','صفحه کامل شد','Página completa'))+'</button>':'';
-  const end=allDone?(p.pathDone?'<button class="btn btn-primary" data-action="start-shuffle" data-mode="due" data-else="warm">'+esc(CL('Review mix','Tekrar','مرور','Repaso'))+'</button>':'<button class="btn btn-primary" data-action="advance-roadmap-level">'+esc(stOn?CL('Start A1','A1’e başla','A1 را شروع کن','Empezar A1'):continueLabel(p))+'</button>'):'';
+  const pageNext=allDone&&coachNow<0;
+  if(!stOn) nodes.push(row(CL('Page report','Sayfa karnesi','کارنامهٔ صفحه','Informe de la página'),'',reportDone?'done':pageNext?'current':'locked',pageNext?'data-action="open-page-report"':'data-action="roadmap-locked"',reportDone?check:ICONS.book));
+  const completion=pageNext&&!stOn?'<button class="btn btn-primary" data-action="open-page-complete">'+esc(CL('Page complete','Sayfa tamam','صفحه کامل شد','Página completa'))+'</button>':'';
+  const end=pageNext?(p.pathDone?'<button class="btn btn-primary" data-action="start-shuffle" data-mode="due" data-else="warm">'+esc(CL('Review mix','Tekrar','مرور','Repaso'))+'</button>':'<button class="btn btn-primary" data-action="advance-roadmap-level">'+esc(stOn?CL('Start A1','A1’e başla','A1 را شروع کن','Empezar A1'):continueLabel(p))+'</button>'):'';
   return `<div class="map-progress"><b class="pd-stage">${pdStageHtml(progress.lv)}</b><div class="pd-bar" role="progressbar" aria-label="${esc(pdStageName(progress.lv))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress.pct}"><i style="width:${progress.pct}%;" aria-hidden="true"></i></div></div><div class="fe-route-track rm3-box fe-old-roadmap" data-season="${harbourSeason(new Date())}"><div class="harbour-stop-info" role="status" hidden></div>${nodes.join('')}<div class="fe-route-end">${completion}${end}<button class="btn btn-ghost" data-action="retake-diagnostic">${esc(CL('Redo my diagnostic','Testimi yeniden yap','دوباره انجام‌دادن آزمون','Repetir mi diagnóstico'))}</button></div></div>`;
 }
 
@@ -22387,7 +22454,7 @@ function harbourPreviewStop(el){
   const rm=currentRoadmap(), i=Number(el.dataset.index), item=rm[i];
   if(!item || (el.dataset.nid && el.dataset.nid!==roadmapNodeId(item))) return;
   const cur=rm.findIndex(n=>rmRequired(n)&&!isRoadmapNodeDone(n));
-  if(i===cur&&feCoachStopCurrent(state.profile,rm,cur)>=0){harbourSwitch('full');return;}
+  if(i===cur&&feCoachStopCurrent(state.profile,rm,cur)>=0){harbourSwitch('coach-stop');return;}
   if(isRoadmapNodeDone(item)||!rmRequired(item)||i===cur) return openRoadmapNode(item);
   const info=document.querySelector('.harbour-stop-info');
   if(info){info.hidden=false;info.textContent=nodeTitle(item)+' — '+(CL('Finish the current step first.','Önce şu anki adımı tamamla.','اول مرحله‌ی فعلی را تمام کن.','Completa primero el paso actual.')); }
@@ -23884,8 +23951,10 @@ function renderRoadmapCard(p){
   if(state.view === 'dashboard'){
     // Restore the exact previous Home panel (banner, seasonal three-stop map, progress, next step and Continue).
     // Only the explicit Full roadmap action opens the complete new route with unit notes and Coach.
-    if(harbourPanel() !== 'full' && firstOpen >= 0){
-      feOptionalPrototype().card(roadmap,firstOpen,firstOpen); // Register the exact native lesson for the Home CTA.
+    const coachBoundary=feCoachStopCurrent(p,roadmap,firstOpen);
+    if(harbourPanel()==='coach-stop'&&coachBoundary>=0)return feCoachReachedScreen(p,coachBoundary);
+    if(harbourPanel() !== 'full' && (firstOpen >= 0||coachBoundary>=0)){
+      if(firstOpen>=0&&coachBoundary<0)feOptionalPrototype().card(roadmap,firstOpen,firstOpen); // Register the exact native lesson for the Home CTA.
       return harbourRoad(p, roadmap, firstOpen, TYPE_META);
     }
     return feRecoveredRoute(p, roadmap, firstOpen, TYPE_META);
@@ -39807,7 +39876,7 @@ const HANDLERS = {
   'harbour-stop'(el){ harbourPreviewStop(el); },
   'harbour-current'(){
     const rm=currentRoadmap(),cur=rm.findIndex(n=>rmRequired(n)&&!isRoadmapNodeDone(n)),next=rm[cur];
-    if(feCoachStopCurrent(state.profile,rm,cur)>=0){harbourSwitch('full');return;}
+    if(feCoachStopCurrent(state.profile,rm,cur)>=0){harbourSwitch('coach-stop');return;}
     if(next) openRoadmapNode(next);
     else harbourSwitch('full');
   },
