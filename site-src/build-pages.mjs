@@ -1070,9 +1070,9 @@ function radioBand(l) {
   const english = ['İngilizce Radyo', 'English Radio', 'رادیوی انگلیسی'];
   const spanish = ['İspanyolca Radyo', 'Spanish Radio', 'رادیوی اسپانیایی'];
   const levels = [
-    'İngilizce: <bdi dir="ltr">A1–A2 · B1</bdi> | İspanyolca: <bdi dir="ltr">A1–A2 · B1 · B2</bdi>',
-    'English: <bdi dir="ltr">A1–A2 · B1</bdi> | Spanish: <bdi dir="ltr">A1–A2 · B1 · B2</bdi>',
-    'انگلیسی: <bdi dir="ltr">A1–A2 · B1</bdi> | اسپانیایی: <bdi dir="ltr">A1–A2 · B1 · B2</bdi>',
+    'İngilizce: <bdi dir="ltr">A1–A2 · B1 · B2</bdi> | İspanyolca: <bdi dir="ltr">A1–A2 · B1 · B2</bdi>',
+    'English: <bdi dir="ltr">A1–A2 · B1 · B2</bdi> | Spanish: <bdi dir="ltr">A1–A2 · B1 · B2</bdi>',
+    'انگلیسی: <bdi dir="ltr">A1–A2 · B1 · B2</bdi> | اسپانیایی: <bdi dir="ltr">A1–A2 · B1 · B2</bdi>',
   ];
   const practice = ['Podcast çalışma sayfaları', 'Podcast practice sheets', 'دیدن برگه‌های تمرین پادکست ←'];
   return `
