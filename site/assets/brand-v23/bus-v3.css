@@ -1,0 +1,39 @@
+/* Straight side-profile road bus: static reserved padding, slow movement and subtle suspension bounce. */
+.fe-bus-lane{position:absolute;z-index:1;left:0;right:0;bottom:3px;height:var(--lane-h,0px);overflow:hidden;pointer-events:none;visibility:hidden;contain:layout paint style;isolation:isolate;--trip-time:17.6s}
+.fe-bus-lane[data-state="playing"],.fe-bus-lane[data-state="static"]{visibility:visible}
+.fe-bus-vehicle{position:absolute;left:0;bottom:0;width:var(--bus-w,0px);aspect-ratio:4/3;transform:translate3d(var(--bus-from,-200px),0,0)}
+.fe-bus-lane[data-state="playing"] .fe-bus-vehicle{animation:fe-bus-trip var(--trip-time) linear both;will-change:transform}
+.fe-bus-lane[data-state="playing"][data-paused="true"] *{animation-play-state:paused!important}
+.fe-bus-vehicle img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;filter:none}
+.fe-bus-wave{opacity:0}
+.fe-bus-lane[data-state="playing"] .fe-bus-wave{animation:fe-bus-wave var(--trip-time) steps(1,end) both}
+.fe-bus-lane[data-state="playing"] .fe-bus-ahead{animation:fe-bus-ahead var(--trip-time) steps(1,end) both}
+/* Purple soft clay lips sit in front of the sprite, so entry/exit happen behind the hero edges. */
+.fe-bus-edge{position:absolute;z-index:3;top:0;height:100%;width:var(--edge-w,36px);background-image:url('assets/clay-texture-v3.svg'),linear-gradient(145deg,#d9bce9,#c79adc);background-blend-mode:soft-light,normal;background-size:95px,cover;box-shadow:inset 2px 2px 5px #f4e3fa55,inset -2px -2px 5px #9a69bd37;pointer-events:none;border:1px solid #e4c9ef77}
+.fe-bus-edge.start-edge{left:-9px;border-radius:20% 65% 54% 17% / 25% 60% 41% 15%;transform:rotate(5deg)}
+.fe-bus-edge.end-edge{right:-9px;border-radius:62% 20% 12% 58% / 55% 12% 16% 43%;transform:rotate(-5deg)}
+.fe-bus-smoke{position:absolute;left:-4%;bottom:16%;width:22%;height:23%;pointer-events:none;z-index:-1;opacity:0}
+.fe-bus-smoke b{position:absolute;right:0;bottom:0;width:34%;aspect-ratio:1;border-radius:48% 55% 44% 60%;background:radial-gradient(circle at 34% 30%,#fff5ed 0%,#e2cedf 74%,#c7afce);box-shadow:inset -1px -1px 3px #a783b744;opacity:0}
+.fe-bus-lane[data-state="playing"] .fe-bus-smoke{animation:fe-bus-smoke-gate var(--trip-time) steps(1,end) both}
+.fe-bus-lane[data-state="playing"] .fe-bus-smoke b{animation:fe-bus-puff 1.08s ease-out infinite}
+.fe-bus-smoke b:nth-child(2){animation-delay:.34s!important;width:26%}.fe-bus-smoke b:nth-child(3){animation-delay:.7s!important;width:21%}
+/* Cruise gently in a straight line, brake, park, greet, and drive out. */
+@keyframes fe-bus-trip{0%{transform:translate3d(var(--bus-from),0,0);animation-timing-function:cubic-bezier(.27,.12,.76,1)}39%{transform:translate3d(var(--bus-stop),0,0);animation-timing-function:linear}61%{transform:translate3d(var(--bus-stop),0,0);animation-timing-function:cubic-bezier(.27,.02,.69,.94)}100%{transform:translate3d(var(--bus-to),0,0)}}
+@keyframes fe-bus-wave{0%,40%{opacity:0}42%,49%{opacity:1}50%{opacity:0}52%,58%{opacity:1}60%,100%{opacity:0}}
+@keyframes fe-bus-ahead{0%,40%{opacity:1}42%,49%{opacity:0}50%{opacity:1}52%,58%{opacity:0}60%,100%{opacity:1}}
+@keyframes fe-bus-smoke-gate{0%,37%{opacity:.72}39%,61%{opacity:0}62%,95%{opacity:.72}97%,100%{opacity:0}}
+@keyframes fe-bus-puff{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.85}100%{opacity:0;transform:translate(-155%,-95%) scale(1.7)}}
+.fe-bus-lane[data-state="static"] .fe-bus-vehicle{transform:translate3d(var(--bus-stop,0),0,0)}
+.fe-bus-lane[data-state="static"] .fe-bus-edge,.fe-bus-lane[data-state="static"] .fe-bus-smoke{display:none}
+@media(prefers-reduced-motion:reduce){.fe-bus-lane *{animation:none!important;transition:none!important}.fe-bus-lane[data-state="playing"] .fe-bus-vehicle{transform:translate3d(var(--bus-stop,0),0,0)}.fe-bus-lane[data-state="playing"] .fe-bus-edge,.fe-bus-lane[data-state="playing"] .fe-bus-smoke{display:none}}
+/* A little extra static space makes FE clearly visible without ever covering the button. */
+.clay-hero-v2:has(.fe-bus-lane) .clay-hero-content{padding-bottom:128px}
+@media(max-width:620px){.clay-hero-v2:has(.fe-bus-lane) .clay-hero-content{padding-bottom:92px}}
+
+/* Inner body moves independently of X motion. Wheel contact shadow stays on the straight road. */
+.fe-bus-body{position:absolute;inset:0;transform:translate3d(0,0,0);z-index:1}.fe-bus-lane[data-state="playing"] .fe-bus-body{animation:fe-bus-suspension var(--trip-time) ease-in-out both;will-change:transform}
+.fe-bus-vehicle::before{content:"";position:absolute;left:13%;right:12%;bottom:11%;height:4%;border-radius:50%;background:#674b7a24;filter:blur(1.7px);pointer-events:none}
+@keyframes fe-bus-suspension{0.0000%{transform:translate3d(0,0px,0)}2.4375%{transform:translate3d(0,-2.25px,0)}4.8750%{transform:translate3d(0,0px,0)}7.3125%{transform:translate3d(0,-2.25px,0)}9.7500%{transform:translate3d(0,0px,0)}12.1875%{transform:translate3d(0,-2.25px,0)}14.6250%{transform:translate3d(0,0px,0)}17.0625%{transform:translate3d(0,-2.25px,0)}19.5000%{transform:translate3d(0,0px,0)}21.9375%{transform:translate3d(0,-2.25px,0)}24.3750%{transform:translate3d(0,0px,0)}26.8125%{transform:translate3d(0,-2.25px,0)}29.2500%{transform:translate3d(0,0px,0)}31.6875%{transform:translate3d(0,-2.25px,0)}34.1250%{transform:translate3d(0,0px,0)}36.5625%{transform:translate3d(0,-2.25px,0)}39.0000%{transform:translate3d(0,0px,0)}39%,61%{transform:translate3d(0,0,0)}61.0000%{transform:translate3d(0,0px,0)}63.4375%{transform:translate3d(0,-2.25px,0)}65.8750%{transform:translate3d(0,0px,0)}68.3125%{transform:translate3d(0,-2.25px,0)}70.7500%{transform:translate3d(0,0px,0)}73.1875%{transform:translate3d(0,-2.25px,0)}75.6250%{transform:translate3d(0,0px,0)}78.0625%{transform:translate3d(0,-2.25px,0)}80.5000%{transform:translate3d(0,0px,0)}82.9375%{transform:translate3d(0,-2.25px,0)}85.3750%{transform:translate3d(0,0px,0)}87.8125%{transform:translate3d(0,-2.25px,0)}90.2500%{transform:translate3d(0,0px,0)}92.6875%{transform:translate3d(0,-2.25px,0)}95.1250%{transform:translate3d(0,0px,0)}97.5625%{transform:translate3d(0,-2.25px,0)}100.0000%{transform:translate3d(0,0px,0)}}
+@media(prefers-reduced-motion:reduce){.fe-bus-body{animation:none!important;transform:none!important}}
+
+.fe-bus-motion-toggle{position:absolute;z-index:5;inset-inline-end:15px;bottom:15px;border:1px solid #e8d1f1;background:#f8edf7bf;color:#592b7c;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;cursor:pointer;font:800 13px/1 Nunito,Arial,sans-serif;opacity:.8}.fe-bus-motion-toggle:hover{opacity:1}.fe-bus-motion-toggle:focus-visible{outline:2px solid #9c5028;outline-offset:3px}.fe-bus-motion-toggle[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.fe-bus-motion-toggle{display:none!important}}
