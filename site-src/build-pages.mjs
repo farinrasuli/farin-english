@@ -607,6 +607,9 @@ function packagesBand(l) {
 
 const WAMSG = [n => `Merhaba Farin! "${n}" ile ilgileniyorum.`, n => `Hi Farin! I'm interested in "${n}".`, n => `سلام فرین! به «${n}» علاقه دارم.`];
 const LIVE_PRICE = [`₺${grp(L1.lesson, '.')}<small> / ders</small>`, `₺${grp(L1.lesson, ',')}<small> / lesson</small>`, null];
+// Separate business offer from general 1:1; EN/FA audiences are coming soon.
+const LIVE_BUSINESS_PRICE = '₺1.400<small> / 50 dk ders</small>';
+const LIVE_DEMO_URL = 'https://calendar.app.google/p9QUzAWTbnYKxwCN7';
 const FREE1 = ['Ücretsiz seviye görüşmesi', 'Free level talk', ''];
 const BOOK = ['Dersini ayarla', 'Book your lessons', 'رزرو کلاس'];
 const OWN = ['Kendi hızında, uygulamada', 'At your own pace, in the app', 'با سرعت خودت، داخل اپ'];
@@ -634,7 +637,7 @@ const LIVES = {
   biz: { key: 'business-live', name: ['Birebir İş İngilizcesi', 'Business English 1-to-1', 'کلاس انگلیسی تجاری'],
     for: ['Deneyiminden bir örnek seç. Farin’in takip sorularıyla o projede senin ne yaptığını daha açık anlatmayı dene.', 'Bring a project you worked on. Practise explaining your own contribution as Farin asks follow-up questions.', 'بر اساس کار و جلسه‌های کاری خودت ساخته می‌شود.'],
     outs: [['Konuşma ağırlıklı', 'Speaking-focused', 'تمرکز روی مکالمه'], ['Sektörüne göre içerik, mülakat provası dahil', 'Content for your industry, interview practice included', 'محتوا بر اساس حوزه‌ی کاری، همراه با تمرین مصاحبه'], ['Esnek saatler', 'Flexible hours', 'ساعت‌های منعطف']],
-    more: ['/is-ingilizcesi.html#ders', 'İş İngilizcesi dersleri →'] },
+    more: ['/online-is-ingilizcesi-ozel-ders.html', 'İş İngilizcesi dersleri →'] },
   gen: { key: 'general-live', name: ['Birebir genel İngilizce', 'General English 1-to-1', 'کلاس انگلیسی عمومی شخصی‌سازی‌شده'],
     for: ['Konuşurken takıldığın bir anı anlat. Aynı konuşmayı Farin’le yeniden dene, bu kez gelen soruya da cevap ver.', 'Bring a moment when you got stuck. Replay the conversation with Farin and try a second answer.', 'کلاس کاملاً بر اساس هدف و علاقه‌های خودت.'],
     outs: [['Konuşma odaklı', 'Speaking-focused', 'تمرکز روی مکالمه'], ['Senin konuların', 'Your topics', 'موضوع‌های خودت'], ES_DE],
@@ -961,21 +964,23 @@ function footer(l, page) {
 /* course card (port of the preview's card()) */
 function card(l, c, live, also) {
   const i = LANGS[l].i, name = c.name[i];
-  const pills = (live ? [['free', FREE1]] : c.pills)
+  const businessLive = live && c.key === 'business-live';
+  const liveOpen = live && l === 'tr';
+  const pills = (live ? (liveOpen ? [['free', FREE1]] : [['soon', ['Çok yakında','Coming soon','به‌زودی']]]) : c.pills)
     .map(p => `<span class="pill ${p[0]}"><i></i>${esc(p[1][i])}</span>`).join('');
   const msg = WA(WAMSG[i](name));
   let ctas;
   /* 2026-11-26: courses have no price or buy button of their own; the full course comes with Plus (the app's wording), see #paketler */
   const arrow = l === 'fa' ? '←' : '→';
-  if (live) ctas = `<a class="btn btn-purple" data-lead="private" href="${msg}" ${ext}>${esc(BOOK[i])}</a>`;
+  if (live) ctas = liveOpen ? `<a class="btn btn-orange" data-loc="course-${c.key}-calendar" href="${LIVE_DEMO_URL}" ${ext}>Ücretsiz 20 dk görüşme ayarla</a><a class="btn btn-purple" data-lead="private" href="${msg}" ${ext}>WhatsApp’tan bilgi al</a>` : `<a class="btn btn-purple" data-lead="contact" href="${msg}" ${ext}>${esc(["Bilgi al","Ask for information","کسب اطلاعات"][i])}</a>`;
   else ctas = `<a class="btn btn-orange" data-loc="course-${c.key}" href="${APP}${c.cta === FREE11 ? `?course=${c.key}&amp;lang=${l}` : ''}" ${ext}>${esc(c.cta[i])}</a>` +
     (c.noWa ? '' : `<a class="tlink" data-loc="course-plus" href="${l === 'tr' ? '/ogrenme-rehberi.html#paketler' : url(l, 'home')+'#paketler'}">${esc(S2.seePlus[i])} <span aria-hidden="true">${arrow}</span></a>`);
-  const price = live ? LIVE_PRICE[i] : (c.price ? c.price[i] : `<span class="inplus">${ic('star')}${esc(S2.fullPlus[i])}</span>`);
+  const price = live ? (liveOpen ? (businessLive ? LIVE_BUSINESS_PRICE : LIVE_PRICE[i]) : '') : (c.price ? c.price[i] : `<span class="inplus">${ic('star')}${esc(S2.fullPlus[i])}</span>`);
   const lr = n => lira(l, n);
   const PACK = [`50 dk · haftada 2 ders: ayda ${lr(l1Month(8))} · haftada 3 ders: ayda ${lr(l1Month(12))}`, `50 min · 2 a week: ${lr(l1Month(8))} a month · 3 a week: ${lr(l1Month(12))} a month`];
   const note = (icon, html, cls = '') => `<li${cls ? ` class="${cls}"` : ''}>${ic(icon)}<span>${html}</span></li>`;
   /* 2026-12-01: the 3-month offer left the notes list for the orange off3Box() callout */
-  const liveNotes = !live ? '' : `<ul class="lnotes">${note('cal', esc(PACK[i]))}</ul>${off3Box(l)}<ul class="lnotes">${note('chat', ['<b>Ödemeden önce:</b> WhatsApp\'ta 15–20 dakikalık ücretsiz seviye görüşmesi. Tanışırız, sana haftada 2 ders mi 3 ders mi uygun, önerimi söylerim.', '<b>Before you pay:</b> a free 15–20 minute level talk on WhatsApp video. We get to know each other and I suggest 2 or 3 lessons a week.'][i])}${note('gift', ['<b>Katılınca hediye:</b> ayrıntılı bir analiz seansı (seviye tespiti, hedef belirleme, sana özel yol haritası). Paketinin dışında, ek olarak.', '<b>Free once you join:</b> an in-depth analysis session (level test, goal setting, your personal roadmap). Extra to your pack.'][i], 'g')}</ul>`;
+  const liveNotes = !liveOpen ? '' : `<ul class="lnotes">${note('cal', businessLive ? '50 dakikalık birebir online İş İngilizcesi dersi' : esc(PACK[i]))}</ul>${businessLive ? '' : off3Box(l)}<ul class="lnotes">${note('chat', '<b>Ücretsiz demo:</b> Seçtiğin saatte Google Meet üzerinden 20 dakikada seviyeni değerlendirelim, hedeflerini belirleyelim ve sana özel yol haritanı birlikte oluşturalım. Görüşmede ödeme gerekmez.')}</ul>`;
   const more = l === 'tr' && c.more ? `<a class="tlink more" href="${c.more[0]}">${esc(c.more[1])}</a>`
     : l === 'fa' && c.moreFa ? `<a class="tlink more" href="${c.moreFa[0]}">${esc(c.moreFa[1])}</a>` : '';
   /* 2026-11-07 (farin-seo): indexable FA course pages (/fa/<slug>.html), linked above the guide */
