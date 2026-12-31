@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://thefeschool.com/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://thefeschool.com/uygulama.html</loc>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://thefeschool.com/en/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://thefeschool.com/en/app.html</loc>
@@ -34,11 +34,11 @@
   </url>
   <url>
     <loc>https://thefeschool.com/fa/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://thefeschool.com/fa/kelas-zaban-gorohi.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://thefeschool.com/fa/app.html</loc>
@@ -106,11 +106,11 @@
   </url>
   <url>
     <loc>https://thefeschool.com/english.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://thefeschool.com/spanish.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://thefeschool.com/ispanyolca-ogren.html</loc>
@@ -126,7 +126,7 @@
   </url>
   <url>
     <loc>https://thefeschool.com/is-ingilizcesi.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://thefeschool.com/ielts-hazirlik.html</loc>
@@ -494,11 +494,11 @@
   </url>
   <url>
     <loc>https://thefeschool.com/online-ozel-dersler.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://thefeschool.com/en/private-online-classes.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://thefeschool.com/en/learning-guide.html</loc>
@@ -514,11 +514,11 @@
   </url>
   <url>
     <loc>https://thefeschool.com/kisisellestirilmis-ozel-ders.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://thefeschool.com/en/personalized-private-lessons.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://thefeschool.com/en/english-job-interview-prep.html</loc>
@@ -554,4 +554,7 @@
     <lastmod>2026-12-25</lastmod>
   </url>
 
+<url><loc>https://thefeschool.com/online-is-ingilizcesi-ozel-ders.html</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://thefeschool.com/en/business-english-classes.html</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://thefeschool.com/fa/business-english-classes.html</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>

@@ -1,0 +1,16 @@
+.fa-interest-v23{width:100%;margin:26px 0 0;padding:clamp(22px,3vw,40px);border:1px solid #e8d7f0;border-radius:26px;background:#fffaf7;box-shadow:0 12px 30px -23px #5833728a;color:#40255c;direction:rtl;font-family:Vazirmatn,Tahoma,sans-serif}
+.fa-interest-v23 h2{color:#592b7c;font-size:clamp(23px,3vw,36px);line-height:1.55;font-weight:800;letter-spacing:0;margin:0 0 8px}
+.fa-interest-v23 p{color:#674d77;font-size:16px;line-height:1.8;margin:0 0 18px}
+.fa-interest-v23 form{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end}
+.fa-interest-v23 label{display:grid;gap:7px;font-size:14px;font-weight:700;color:#592b7c}
+.fa-interest-v23 input:not([type=checkbox]),.fa-interest-v23 select{height:51px;min-width:0;width:100%;background:#fff;border:1px solid #d5bee4;border-radius:12px;padding:8px 12px;font:inherit;color:#40255c}
+.fa-interest-v23 input[type=tel]{direction:ltr;text-align:left;}
+.fa-interest-v23 .interest-send{cursor:pointer;min-height:51px;padding:10px 24px;border:1px solid #e8a56a;border-radius:14px;background-image:url('assets/clay-texture-v3.svg'),linear-gradient(145deg,#de9253,#bf662e);background-blend-mode:soft-light,normal;background-size:140px,cover;color:#fff;box-shadow:inset 0 2px 6px #fff3,0 4px 0 #9c5028;font:800 16px Vazirmatn,Tahoma,sans-serif}
+.fa-interest-v23 .interest-consent{grid-column:1/-1;display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:500;line-height:1.7}
+.fa-interest-v23 .interest-consent input{margin-top:5px;flex-shrink:0;accent-color:#7449a0;width:16px;height:16px}
+.fa-interest-v23 .interest-status{grid-column:1/-1;min-height:0;margin:0;color:#592b7c;font-weight:700;font-size:14px;line-height:1.8}
+.fa-interest-v23 .interest-note{font-size:12px;color:#775d85;margin:8px 0 0}
+.class-squares-grid>.fa-interest-v23{grid-column:1/-1}
+@media(max-width:730px){.fa-interest-v23 form{grid-template-columns:1fr}.fa-interest-v23 .interest-send{width:100%;grid-row:auto}.fa-interest-v23{margin-top:14px}}
+html[lang=fa] .clay-hero-content .clay-demo-button{background-image:url('assets/clay-texture-v3.svg'),linear-gradient(145deg,#de9253,#bf662e);background-blend-mode:soft-light,normal;background-size:140px,cover;color:#fff;border-color:#e8a56a;box-shadow:inset 0 2px 6px #fff3,0 5px 0 #9c5028,0 12px 20px -10px #9a572a80}
+html[lang=fa] .clay-hero-content .clay-demo-button:hover{box-shadow:inset 0 2px 6px #fff3,0 7px 0 #9c5028,0 13px 20px -10px #9a572a80}
