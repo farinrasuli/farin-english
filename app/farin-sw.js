@@ -1,4 +1,4 @@
-const CACHE = 'farin-english-v257';   // Nightfall Express, on demand
+const CACHE = 'farin-english-v263';   // Nightfall Express, on demand
 const CACHE_PREFIX = CACHE.replace(/\d+$/, '');   // 'farin-english-v' / 'farin-spanish-v'
 const PAGE_URL = self.registration.scope;
 /* Cozy Chores painted art (Trello 1m2Y0zdU, 8JAiLuV7): the game's plates and cut-outs are sibling files
@@ -7,94 +7,8 @@ const PAGE_URL = self.registration.scope;
    shares; home2, home3, home4, the bakery, the flower shop and the building (live 2026-10-14). Add a
    room's files here when it opens or changes (and bump CACHE); the fetch rule below still caches any
    chores/*.webp on first use. */
-const ART_PRECACHE = [
-  'chores/plate-home1.webp',
-  'chores/co-char.webp',
-  'chores/co-f1-chairFront.webp',
-  'chores/co-f1-dishesClean.webp',
-  'chores/co-f1-dishesDirty.webp',
-  'chores/co-f1-lamp.webp',
-  'chores/co-f1-plantHappy.webp',
-  'chores/co-f1-plantSad.webp',
-  'chores/co-f1-shopping.webp',
-  'chores/co-f1-tableMess.webp',
-  'chores/co-f1-toys.webp',
-  'chores/co-f1-toysBasket.webp',
-  'chores/co-f1-valance.webp',
-  'chores/co-f1-view.webp',
-  'chores/co-puff.webp',
-  'chores/co-f2-basket.webp',
-  'chores/co-f2-bedEnd.webp',
-  'chores/co-f2-bedMade.webp',
-  'chores/co-f2-bedMessy.webp',
-  'chores/co-f2-binEmpty.webp',
-  'chores/co-f2-binFull.webp',
-  'chores/co-f2-books.webp',
-  'chores/co-f2-booksShelf.webp',
-  'chores/co-f2-clothes.webp',
-  'chores/co-f2-curtainsClosed.webp',
-  'chores/plate-home2.webp',
-  'chores/co-f3-blanketFolded.webp',
-  'chores/co-f3-blanketMessy.webp',
-  'chores/co-f3-bowl.webp',
-  'chores/co-f3-catHappy.webp',
-  'chores/co-f3-catHungry.webp',
-  'chores/co-f3-fire.webp',
-  'chores/co-f3-papers.webp',
-  'chores/co-f3-papersStack.webp',
-  'chores/co-f3-plantHappy.webp',
-  'chores/co-f3-plantSad.webp',
-  'chores/co-f3-sweepings.webp',
-  'chores/plate-home3.webp',
-  'chores/co-f4-balloons.webp',
-  'chores/co-f4-chairFront.webp',
-  'chores/co-f4-cups.webp',
-  'chores/co-f4-footprints.webp',
-  'chores/co-f4-lamp.webp',
-  'chores/co-f4-lights.webp',
-  'chores/co-f4-lightsGlow.webp',
-  'chores/co-f4-puddle.webp',
-  'chores/co-f4-spill.webp',
-  'chores/co-f4-tableFront.webp',
-  'chores/co-f4-towels.webp',
-  'chores/co-f4-towelsHung.webp',
-  'chores/co-f4-tray.webp',
-  'chores/co-f4-view.webp',
-  'chores/co-f4-windowClosed.webp',
-  'chores/co-f4-windowOpen.webp',
-  'chores/plate-home4.webp',
-  'chores/co-fl-bouquet.webp',
-  'chores/co-fl-flowersFresh.webp',
-  'chores/co-fl-flowersWilted.webp',
-  'chores/co-fl-hanging.webp',
-  'chores/co-fl-petals.webp',
-  'chores/co-fl-signClosed.webp',
-  'chores/co-fl-signOpen.webp',
-  'chores/co-fl-stemsLong.webp',
-  'chores/co-fl-stemsTrimmed.webp',
-  'chores/co-fl-tableFront.webp',
-  'chores/plate-flowers.webp',
-  'chores/co-bk-bulb.webp',
-  'chores/co-bk-dough.webp',
-  'chores/co-bk-doughKneaded.webp',
-  'chores/co-bk-flour.webp',
-  'chores/co-bk-loaves.webp',
-  'chores/co-bk-ovenGlow.webp',
-  'chores/co-bk-shutter.webp',
-  'chores/co-bk-traysClean.webp',
-  'chores/co-bk-traysDirty.webp',
-  'chores/plate-bakery.webp',
-  'chores/co-ext-awnings.webp',
-  'chores/co-win-bakery.webp',
-  'chores/co-win-flowers.webp',
-  'chores/co-win-home1.webp',
-  'chores/co-win-home2.webp',
-  'chores/co-win-home3-tv.webp',
-  'chores/co-win-home3.webp',
-  'chores/co-win-home4.webp',
-  'chores/plate-facade.webp'
-];
-const ART_RE = /\/chores\/[^/?#]+\.webp$/;
+const ART_PRECACHE = [];  // retired: no Open House art warmup
+const ART_RE = /$^/;  // retired legacy game art; leave generic shared assets unchanged
 /* Your Call (Story Path) painted scenes (Trello AlgNvFej, live 2026-10-14): path/<file>.webp, one town per app
    under the same file names. Chapter 1 (both scenes + its four outcome swaps, 13 files) is precached at install
    so the first chapter opens offline; chapters 2-6 are cached on first use (the app preloads a chapter's files
@@ -121,6 +35,21 @@ const PATH_RE = /\/path\/[^/?#]+\.webp$/;
    install so they show offline even before a screen first used them. One request per file, so a missing file
    never blocks the rest. The bigger menu icons stay cache-on-first-use (IMG_RE below). */
 const APP_ART_PRECACHE = [
+  'art/brand-clay-v1/fe-unit-knit-fill-v1.svg', // optional verified C roadmap art
+  'art/brand-clay-v1/fe-unit-knit-track-v1.svg', // optional verified C roadmap art
+  'art/brand-clay-v1/fe-unit-road-icons-v1.webp', // optional verified C roadmap art
+  'art/brand-clay-v1/fe-unit-star-v1.svg', // optional verified C roadmap art
+
+  'art/brand-clay-v1/fe-bus-splash-town-v3.webp',   // optional verified visual warm cache
+  'art/fe/teaching/fe-clay-teacher-portrait.webp',   // optional verified visual warm cache
+  'icon-clay-2027-180.png',   // optional verified visual warm cache
+  'icon-clay-2027-192.png',   // optional verified visual warm cache
+  'icon-clay-2027-512.png',   // optional verified visual warm cache
+  'icon-clay-2027-maskable-512.png',   // optional verified visual warm cache
+
+  'art/brand-clay-v1/fe-bus-splash-ahead-v1.webp',   // decorative FE bus startup art (optional warm cache)
+  'art/brand-clay-v1/fe-bus-splash-texture-v1.svg',   // decorative FE bus startup art (optional warm cache)
+  'art/brand-clay-v1/fe-bus-splash-wave-v1.webp',   // decorative FE bus startup art (optional warm cache)
   'art/brand-clay-v1/map.webp',
   'art/brand-clay-v1/map-christmas.webp',
   'art/brand-clay-v1/icons.webp',
@@ -306,9 +235,9 @@ const REQUIRED_RELEASE_ART = [
     "sha256": "805d32e3fea61fa6f1b9d3436a39a0b31bdfb8de46bc40c33695ceabed696725"
   }
 ];
-const EXPECTED_TITLE = '<title>Farin English</title>';
-const REQUIRED_SHELL_SIZE = 9521000;
-const REQUIRED_SHELL_SHA256 = '45a6244caadebf2fb46506c5713d57e305c64177129bb3040dc9ec59e090f081';
+const EXPECTED_TITLE = '<title>FEschool</title>';
+const REQUIRED_SHELL_SIZE = 9659229;
+const REQUIRED_SHELL_SHA256 = 'fde501a7b6ac3627a43d62887bb182ecbde665528ffacb7ff26b6c2e7098fcc1';
 const REQUIRED_MARKER = '<meta name="fe-app-release" content="' + CACHE + '">';
 function isCanonicalPage(value) {
   try {
@@ -377,6 +306,81 @@ async function requiredArtCacheFirst(asset) {
     return response;
   } catch (_) { return Response.error(); }
 }
+const OPTIONAL_VISUAL_ART = [
+  {
+    "path": "art/brand-clay-v1/fe-bus-splash-town-v3.webp",
+    "size": 76346,
+    "sha256": "0f3b4f86a6758bbcc201201737772856ca1e40ea3f9826d6a23d190114c67ce9",
+    "mime": "image/webp"
+  },
+  {
+    "path": "art/fe/teaching/fe-clay-teacher-portrait.webp",
+    "size": 93262,
+    "sha256": "8e7e51a6dd59fc9894fe28e190b2a530c8fd7cc27b32c022eb973bd099c23db0",
+    "mime": "image/webp"
+  },
+  {
+    "path": "icon-clay-2027-180.png",
+    "size": 28415,
+    "sha256": "400917703ea798b032f77b39e43ae0d757073a3ee18fb37767fb81ef64301403",
+    "mime": "image/png"
+  },
+  {
+    "path": "icon-clay-2027-192.png",
+    "size": 31895,
+    "sha256": "ecda7813c55dadeff2dd36ea3af99a208ec559d94b279c4b6ca15a8ad85435da",
+    "mime": "image/png"
+  },
+  {
+    "path": "icon-clay-2027-512.png",
+    "size": 224721,
+    "sha256": "2eebc47f8a97e04691b54989587df6d117865658d41233297e57385998f6cf47",
+    "mime": "image/png"
+  },
+  {
+    "path": "icon-clay-2027-maskable-512.png",
+    "size": 174099,
+    "sha256": "99b6e27d6116b5d6db66a66f2df99a9723434417240e1980d6e755148a689268",
+    "mime": "image/png"
+  },
+  {
+    "path": "art/brand-clay-v1/fe-unit-knit-fill-v1.svg",
+    "size": 921,
+    "sha256": "ba14eda5d01825e46f1951d4b845d442545ed7900865eb71d3a6840155c975ae",
+    "mime": "image/svg+xml"
+  },
+  {
+    "path": "art/brand-clay-v1/fe-unit-knit-track-v1.svg",
+    "size": 921,
+    "sha256": "ae5ee262f4227a7c17c56590f38c79d76caeba7de85ddd94e4a5164979be9a2e",
+    "mime": "image/svg+xml"
+  },
+  {
+    "path": "art/brand-clay-v1/fe-unit-road-icons-v1.webp",
+    "size": 15076,
+    "sha256": "6be5526f8f11338f962637c305794c924ac43e34ab443c2f1be34ff8a2fce46a",
+    "mime": "image/webp"
+  },
+  {
+    "path": "art/brand-clay-v1/fe-unit-star-v1.svg",
+    "size": 1601,
+    "sha256": "40328a6450f4a68b8bbf2ff9fdec01f817ea173071fe921e64ea1a9a4c44ad0a",
+    "mime": "image/svg+xml"
+  }
+];
+
+async function validOptionalVisual(response,url,signal) {
+  const asset=OPTIONAL_VISUAL_ART.find(a=>new URL(a.path,PAGE_URL).href===url);
+  if(!asset)return true;
+  if(signal.aborted||response.status!==200||response.redirected||response.url!==url||
+    (response.headers.get('Content-Type')||'').split(';')[0].trim().toLowerCase()!==asset.mime)return false;
+  try {
+    const bytes=await response.clone().arrayBuffer();
+    if(signal.aborted||bytes.byteLength!==asset.size)return false;
+    const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
+    return !signal.aborted&&digest===asset.sha256;
+  }catch(_){return false;}
+}
 // Optional files must not indefinitely delay a fully verified main shell.
 async function warmOptionalReleaseAssets(cache, groups) {
   const urls = [...new Set(groups.flat().map(path=>new URL(path,PAGE_URL).href))];
@@ -391,7 +395,7 @@ async function warmOptionalReleaseAssets(cache, groups) {
           if(await cache.match(url)) continue;
           if(controller.signal.aborted) return;
           const response = await fetch(new Request(url,{cache:'no-cache',signal:controller.signal}));
-          if(response.ok && !controller.signal.aborted) await cache.put(url,response);
+          if(response.ok && !controller.signal.aborted && await validOptionalVisual(response,url,controller.signal)) await cache.put(url,response);
         } catch (_) {}
       }
     }));
@@ -708,7 +712,7 @@ self.addEventListener('push', (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (err) { d = {body: e.data ? e.data.text() : ''}; }
   const rtl = /[؀-ۿ]/.test((d.title || '') + (d.body || ''));
-  e.waitUntil(self.registration.showNotification(d.title || 'Farin English', {
+  e.waitUntil(self.registration.showNotification(d.title || 'FEschool', {
     body: d.body || '', icon: d.icon || 'icon-180.png', image: d.image || undefined, tag: d.tag || undefined, renotify: !!d.tag, dir: rtl ? 'rtl' : 'auto',
     data: {go: d.go || '', k: d.k || '', id: d.id || ''}
   }));
