@@ -70,12 +70,12 @@ f2:['Yol haritanın yarısı oyun','Half your roadmap is games','نیمی از �
 f3:['Uygulama için kart gerekmez','No card needed for the app','برای اپ کارت بانکی لازم نیست'],
 forYou:['Senin için','For you','برای تو'],
 oneWay:['Önce ücretsiz örnek dersi dene.','Try a sample lesson before choosing a plan.','اول یک تمرین رایگان رو امتحان کن.'],
-twoWays:['Önce kendi başına denemek mi, Farin’le prova yapmak mı istersin?','Try a lesson on your own or rehearse with Farin.','دو راه هست. هر کدام که به تو می‌خورد را انتخاب کن.'],
+twoWays:['Önce kendi başına denemek mi, Farin’le prova yapmak mı istersin?','Try a self-paced lesson now, or explore upcoming personalized classes.','دو راه هست. هر کدام که به تو می‌خورد را انتخاب کن.'],
 selfT:['Kendi hızında kurs','Self-paced course','دوره با سرعت خودت'],
 selfS:['Uygulamada · Plus üyeliğiyle','In the app · with Plus','داخل اپ · با عضویت Plus'],
 freeRoadmapS:['Uygulamada · ücretsiz','In the app · free','داخل اپ · رایگان'],
-liveT:['Birebir canlı ders','Live 1-to-1 lessons','کلاس آنلاین با فرین'],
-liveS:['Farin\'le online · İngilizce, İspanyolca, Almanca','Online with Farin · English, Spanish, German',''],  /* 2026-12-01: the FA site has no live classes (Farin: "in persian just the app and premium courses and the rest") */
+liveT:['Birebir canlı ders','Classes · coming soon','کلاس آنلاین با فرین'],
+liveS:['Farin\'le online · İngilizce, İspanyolca, Almanca','English and Spanish · enrollment details to be announced',''],  /* 2026-12-01: the FA site has no live classes (Farin: "in persian just the app and premium courses and the rest") */
 /* 2026-12-01 (farin-seo): cmpL (app page, "Made for you") links the system page of its language too: /en/system.html was still "unknown to Google" on 12-01 with one in-body link. */
 /* 2026-11-10 (farin-seo, Loop 5): freebar + fP carry in-body text links to the app / system page of their own language (crawl help: /en/app.html + /en/system.html were nav/tlink-only) */
 freebar:['Kurslar <a href="/uygulama.html">FE App</a>\'in içinde ve Plus ile açılır. Uygulamanın kendisi her zaman ücretsiz.','The courses live inside <a href="/en/app.html">FE App</a> and open with Plus. The app itself is always free.','دوره‌ها داخل <a href="/fa/app.html">اپ FE</a> هستند و با Plus باز می‌شوند. خود اپ همیشه رایگان است.'],
@@ -201,7 +201,7 @@ fa_4:['Guided her üyelik ayında iki birebir koçluk seansı içerir. Seanslar�
 /* 2026-12-01 (Farin): 1-to-1 lessons for Turkish speakers in English, Spanish and German, 2 or 3 a week at ₺950 a lesson, no 1-a-week pack;
    3 months paid at once = -20% (08-final-prices.md top block). The FA site offers no live classes, so FA answers about Guided instead. */
 fq3:['Birebir ders nasıl işliyor?','How do 1-to-1 lessons work?','عضویت Guided چه چیزهایی دارد؟'],
-fa_3:['Online, sadece sen ve Farin: İngilizce, İspanyolca ya da Almanca, her ders 50 dakika. Haftada 2 ya da 3 ders seçersin: ayda 8 ders ₺7.600, ayda 12 ders ₺11.400 (ders başı ₺950). 3 ayı tek seferde ödersen %20 indirim: 8 derslik paket 3 ay ₺18.240, 12 derslik paket 3 ay ₺27.360. Ödemeden önce WhatsApp\'ta 15–20 dakikalık ücretsiz bir seviye görüşmesi yaparız: tanışırız ve sana haftada 2 ders mi 3 ders mi uygun, önerimi söylerim. Katılınca ayrıca ücretsiz, ayrıntılı bir analiz seansı: seviye tespiti, hedef belirleme ve sana özel yol haritası. Paketinin dışında, ek olarak.','Online, just you and Farin: English, Spanish or German, 50 minutes a lesson. Choose 2 or 3 lessons a week: 8 lessons a month ₺7,600 or 12 lessons ₺11,400 (₺950 a lesson). Pay 3 months at once and get 20% off: ₺18,240 for 3 months of 8 lessons, ₺27,360 for 3 months of 12. Before you pay, we have a free 15–20 minute level talk on WhatsApp video: we get to know each other and I suggest 2 or 3 lessons a week. Once you join, an in-depth analysis session is free too: level test, goal setting and your personal roadmap. Extra to your pack.','Guided همه‌ی امکانات Plus را دارد، به‌اضافه‌ی ماهی ۲ جلسه‌ی کوچینگ خصوصی با فرین بر اساس مسیر یادگیری‌ات، تکلیف‌هایی که مخصوص تو طراحی می‌شوند و فرین بررسی‌شان می‌کند، بازخورد فرین روی نوشته‌های آیلتس و DELE تو و پیام مستقیم در واتس‌اپ. Guided ماهی ۲٬۴۹۰٬۰۰۰ تومان یا سالی ۲۲٬۴۹۰٬۰۰۰ تومان است و داخل اپ، از کادر عضویت در صفحه‌ی اصلی، انتخابش می‌کنی.'],
+fa_3:['Online, sadece sen ve Farin: İngilizce, İspanyolca ya da Almanca, her ders 50 dakika. Haftada 2 ya da 3 ders seçersin: ayda 8 ders ₺7.600, ayda 12 ders ₺11.400 (ders başı ₺950). 3 ayı tek seferde ödersen %20 indirim: 8 derslik paket 3 ay ₺18.240, 12 derslik paket 3 ay ₺27.360. Seçtiğin saatte Farin’le Google Meet’te 20 dakikalık ücretsiz görüşmeni yap. Dil seviyeni birlikte değerlendir, hedeflerini belirle ve sana özel yol haritanı oluştur. Ders paketi satın alma zorunluluğun yok.','Personalized English and Spanish classes and Business English are coming soon. Enrollment details will be announced when registration opens.','Guided همه‌ی امکانات Plus را دارد، به‌اضافه‌ی ماهی ۲ جلسه‌ی کوچینگ خصوصی با فرین بر اساس مسیر یادگیری‌ات، تکلیف‌هایی که مخصوص تو طراحی می‌شوند و فرین بررسی‌شان می‌کند، بازخورد فرین روی نوشته‌های آیلتس و DELE تو و پیام مستقیم در واتس‌اپ. Guided ماهی ۲٬۴۹۰٬۰۰۰ تومان یا سالی ۲۲٬۴۹۰٬۰۰۰ تومان است و داخل اپ، از کادر عضویت در صفحه‌ی اصلی، انتخابش می‌کنی.'],
 tag:['Öğrenmen gerektiği için değil, gidecek bir yerin olduğu için.','Not because you have to learn, but because you have somewhere to go.','نه چون باید یاد بگیری؛ چون جایی برای رفتن داری.'],
 blog:['Blog','Blog (Turkish)','وبلاگ (ترکی)'],
 coQ:['Şirketin için profesyonel kurslar mı istiyorsun','Want professional courses for your company','برای شرکتت دوره‌ی حرفه‌ای می‌خواهی'],
@@ -457,14 +457,12 @@ const L1S = {
     ['/german.html', ['Online Almanca özel ders', 'Online German lessons'], ['Günlük hayat, iş ve yeni bir şehir', 'Everyday life, work and a new city (page in Turkish)']]],
   more: ['Paketler, fiyatlar ve sorular', 'Packs, prices and questions'],
   reply: ['Genelde aynı gün cevap veriyorum.', 'I usually reply the same day.'],
-  /* 2026-12-01, Farin (08-final-prices.md top block): a free 15–20 min level talk on WhatsApp video BEFORE paying (replaces "Deneme dersi yok");
-     the analysis session AFTER paying stays (İlk Adım). Worded apart: a short talk to get to know each other, then the in-depth analysis. */
-  steps: [[['Ücretsiz seviye görüşmesi', 'A free level talk'], ['Ödemeden önce, WhatsApp\'ta 15–20 dakikalık görüntülü bir sohbet. Tanışırız, seviyene ve hedefine bakarım, sana haftada 2 ders mi 3 ders mi uygun, önerimi söylerim.', 'Before you pay: a 15–20 minute video chat on WhatsApp. We get to know each other, I look at your level and goal and suggest 2 or 3 lessons a week.']],
-    [['Paketini seç', 'Choose your pack'], ['Haftada 2 ya da 3 ders. Saatleri birlikte ayarlarız.', '2 or 3 lessons a week. We set the times together.']],
-    [['Analiz seansı, sonra dersler', 'Analysis session, then lessons'], ['Katılınca hediye: ayrıntılı seviye tespiti, hedef belirleme ve sana özel yol haritası. Sonra dersler başlar.', 'Free once you join: an in-depth level test, goal setting and your personal roadmap. Then the lessons start.']]],
+  /* Current demo: free Google Meet, level/goals/roadmap together; no separate paid analysis promise. */
+  steps: [[['Ücretsiz 20 dakikalık demo', 'Free 20-minute demo'], ['Seçtiğin saatte Farin’le Google Meet’te 20 dakikalık ücretsiz görüşmeni yap. Dil seviyeni birlikte değerlendir, hedeflerini belirle ve sana özel yol haritanı oluştur. Ders paketi satın alma zorunluluğun yok.', 'Meet Farin on Google Meet at your chosen time for a free 20-minute demo. Assess your language level and goals together and build your personalized learning roadmap. No purchase is required.']],
+    [['Ders programını belirle', 'Set your class schedule'], ['Devam etmek istersen ders programını ve ödeme ayrıntılarını birlikte netleştirirsiniz.', 'If you want to continue, agree your class schedule and payment details together.']]],
   stepsL: ['Nasıl başlar?', 'How it starts'],
-  giftN: ['İlk Adım', 'First step'], giftB: ['Ödemeden sonra, her pakete ek', 'After you pay, with every pack'], giftP: ['Hediye', 'Free'],
-  giftF: [['Ayrıntılı analiz seansı: seviye tespiti', 'In-depth analysis session: level test'], ['Hedef belirleme', 'Goal setting'], ['Sana özel yol haritası', 'Your personal roadmap'], ['Paketinin dışında, ek olarak', 'Extra to your pack']],
+  giftN: ['Ücretsiz demo', 'Free demo'], giftB: ['Google Meet · 20 dakika', 'Google Meet · 20 minutes'], giftP: ['Ücretsiz', 'Free'],
+  giftF: [['Dil seviyeni değerlendir', 'Assess your language level'], ['Hedeflerini belirle', 'Set your goals'], ['Sana özel yol haritanı birlikte oluştur', 'Build your personalized roadmap together'], ['Satın alma zorunluluğu yok', 'No purchase required']],
   pN: [['Haftada 2 ders', '2 lessons a week'], ['Haftada 3 ders', '3 lessons a week']],
   pB: [['Macera · ayda 8 ders', '8 lessons a month'], ['Kahraman Yolculuğu · ayda 12 ders', '12 lessons a month']],
   pF: [[['Haftada iki konuşma: donmadan cevap vermeye alışırsın', 'Speaking twice a week: you get used to answering without freezing'], ['Mülakat, seyahat ya da sunum: bir hedefe baştan sona hazırlık', 'An interview, a trip or a talk: one goal, prepared from start to finish']],
@@ -480,6 +478,10 @@ const L1S = {
 };
 function liveBand(l) {
   if (l === 'fa') return '';
+  if (l === 'en') return `<section class="sec l1" id="birebir"><div class="wrap">
+  <div class="sec-head c"><p class="eyebrow">Coming soon · English and Spanish</p><h2>Classes built around your goals<span class="dot">.</span></h2><p class="lead">Personalized classes and Business English are coming soon. Explore the focus of each class; enrollment terms will be announced when registration opens.</p></div>
+  <div class="cta-row l1-cta"><a class="btn btn-orange" href="/en/personalized-private-lessons.html">Explore personalized classes <span aria-hidden="true">→</span></a><a class="btn btn-purple" href="/en/business-english-classes.html">Explore Business English <span aria-hidden="true">→</span></a></div>
+</div></section>`;
   const i = LANGS[l].i, tr = l === 'tr' ? '' : ' hreflang="tr"';
   const ul = arr => `<ul class="pk-feats">${arr.map(f => `<li>${ic('check')}<span>${f[i]}</span></li>`).join('')}</ul>`;
   const pack = (n, k) => `<article class="pk-card${k ? ' pk-plus' : ''}">
@@ -497,7 +499,7 @@ function liveBand(l) {
   <h3 id="kisisel-ders-baslik">Sana özel ders planı</h3>
   <p>Canlı birebir dersler, uygulamadaki ücretsiz yol haritasından ayrı planlanır.</p>
   <ul><li>Seviyeni ve öncelikli konuşma hedeflerini netleştir.</li><li>İhtiyacına göre seçilen gerçek konuşmaları prova et.</li><li>Geri bildirimle bir sonraki pratik adımını belirle.</li></ul>
-  ${waForm('', 'home-tr', { goalMax: 3 })}
+  <a class="btn btn-orange" data-loc="guide-demo" href="${LIVE_DEMO_URL}" target="_blank" rel="noopener">Ücretsiz 20 dk görüşme ayarla</a>
 </section>
   ` : ''}  ${l === 'tr' ? `<section class="fe-live-catalog" aria-labelledby="fe-live-courses">
     <h3 id="fe-live-courses">Hedefe özel canlı ders paketleri</h3>
@@ -536,7 +538,7 @@ function liveBand(l) {
   </div>
   ${off3Box(l, true)}
   <p class="pk-note">${L1S.note[i]}</p>
-  <div class="cta-row l1-cta"><a class="btn btn-orange" data-lead="private" data-loc="home-1to1" href="${WA(L1S.wa[i])}" ${ext}>${L1S.cta[i]} <span aria-hidden="true">→</span></a>${waQr(L1S.qr[i], l === 'tr' ? 'home-tr' : 'home-en', l)}</div>
+  <div class="cta-row l1-cta"><a class="btn btn-orange" data-lead="private" data-loc="home-1to1" href="${LIVE_DEMO_URL}" ${ext}>Ücretsiz 20 dk görüşme ayarla <span aria-hidden="true">→</span></a></div>
   <p class="l1-reply">${L1S.reply[i]}</p>
 </div></section>
 `;
@@ -628,15 +630,15 @@ const SALE_TXT = { start1: ['Ders 1 ücretsiz', 'Lesson 1 free', 'درس ۱ را
 const salePill = k => [SALE[k] === 'now' || SALE[k].startsWith('start') ? 'free' : 'soon', SALE_TXT[SALE[k]]];
 
 /* 2026-11-10 (farin-seo, Loop 5): TR line links the Spanish + German lesson pages (both had no in-body links); rendered unescaped in card() */
-const ES_DE = ['<a href="/spanish.html">İspanyolca</a> ve <a href="/german.html">Almanca</a> da var', 'Spanish and German too', 'اسپانیایی و آلمانی هم هست'];
+const ES_DE = ['<a href="/spanish.html">İspanyolca</a> ve <a href="/german.html">Almanca</a> da var', 'English and Spanish', 'اسپانیایی و آلمانی هم هست'];
 /* 2026-12-01: live 1-to-1 lessons show on the TR and EN home pages only (the FA live-class page /fa/kelas-zaban-englisi-online.html was taken down). */
 const LIVES = {
-  biz: { key: 'business-live', name: ['Birebir İş İngilizcesi', 'Business English 1-to-1', 'کلاس انگلیسی تجاری'],
-    for: ['Deneyiminden bir örnek seç. Farin’in takip sorularıyla o projede senin ne yaptığını daha açık anlatmayı dene.', 'Bring a project you worked on. Practise explaining your own contribution as Farin asks follow-up questions.', 'بر اساس کار و جلسه‌های کاری خودت ساخته می‌شود.'],
-    outs: [['Konuşma ağırlıklı', 'Speaking-focused', 'تمرکز روی مکالمه'], ['Sektörüne göre içerik, mülakat provası dahil', 'Content for your industry, interview practice included', 'محتوا بر اساس حوزه‌ی کاری، همراه با تمرین مصاحبه'], ['Esnek saatler', 'Flexible hours', 'ساعت‌های منعطف']],
+  biz: { key: 'business-live', name: ['Birebir İş İngilizcesi', 'Business English classes', 'کلاس انگلیسی تجاری'],
+    for: ['Deneyiminden bir örnek seç. Farin’in takip sorularıyla o projede senin ne yaptığını daha açık anlatmayı dene.', 'Designed to help you explain your own contributions, take part in meetings and handle professional conversations.', 'بر اساس کار و جلسه‌های کاری خودت ساخته می‌شود.'],
+    outs: [['Konuşma ağırlıklı', 'Speaking-focused', 'تمرکز روی مکالمه'], ['Sektörüne göre içerik, mülakat provası dahil', 'Content for your industry, interview practice included', 'محتوا بر اساس حوزه‌ی کاری، همراه با تمرین مصاحبه'], ['Esnek saatler', 'Details to be announced', 'ساعت‌های منعطف']],
     more: ['/online-is-ingilizcesi-ozel-ders.html', 'İş İngilizcesi dersleri →'] },
-  gen: { key: 'general-live', name: ['Birebir genel İngilizce', 'General English 1-to-1', 'کلاس انگلیسی عمومی شخصی‌سازی‌شده'],
-    for: ['Konuşurken takıldığın bir anı anlat. Aynı konuşmayı Farin’le yeniden dene, bu kez gelen soruya da cevap ver.', 'Bring a moment when you got stuck. Replay the conversation with Farin and try a second answer.', 'کلاس کاملاً بر اساس هدف و علاقه‌های خودت.'],
+  gen: { key: 'general-live', name: ['Birebir genel İngilizce', 'Personalized classes', 'کلاس انگلیسی عمومی شخصی‌سازی‌شده'],
+    for: ['Konuşurken takıldığın bir anı anlat. Aynı konuşmayı Farin’le yeniden dene, bu kez gelen soruya da cevap ver.', 'Designed to help you build confidence in the everyday conversations that matter to you.', 'کلاس کاملاً بر اساس هدف و علاقه‌های خودت.'],
     outs: [['Konuşma odaklı', 'Speaking-focused', 'تمرکز روی مکالمه'], ['Senin konuların', 'Your topics', 'موضوع‌های خودت'], ES_DE],
     more: ['/english.html#paketler', 'Online İngilizce özel ders →'] },
 };
@@ -969,7 +971,7 @@ function card(l, c, live, also) {
   let ctas;
   /* 2026-11-26: courses have no price or buy button of their own; the full course comes with Plus (the app's wording), see #paketler */
   const arrow = l === 'fa' ? '←' : '→';
-  if (live) ctas = liveOpen ? `<a class="btn btn-orange" data-loc="course-${c.key}-calendar" href="${LIVE_DEMO_URL}" ${ext}>Ücretsiz 20 dk görüşme ayarla</a><a class="btn btn-purple" data-lead="private" href="${msg}" ${ext}>WhatsApp’tan bilgi al</a>` : `<a class="btn btn-purple" data-lead="contact" href="${msg}" ${ext}>${esc(["Bilgi al","Ask for information","کسب اطلاعات"][i])}</a>`;
+  if (live) ctas = liveOpen ? `<a class="btn btn-orange" data-loc="course-${c.key}-calendar" href="${LIVE_DEMO_URL}" ${ext}>Ücretsiz 20 dk görüşme ayarla</a><a class="btn btn-purple" data-lead="private" href="${msg}" ${ext}>WhatsApp’tan bilgi al</a>` : `<a class="btn btn-purple" data-lead="contact" href="${l === 'en' ? (businessLive ? '/en/business-english-classes.html' : '/en/personalized-private-lessons.html') : msg}">${esc(["Bilgi al","Explore classes","کسب اطلاعات"][i])}</a>`;
   else ctas = `<a class="btn btn-orange" data-loc="course-${c.key}" href="${APP}${c.cta === FREE11 ? `?course=${c.key}&amp;lang=${l}` : ''}" ${ext}>${esc(c.cta[i])}</a>` +
     (c.noWa ? '' : `<a class="tlink" data-loc="course-plus" href="${l === 'tr' ? '/ogrenme-rehberi.html#paketler' : url(l, 'home')+'#paketler'}">${esc(S2.seePlus[i])} <span aria-hidden="true">${arrow}</span></a>`);
   const price = live ? (liveOpen ? (businessLive ? LIVE_BUSINESS_PRICE : LIVE_PRICE[i]) : '') : (c.price ? c.price[i] : `<span class="inplus">${ic('star')}${esc(S2.fullPlus[i])}</span>`);
