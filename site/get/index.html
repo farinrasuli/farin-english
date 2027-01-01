@@ -128,6 +128,12 @@ bdi{unicode-bidi:isolate}
     <p class="course-k" id="course-k" data-t="course" hidden>Your free lesson is waiting in the app ↓</p>
   </section>
 
+  <section class="side" id="membership-side" hidden aria-labelledby="membership-title">
+    <h2 class="side-k" id="membership-title"></h2>
+    <a class="btn" id="membership-en" data-app="en" href="https://farinrasuli.github.io/farin-english-app/farin-english-app.html?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=get&amp;utm_content=get"><span><b id="membership-en-label"></b></span><span class="ar" aria-hidden="true" data-arrow>→</span></a>
+    <a class="btn" id="membership-es" data-app="es" href="https://farinrasuli.github.io/farin-spanish/app/farin-spanish-app.html?utm_source=thefeschool&amp;utm_medium=website&amp;utm_campaign=get&amp;utm_content=get-es"><span><b id="membership-es-label"></b></span><span class="ar" aria-hidden="true" data-arrow>→</span></a>
+  </section>
+
   <!-- iPhone inside Instagram / Facebook / Telegram: step 1 is "Open in Safari" (the in-app browser can't add the app to the Home Screen) -->
   <section class="step" id="inapp" hidden>
     <p class="step-h"><span class="num" data-n="1">1</span><span data-t="s1">First, open this page in Safari</span></p>
@@ -354,8 +360,40 @@ bdi{unicode-bidi:isolate}
   [a, apkPc].forEach(function(el){ el.setAttribute('href', build(el.getAttribute('href'), setStay, true)); });
   i.setAttribute('href', build(i.getAttribute('href'), setStay, false));
 
-  /* Paid package buttons already express a choice. Open that checkout on the app's own origin. */
-  if (plan) { location.replace(i.href); return; }
+  /* A plan is not a learning language. Explicit side/course links retain their direct route;
+     general membership links let learners choose the app where they study or already have an account. */
+  if (plan && (side || es || course)) { location.replace(i.href); return; }
+  if (plan) {
+    var P = {
+      en: ['Choose your learning language', 'Open the app where you learn or already have an account. Your selected plan stays the same.', 'English app', 'Spanish app'],
+      tr: ['Öğrendiğin dili seç', 'Öğrendiğin veya hesabının olduğu uygulamayı aç. Seçtiğin üyelik planı değişmez.', 'İngilizce uygulaması', 'İspanyolca uygulaması'],
+      fa: ['زبان یادگیری‌ات را انتخاب کن', 'اپی را باز کن که در آن زبان می‌آموزی یا حساب داری. پلن انتخابی‌ات تغییر نمی‌کند.', 'اپ انگلیسی', 'اپ اسپانیایی']
+    }[L];
+    var planName = plan === 'plus' ? 'Plus' : 'Guided';
+    document.title = 'FEschool | ' + planName;
+    document.querySelectorAll('[data-t="h1"]').forEach(function(el){ el.textContent = planName; });
+    document.querySelectorAll('[data-t="sub"]').forEach(function(el){ el.textContent = P[1]; });
+    $('membership-title').textContent = P[0];
+    $('membership-en-label').textContent = P[2];
+    $('membership-es-label').textContent = P[3];
+    $('sides').hidden = true;
+    $('membership-side').hidden = false;
+    var planLinks = [$('membership-en'), $('membership-es')];
+    planLinks.forEach(function(el){
+      var u = new URL(build(el.getAttribute('href'), setStay, false));
+      u.searchParams.set('side', el.getAttribute('data-app'));
+      el.href = u.href;
+    });
+    window.addEventListener('fe-consent-change', function(){
+      planLinks.forEach(function(el){ var u = new URL(el.href); setEntry(u.searchParams); el.href = u.href; });
+    });
+    document.querySelectorAll('#langs a').forEach(function(el){
+      var l = el.getAttribute('data-l'), p = new URLSearchParams(location.search); p.set('lang', l);
+      el.setAttribute('href', location.pathname + '?' + p.toString());
+      if (l === L) el.setAttribute('aria-current', 'true');
+    });
+    return;
+  }
 
   /* ---- course line ---- */
   if (course) $('course-k').hidden = false;
