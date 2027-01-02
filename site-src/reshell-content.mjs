@@ -82,6 +82,27 @@ function quotationSalesPanel(panel) {
   return panel.replace(match[0], card);
 }
 
+// Match this guide to the actual Complete Business English syllabus.
+function engineeringBusinessPanel(panel){
+  const match=panel.match(/<article class="path self">[\s\S]*?<\/article>/);
+  if(!match) throw new Error('Engineering guide: missing self-paced offer');
+  let card=match[0];
+  if(card.includes('<h3>Kapsamlı İş İngilizcesi</h3>')) return panel;
+  const row=card.match(/<div class="arow"><b><a href="\/is-ingilizcesi\.html#kapsamli-kurs">Kapsamlı İş İngilizcesi<\/a><\/b>[\s\S]*?<\/div><\/div>/);
+  const business=row?.[0].match(/<a data-loc="course-business" href="([^"]+)"[^>]*>[^<]*<\/a>/);
+  const hr=card.match(/<a class="btn btn-orange" data-loc="course-hr" href="([^"]+)"[^>]*>[^<]+<\/a>/);
+  if(!row||!business||!hr||!card.includes('<h3>İK ve İş İngilizcesi</h3>')) throw new Error('Engineering guide: expected HR and Business offers missing');
+  const hrRow='<div class="arow"><b><a href="/is-ingilizcesi.html">İK ve İş İngilizcesi</a></b><span>Ders 1.1 ücretsiz · tam kurs Plus ile</span><div class="alinks"><a data-loc="course-hr" href="'+hr[1]+'" target="_blank" rel="noopener">Ücretsiz Ders 1.1\'e başla</a></div></div>';
+  card=card.replace(row[0],hrRow)
+    .replace(/<h3>İK ve İş İngilizcesi<\/h3><p class="for">[^<]*<\/p>/,'<h3>Kapsamlı İş İngilizcesi</h3><p class="for">Yeni bir müşteriye görevini ve şirketini tanıt. Sonraki derslerde toplantı, sunum ve iş raporu pratiği yap.</p>')
+    .replace('Gerçek iş senaryoları','Toplantı ve sunum senaryoları')
+    .replace('Hazır cümle kalıpları','Rapor ve iş yazışmaları')
+    .replace('<i></i>Ders 1.1 ücretsiz</span>','<i></i>1.1: İş tanıtımı ücretsiz</span>')
+    .replace(hr[0],'<a class="btn btn-orange" data-loc="course-business-details" href="/is-ingilizcesi.html#kapsamli-kurs">Kursu incele</a>')
+    .replace('<a class="tlink more" href="/is-ingilizcesi.html">İş İngilizcesi sayfası →</a>','<a class="tlink more" data-loc="course-business" href="'+business[1]+'" target="_blank" rel="noopener">Uygulama seçenekleri →</a>');
+  return panel.replace(match[0],card);
+}
+
 const report = [];
 for (const rel of files) {
   const file = path.resolve(ROOT, rel);
@@ -140,6 +161,7 @@ for (const rel of files) {
       }
     }
     if (lang === 'tr' && pagePath === '/blog/ingilizce-fiyat-teklifi.html' && g === 'is') panel = quotationSalesPanel(panel);
+    if (lang === 'tr' && pagePath === '/blog/muhendislik-ingilizcesi.html' && g === 'is') panel = engineeringBusinessPanel(panel);
     const offer = `\n  <!-- offer -->\n  <section class="offer" data-loc="blog-offer-${g}"><div class="wrap">\n${panel}\n  </div></section>\n  <!-- /offer -->`;
     const mainEnd = h.indexOf('</main>');
     const tint = h.lastIndexOf('<section class="tint">', mainEnd);
