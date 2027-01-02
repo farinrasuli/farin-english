@@ -214,6 +214,14 @@ bdi{unicode-bidi:isolate}
     if (href.indexOf("farin-english.apk") !== -1) { name = "apk_download"; extra.location = loc; }
     else if ((href.indexOf("farin-english-app") !== -1 || href.indexOf("farin-spanish-app") !== -1) && href.indexOf("privacy-policy") === -1) {
       name = "app_open"; extra.lang = href.indexOf("farin-spanish") !== -1 ? "es" : "en"; extra.location = loc;
+      var gp = null; try { gp = new URL(href, location.href).searchParams; } catch (e) {}
+      var wanted = gp && gp.get("plan");
+      if (wanted === "plus" || wanted === "guided") {
+        extra.requested_plan = wanted;
+        extra.entry_route = (a.id === "membership-en" || a.id === "membership-es") ? "plan_picker_selection" : "plan_app_selection";
+        var uiLocale = (document.documentElement.lang || "").toLowerCase();
+        if (/^(tr|fa|en|es)$/.test(uiLocale)) extra.website_locale = uiLocale;
+      }
     }
     if (!name) return;
     var params = { page_path: location.pathname, link_text: (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60), transport_type: "beacon" };
